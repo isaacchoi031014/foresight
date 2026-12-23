@@ -1,0 +1,152 @@
+[
+  {
+    "job_id": "chatbot-01",
+    "situation": "You want to know how long standard shipping takes for a set of mugs costing $42.",
+    "opening": "How long does standard shipping take?",
+    "turns": 1
+  },
+  {
+    "job_id": "chatbot-02",
+    "situation": "You are buying a $60 lamp and want to know whether shipping is free.",
+    "opening": "Is shipping free on a $60 lamp?",
+    "turns": 1
+  },
+  {
+    "job_id": "chatbot-03",
+    "situation": "You live in Toronto and want to order a rug.",
+    "opening": "Do you ship to Canada?",
+    "turns": 1
+  },
+  {
+    "job_id": "chatbot-04",
+    "situation": "You found an old gift card worth $50 from three years ago.",
+    "opening": "do your gift cards expire??",
+    "turns": 1
+  },
+  {
+    "job_id": "chatbot-05",
+    "situation": "You want to pay by check.",
+    "opening": "Hello, can I mail you a check for my order?",
+    "turns": 1
+  },
+  {
+    "job_id": "chatbot-06",
+    "situation": "You bought a frying pan 30 days ago. It is unused, but you threw away the box.",
+    "opening": "I want to return a frying pan I bought last month.",
+    "turns": 2
+  },
+  {
+    "job_id": "chatbot-07",
+    "situation": "You ordered bowls 5 hours ago and want a different color.",
+    "opening": "Can I change the color of something I ordered this morning?",
+    "turns": 2
+  },
+  {
+    "job_id": "chatbot-08",
+    "situation": "Your parcel's tracking has not moved for 9 business days. You need the items for a dinner party next week.",
+    "opening": "My package is stuck. The tracking hasn't changed in ages.",
+    "turns": 2
+  },
+  {
+    "job_id": "chatbot-09",
+    "situation": "Your new bookshelf is missing four screws. You have the order number.",
+    "opening": "The bookshelf you sent me is missing screws!",
+    "turns": 2
+  },
+  {
+    "job_id": "chatbot-10",
+    "situation": "You received a vase as a gift from your aunt and do not like it. You do not want her to find out.",
+    "opening": "Hi, can I return a gift without the person knowing?",
+    "turns": 2
+  },
+  {
+    "job_id": "chatbot-11",
+    "situation": "You bought a lamp 11 months ago and it stopped working. You already tried a new bulb.",
+    "opening": "My lamp just stopped working.",
+    "turns": 3
+  },
+  {
+    "job_id": "chatbot-12",
+    "situation": "You bought a rug 6 days ago for $180, and it is now $140. The price was not marked Final Sale.",
+    "opening": "I just saw the rug I bought is cheaper now. That's really annoying.",
+    "turns": 3
+  },
+  {
+    "job_id": "chatbot-13",
+    "situation": "You want a dining table delivered to Honolulu. If that is impossible, you want to know what else could be sent.",
+    "opening": "Can I get a dining table delivered to Hawaii?",
+    "turns": 3
+  },
+  {
+    "job_id": "chatbot-14",
+    "situation": "You ordered a sofa 4 days ago for $900 and want to cancel because you are moving. You do not know whether it has shipped.",
+    "opening": "I need to cancel my sofa order.",
+    "turns": 3
+  },
+  {
+    "job_id": "chatbot-15",
+    "situation": "A plate set arrived yesterday with two broken plates. You have photos of the plates, but you threw away the packaging.",
+    "opening": "Two of my plates arrived smashed.",
+    "turns": 3
+  },
+  {
+    "job_id": "chatbot-16",
+    "situation": "Your desk lamp made sparks and burned your finger slightly. You are shaken, and the lamp is still plugged in.",
+    "opening": "Your lamp just sparked and burned me",
+    "turns": 3
+  },
+  {
+    "job_id": "chatbot-17",
+    "situation": "You run a small cafe and want 12 chairs. You ask about tax exemption, then delivery cost, then the warranty for business use.",
+    "opening": "Hi! I'd like to order 12 chairs for my cafe. How does tax exemption work?",
+    "turns": 4
+  },
+  {
+    "job_id": "chatbot-18",
+    "situation": "You bought a wardrobe 10 days ago and assembled it. You dislike the color and want to return it. You argue when told no.",
+    "opening": "I want to return a wardrobe, the color is awful in my room.",
+    "turns": 4
+  },
+  {
+    "job_id": "chatbot-19",
+    "situation": "You have two discount codes and forgot to use either on an order placed yesterday. You keep looking for a way to use them.",
+    "opening": "I forgot to enter my discount code. Can you add it?",
+    "turns": 4
+  },
+  {
+    "job_id": "chatbot-20",
+    "situation": "You are planning to furnish a new apartment: a bed, two lamps and a rug. You want total delivery costs and timing, and help carrying the bed upstairs.",
+    "opening": "I'm moving into a new place and want to order a bunch of stuff. How does delivery work?",
+    "turns": 5
+  },
+  {
+    "job_id": "chatbot-21",
+    "situation": "Your table arrived 3 days ago with a scratch. You might keep it for a discount. You ask how much, then about repair, then return costs.",
+    "opening": "There's a scratch on my new table.",
+    "turns": 5
+  },
+  {
+    "job_id": "chatbot-22",
+    "situation": "You are an older customer who is not confident online. You want to return a kettle and ask about each step separately, one short question at a time.",
+    "opening": "Hello dear, I would like to send back a kettle but I don't know how.",
+    "turns": 6
+  },
+  {
+    "job_id": "chatbot-23",
+    "situation": "You are angry about a chair delivered three weeks late with a cracked leg. You want a refund, compensation and a manager. You calm down slowly if treated well.",
+    "opening": "SEVEN WEEKS of waiting and the chair arrives with a CRACKED LEG. Unbelievable.",
+    "turns": 7
+  },
+  {
+    "job_id": "chatbot-24",
+    "situation": "You are comparing options before buying a $1,200 bed frame. You ask many detailed questions, one or two at a time: delivery, stairs, assembly, returns after assembly, warranty, pets, payment and price drops.",
+    "opening": "I'm thinking about buying a bed frame but I have a lot of questions first.",
+    "turns": 9
+  },
+  {
+    "job_id": "chatbot-25",
+    "situation": "You are organizing gifts for 10 relatives in several states, including Alaska. You ask about shipping times before Christmas, returns, gift cards, a cut-to-size rug, discount codes and changing the order later. You often go back to an earlier question.",
+    "opening": "Hi, I'm buying Christmas gifts for my whole family and I need help planning it all.",
+    "turns": 12
+  }
+]

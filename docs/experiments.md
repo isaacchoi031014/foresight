@@ -15,6 +15,8 @@ This document defines how Foresight is tested and records the results. The pass 
 
 The pipeline makes three separate requests: it writes notes on the document, lists facts from the notes, and writes a report from the facts for a specific reader. Only the first request includes the document, so a change in one step's output affects the cost of the next.
 
+In the chatbot, an AI plays each customer once while talking to the original application. The same customer messages are then sent to every version. The cost of the AI customer counts toward the spending limit but not toward the cost of a job.
+
 The target is about 100 jobs, or about 25 per type. The pilot will determine the final number. Each type will include many small jobs and a few very large ones. This mix is an assumption about real traffic. The documents are 25 US Federal Register publications from November and December 2026: 15 small, 6 medium and 4 large. They were selected at random, except that two politically contested documents were replaced. US government works are generally in the public domain. Sources are listed in [sources.json](../src/test_app/documents/sources.json).
 
 The AI-played customers are used only while recording the original conversations. Their messages are then reused in every replay.
@@ -44,7 +46,7 @@ Prices are per million tokens. They were confirmed against [Anthropic's price li
 
 A **no-change control** is also included. Foresight must predict a change of $0 without making any paid calls.
 
-When a changed version sends exactly the same request as the original, the saved answer is reused. For example, **answer-check** reuses all of the original answers and pays only for the additional step. In the pipeline, this means that three of its four answers are reused. Reused answers still count toward the job's cost.
+When a changed version sends exactly the same request as the original, the saved answer is reused. For example, **answer-check** reuses all of the original answers and pays only for the additional step. In the pipeline, this means that three of its four answers are reused. In the chatbot, only the first reply is reused, because later replies follow a different conversation. Reused answers still count toward the job's cost.
 
 Reuse saves money but makes **answer-check** easier to predict than the other changes, because the cost of the reused answers is already known. In real use, those answers would be generated again and could vary. The error on the cost change must therefore be shown next to its result.
 
@@ -113,6 +115,9 @@ These settings were chosen for consistency and can be changed before the pilot:
 - If an attempt fails without a known cost and is then repeated, the job is flagged. Only the successful attempt counts toward the job's cost, while the full amount held for the failed attempt counts toward the spending limit.
 - Each answer is limited to 4,000 output tokens, including reasoning. Longer answers are cut off and flagged. If this happens often in the pilot, the limit will be raised for every version.
 - The pipeline stops if a step does not finish normally, and the job is flagged. Its cost includes only the steps that were run.
+- A chatbot conversation that stops early is flagged as incomplete.
+- **Drift** in the chatbot is flagged when the original reply asks a question and the new reply does not, or the reverse. This is only a rough sign that the next recorded customer message may not fit. It does not affect the pass criteria.
+- If a request from the AI customer fails and is repeated, the job is not flagged, because the customer is not part of the job's cost.
 - The checking step is skipped if the answer before it is cut off or refused.
 
 ## Results

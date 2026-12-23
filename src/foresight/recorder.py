@@ -186,6 +186,7 @@ class JobRun:
         self.output_tokens = 0
         self.finish_reasons: list[str | None] = []  # Why each response ended, in step order.
         self.unresolved_attempts = 0  # Failed tries that may have been charged; not in cost.
+        self.notes: list[str] = []  # Remarks the application adds about this run.
 
     def send(self, request: dict) -> Message:
         """Return Claude's response to the job's next request."""

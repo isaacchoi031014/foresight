@@ -2,9 +2,9 @@
 
 | | |
 |---|---|
-| **Status** | Approved on 2026-12-23. Steps 1 and 2 complete. Step 3 in progress: pipeline complete, chatbot next |
+| **Status** | Approved on 2026-12-23. Steps 1 and 2 complete. Step 3 in progress: pipeline complete; chatbot built, live check pending |
 | **Last updated** | 2026-12-23 |
-| **Next step** | Build the chatbot and test it with simulated replies |
+| **Next step** | Run the chatbot live check, after the owner approves the cost; then build the agent |
 
 ## Objective
 
@@ -13,6 +13,8 @@ The first version of Foresight answers one question:
 > When an application is changed, can Foresight predict the new cost more accurately than a simple estimate?
 
 The change may affect the model, the prompt or the code. Foresight does not need to understand the change itself. It runs the same jobs on the complete application before and after a pull request, however many changes the pull request contains, and compares the costs.
+
+Reading the code can show what changed, but not how long the new answers will be or how one step will affect the next. For this reason, Foresight **runs the changed application** on a sample of jobs and measures the actual cost. Saved answers are used only when a request is exactly the same as an earlier one.
 
 The **simple estimate** counts the new input for free, applies the current prices and assumes that answers keep their original length. For a model switch, this is close to multiplying by the price ratio. Foresight must perform better to be useful.
 
@@ -121,7 +123,7 @@ Every paid step requires the owner's approval. Each step is tested and reviewed 
 - Success on these six versions would not prove accuracy for every possible change.
 - With about 25 jobs per application type, results for each type will be approximate.
 - The sample is a large share of a small experiment, so significant savings for larger customers remain an expectation.
-- The added checking step reuses the original answers, so its cost is easier to predict than in real use.
+- The added checking step reuses original answers where the requests are the same, so its cost is easier to predict than in real use.
 - No switch to a cheaper model is tested.
 - Prompt caching, a discount for repeated text, is disabled. Applications that use it may see different costs.
 - Safe replay of agents connected to real systems remains unsolved.

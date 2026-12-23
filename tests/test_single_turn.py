@@ -395,3 +395,26 @@ def test_answer_check_with_the_real_library(ledger, capsys):
     assert len(sent) == 2
     assert sent[1]["messages"][1] == {"role": "assistant", "content": first_reply}
     assert ledger.amount_used() == 2 * cost_of(SONNET, 3_010, 40)
+
+
+def test_fresh_runs_the_app_again(ledger, claude, capsys):
+    run_command(ledger, claude, "--jobs", "test-01")
+    assert run_command(ledger, claude, "--jobs", "test-01", "--fresh") == 0
+    assert claude.requests_sent == 2
+    assert "Run number: 2" in capsys.readouterr().out
+    # The new answers are saved too, so reading them again is free.
+    run_command(ledger, claude, "--jobs", "test-01", "--run-number", "2", paid=False)
+    assert claude.requests_sent == 2
+
+
+def test_fresh_run_that_stops_says_how_to_continue(ledger, claude, capsys):
+    run_command(ledger, claude)
+    claude.error = anthropic.APITimeoutError(httpx2.Request("POST", "https://example.com"))
+    assert run_command(ledger, claude, "--fresh") == 1
+    assert "replace --fresh with --run-number 2" in capsys.readouterr().err
+
+
+def test_fresh_needs_paid_calls(ledger, claude):
+    with pytest.raises(SystemExit):
+        run_command(ledger, claude, "--fresh", paid=False)
+    assert claude.requests_sent == 0

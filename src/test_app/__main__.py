@@ -5,7 +5,7 @@ Examples:
     uv run python -m test_app --app pipeline --version original --jobs pipeline-01 \
         --experiment live-check
 
-The --app option chooses single_turn (the default) or pipeline.
+The --app option chooses single_turn (the default), pipeline or chatbot.
 Without --paid, only saved answers are used and nothing is charged.
 """
 
@@ -17,10 +17,10 @@ import anthropic
 from foresight.ledger import DEFAULT_PATH, BudgetExceeded, Ledger
 from foresight.prices import format_dollars, from_dollars
 from foresight.recorder import CostAboveReservation, PaidCallsDisabled, Recorder, UncertainCost
-from test_app import pipeline, single_turn
+from test_app import chatbot, pipeline, single_turn
 from test_app.versions import VERSIONS
 
-APPS = {app.APP_TYPE: app for app in (single_turn, pipeline)}
+APPS = {app.APP_TYPE: app for app in (single_turn, pipeline, chatbot)}
 
 # Errors that stop the run. Anything already saved stays saved.
 STOPPING_ERRORS = (
@@ -89,8 +89,16 @@ def _parse_arguments(argv: list[str] | None) -> argparse.Namespace:
     parser.add_argument(
         "--approved-dollars", help="most the whole experiment may spend (needed with --paid)"
     )
-    parser.add_argument("--run-number", type=int, default=1, help="use a new number to repeat")
+    repeat = parser.add_mutually_exclusive_group()
+    repeat.add_argument("--run-number", type=int, default=1, help="use a new number to repeat")
+    repeat.add_argument(
+        "--fresh",
+        action="store_true",
+        help="run the app again for new answers instead of using saved ones (needs --paid)",
+    )
     args = parser.parse_args(argv)
+    if args.fresh and not args.paid:
+        parser.error("--fresh asks Claude for new answers, so it needs --paid.")
     if args.paid:
         if args.approved_dollars is None:
             parser.error("--paid needs --approved-dollars.")
@@ -104,12 +112,21 @@ def _parse_arguments(argv: list[str] | None) -> argparse.Namespace:
 
 
 def _run_jobs(
-    jobs: list[single_turn.Job] | list[pipeline.Job],
+    jobs: list[single_turn.Job] | list[pipeline.Job] | list[chatbot.Job],
     args: argparse.Namespace,
     ledger: Ledger,
     client: anthropic.Anthropic | None,
 ) -> int:
     app = APPS[args.app]
+    run_number = args.run_number
+    if args.fresh:
+        run_number = 1 + max(
+            ledger.last_run_number(
+                app_type=app.APP_TYPE, app_version=args.version, job_id=job.job_id
+            )
+            for job in jobs
+        )
+    print(f"Run number: {run_number}")
     total = finished = flagged = 0
     stopped_by = current_job = None
     used_before = ledger.amount_used(args.experiment)
@@ -125,7 +142,7 @@ def _run_jobs(
         for job in jobs:
             current_job = job.job_id
             answer, job_run = app.run(
-                job, version=VERSIONS[args.version], recorder=recorder, run_number=args.run_number
+                job, version=VERSIONS[args.version], recorder=recorder, run_number=run_number
             )
             flags = [
                 FLAGS.get(reason, f"ENDED EARLY ({reason})")
@@ -140,12 +157,13 @@ def _run_jobs(
                 f"{job.job_id}  input {job_run.input_tokens}  output {job_run.output_tokens}"
                 f"  cost {format_dollars(job_run.cost)}"
             )
-            print("  ".join([line, *flags]))
+            print("  ".join([line, *flags, *job_run.notes]))
             if len(jobs) == 1:
                 print(f"\n{app.describe(job, answer)}\n")
             total += job_run.cost
             finished += 1
-            flagged += bool(flags)
+            # Drift is only a warning, but an incomplete conversation flags the job.
+            flagged += bool(flags) or chatbot.INCOMPLETE in job_run.notes
     except STOPPING_ERRORS as error:
         stopped_by = error
     except TypeError as error:
@@ -167,7 +185,10 @@ def _run_jobs(
         print("Find the cause before running this again; it could cost more.", file=sys.stderr)
     else:
         print(
-            "Finished jobs are saved. Running the same command again continues from there.",
+            "Finished jobs are saved. Running the same command again continues from there."
+            if not args.fresh
+            else f"Finished jobs are saved. To continue, replace --fresh with "
+            f"--run-number {run_number}.",
             file=sys.stderr,
         )
     if isinstance(stopped_by, PaidCallsDisabled):

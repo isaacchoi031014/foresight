@@ -6,7 +6,7 @@ LLM providers charge by the amount of text a model reads and writes. A small cha
 
 ## Status
 
-**The recorder, the spending guard and two of the four test applications (single-turn and pipeline) are built.** The other application types and the predictor have not been built yet, and the only paid API use so far is a small live check. See the [build order](PLAN.md#build-order).
+**The recorder, the spending guard and three of the four test applications (single-turn, pipeline and chatbot) are built.** The agent application and the predictor have not been built yet, and the only paid API use so far is a small live check. See the [build order](PLAN.md#build-order).
 
 The first version is an experiment, not a product. It tests whether Foresight can predict the cost of a change to the model, prompt or code more accurately than a simple estimate.
 
@@ -26,6 +26,8 @@ uv sync                    # Install Python and the project libraries
 uv run pytest              # Run the tests (no API cost)
 uv run python -m foresight # Show API spending so far
 ```
+
+To run a test application again and get new answers from Claude, add `--fresh` to the `test_app` command. This costs money, so it also needs `--paid` and an approved amount. Without `--fresh`, saved answers are used where they exist.
 
 API spending is recorded in `data/foresight.db`. **Do not delete this file.** The spending limit depends on it.
 

@@ -228,7 +228,7 @@ def test_single_turn_is_the_default_app(ledger, claude, capsys):
 
 def test_unknown_app_is_an_error(ledger, claude):
     with pytest.raises(SystemExit):
-        run_command(ledger, claude, "--app", "chatbot")
+        run_command(ledger, claude, "--app", "agent")
     assert claude.requests_sent == 0
 
 

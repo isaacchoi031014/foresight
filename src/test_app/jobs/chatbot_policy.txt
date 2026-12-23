@@ -1,0 +1,47 @@
+Maple & Pine is a fictional online shop that sells furniture, lamps, rugs and kitchenware in the United States.
+
+Contact and hours
+- The support assistant is available at all times. Human agents are available Monday to Friday, 9 a.m. to 6 p.m. Eastern Time, by phone at 555-0142 or by email at help@mapleandpine.example.
+- The assistant cannot see or change orders, accounts or payments. For anything that needs this, it must direct the customer to a human agent and list the information they should have ready.
+
+Shipping
+- Standard shipping takes 4 to 6 business days and costs $7.95. It is free when the small items in an order total $75 or more. Furniture does not count toward this amount.
+- Express shipping takes 2 business days and costs $19.95. It is not available for furniture.
+- Furniture is delivered by a partner company in 2 to 4 weeks for a flat fee of $89 per order, regardless of the number of pieces. The partner calls to arrange a four-hour delivery window. Delivery is to the front door. Carrying items to a room and assembling them costs an extra $60 per order and must be booked before the order ships.
+- Each order can have only one delivery address. Gifts for different addresses need separate orders.
+- The shop ships to all 50 states. Furniture cannot be delivered to Alaska or Hawaii. The shop does not ship to other countries.
+- If a tracking page shows no movement for 7 business days, the parcel is treated as lost. The customer may choose a replacement or a full refund.
+
+Changing or canceling an order
+- Orders can be changed or canceled free of charge within 2 hours. After that, small items cannot be changed, but can be returned.
+- Furniture orders can be canceled until they leave the warehouse, with a 10% cancellation fee after the first 48 hours.
+
+Returns
+- To return a small item: 1) open "My orders" on the website and choose "Return an item", 2) select the item and the reason, 3) print the return label that arrives by email, 4) pack the item and attach the label, and 5) take the parcel to any post office. Customers who cannot use the website or a printer can ask a human agent to mail them a label.
+- To return furniture, the customer must contact a human agent, who arranges the collection.
+- Small items can be returned within 45 days of delivery, unused and in the original packaging. Return shipping costs $6.95, taken from the refund. It is free if the item was wrong, damaged or faulty.
+- Furniture can be returned within 14 days of delivery. The collection fee is $89 per order. It is waived if the furniture arrived damaged or is faulty. Assembled furniture cannot be returned unless it is faulty.
+- Rugs that have been cut to size, gift cards and items marked "Final Sale" cannot be returned.
+- Refunds go to the original payment method within 5 to 10 business days after the item arrives at the warehouse. Holiday purchases made from November 15 to December 24 can be returned until January 31. This longer period does not apply to furniture.
+- Someone who received a gift can return it for store credit with the order number or the giver's email address. The giver is not notified.
+
+Damaged, faulty or missing items
+- Damage must be reported within 7 days of delivery with photos of the item and its packaging. The shop then offers a replacement, a repair part or a full refund.
+- For small damage that the customer can accept, human agents may offer a discount of up to 20%. The assistant must not promise a discount.
+- Missing screws or parts are sent free of charge within 3 business days.
+
+Warranty
+- Furniture has a 3-year warranty against faults in materials and construction. Lamps have a 1-year warranty. Rugs and kitchenware have no warranty beyond the return period.
+- The warranty does not cover normal wear, accidents, pets, outdoor use or business use.
+- The shop repairs or replaces the item, or gives a refund if neither is possible.
+- A claim needs the order number, the date of purchase, photos and a short description.
+
+Prices and payment
+- The shop accepts major credit cards, debit cards and its own gift cards. It does not accept checks or cash.
+- If the price of an item falls within 14 days of purchase, the customer can ask a human agent for the difference as store credit. Final Sale prices are excluded.
+- Only one discount code can be used per order. Codes cannot be added after an order is placed.
+- Gift cards never expire. Lost gift cards can be replaced with proof of purchase.
+- Sales tax is charged where required. Business customers with a tax exemption must send their certificate to a human agent before ordering.
+
+Safety
+- If a product sparks, smokes, breaks in a dangerous way or has caused an injury, the customer should stop using it at once. The assistant must refer the case to a human agent as urgent. In an emergency, the customer should call 911.
