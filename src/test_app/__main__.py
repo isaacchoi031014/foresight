@@ -5,7 +5,7 @@ Examples:
     uv run python -m test_app --app pipeline --version original --jobs pipeline-01 \
         --experiment live-check
 
-The --app option chooses single_turn (the default), pipeline or chatbot.
+The --app option chooses single_turn (the default), pipeline, chatbot or agent.
 Without --paid, only saved answers are used and nothing is charged.
 """
 
@@ -17,10 +17,11 @@ import anthropic
 from foresight.ledger import DEFAULT_PATH, BudgetExceeded, Ledger
 from foresight.prices import format_dollars, from_dollars
 from foresight.recorder import CostAboveReservation, PaidCallsDisabled, Recorder, UncertainCost
-from test_app import chatbot, pipeline, single_turn
+from test_app import agent, chatbot, pipeline, single_turn
+from test_app.common import INCOMPLETE
 from test_app.versions import VERSIONS
 
-APPS = {app.APP_TYPE: app for app in (single_turn, pipeline, chatbot)}
+APPS = {app.APP_TYPE: app for app in (single_turn, pipeline, chatbot, agent)}
 
 # Errors that stop the run. Anything already saved stays saved.
 STOPPING_ERRORS = (
@@ -112,7 +113,9 @@ def _parse_arguments(argv: list[str] | None) -> argparse.Namespace:
 
 
 def _run_jobs(
-    jobs: list[single_turn.Job] | list[pipeline.Job] | list[chatbot.Job],
+    jobs: (
+        list[single_turn.Job] | list[pipeline.Job] | list[chatbot.Job] | list[agent.Job]
+    ),
     args: argparse.Namespace,
     ledger: Ledger,
     client: anthropic.Anthropic | None,
@@ -145,7 +148,8 @@ def _run_jobs(
             flags = [
                 FLAGS.get(reason, f"ENDED EARLY ({reason})")
                 for reason in job_run.finish_reasons
-                if reason != "end_turn"
+                # "tool_use" is a normal middle step of an agent job.
+                if reason not in ("end_turn", "tool_use")
             ]
             if job_run.unresolved_attempts:
                 flags.append(
@@ -160,8 +164,8 @@ def _run_jobs(
                 print(f"\n{app.describe(job, answer)}\n")
             total += job_run.cost
             finished += 1
-            # Drift is only a warning, but an incomplete conversation flags the job.
-            flagged += bool(flags) or chatbot.INCOMPLETE in job_run.notes
+            # Drift is only a warning, but an incomplete job is flagged.
+            flagged += bool(flags) or INCOMPLETE in job_run.notes
     except STOPPING_ERRORS as error:
         stopped_by = error
     except TypeError as error:

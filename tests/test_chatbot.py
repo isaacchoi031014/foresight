@@ -6,6 +6,7 @@ from conftest import paid_recorder, run_command
 from foresight.prices import cost_of, format_dollars
 from foresight.recorder import Recorder
 from test_app import chatbot
+from test_app.common import INCOMPLETE
 from test_app.versions import VERSIONS
 
 SONNET = "claude-sonnet-5-5"
@@ -237,7 +238,7 @@ def test_incomplete_recording_is_flagged(ledger, claude, capsys, bad, failing_re
     command = ("--app", "chatbot")
     assert run_command(ledger, claude, *command) == 0
     output = capsys.readouterr().out
-    assert chatbot.INCOMPLETE in output
+    assert INCOMPLETE in output
     assert "Flagged jobs: 1" in output
     # Nothing is asked after the failure: run() only replays saved replies.
     assert claude.requests_sent == failing_request
@@ -259,7 +260,7 @@ def test_incomplete_replay_stops_and_is_flagged(ledger, claude, capsys, bad, tur
     claude.next_replies = [*good, bad]
     transcript, job_run = run_job(ledger, claude, version)
     assert claude.requests_sent == sent + len(good) + 1
-    assert chatbot.INCOMPLETE in job_run.notes
+    assert INCOMPLETE in job_run.notes
     assert transcript.count("Customer:") == turn
 
 
@@ -268,7 +269,7 @@ def test_empty_draft_is_not_checked(ledger, claude):
     claude.next_replies = [text_reply("")]
     _, job_run = run_job(ledger, claude, VERSIONS["answer-check"], job)
     assert claude.requests_sent == 1
-    assert job_run.notes == [chatbot.INCOMPLETE]
+    assert job_run.notes == [INCOMPLETE]
 
 
 def test_one_turn_job_makes_no_customer_request(ledger, claude):

@@ -2,9 +2,9 @@
 
 | | |
 |---|---|
-| **Status** | Approved on 2026-12-23. Steps 1 and 2 complete. Step 3 in progress: pipeline and chatbot complete; agent not yet built |
+| **Status** | Approved on 2026-12-23. Steps 1 and 2 complete. Step 3 in progress: pipeline and chatbot complete; agent built, live check pending |
 | **Last updated** | 2026-12-23 |
-| **Next step** | Build the agent application, using simulated AI replies at no cost |
+| **Next step** | Run the agent live check, after the owner approves the cost; then build the predictor and grader |
 
 ## Objective
 
@@ -91,6 +91,8 @@ uv and Python 3.12 are installed. Access to the Anthropic API was confirmed on 2
 - **Expected cost:** the original design of 100 jobs could cost $25 or more, which is above the limit. The experiment will therefore be reduced after the pilot
 
 The 25 single-turn jobs contain 282,551 input tokens, measured with free requests. Running them on all seven versions is estimated to cost about $6, assuming typical answer lengths. The $25 figure assumed that the other three application types cost the same. The first live check suggests that the pipeline costs more, perhaps $12 for 25 jobs on all versions, because it writes more text. The four largest documents account for about half of the single-turn input.
+
+The 25 agent jobs would send about 376,000 input tokens on the original version, measured with free requests and assuming one tool call per request. Running them on all seven versions is roughly estimated to cost $8. The live check will show whether this is realistic.
 
 After the pilot, the owner will choose how to stay within the limit, for example by using shorter documents or fewer jobs.
 

@@ -9,6 +9,9 @@ from test_app.versions import Version
 
 DOCUMENTS = Path(__file__).parent / "documents"
 
+# The note on a job that stopped before its work was finished. It flags the job.
+INCOMPLETE = "job incomplete"
+
 
 def read_document(name: str) -> str:
     """Return the text of one document."""

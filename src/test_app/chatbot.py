@@ -11,7 +11,7 @@ from pathlib import Path
 from anthropic.types import Message
 
 from foresight.recorder import JobRun, Recorder
-from test_app.common import add_check, build_request, text_of
+from test_app.common import INCOMPLETE, add_check, build_request, text_of
 from test_app.versions import VERSIONS, Version
 
 APP_TYPE = "chatbot"
@@ -37,9 +37,6 @@ CUSTOMER_SYSTEM = (
     "and natural, and reveal details only when they are relevant. If your problem is solved, "
     "ask a related question that fits your situation."
 )
-
-# The note on a job whose conversation did not get all of its turns.
-INCOMPLETE = "conversation incomplete"
 
 
 @dataclass(frozen=True)
