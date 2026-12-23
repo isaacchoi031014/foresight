@@ -13,6 +13,8 @@ This document defines how Foresight is tested and records the results. The pass 
 | **Chatbot** | Handle customer support conversations | Customers played by AI |
 | **Agent** | Complete tasks using simulated tools | Tasks written for the available tools |
 
+The pipeline makes three separate requests: it writes notes on the document, lists facts from the notes, and writes a report from the facts for a specific reader. Only the first request includes the document, so a change in one step's output affects the cost of the next.
+
 The target is about 100 jobs, or about 25 per type. The pilot will determine the final number. Each type will include many small jobs and a few very large ones. This mix is an assumption about real traffic. The documents are 25 US Federal Register publications from November and December 2026: 15 small, 6 medium and 4 large. They were selected at random, except that two politically contested documents were replaced. US government works are generally in the public domain. Sources are listed in [sources.json](../src/test_app/documents/sources.json).
 
 The AI-played customers are used only while recording the original conversations. Their messages are then reused in every replay.
@@ -42,9 +44,9 @@ Prices are per million tokens. They were confirmed against [Anthropic's price li
 
 A **no-change control** is also included. Foresight must predict a change of $0 without making any paid calls.
 
-When a changed version sends exactly the same request as the original, the saved answer is reused. For example, **answer-check** reuses the original first answer and pays only for the additional step. The reused answer still counts toward the job's cost.
+When a changed version sends exactly the same request as the original, the saved answer is reused. For example, **answer-check** reuses all of the original answers and pays only for the additional step. In the pipeline, this means that three of its four answers are reused. Reused answers still count toward the job's cost.
 
-Reuse saves money but makes **answer-check** easier to predict than the other changes, because the cost of its first answer is already known. In real use, that answer would be generated again and could vary. The error on the cost change must therefore be shown next to its result.
+Reuse saves money but makes **answer-check** easier to predict than the other changes, because the cost of the reused answers is already known. In real use, those answers would be generated again and could vary. The error on the cost change must therefore be shown next to its result.
 
 ## Simple estimate
 
@@ -110,7 +112,8 @@ These settings were chosen for consistency and can be changed before the pilot:
 - Failed, refused and incomplete jobs keep their actual cost and are flagged.
 - If an attempt fails without a known cost and is then repeated, the job is flagged. Only the successful attempt counts toward the job's cost, while the full amount held for the failed attempt counts toward the spending limit.
 - Each answer is limited to 4,000 output tokens, including reasoning. Longer answers are cut off and flagged. If this happens often in the pilot, the limit will be raised for every version.
-- **answer-check** skips its second step if the first answer is cut off or refused.
+- The pipeline stops if a step does not finish normally, and the job is flagged. Its cost includes only the steps that were run.
+- The checking step is skipped if the answer before it is cut off or refused.
 
 ## Results
 

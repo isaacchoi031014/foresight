@@ -5,7 +5,9 @@ from types import SimpleNamespace
 import pytest
 from anthropic.types import Message
 
+import test_app.__main__ as command_line
 from foresight.ledger import Ledger
+from foresight.recorder import Recorder
 
 
 class FakeClaude:
@@ -19,6 +21,7 @@ class FakeClaude:
         self.error = None
         self.requests_sent = 0
         self.last_request = None
+        self.requests = []  # Every request sent, in order.
         # Changes to the next replies, one dict per reply, used in order.
         self.next_replies = []
         self.stop_reason = "end_turn"
@@ -38,6 +41,7 @@ class FakeClaude:
     def create(self, **request):
         self.requests_sent += 1
         self.last_request = request
+        self.requests.append(request)
         if self.error:
             raise self.error
         reply = {
@@ -53,6 +57,19 @@ class FakeClaude:
         if self.next_replies:
             reply |= self.next_replies.pop(0)
         return Message.construct(**reply)
+
+
+def paid_recorder(ledger, claude):
+    return Recorder(
+        ledger, experiment="test", allow_paid_calls=True, approved_dollars=1, client=claude
+    )
+
+
+def run_command(ledger, claude, *extra, version="original", paid=True, dollars="1"):
+    argv = ["--version", version, "--experiment", "test", *extra]
+    if paid:
+        argv += ["--paid", "--approved-dollars", dollars]
+    return command_line.main(argv, ledger=ledger, client=claude)
 
 
 @pytest.fixture

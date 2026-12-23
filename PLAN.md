@@ -2,9 +2,9 @@
 
 | | |
 |---|---|
-| **Status** | Approved on 2026-12-23. Steps 1 and 2 complete |
+| **Status** | Approved on 2026-12-23. Steps 1 and 2 complete. Step 3 in progress: pipeline built, live check pending |
 | **Last updated** | 2026-12-23 |
-| **Next step** | Begin step 3 of the [build order](#build-order) with the pipeline application |
+| **Next step** | Run the pipeline live check, after the owner approves the cost; then build the chatbot |
 
 ## Objective
 
@@ -121,7 +121,7 @@ Every paid step requires the owner's approval. Each step is tested and reviewed 
 - Success on these six versions would not prove accuracy for every possible change.
 - With about 25 jobs per application type, results for each type will be approximate.
 - The sample is a large share of a small experiment, so significant savings for larger customers remain an expectation.
-- The added checking step reuses the original first answer, so its cost is easier to predict than in real use.
+- The added checking step reuses the original answers, so its cost is easier to predict than in real use.
 - No switch to a cheaper model is tested.
 - Prompt caching, a discount for repeated text, is disabled. Applications that use it may see different costs.
 - Safe replay of agents connected to real systems remains unsolved.

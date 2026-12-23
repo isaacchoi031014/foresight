@@ -1,14 +1,16 @@
+import hashlib
 import json
 from dataclasses import asdict, replace
 
 import anthropic
 import httpx2
 import pytest
+from conftest import paid_recorder, run_command
 
 import test_app.__main__ as command_line
 from foresight.prices import cost_of, format_dollars
-from foresight.recorder import Recorder
 from test_app import single_turn
+from test_app.common import DOCUMENTS
 from test_app.versions import VERSIONS, Version
 
 SONNET = "claude-sonnet-5-5"
@@ -28,19 +30,6 @@ def test_jobs(monkeypatch, request):
         monkeypatch.setattr(single_turn, "load_jobs", lambda: JOBS)
 
 
-def paid_recorder(ledger, claude):
-    return Recorder(
-        ledger, experiment="test", allow_paid_calls=True, approved_dollars=1, client=claude
-    )
-
-
-def run_command(ledger, claude, *extra, version="original", paid=True, dollars="1"):
-    argv = ["--version", version, "--experiment", "test", *extra]
-    if paid:
-        argv += ["--paid", "--approved-dollars", dollars]
-    return command_line.main(argv, ledger=ledger, client=claude)
-
-
 def run_job(ledger, claude, version, job=JOBS[0]):
     return single_turn.run(job, version=version, recorder=paid_recorder(ledger, claude))
 
@@ -49,7 +38,7 @@ def test_request_contents(ledger, claude):
     answer, job_run = run_job(ledger, claude, ORIGINAL)
     assert answer == "Reply"
     assert job_run.cost == cost_of(SONNET, 100, 50)
-    document = (single_turn.DOCUMENTS / "2026-25251.txt").read_text(encoding="utf-8")
+    document = (DOCUMENTS / "2026-25251.txt").read_text(encoding="utf-8")
     content = f"<document>\n{document}\n</document>\n\n{JOBS[0].question}"
     assert claude.last_request == {
         "model": SONNET,
@@ -61,6 +50,30 @@ def test_request_contents(ledger, claude):
         ),
         "messages": [{"role": "user", "content": content}],
     }
+
+
+@pytest.mark.parametrize(
+    ("name", "sha256"),
+    [
+        ("original", "ac4aff4a9b53932f1872a9a56c5b01ea1612c159ebf20b62e56348630df2fbff"),
+        ("combined-change", "d9a61c014acdccada940ae60d5d3b54565f21d4b3e34cd6704f6b8e9926b482d"),
+    ],
+)
+def test_real_job_file_request_is_unchanged(ledger, claude, name, sha256):
+    """Paid answers are saved under the exact request, so it must never change by accident."""
+    job = next(job for job in single_turn.load_jobs() if job.job_id == "single-01")
+    # A cut-off reply stops answer checking, so the last request is the first one.
+    claude.stop_reason = "max_tokens"
+    run_job(ledger, claude, VERSIONS[name], job)
+    request_json = json.dumps(claude.last_request, sort_keys=True, ensure_ascii=False)
+    assert hashlib.sha256(request_json.encode()).hexdigest() == sha256
+
+
+def test_check_prompt_is_unchanged():
+    assert single_turn.CHECK_PROMPT == (
+        "Check your answer against the document. "
+        "Correct any mistakes, then give only the final answer."
+    )
 
 
 def test_versions_are_listed_in_order():
@@ -306,14 +319,14 @@ def test_unknown_job_id_is_an_error(ledger, claude, capsys):
 
 def test_real_job_file():
     jobs = single_turn.load_jobs()
-    listed = json.loads((single_turn.DOCUMENTS / "sources.json").read_text(encoding="utf-8"))
+    listed = json.loads((DOCUMENTS / "sources.json").read_text(encoding="utf-8"))
     listed_documents = {source["document"] for source in listed}
     assert len(jobs) == 25
     assert len({job.job_id for job in jobs}) == len(jobs)
     for job in jobs:
         assert job.question.strip()
         assert job.document in listed_documents
-        document = (single_turn.DOCUMENTS / f"{job.document}.txt").read_text(encoding="utf-8")
+        document = (DOCUMENTS / f"{job.document}.txt").read_text(encoding="utf-8")
         assert document.strip()
         assert "\x00" not in document
 

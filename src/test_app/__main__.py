@@ -1,8 +1,11 @@
-"""Runs single-turn jobs and shows what each one cost.
+"""Runs the jobs of one test application and shows what each one cost.
 
-Example:
+Examples:
     uv run python -m test_app --version original --jobs single-01 --experiment live-check
+    uv run python -m test_app --app pipeline --version original --jobs pipeline-01 \
+        --experiment live-check
 
+The --app option chooses single_turn (the default) or pipeline.
 Without --paid, only saved answers are used and nothing is charged.
 """
 
@@ -14,8 +17,10 @@ import anthropic
 from foresight.ledger import DEFAULT_PATH, BudgetExceeded, Ledger
 from foresight.prices import format_dollars, from_dollars
 from foresight.recorder import CostAboveReservation, PaidCallsDisabled, Recorder, UncertainCost
-from test_app import single_turn
+from test_app import pipeline, single_turn
 from test_app.versions import VERSIONS
+
+APPS = {app.APP_TYPE: app for app in (single_turn, pipeline)}
 
 # Errors that stop the run. Anything already saved stays saved.
 STOPPING_ERRORS = (
@@ -46,7 +51,7 @@ def main(
     """
     args = _parse_arguments(argv)
 
-    jobs = single_turn.load_jobs()
+    jobs = APPS[args.app].load_jobs()
     if args.jobs:
         by_id = {job.job_id: job for job in jobs}
         unknown = [job_id for job_id in args.jobs if job_id not in by_id]
@@ -76,6 +81,7 @@ def main(
 
 def _parse_arguments(argv: list[str] | None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(prog="python -m test_app", description=__doc__.split("\n")[0])
+    parser.add_argument("--app", choices=APPS, default=single_turn.APP_TYPE)
     parser.add_argument("--version", required=True, choices=VERSIONS)
     parser.add_argument("--jobs", nargs="+", help="job ids to run (default: all)")
     parser.add_argument("--experiment", required=True, help="name the spending is recorded under")
@@ -98,11 +104,12 @@ def _parse_arguments(argv: list[str] | None) -> argparse.Namespace:
 
 
 def _run_jobs(
-    jobs: list[single_turn.Job],
+    jobs: list[single_turn.Job] | list[pipeline.Job],
     args: argparse.Namespace,
     ledger: Ledger,
     client: anthropic.Anthropic | None,
 ) -> int:
+    app = APPS[args.app]
     total = finished = flagged = 0
     stopped_by = current_job = None
     used_before = ledger.amount_used(args.experiment)
@@ -117,7 +124,7 @@ def _run_jobs(
         )
         for job in jobs:
             current_job = job.job_id
-            answer, job_run = single_turn.run(
+            answer, job_run = app.run(
                 job, version=VERSIONS[args.version], recorder=recorder, run_number=args.run_number
             )
             flags = [
@@ -135,7 +142,7 @@ def _run_jobs(
             )
             print("  ".join([line, *flags]))
             if len(jobs) == 1:
-                print(f"\nQuestion: {job.question}\nAnswer: {answer}\n")
+                print(f"\n{app.describe(job, answer)}\n")
             total += job_run.cost
             finished += 1
             flagged += bool(flags)

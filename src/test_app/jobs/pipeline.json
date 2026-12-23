@@ -1,0 +1,127 @@
+[
+  {
+    "job_id": "pipeline-01",
+    "document": "2026-25251",
+    "audience": "boat owners in St. Croix"
+  },
+  {
+    "job_id": "pipeline-02",
+    "document": "2026-24916",
+    "audience": "pharmacists"
+  },
+  {
+    "job_id": "pipeline-03",
+    "document": "2026-25525",
+    "audience": "a manager at a company that imports aluminum sheet"
+  },
+  {
+    "job_id": "pipeline-04",
+    "document": "2026-25423",
+    "audience": "traders who use the exchange"
+  },
+  {
+    "job_id": "pipeline-05",
+    "document": "2026-25431",
+    "audience": "a journalist who covers banking"
+  },
+  {
+    "job_id": "pipeline-06",
+    "document": "2026-25473",
+    "audience": "compliance staff at a large bank"
+  },
+  {
+    "job_id": "pipeline-07",
+    "document": "2026-24612",
+    "audience": "safety officers at companies that hold nuclear materials"
+  },
+  {
+    "job_id": "pipeline-08",
+    "document": "C1-2026-23530",
+    "audience": "an employee benefits lawyer"
+  },
+  {
+    "job_id": "pipeline-09",
+    "document": "2026-24895",
+    "audience": "aircraft certification engineers"
+  },
+  {
+    "job_id": "pipeline-10",
+    "document": "2026-25495",
+    "audience": "shrimp fishing businesses on the Gulf coast"
+  },
+  {
+    "job_id": "pipeline-11",
+    "document": "2026-25529",
+    "audience": "university graduates who may be asked to respond"
+  },
+  {
+    "job_id": "pipeline-12",
+    "document": "2026-25462",
+    "audience": "an analyst who follows natural gas pipelines"
+  },
+  {
+    "job_id": "pipeline-13",
+    "document": "2026-25510",
+    "audience": "shipyard safety managers"
+  },
+  {
+    "job_id": "pipeline-14",
+    "document": "2026-25440",
+    "audience": "state officials who help returning citizens"
+  },
+  {
+    "job_id": "pipeline-15",
+    "document": "2026-25472",
+    "audience": "a trucking company's hiring manager"
+  },
+  {
+    "job_id": "pipeline-16",
+    "document": "2026-25438",
+    "audience": "directors of local housing agencies"
+  },
+  {
+    "job_id": "pipeline-17",
+    "document": "2026-25094",
+    "audience": "grape growers in Sonoma County"
+  },
+  {
+    "job_id": "pipeline-18",
+    "document": "2026-25338",
+    "audience": "residents who live near a Texas industrial plant"
+  },
+  {
+    "job_id": "pipeline-19",
+    "document": "2026-25497",
+    "audience": "a sugar importer"
+  },
+  {
+    "job_id": "pipeline-20",
+    "document": "2026-25165",
+    "audience": "loan officers at a small bank"
+  },
+  {
+    "job_id": "pipeline-21",
+    "document": "2026-24434",
+    "audience": "finance directors at companies with pension plans"
+  },
+  {
+    "job_id": "pipeline-22",
+    "document": "2026-24659",
+    "audience": "owners of tobacco distribution businesses"
+  },
+  {
+    "job_id": "pipeline-23",
+    "document": "2026-24690",
+    "audience": "members of the public in the Illinois suburbs of St. Louis"
+  },
+  {
+    "job_id": "pipeline-24",
+    "document": "2026-24633",
+    "audience": "anti-money-laundering staff at a U.S. bank"
+  },
+  {
+    "job_id": "pipeline-25",
+    "document": "2026-24689",
+    "audience": "local government officials in the St. Louis area"
+  }
+]
