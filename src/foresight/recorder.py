@@ -3,9 +3,11 @@
 This is the only file that may send paid requests.
 """
 
+import copy
 import hashlib
 import json
 import sqlite3
+from dataclasses import dataclass
 
 import anthropic
 from anthropic.types import Message
@@ -36,6 +38,17 @@ class CostAboveReservation(Exception):
     """A request cost more than expected. Its true cost was saved."""
 
 
+@dataclass(frozen=True)
+class Exchange:
+    """One request of a job run, with its response and what it cost."""
+
+    request: dict
+    response: Message
+    input_tokens: int
+    output_tokens: int
+    cost: int  # In nanodollars.
+
+
 class Recorder:
     """Returns saved responses when available, and otherwise asks Claude.
 
@@ -64,6 +77,10 @@ class Recorder:
             self._limit = from_dollars(approved_dollars)
             # Automatic retries are off so that no attempt bypasses the guard.
             self._client = (client or anthropic.Anthropic()).with_options(max_retries=0)
+
+    @property
+    def allows_paid_calls(self) -> bool:
+        return self._client is not None
 
     def start_job(
         self, *, app_type: str, app_version: str, job_id: str, run_number: int = 1
@@ -187,6 +204,7 @@ class JobRun:
         self.finish_reasons: list[str | None] = []  # Why each response ended, in step order.
         self.unresolved_attempts = 0  # Failed tries that may have been charged; not in cost.
         self.notes: list[str] = []  # Remarks the application adds about this run.
+        self.exchanges: list[Exchange] = []  # One per response, in step order.
 
     def send(self, request: dict) -> Message:
         """Return Claude's response to the job's next request."""
@@ -204,6 +222,16 @@ class JobRun:
         self.output_tokens += result["usage_output_tokens"]
         self.finish_reasons.append(response.stop_reason)
         self.unresolved_attempts += result["unresolved_attempts"]
+        self.exchanges.append(
+            Exchange(
+                # A copy, because the application may add to its messages later.
+                request=copy.deepcopy(request),
+                response=response,
+                input_tokens=result["usage_input_tokens"],
+                output_tokens=result["usage_output_tokens"],
+                cost=result["cost_nanodollars"],
+            )
+        )
         return response
 
 

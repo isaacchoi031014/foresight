@@ -30,6 +30,7 @@ All entries were recorded on **2026-12-23**. If a decision changes, a new entry 
 | [20](#20-build-order) | Build order | One application type first |
 | [21](#21-predicting-any-change) | Scope of changes | Model, prompt and code changes |
 | [22](#22-combined-change) | Realistic pull request | Add a version with several changes |
+| [23](#23-prediction-method) | Prediction method | Correct the simple estimate using a sample |
 
 ---
 
@@ -194,6 +195,17 @@ All entries were recorded on **2026-12-23**. If a decision changes, a new entry 
   - Combined-change must meet the same pass criteria as the other versions.
   - Predictions for a pull request come from running the complete changed application, not from adding separate predictions.
   - At 100 jobs, the experiment could exceed the $20 limit. Its size will be reduced after the pilot. This replaces the cost estimate in decision 21.
+
+### 23. Prediction method
+- **Context:** Foresight runs a small sample of jobs on the changed application and must predict the cost of the rest.
+- **Options:** (A) Multiply each job's original cost by the average change in the sample. (B) Calculate the simple estimate for every job, then correct it by the average error found in the sample.
+- **Decision:** B, chosen by the owner.
+- **Reason:** The added input can be counted for free, so the sample is needed only for what cannot be known in advance, mainly the length of the answers. Option A works poorly when a change adds a fixed amount to every job, because small jobs then grow by a much larger percentage than large ones.
+- **Consequences:**
+  - The simple estimate is both the starting point of the prediction and the method Foresight must outperform. Foresight can therefore pass only if the correction improves the estimate.
+  - A small or unusual sample can make the prediction worse than the simple estimate.
+  - The method is a statistical calculation, not machine learning.
+- **Statistical review:** an independent review before implementation found the method sound and led to three changes: each group is weighted by its share of the jobs still to be predicted, the prediction range is calculated in a way that is less likely to be too narrow, and at least 5 jobs of each type must remain for grading.
 
 ---
 

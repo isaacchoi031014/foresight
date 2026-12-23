@@ -61,7 +61,30 @@ Foresight is compared with a method that needs no paid calls:
 3. Assume that each answer keeps its recorded length, measured in billed output tokens. This includes any reasoning. An added step is assumed to produce an answer as long as the recorded final answer.
 4. Apply the prices of the model used.
 
+In the chatbot, where a check follows every reply, each check is assumed to be as long as the recorded reply it checks.
+
+Recorded reasoning is accepted only in the conversation that produced it, so it cannot be counted together with changed instructions. It is removed before counting, and its size, measured separately under the original instructions, is added back. Otherwise the simple estimate would be too low, which would favor Foresight.
+
 This is a stronger comparison than the price ratio, which would always predict no change when only the prompt or code is edited.
+
+## Prediction method
+
+Foresight predicts the cost of a changed version as follows:
+
+1. Calculate the simple estimate for every job.
+2. For each application type, sort the jobs by original cost. The cheapest 60% are small, the next 25% are medium and the rest are large.
+3. Select the sample at random. Each group receives places in proportion to its number of jobs, and at least one.
+4. Run the selected jobs on the changed version.
+5. For each application type, divide the actual cost of the sample by its simple estimate, weighting each group by its share of the jobs that remain to be predicted. This is the **correction**. For example, a correction of 1.16 means that the jobs cost 16% more than estimated.
+6. Multiply the simple estimates of the remaining jobs by the correction, and add the application types together.
+
+The prediction includes a 90% range. It is found by measuring how far each sampled job was from the corrected estimate, then repeatedly applying randomly chosen differences of that size to both the correction and the remaining jobs (a method called bootstrapping). In simulations with assumed variation, a range intended to contain the actual cost 90% of the time did so about 88% of the time with 10 jobs per type and 83% with 3 jobs.
+
+If a change leaves every request of an application type the same, its predicted change is $0 and no jobs are run.
+
+Jobs that failed or stopped early are included at their actual cost, and their number is reported.
+
+This method was reviewed for statistical soundness and fixed on 2026-12-23, before the pilot. The pilot may change the number of jobs, the number of repeats and the output limit, but not the method. See [decision 23](decisions.md#23-prediction-method).
 
 ## Pass criteria
 
@@ -78,15 +101,22 @@ The criteria were extended from model switches to all changes on 2026-12-23, bef
 
 1. Divide jobs into small, medium and large groups.
 2. Select up to 10 jobs per application type at random across these groups.
-3. Weight each group by its actual share of jobs.
+3. Weight each group by its share of the jobs that were not selected.
 4. Predict the total cost of the jobs that were **not** selected.
 5. Compare Foresight and the simple estimate with the actual cost of those same jobs.
 6. Repeat with about 1,000 random samples, using saved results at no additional cost.
 
-Results for samples of 3, 5 and 15 jobs per type will also be reported, but only the 10-job result determines whether Foresight passes.
+Results for samples of 3, 5 and 15 jobs per type will also be reported, but only the 10-job result determines whether Foresight passes. A sample size is graded only if at least 5 jobs of every type remain unseen. The deciding test therefore needs at least 15 jobs per type.
+
+**How to read the results**
+- The 1,000 samples reuse the same jobs. They show how much the result depends on which jobs are selected, not how accurate Foresight would be on other jobs or applications. A result close to 80% is inconclusive.
+- If the simple estimate is already accurate, Foresight may fail the second criterion even when it works as intended, because a small sample adds some error of its own. A narrow pass may also be due to chance.
+- Results for different sample sizes are graded on different numbers of unseen jobs, so they are not directly comparable.
+- Each actual cost normally comes from one run, so it includes some random variation that no method can predict.
 
 **Reported but not used as pass criteria**
 - Error in the predicted cost change
+- How far, and in which direction, the simple estimate is wrong on average, and how often it is within 10%
 - How often the actual cost falls within the predicted range
 - Results for each application type
 - Number of jobs flagged for drift
@@ -116,13 +146,13 @@ These settings were chosen for consistency and can be changed before the pilot:
 - Failed, refused and incomplete jobs keep their actual cost and are flagged.
 - If an attempt fails without a known cost and is then repeated, the job is flagged. Only the successful attempt counts toward the job's cost, while the full amount held for the failed attempt counts toward the spending limit.
 - Each answer is limited to 4,000 output tokens, including reasoning. Longer answers are cut off and flagged. If this happens often in the pilot, the limit will be raised for every version.
-- The pipeline stops if a step does not finish normally, and the job is flagged. Its cost includes only the steps that were run.
+- The pipeline stops if a step does not finish normally or has no text, and the job is flagged. Its cost includes only the steps that were run.
 - A chatbot conversation that stops early is flagged as incomplete.
 - An agent job may send at most 20 requests, including the checking step. A job that reaches this limit before finishing is flagged as incomplete.
 - The agent may use tools again during the checking step.
 - **Drift** in the chatbot is flagged when the original reply asks a question and the new reply does not, or the reverse. This is only a rough sign that the next recorded customer message may not fit. It does not affect the pass criteria.
 - If a request from the AI customer fails and is repeated, the job is not flagged, because the customer is not part of the job's cost.
-- The checking step is skipped if the answer before it is cut off or refused.
+- The checking step is skipped if the answer before it is cut off, refused or empty. A job that ends with an empty answer is flagged as incomplete.
 
 ## Results
 

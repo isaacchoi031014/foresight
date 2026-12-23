@@ -25,7 +25,8 @@
 - Use the tools listed in PLAN.md. Add a dependency only when it is needed.
 - Test each build step, then have the `code-reviewer` subagent review it before starting the next step.
 - Use Claude Sonnet 5.6 for implementation and Claude Opus 5.6 for reviews. Critical components must always be reviewed by Opus, especially the predictor, the grader and the spending guard.
-- The reviewer does not run automatically after an edit. The main agent must start it.
+- Have the `statistics-reviewer` subagent, also on Opus, review the statistical design before the predictor or grader is implemented or changed, and the implementation afterward.
+- The reviewers do not run automatically after an edit. The main agent must start them.
 
 ## Keeping documents current
 - **PLAN.md:** update when the status, scope or design changes.

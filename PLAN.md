@@ -4,7 +4,7 @@
 |---|---|
 | **Status** | Approved on 2026-12-23. Steps 1 to 3 complete: all four test applications work with the real API |
 | **Last updated** | 2026-12-23 |
-| **Next step** | Build the predictor and grader, and test them on artificial data at no cost |
+| **Next step** | Complete the predictor and grader, and test them on artificial data at no cost |
 
 ## Objective
 
@@ -43,6 +43,7 @@ The **simple estimate** counts the new input for free, applies the current price
 - Detecting which AI calls are affected by a code change
 - Importing records from other systems, including OpenAI and OpenTelemetry (a common standard for application records)
 - The GitHub App
+- Predicting the average cost per end user from cost records supplied by a customer. The records would need a user ID, date, model and token counts. Any machine learning method must first be shown to be more accurate than a simple average
 
 **Not planned for this version**
 - Predicting the cost of new features that have no recorded jobs
@@ -65,7 +66,7 @@ Record  ->  Replay  ->  Predict  ->  Grade
 | **Recorder** | Saves every request, response and cost |
 | **Replayer** | Runs recorded jobs on a changed version and flags drift |
 | **Spending guard** | Blocks any call that could exceed the budget |
-| **Predictor** | Estimates total cost, with a range, from a small sample |
+| **Predictor** | Corrects the simple estimate using a small sample, and gives a range |
 | **Grader** | Compares Foresight and the simple estimate with the actual cost |
 
 When a chatbot job is replayed, the recorded customer messages are reused, while the changed application writes its own replies.

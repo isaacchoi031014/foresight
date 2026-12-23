@@ -36,9 +36,18 @@ def build_request(task: str, version: Version, user_message: str) -> dict:
 def add_check(
     job_run: JobRun, request: dict, response: Message, *, version: Version, check_prompt: str
 ) -> Message:
-    """Ask Claude to check its answer, if the version does that. Return the final response."""
+    """Ask Claude to check its answer, if the version does that. Return the final response.
+
+    An answer that ended normally but has no text marks the job as incomplete.
+    """
     # A cut-off or refused answer is not worth checking.
-    if not version.check_answer or response.stop_reason != "end_turn":
+    if response.stop_reason != "end_turn":
+        return response
+    # An empty answer cannot be sent back to be checked.
+    if not text_of(response).strip():
+        job_run.notes.append(INCOMPLETE)
+        return response
+    if not version.check_answer:
         return response
     messages = [
         *request["messages"],

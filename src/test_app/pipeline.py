@@ -9,7 +9,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from foresight.recorder import JobRun, Recorder
-from test_app.common import add_check, build_request, read_document, text_of
+from test_app.common import INCOMPLETE, add_check, build_request, read_document, text_of
 from test_app.versions import Version
 
 APP_TYPE = "pipeline"
@@ -56,7 +56,7 @@ def run(
 ) -> tuple[str, JobRun]:
     """Run the three steps. Return the report and the record of what it cost.
 
-    If a step does not finish normally, the later steps are skipped and that
+    If a step does not finish normally or has no text, the later steps are skipped and that
     step's text is returned.
     """
     job_run = recorder.start_job(
@@ -74,6 +74,9 @@ def run(
         response = job_run.send(request)
         text = text_of(response)
         if response.stop_reason != "end_turn":
+            return text, job_run
+        if not text.strip():
+            job_run.notes.append(INCOMPLETE)
             return text, job_run
     # The check continues the last step's conversation.
     response = add_check(job_run, request, response, version=version, check_prompt=CHECK_PROMPT)

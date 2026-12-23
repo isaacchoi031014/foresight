@@ -456,3 +456,11 @@ def test_run_number_and_fresh_cannot_be_combined(ledger, claude):
     with pytest.raises(SystemExit):
         run_command(ledger, claude, "--run-number", "1", "--fresh")
     assert claude.requests_sent == 0
+
+
+@pytest.mark.parametrize("version", ["original", "answer-check"])
+def test_empty_answer_is_flagged_and_not_checked(ledger, claude, capsys, version):
+    claude.content = [{"type": "text", "text": ""}]
+    run_command(ledger, claude, "--jobs", "test-01", version=version)
+    assert claude.requests_sent == 1
+    assert "Flagged jobs: 1" in capsys.readouterr().out

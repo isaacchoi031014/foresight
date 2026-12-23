@@ -243,3 +243,13 @@ def test_real_job_file():
         assert job.audience.strip()
         assert job.document in listed_documents
         assert read_document(job.document).strip()
+
+
+@pytest.mark.parametrize("empty_step", [1, 2, 3])
+def test_empty_step_stops_the_pipeline_and_is_flagged(ledger, claude, capsys, empty_step):
+    claude.next_replies = step_replies()[: empty_step - 1] + [text_reply(" ")]
+    run_command(
+        ledger, claude, "--app", "pipeline", "--jobs", "test-01", version="answer-check"
+    )
+    assert claude.requests_sent == empty_step
+    assert "Flagged jobs: 1" in capsys.readouterr().out
