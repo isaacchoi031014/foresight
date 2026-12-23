@@ -137,3 +137,5 @@ Every paid step requires the owner's approval. Each step is tested and reviewed 
 ## Future product
 
 If the experiment succeeds, Foresight will become a GitHub App that comments on pull requests with the predicted cost. Replays will run in the customer's own GitHub Actions environment and return only numerical results. Customer code, records and API keys will not be sent to Foresight's servers.
+
+A later version may learn from its own past predictions by comparing each one with the actual cost after release. This history could help it choose which jobs to run, use the results of similar changes, set more reliable ranges and warn when a change is unfamiliar. A learned method will replace the current one only if it is more accurate on changes it has not seen. Each customer's history will be used only for that customer.

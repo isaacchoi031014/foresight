@@ -2,7 +2,7 @@
 
 This document defines how Foresight is tested and records the results. The pass criteria are set before any results are available and must not be changed afterward.
 
-**Status:** The live checks and the pilot are complete. The full experiment has not been run. Total API spending: $1.8632.
+**Status:** The live checks, the pilot and the full experiment are complete. Total API spending: $33.4139.
 
 ## Test application
 
@@ -312,6 +312,23 @@ Completed on 2026-12-23 with the standard service. All 100 jobs were completed o
 - Possible drift was reported for 1 to 14 of the 25 chatbot jobs, depending on the version.
 
 **Limits of this result.** The applications and jobs were designed for this experiment. Ten of every 25 jobs were sampled, which is a much larger share than a real customer would want to run. The result shows that the method works here. It does not show how accurate Foresight would be on real applications.
+
+### Simulation of uneven changes
+Calculated on 2026-12-23, after the full experiment, at no cost. It is not part of the pass criteria. It uses the predictor on 1,000 artificial jobs of one application type, repeated 300 times for each row. Job sizes are based on the experiment.
+
+| Assumed change | Jobs sampled | Within 10% | Actual cost inside the 90% range |
+|---|---|---|---|
+| As uneven as **detailed-answers** in the chatbot | 10 | 95% | 88% |
+| As uneven as **detailed-answers** in the chatbot | 50 | 100% | 92% |
+| 5% of jobs cost 3 times as much | 10 | 64% | 50% |
+| 5% of jobs cost 3 times as much | 50 | 89% | 86% |
+| 20% of jobs cost 3 times as much | 50 | 69% | 87% |
+| 20% of jobs cost 3 times as much | 100 | 84% | 90% |
+| 1% of jobs cost 10 times as much | 50 | 63% | 36% |
+| 1% of jobs cost 10 times as much | 200 | 83% | 79% |
+
+- When a change affects jobs evenly, a small sample is enough, even from a large number of jobs.
+- When a few jobs become much more expensive, a small sample may contain none of them. The prediction is then too low, and the range does not show the risk. This is the main known weakness of the method.
 
 ### Run log
 
