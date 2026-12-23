@@ -24,8 +24,8 @@ def complete(ledger, row_id, cost):
     ledger.mark_completed(row_id, cost=cost, input_tokens=1, output_tokens=1, response_json="{}")
 
 
-def test_hard_limit_is_twenty_dollars():
-    assert HARD_LIMIT == from_dollars(20)
+def test_hard_limit_is_thirty_five_dollars():
+    assert HARD_LIMIT == from_dollars(35)
 
 
 def test_spending_may_reach_but_not_pass_the_hard_limit(ledger):
@@ -36,9 +36,9 @@ def test_spending_may_reach_but_not_pass_the_hard_limit(ledger):
 
 
 def test_hard_limit_covers_all_experiments_together(ledger):
-    reserve(ledger, from_dollars(15), experiment="pilot")
+    reserve(ledger, HARD_LIMIT - 5, experiment="pilot")
     with pytest.raises(BudgetExceeded, match="total"):
-        reserve(ledger, from_dollars(6), experiment="full")
+        reserve(ledger, 6, experiment="full")
 
 
 def test_experiment_limit_applies_only_to_that_experiment(ledger):
@@ -70,9 +70,9 @@ def test_unfinished_requests_still_count_after_a_restart(tmp_path):
 
 def test_two_open_ledgers_share_one_budget(tmp_path):
     first, second = Ledger(tmp_path / "test.db"), Ledger(tmp_path / "test.db")
-    reserve(first, from_dollars(15))
+    reserve(first, HARD_LIMIT - 5)
     with pytest.raises(BudgetExceeded):
-        reserve(second, from_dollars(6))
+        reserve(second, 6)
     first.close()
     second.close()
 

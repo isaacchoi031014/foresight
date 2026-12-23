@@ -11,7 +11,7 @@
 - Challenge assumptions, and state limitations openly.
 
 ## Spending rules
-- The hard limit for the initial evaluation is **$20** in API costs. Never raise it without the owner's approval.
+- The hard limit for the initial evaluation is **$35** in API costs. Never raise it without the owner's approval.
 - Ask for approval before **every** step that makes paid API calls, including small checks.
 - Send every paid call through the spending guard.
 - Automated tests must use simulated AI replies and cost nothing.

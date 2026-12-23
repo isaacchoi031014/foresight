@@ -11,7 +11,7 @@ All entries were recorded on **2026-12-23**. If a decision changes, a new entry 
 | [1](#1-purpose-of-the-first-version) | First version | Accuracy experiment |
 | [2](#2-languages-and-providers) | Languages and providers | Python applications; Claude for live runs |
 | [3](#3-product-format) | Product format | GitHub App, built after the experiment |
-| [4](#4-api-budget) | Budget | $20 hard limit |
+| [4](#4-api-budget) | Budget | $20 hard limit (replaced by 26) |
 | [5](#5-variation-between-runs) | Variation between runs | Measure before deciding on repeats |
 | [6](#6-drift-during-replay) | Drift | Replay recorded inputs and flag drift |
 | [7](#7-supported-application-types) | Application types | Support four types |
@@ -32,7 +32,8 @@ All entries were recorded on **2026-12-23**. If a decision changes, a new entry 
 | [22](#22-combined-change) | Realistic pull request | Add a version with several changes |
 | [23](#23-prediction-method) | Prediction method | Correct the simple estimate using a sample |
 | [24](#24-improvement-criterion) | Improvement criterion | Better on average, and never much worse |
-| [25](#25-size-and-method-of-the-full-experiment) | Full experiment | All 100 jobs, using batch processing |
+| [25](#25-size-and-method-of-the-full-experiment) | Full experiment | All 100 jobs, using batch processing (method replaced by 26) |
+| [26](#26-higher-limit-and-standard-service) | Limit and service | $35 hard limit; standard service |
 
 ---
 
@@ -222,6 +223,8 @@ All entries were recorded on **2026-12-23**. If a decision changes, a new entry 
   - **Timing:** the decision was made after five jobs had been run in the live checks. In those jobs, the simple estimate for combined-change was 3% to 14% below the actual cost. No prediction had been graded.
 
 ### 25. Size and method of the full experiment
+> **Partly replaced by [decision 26](#26-higher-limit-and-standard-service).** The size of 100 jobs still applies.
+
 - **Context:** The pilot showed that running all 100 jobs on all seven versions would cost about $32 at standard prices, above the $20 limit.
 - **Options:** (A) Reduce the experiment to 60 jobs. (B) Keep all 100 jobs and use Anthropic's batch processing, which costs half as much but takes longer. (C) Raise the limit to about $35.
 - **Decision:** B, chosen by the owner. The $20 limit is unchanged.
@@ -232,6 +235,14 @@ All entries were recorded on **2026-12-23**. If a decision changes, a new entry 
   - Most batches finish within an hour, but they can take up to 24 hours. Because some applications must wait for one answer before the next request, the experiment may take more than a day.
   - Answers saved during the live checks and the pilot are reused. They came from the standard service.
   - Following the pilot, each job is run once.
+
+### 26. Higher limit and standard service
+- **Context:** Batch processing was still being built, and an experiment in batches could take more than a day.
+- **Decision:** The owner raised the hard limit from $20 to $35 and chose to run the full experiment immediately with the standard service.
+- **Consequences:**
+  - This replaces the budget in decision 4 and the use of batches in decision 25. All 100 jobs are still run once on all seven versions.
+  - The total is estimated at about $33, which leaves little room. If the guard stops the experiment, the owner decides how to continue.
+  - The unfinished batch code is kept on the Git branch `batch-unfinished`. It has not been reviewed and is not used.
 
 ---
 
