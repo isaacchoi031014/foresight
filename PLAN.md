@@ -2,9 +2,9 @@
 
 | | |
 |---|---|
-| **Status** | Approved on 2026-12-23. Steps 1 to 4 complete: the test applications, predictor and grader are built. Accuracy has not been measured |
+| **Status** | Approved on 2026-12-23. Steps 1 to 5 complete: the pilot is finished. Accuracy has not been measured |
 | **Last updated** | 2026-12-23 |
-| **Next step** | Run the pilot, after the owner approves the cost |
+| **Next step** | The owner chooses the size and method of the full experiment |
 
 ## Objective
 
@@ -95,7 +95,7 @@ The 25 single-turn jobs contain 282,551 input tokens, measured with free request
 
 The 25 agent jobs would send about 376,000 input tokens on the original version, measured with free requests and assuming one tool call per request. Running them on all seven versions is roughly estimated to cost $8. In the live check, one of the two jobs used fewer requests than assumed, so the actual cost may be somewhat lower.
 
-Running all 100 jobs once on the original version is estimated to cost $3.60, and on all seven versions about $34. These are rough estimates made before the pilot.
+Running all 100 jobs once on the original version is estimated to cost $3.60, and on all seven versions about $34. These are rough estimates made before the pilot. Using the pilot results, the estimate for all seven versions is about $32 at standard prices.
 
 After the pilot, the owner will choose how to stay within the limit, for example by using shorter documents or fewer jobs.
 

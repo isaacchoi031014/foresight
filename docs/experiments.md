@@ -2,7 +2,7 @@
 
 This document defines how Foresight is tested and records the results. The pass criteria are set before any results are available and must not be changed afterward.
 
-**Status:** Live checks of all four application types are complete. The pilot and the full experiment have not been run. Total API spending: $0.5492.
+**Status:** The live checks and the pilot are complete. The full experiment has not been run. Total API spending: $1.8632.
 
 ## Test application
 
@@ -237,7 +237,42 @@ Completed on 2026-12-23. Two jobs were run on two versions at low effort: **agen
 - These results come from two jobs and must not be used to judge accuracy.
 
 ### Pilot
-Not run.
+Completed on 2026-12-23. It cost $1.3140, within the approved $2. All requests were completed, and no job was flagged.
+
+**Variation.** Ten jobs were run three times each on the original version.
+
+| Job | Run 1 | Run 2 | Run 3 | Variation |
+|---|---|---|---|---|
+| single-01 | $0.0097 | $0.0098 | $0.0098 | 0.3% |
+| single-17 | $0.0240 | $0.0238 | $0.0241 | 0.7% |
+| single-21 | $0.0346 | $0.0346 | $0.0367 | 3.5% |
+| pipeline-01 | $0.0431 | $0.0422 | $0.0430 | 1.2% |
+| pipeline-19 | $0.0464 | $0.0477 | $0.0483 | 2.1% |
+| chatbot-06 | $0.0116 | $0.0126 | $0.0126 | 4.7% |
+| chatbot-21 | $0.0323 | $0.0346 | $0.0313 | 5.2% |
+| agent-03 | $0.0214 | $0.0215 | $0.0217 | 0.9% |
+| agent-17 | $0.0321 | $0.0325 | $0.0325 | 0.7% |
+| agent-24 | $0.0504 | $0.0502 | $0.0493 | 1.2% |
+
+- The average variation was 2.0% and the highest was 5.2%, well below the 15% threshold. **Each job will therefore be run once.**
+- The recorded first runs were close to the later runs. The largest difference was 8%, for chatbot-06. The original jobs do not need to be run again.
+- Agent jobs used the same number of requests in every run.
+- Only the original version was repeated, so variation on the changed versions was not measured.
+
+**Cost per version.** One job of each type was run on every version. The table shows the cost compared with the original and, in brackets, the actual cost divided by the simple estimate.
+
+| Version | single-01 | pipeline-01 | chatbot-06 | agent-03 |
+|---|---|---|---|---|
+| sonnet-5-6 | 1.04× (1.04) | 0.93× (0.93) | 1.16× (1.16) | 1.05× (1.05) |
+| opus-5-6 | 1.98× (0.99) | 1.75× (0.88) | 2.17× (1.08) | 2.07× (1.04) |
+| long-instructions | 1.23× (1.05) | 1.08× (0.96) | 1.38× (1.06) | 1.34× (1.01) |
+| detailed-answers | 1.77× (1.76) | 1.54× (1.53) | 1.76× (1.74) | 1.10× (1.09) |
+| answer-check | 2.06× (1.01) | 1.34× (1.02) | 2.56× (1.23) | 1.43× (1.02) |
+| combined-change | 2.79× (1.16) | 1.52× (1.03) | 3.54× (1.32) | 1.91× (1.05) |
+
+- The simple estimate was far too low for **detailed-answers** in three of the four jobs, because it cannot know that the answers will be longer.
+- It was close for most other versions. The errors also differed by application type.
+- These are single jobs and must not be used to judge accuracy. The prediction method and pass criteria are unchanged.
 
 ### Full experiment
 Not run.
@@ -251,3 +286,4 @@ Not run.
 | 2026-12-23 | Pipeline rerun | Sonnet 5.5, Sonnet 5.6 | 1 job on 2 versions | $0.1110 | Completed; no flags |
 | 2026-12-23 | Chatbot live check | Sonnet 5.5, Sonnet 5.6 | 1 job on 2 versions | $0.1316 | Completed; possible drift in 2 of 4 replies |
 | 2026-12-23 | Agent live check | Sonnet 5.5, Sonnet 5.6 | 2 jobs on 2 versions | $0.1507 | Completed; no flags |
+| 2026-12-23 | Pilot | Sonnet 5.5, Sonnet 5.6, Opus 5.6 | 10 jobs three times on the original; 4 jobs on 6 versions | $1.3140 | Completed; no flags. Some answers came from the live checks |
