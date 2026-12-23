@@ -2,7 +2,7 @@
 
 This document defines how Foresight is tested and records the results. The pass criteria are set before any results are available and must not be changed afterward.
 
-**Status:** The single-turn, pipeline and chatbot live checks are complete. The pilot and the full experiment have not been run. Total API spending: $0.3985.
+**Status:** Live checks of all four application types are complete. The pilot and the full experiment have not been run. Total API spending: $0.5492.
 
 ## Test application
 
@@ -179,6 +179,23 @@ Completed on 2026-12-23. One conversation, **chatbot-21**, was run on two versio
 - Possible drift was reported in two of the four replies that were followed by another customer message. On reading the conversation, the recorded customer messages still fit. The drift signal can therefore raise false alarms.
 - These results come from one conversation and must not be used to judge accuracy.
 
+### Agent live check
+Completed on 2026-12-23. Two jobs were run on two versions at low effort: **agent-03**, which looks up an order, and **agent-17**, which refunds a lost parcel.
+
+| Job | Version | Requests | Input tokens | Output tokens | Job cost |
+|---|---|---|---|---|---|
+| agent-03 | original | 4 | 8,987 | 340 | $0.0214 |
+| agent-03 | combined-change | 5 | 16,804 | 712 | $0.0407 |
+| agent-17 | original | 5 | 12,947 | 618 | $0.0321 |
+| agent-17 | combined-change | 6 | 22,178 | 1,220 | $0.0566 |
+
+- All 20 requests were completed, and none were flagged. The check cost $0.1507.
+- Both versions completed both tasks correctly and used the same tools in the same order.
+- The combined change cost 1.9 times the original for **agent-03** and 1.8 times for **agent-17**.
+- In **agent-17**, both versions requested the two refunds in one response, which saved a request.
+- Because the tool path did not change, this check does not show what happens to the cost when it does.
+- These results come from two jobs and must not be used to judge accuracy.
+
 ### Pilot
 Not run.
 
@@ -193,3 +210,4 @@ Not run.
 | 2026-12-23 | Pipeline live check | Sonnet 5.5, Sonnet 5.6 | 1 job on 2 versions | $0.1087 | Completed; no flags |
 | 2026-12-23 | Pipeline rerun | Sonnet 5.5, Sonnet 5.6 | 1 job on 2 versions | $0.1110 | Completed; no flags |
 | 2026-12-23 | Chatbot live check | Sonnet 5.5, Sonnet 5.6 | 1 job on 2 versions | $0.1316 | Completed; possible drift in 2 of 4 replies |
+| 2026-12-23 | Agent live check | Sonnet 5.5, Sonnet 5.6 | 2 jobs on 2 versions | $0.1507 | Completed; no flags |
