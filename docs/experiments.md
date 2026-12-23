@@ -2,7 +2,7 @@
 
 This document defines how Foresight is tested and records the results. The pass criteria are set before any results are available and must not be changed afterward.
 
-**Status:** The single-turn and pipeline live checks are complete. The pilot and the full experiment have not been run. Total API spending: $0.1559.
+**Status:** The single-turn, pipeline and chatbot live checks are complete. The pilot and the full experiment have not been run. Total API spending: $0.3985.
 
 ## Test application
 
@@ -149,6 +149,32 @@ Completed on 2026-12-23. One job, **pipeline-01**, was run on two versions at lo
 - The check cost $0.1087, compared with an estimate of $0.06 to $0.07, because the notes and facts were longer than expected.
 - These results come from one short document and must not be used to judge accuracy.
 
+### Pipeline rerun
+Completed on 2026-12-23. **pipeline-01** was run again with new requests instead of saved answers, to see how much the cost changes when nothing else does.
+
+| Version | First run | Second run | Difference |
+|---|---|---|---|
+| original | $0.0431 | $0.0422 | 2% lower |
+| combined-change | $0.0656 | $0.0688 | 5% higher |
+
+- All seven requests were completed, and none were flagged.
+- The combined change cost 1.5 times the original in the first run and 1.6 times in the second.
+- Two runs of one job are too few to measure normal variation. The pilot will do that.
+
+### Chatbot live check
+Completed on 2026-12-23. One conversation, **chatbot-21**, was run on two versions at low effort. It has five customer messages.
+
+| Version | Requests | Input tokens | Output tokens | Job cost |
+|---|---|---|---|---|
+| original | 5 | 10,798 | 1,075 | $0.0323 |
+| combined-change | 10 | 31,938 | 2,719 | $0.0911 |
+
+- All 19 requests were completed, including four from the AI customer, and none were flagged.
+- The AI customer cost a further $0.0082, which is not part of the job cost.
+- The combined change cost 2.8 times the original. Input made up most of the cost of both versions, because each request includes the conversation so far.
+- Possible drift was reported in two of the four replies that were followed by another customer message. On reading the conversation, the recorded customer messages still fit. The drift signal can therefore raise false alarms.
+- These results come from one conversation and must not be used to judge accuracy.
+
 ### Pilot
 Not run.
 
@@ -161,3 +187,5 @@ Not run.
 |---|---|---|---|---|---|
 | 2026-12-23 | Single-turn live check | Sonnet 5.5, Sonnet 5.6 | 1 job on 3 versions | $0.0471 | Completed; no flags |
 | 2026-12-23 | Pipeline live check | Sonnet 5.5, Sonnet 5.6 | 1 job on 2 versions | $0.1087 | Completed; no flags |
+| 2026-12-23 | Pipeline rerun | Sonnet 5.5, Sonnet 5.6 | 1 job on 2 versions | $0.1110 | Completed; no flags |
+| 2026-12-23 | Chatbot live check | Sonnet 5.5, Sonnet 5.6 | 1 job on 2 versions | $0.1316 | Completed; possible drift in 2 of 4 replies |

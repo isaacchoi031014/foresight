@@ -2,9 +2,9 @@
 
 | | |
 |---|---|
-| **Status** | Approved on 2026-12-23. Steps 1 and 2 complete. Step 3 in progress: pipeline complete; chatbot built, live check pending |
+| **Status** | Approved on 2026-12-23. Steps 1 and 2 complete. Step 3 in progress: pipeline and chatbot complete; agent not yet built |
 | **Last updated** | 2026-12-23 |
-| **Next step** | Run the chatbot live check, after the owner approves the cost; then build the agent |
+| **Next step** | Build the agent application, using simulated AI replies at no cost |
 
 ## Objective
 

@@ -6,7 +6,7 @@ LLM providers charge by the amount of text a model reads and writes. A small cha
 
 ## Status
 
-**The recorder, the spending guard and three of the four test applications (single-turn, pipeline and chatbot) are built.** The agent application and the predictor have not been built yet, and the only paid API use so far is a small live check. See the [build order](PLAN.md#build-order).
+**The recorder, the spending guard and three of the four test applications (single-turn, pipeline and chatbot) are built.** The agent application and the predictor have not been built yet, and the only paid API use so far is a few small live checks. See the [build order](PLAN.md#build-order).
 
 The first version is an experiment, not a product. It tests whether Foresight can predict the cost of a change to the model, prompt or code more accurately than a simple estimate.
 
