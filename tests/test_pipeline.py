@@ -253,3 +253,12 @@ def test_empty_step_stops_the_pipeline_and_is_flagged(ledger, claude, capsys, em
     )
     assert claude.requests_sent == empty_step
     assert "Flagged jobs: 1" in capsys.readouterr().out
+
+
+def test_empty_check_is_flagged(ledger, claude, capsys):
+    claude.next_replies = [*step_replies(), text_reply("")]
+    run_command(
+        ledger, claude, "--app", "pipeline", "--jobs", "test-01", version="answer-check"
+    )
+    assert claude.requests_sent == 4
+    assert "Flagged jobs: 1" in capsys.readouterr().out

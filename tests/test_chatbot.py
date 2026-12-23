@@ -345,3 +345,10 @@ def test_fresh_gets_new_replies_to_the_same_customer_messages(ledger, claude):
     assert len(claude.requests) == 3
     assert claude.requests[-1] == bot_request("My lamp broke.", "Reply", "In May.", "Reply", "What now?")
     assert rows(ledger, "app_type, run_number")[-3:] == [("chatbot", 2)] * 3
+
+
+def test_empty_check_adds_the_note_once(ledger, claude):
+    record_original(ledger, claude)
+    claude.next_replies = [text_reply("")]
+    _, job_run = run_job(ledger, claude, VERSIONS["answer-check"])
+    assert job_run.notes == [INCOMPLETE]

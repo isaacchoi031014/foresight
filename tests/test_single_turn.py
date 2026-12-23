@@ -464,3 +464,10 @@ def test_empty_answer_is_flagged_and_not_checked(ledger, claude, capsys, version
     run_command(ledger, claude, "--jobs", "test-01", version=version)
     assert claude.requests_sent == 1
     assert "Flagged jobs: 1" in capsys.readouterr().out
+
+
+def test_empty_check_is_flagged(ledger, claude, capsys):
+    claude.next_replies = [{}, {"content": [{"type": "text", "text": " "}]}]
+    run_command(ledger, claude, "--jobs", "test-01", version="answer-check")
+    assert claude.requests_sent == 2
+    assert "Flagged jobs: 1" in capsys.readouterr().out

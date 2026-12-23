@@ -12,6 +12,37 @@ DOCUMENTS = Path(__file__).parent / "documents"
 # The note on a job that stopped before its work was finished. It flags the job.
 INCOMPLETE = "job incomplete"
 
+# How the note starts on a job whose recorded customer messages may not fit.
+DRIFT = "possible drift"
+
+# Labels for common reasons that an answer is not complete.
+FLAGS = {
+    "max_tokens": "CUT OFF",
+    "model_context_window_exceeded": "CUT OFF",
+    "refusal": "REFUSED",
+}
+
+
+def problems_of(job_run: JobRun) -> list[str]:
+    """Return labels for what went wrong with a job's answers or attempts."""
+    problems = [
+        FLAGS.get(reason, f"ENDED EARLY ({reason})")
+        for reason in job_run.finish_reasons
+        # "tool_use" is a normal middle step of an agent job.
+        if reason not in ("end_turn", "tool_use")
+    ]
+    if job_run.unresolved_attempts:
+        problems.append(
+            f"{job_run.unresolved_attempts} earlier attempt(s) may also have been charged"
+        )
+    return problems
+
+
+def flag_reasons(job_run: JobRun) -> list[str]:
+    """Return why a job is flagged. Drift is only a warning, so it is not a reason."""
+    incomplete = [INCOMPLETE] if INCOMPLETE in job_run.notes else []
+    return problems_of(job_run) + incomplete
+
 
 def read_document(name: str) -> str:
     """Return the text of one document."""
@@ -54,7 +85,10 @@ def add_check(
         as_conversation_turn(response),
         {"role": "user", "content": check_prompt},
     ]
-    return job_run.send(request | {"messages": messages})
+    checked = job_run.send(request | {"messages": messages})
+    if checked.stop_reason == "end_turn" and not text_of(checked).strip():
+        job_run.notes.append(INCOMPLETE)
+    return checked
 
 
 def text_of(response: Message) -> str:

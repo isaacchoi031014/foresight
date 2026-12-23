@@ -11,7 +11,7 @@ from pathlib import Path
 from anthropic.types import Message
 
 from foresight.recorder import JobRun, Recorder
-from test_app.common import INCOMPLETE, add_check, build_request, text_of
+from test_app.common import DRIFT, INCOMPLETE, add_check, build_request, text_of
 from test_app.versions import VERSIONS, Version
 
 APP_TYPE = "chatbot"
@@ -99,8 +99,9 @@ def run(
     compared = list(zip(original_replies[: len(messages) - 1], replies))
     drifted = sum(("?" in before) != ("?" in after) for before, after in compared)
     if drifted:
-        job_run.notes.append(f"possible drift in {drifted} of {len(compared)} replies")
-    if len(replies) < job.turns:
+        job_run.notes.append(f"{DRIFT} in {drifted} of {len(compared)} replies")
+    # add_check() may have added the note already.
+    if len(replies) < job.turns and INCOMPLETE not in job_run.notes:
         job_run.notes.append(INCOMPLETE)
     return "\n".join(lines), job_run
 

@@ -10,7 +10,7 @@ import hashlib
 import json
 import sqlite3
 from collections.abc import Callable
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 
 import anthropic
@@ -82,11 +82,13 @@ def estimate(
     if recorder.allows_paid_calls:
         raise ValueError("The simple estimate is free, so its recorder must not allow paid calls.")
     _, original = app.run(job, version=VERSIONS["original"], recorder=recorder)
-    if version.name == "original":
-        return Estimate(cost=original.cost, unchanged=True)
 
-    stand_in = _StandInRun(original.exchanges, version, app.CHECK_PROMPT, count_tokens)
-    app.run(job, version=version, recorder=_StandInRecorder(recorder, app.APP_TYPE, stand_in))
+    # The run gets a name of its own, so that it can be told apart from the chatbot's
+    # replay of the original, even when the version being estimated is the original.
+    # The name only labels the run; the requests come from the other settings.
+    marked = replace(version, name=f"estimate of {version.name}")
+    stand_in = _StandInRun(original.exchanges, marked, app.CHECK_PROMPT, count_tokens)
+    app.run(job, version=marked, recorder=_StandInRecorder(recorder, app.APP_TYPE, stand_in))
     stand_in.check_all_used()
     return Estimate(cost=stand_in.cost, unchanged=stand_in.unchanged)
 

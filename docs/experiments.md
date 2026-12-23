@@ -78,7 +78,7 @@ Foresight predicts the cost of a changed version as follows:
 5. For each application type, divide the actual cost of the sample by its simple estimate, weighting each group by its share of the jobs that remain to be predicted. This is the **correction**. For example, a correction of 1.16 means that the jobs cost 16% more than estimated.
 6. Multiply the simple estimates of the remaining jobs by the correction, and add the application types together.
 
-The prediction includes a 90% range. It is found by measuring how far each sampled job was from the corrected estimate, then repeatedly applying randomly chosen differences of that size to both the correction and the remaining jobs (a method called bootstrapping). In simulations with assumed variation, a range intended to contain the actual cost 90% of the time did so about 88% of the time with 10 jobs per type and 83% with 3 jobs.
+The prediction includes a 90% range. It is found by measuring how far each sampled job was from the corrected estimate, then repeatedly applying randomly chosen differences of that size to both the correction and the remaining jobs (a method called bootstrapping). The range is intended to contain the actual cost 90% of the time, but small samples make it somewhat too narrow. In simulations with assumed variation, the range for all four application types together did so about 85% of the time with 3 jobs per type and 89% with 10. For a single application type, it did so about 75% of the time with 3 jobs and 84% to 87% with 10. If one type makes up most of the cost, the result will be closer to the figures for a single type.
 
 If a change leaves every request of an application type the same, its predicted change is $0 and no jobs are run.
 
@@ -88,14 +88,20 @@ This method was reviewed for statistical soundness and fixed on 2026-12-23, befo
 
 ## Pass criteria
 
-Foresight must meet **both** criteria for **each** changed version, including **combined-change**:
+Foresight must meet **both** criteria:
 
-1. **Accuracy:** the predicted total cost is within 10% of the actual total in at least 80% of random samples.
-2. **Improvement:** Foresight's average error is smaller than the simple estimate's average error.
+1. **Accuracy:** for **each** changed version, including **combined-change**, the predicted total cost is within 10% of the actual total in at least 80% of random samples.
+2. **Improvement:**
+   - Averaged over the six changed versions, with equal weight, Foresight's average error is smaller than the simple estimate's.
+   - In **no** version is Foresight's average error more than 2 percentage points larger than the simple estimate's.
+
+If any of the six versions cannot be graded, the experiment has no overall result.
+
+The **average error** of a version is the average, over the random samples with 10 jobs per type, of the absolute difference between the predicted and actual cost of the unseen jobs, divided by their actual cost. All application types are added together. An equal average over the six versions does not pass. An error exactly 2 points larger in one version does.
 
 The 80% threshold was proposed during planning and has not been separately confirmed by the owner. Any change must be made before results are seen.
 
-The criteria were extended from model switches to all changes on 2026-12-23, before any paid run. See [decision 21](decisions.md#21-predicting-any-change).
+The criteria were extended from model switches to all changes on 2026-12-23, before any paid run. See [decision 21](decisions.md#21-predicting-any-change). The second criterion originally had to be met by each version separately. The owner relaxed it on 2026-12-23, after the live checks but before any prediction had been graded. See [decision 24](decisions.md#24-improvement-criterion).
 
 ## Grading method
 
@@ -104,13 +110,13 @@ The criteria were extended from model switches to all changes on 2026-12-23, bef
 3. Weight each group by its share of the jobs that were not selected.
 4. Predict the total cost of the jobs that were **not** selected.
 5. Compare Foresight and the simple estimate with the actual cost of those same jobs.
-6. Repeat with about 1,000 random samples, using saved results at no additional cost.
+6. Repeat with 1,000 random samples, using saved results at no additional cost. The result is decided with random seed 0, so other samples cannot be tried to obtain a better one.
 
-Results for samples of 3, 5 and 15 jobs per type will also be reported, but only the 10-job result determines whether Foresight passes. A sample size is graded only if at least 5 jobs of every type remain unseen. The deciding test therefore needs at least 15 jobs per type.
+Results for samples of 3, 5 and 15 jobs per type will also be reported, but only the 10-job result determines whether Foresight passes. A sample size is graded only if at least 5 jobs of every type remain unseen, except for types whose requests did not change, which need no sample. The deciding test therefore needs at least 15 jobs per type.
 
 **How to read the results**
 - The 1,000 samples reuse the same jobs. They show how much the result depends on which jobs are selected, not how accurate Foresight would be on other jobs or applications. A result close to 80% is inconclusive.
-- If the simple estimate is already accurate, Foresight may fail the second criterion even when it works as intended, because a small sample adds some error of its own. A narrow pass may also be due to chance.
+- If the simple estimate is already accurate, Foresight may have a larger error than the simple estimate even when it works as intended, because a small sample adds some error of its own. The second criterion allows for this in individual versions, but not on average. A narrow pass may also be due to chance. One version with a very poor simple estimate can also raise the average enough for Foresight to pass while losing in most other versions, so the results of all six versions must be read together.
 - Results for different sample sizes are graded on different numbers of unseen jobs, so they are not directly comparable.
 - Each actual cost normally comes from one run, so it includes some random variation that no method can predict.
 

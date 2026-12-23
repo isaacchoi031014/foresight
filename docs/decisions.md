@@ -31,6 +31,7 @@ All entries were recorded on **2026-12-23**. If a decision changes, a new entry 
 | [21](#21-predicting-any-change) | Scope of changes | Model, prompt and code changes |
 | [22](#22-combined-change) | Realistic pull request | Add a version with several changes |
 | [23](#23-prediction-method) | Prediction method | Correct the simple estimate using a sample |
+| [24](#24-improvement-criterion) | Improvement criterion | Better on average, and never much worse |
 
 ---
 
@@ -206,6 +207,18 @@ All entries were recorded on **2026-12-23**. If a decision changes, a new entry 
   - A small or unusual sample can make the prediction worse than the simple estimate.
   - The method is a statistical calculation, not machine learning.
 - **Statistical review:** an independent review before implementation found the method sound and led to three changes: each group is weighted by its share of the jobs still to be predicted, the prediction range is calculated in a way that is less likely to be too narrow, and at least 5 jobs of each type must remain for grading.
+
+### 24. Improvement criterion
+> **Updates [decision 12](#12-definition-of-success) and [decision 21](#21-predicting-any-change).** The accuracy criterion is unchanged.
+
+- **Context:** Foresight had to have a smaller average error than the simple estimate in every version. The statistical review showed that when the simple estimate is already accurate, a small sample adds more error than it removes. In simulations, a correctly working Foresight then won only about 13% of the time, so a single such version could decide the whole experiment.
+- **Options:** (A) Keep the rule for every version. (B) Require a smaller error on average over the six versions, and an error no more than 2 percentage points larger in any version.
+- **Decision:** B, chosen by the owner.
+- **Reason:** Foresight is useful if it is better overall and never much worse. Option A would mostly test whether the simple estimate happened to be accurate.
+- **Consequences:**
+  - This rule is easier to pass than the original one, and the final report must say so. The report will also show which versions would have passed the original rule.
+  - The 2-point allowance was proposed by Claude.
+  - **Timing:** the decision was made after five jobs had been run in the live checks. In those jobs, the simple estimate for combined-change was 3% to 14% below the actual cost. No prediction had been graded.
 
 ---
 

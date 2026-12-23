@@ -18,7 +18,7 @@ from foresight.ledger import DEFAULT_PATH, BudgetExceeded, Ledger
 from foresight.prices import format_dollars, from_dollars
 from foresight.recorder import CostAboveReservation, PaidCallsDisabled, Recorder, UncertainCost
 from test_app import agent, chatbot, pipeline, single_turn
-from test_app.common import INCOMPLETE
+from test_app.common import flag_reasons, problems_of
 from test_app.versions import VERSIONS
 
 APPS = {app.APP_TYPE: app for app in (single_turn, pipeline, chatbot, agent)}
@@ -31,13 +31,6 @@ STOPPING_ERRORS = (
     CostAboveReservation,
     anthropic.AnthropicError,
 )
-
-# Labels for common reasons that an answer is not complete.
-FLAGS = {
-    "max_tokens": "CUT OFF",
-    "model_context_window_exceeded": "CUT OFF",
-    "refusal": "REFUSED",
-}
 
 
 def main(
@@ -145,27 +138,16 @@ def _run_jobs(
             answer, job_run = app.run(
                 job, version=VERSIONS[args.version], recorder=recorder, run_number=run_number
             )
-            flags = [
-                FLAGS.get(reason, f"ENDED EARLY ({reason})")
-                for reason in job_run.finish_reasons
-                # "tool_use" is a normal middle step of an agent job.
-                if reason not in ("end_turn", "tool_use")
-            ]
-            if job_run.unresolved_attempts:
-                flags.append(
-                    f"{job_run.unresolved_attempts} earlier attempt(s) may also have been charged"
-                )
             line = (
                 f"{job.job_id}  input {job_run.input_tokens}  output {job_run.output_tokens}"
                 f"  cost {format_dollars(job_run.cost)}"
             )
-            print("  ".join([line, *flags, *job_run.notes]))
+            print("  ".join([line, *problems_of(job_run), *job_run.notes]))
             if len(jobs) == 1:
                 print(f"\n{app.describe(job, answer)}\n")
             total += job_run.cost
             finished += 1
-            # Drift is only a warning, but an incomplete job is flagged.
-            flagged += bool(flags) or INCOMPLETE in job_run.notes
+            flagged += bool(flag_reasons(job_run))
     except STOPPING_ERRORS as error:
         stopped_by = error
     except TypeError as error:

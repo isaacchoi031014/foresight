@@ -1,4 +1,5 @@
 import copy
+from dataclasses import replace
 from types import SimpleNamespace
 
 import pytest
@@ -290,7 +291,7 @@ class FakeApp:
 
     def run(self, job, *, version, recorder):
         job_run = recorder.start_job(app_type=self.APP_TYPE, app_version=version.name, job_id=job)
-        for text in self.steps[version.name]:
+        for text in self.steps["original" if version.name == "original" else "changed"]:
             job_run.send(
                 {"model": SONNET, "max_tokens": 10, "messages": [{"role": "user", "content": text}]}
             )
@@ -355,3 +356,26 @@ def test_saved_counts_need_no_client(tmp_path, monkeypatch):
     second = TokenCounter(path)
     assert second({"model": "m"}) == 123
     second.close()
+
+
+@pytest.mark.parametrize(
+    ("app", "job", "replies"),
+    [(chatbot, CHAT_JOB, chat_replies()), (agent, AGENT_JOB, agent_replies())],
+)
+def test_original_is_established_as_unchanged_by_running_it(
+    ledger, monkeypatch, app, job, replies
+):
+    recorder = record(app, job, ledger, replies)
+    counter = Counter()
+    result = estimate(app, job, ORIGINAL, recorder, counter)
+    assert result.unchanged and counter.requests == []
+    # An original whose request no longer matches its recording is noticed.
+    real = app.run
+
+    def altered(job, *, version, recorder, run_number=1):
+        if version.name.startswith("estimate"):
+            version = replace(version, extra_instructions="A long guide.")
+        return real(job, version=version, recorder=recorder, run_number=run_number)
+
+    monkeypatch.setattr(app, "run", altered)
+    assert not estimate(app, job, ORIGINAL, recorder, counter).unchanged
