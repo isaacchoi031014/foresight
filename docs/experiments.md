@@ -99,7 +99,7 @@ If any of the six versions cannot be graded, the experiment has no overall resul
 
 The **average error** of a version is the average, over the random samples with 10 jobs per type, of the absolute difference between the predicted and actual cost of the unseen jobs, divided by their actual cost. All application types are added together. An equal average over the six versions does not pass. An error exactly 2 points larger in one version does.
 
-The 80% threshold was proposed during planning and has not been separately confirmed by the owner. Any change must be made before results are seen.
+The owner confirmed the 80% threshold on 2026-12-23, before the pilot.
 
 The criteria were extended from model switches to all changes on 2026-12-23, before any paid run. See [decision 21](decisions.md#21-predicting-any-change). The second criterion originally had to be met by each version separately. The owner relaxed it on 2026-12-23, after the live checks but before any prediction had been graded. See [decision 24](decisions.md#24-improvement-criterion).
 
@@ -130,7 +130,7 @@ Results for samples of 3, 5 and 15 jobs per type will also be reported, but only
 ## Pilot
 
 **Purpose:** measure actual costs and normal variation before the full experiment.
-**Expected cost:** about $1.
+**Expected cost:** about $1.40, with an approved limit of $2.
 
 | Check | Method | Action |
 |---|---|---|
@@ -140,11 +140,15 @@ Results for samples of 3, 5 and 15 jobs per type will also be reported, but only
 
 **Variation** is the typical difference between a job's cost and its own average, shown as a percentage (standard deviation divided by the mean).
 
+**Jobs**, chosen before the pilot to cover small and larger jobs of each type:
+- **Variation:** single-01, single-17, single-21, pipeline-01, pipeline-19, chatbot-06, chatbot-21, agent-03, agent-17 and agent-24. Saved runs from the live checks count toward the three runs.
+- **Cost per version:** single-01, pipeline-01, chatbot-06 and agent-03 on all six changed versions.
+
 With 10 jobs, the pilot includes only two or three of each type, so its result is a guide. Agents are examined separately, and only agent jobs are repeated if they alone exceed the threshold. If the result is close to 15%, the owner decides how to proceed.
 
 ## Common settings
 
-These settings were chosen for consistency and can be changed before the pilot:
+These settings were chosen for consistency. The owner confirmed them on 2026-12-23, before the pilot:
 
 - All versions use the same effort level, starting with low. Effort controls how much a model reasons before answering, and this reasoning is charged as output.
 - Prompt caching is disabled because its discount depends on timing.

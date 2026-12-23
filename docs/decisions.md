@@ -128,7 +128,7 @@ All entries were recorded on **2026-12-23**. If a decision changes, a new entry 
 - **Decision:** B, repeated with many random samples.
 - **Reason:** It is fair, adds no API cost and reduces the effect of a lucky or unlucky sample.
 - **Consequence:** Expensive jobs are not given special priority. Some have a high recorded cost only by chance, and favoring them could bias the prediction.
-- **To confirm:** The requirement to succeed in at least 80% of samples was proposed but not separately confirmed.
+- **Confirmed:** The owner approved the requirement to succeed in at least 80% of samples on 2026-12-23.
 
 ### 15. Variation threshold
 - **Options:** (A) 10%. (B) 15%. (C) 25%.
@@ -222,10 +222,9 @@ All entries were recorded on **2026-12-23**. If a decision changes, a new entry 
 
 ---
 
-## Items to confirm
+## Confirmed items
 
-| Item | Current setting | Confirm before |
-|---|---|---|
-| Contents of combined-change | Sonnet 5.6, long instructions and checking step | Pilot |
-| Accuracy requirement | At least 80% of random samples | Pilot |
-| Experiment settings | See [common settings](experiments.md#common-settings) | Pilot |
+The owner confirmed the following on 2026-12-23, before the pilot:
+- **Contents of combined-change:** Sonnet 5.6, long instructions and the checking step
+- **Accuracy requirement:** at least 80% of random samples
+- **Experiment settings:** as listed in [common settings](experiments.md#common-settings)
