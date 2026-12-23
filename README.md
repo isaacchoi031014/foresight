@@ -6,7 +6,7 @@ LLM providers charge by the amount of text a model reads and writes. A small cha
 
 ## Status
 
-**The recorder, the spending guard and all four test applications are built.** Each has been checked with the real API on one or two jobs. The predictor and grader are built and tested on artificial data, but the accuracy of Foresight has not been measured yet. Paid API use so far is limited to small live checks and a pilot. See the [build order](PLAN.md#build-order).
+**The recorder, the spending guard and all four test applications are built.** Each has been checked with the real API on one or two jobs. The predictor and grader are built and tested on artificial data, and the full experiment is complete. Foresight met both pass criteria: its average error was 1.4%, compared with 11.1% for the simple estimate. These results come from applications designed for the experiment, so they do not prove accuracy on real ones. See the [results](docs/experiments.md#full-experiment).
 
 The first version is an experiment, not a product. It tests whether Foresight can predict the cost of a change to the model, prompt or code more accurately than a simple estimate.
 

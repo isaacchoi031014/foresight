@@ -275,7 +275,43 @@ Completed on 2026-12-23. It cost $1.3140, within the approved $2. All requests w
 - These are single jobs and must not be used to judge accuracy. The prediction method and pass criteria are unchanged.
 
 ### Full experiment
-Not run.
+Completed on 2026-12-23 with the standard service. All 100 jobs were completed on all seven versions, and none were flagged. The experiment cost $31.5507, which brings total spending to $33.4139 of the $35 limit.
+
+**Overall result: PASS.** Both criteria were met. The result was decided with random seed 0 and 10 sampled jobs per application type.
+
+| Version | Actual cost compared with the original | Within 10% | Foresight's average error | Simple estimate's average error | Original, stricter rule |
+|---|---|---|---|---|---|
+| sonnet-5-6 | 1.06× | 100% | 1.35% | 6.14% | Would pass |
+| opus-5-6 | 2.02× | 100% | 1.19% | 1.19% | Would fail |
+| long-instructions | 1.22× | 100% | 1.33% | 6.29% | Would pass |
+| detailed-answers | 1.54× | 100% | 2.28% | 34.73% | Would pass |
+| answer-check | 1.68× | 100% | 0.78% | 4.70% | Would pass |
+| combined-change | 2.11× | 100% | 1.70% | 13.74% | Would pass |
+| **Average** | | | **1.44%** | **11.13%** | |
+
+- **The rule used is easier than the original one.** The original rule required a smaller error in every version. Under that rule the experiment would have failed, because Foresight was very slightly worse than the simple estimate for **opus-5-6**.
+- **The advantage depends on the change.** The simple estimate was within 10% in every sample for four of the six versions. Foresight was clearly more useful for **detailed-answers** and **combined-change**, where answers became longer. The simple estimate cannot foresee longer answers.
+- The simple estimate was too low on average in all six versions.
+- The no-change control predicted a change of exactly $0.
+- Removing any single job did not change the result. Repeating the grading with random seeds 1 and 2 also gave a pass. These repeats were made only to check stability.
+
+**Results for each application type.** The table shows Foresight's average error with 10 sampled jobs and, in brackets, the share of samples within 10%. These results are not pass criteria.
+
+| Version | Single-turn | Pipeline | Chatbot | Agent |
+|---|---|---|---|---|
+| sonnet-5-6 | 1.5% (100%) | 2.2% (100%) | 2.3% (100%) | 4.6% (94%) |
+| opus-5-6 | 1.1% (100%) | 2.1% (100%) | 2.3% (100%) | 3.9% (99%) |
+| long-instructions | 1.3% (100%) | 2.8% (100%) | 2.8% (100%) | 2.2% (100%) |
+| detailed-answers | 4.2% (94%) | 3.8% (98%) | 5.4% (85%) | 2.8% (100%) |
+| answer-check | 1.5% (100%) | 0.5% (100%) | 2.5% (100%) | 0.8% (100%) |
+| combined-change | 2.2% (100%) | 3.1% (100%) | 3.3% (99%) | 5.3% (88%) |
+
+- Errors are larger for one application type than for all four together, because errors in different types partly cancel out. A customer with a single application should expect the larger figures.
+- With only 3 sampled jobs per type, Foresight's average error for all types together was between 0.95% and 3.09%.
+- With 10 sampled jobs per type, the actual cost was inside the 90% range in 91% to 99% of samples. The ranges are therefore somewhat wider than necessary. With 3 jobs per type, the figure was 84% to 98%.
+- Possible drift was reported for 1 to 14 of the 25 chatbot jobs, depending on the version.
+
+**Limits of this result.** The applications and jobs were designed for this experiment. Ten of every 25 jobs were sampled, which is a much larger share than a real customer would want to run. The result shows that the method works here. It does not show how accurate Foresight would be on real applications.
 
 ### Run log
 
@@ -287,3 +323,4 @@ Not run.
 | 2026-12-23 | Chatbot live check | Sonnet 5.5, Sonnet 5.6 | 1 job on 2 versions | $0.1316 | Completed; possible drift in 2 of 4 replies |
 | 2026-12-23 | Agent live check | Sonnet 5.5, Sonnet 5.6 | 2 jobs on 2 versions | $0.1507 | Completed; no flags |
 | 2026-12-23 | Pilot | Sonnet 5.5, Sonnet 5.6, Opus 5.6 | 10 jobs three times on the original; 4 jobs on 6 versions | $1.3140 | Completed; no flags. Some answers came from the live checks |
+| 2026-12-23 | Full experiment | Sonnet 5.5, Sonnet 5.6, Opus 5.6 | 100 jobs on 7 versions | $31.5507 | Completed; no flags. Overall result: PASS. Some answers came from earlier runs |

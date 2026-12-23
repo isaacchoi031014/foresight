@@ -2,9 +2,9 @@
 
 | | |
 |---|---|
-| **Status** | Approved on 2026-12-23. Steps 1 to 5 complete: the pilot is finished. Accuracy has not been measured |
+| **Status** | Approved on 2026-12-23. Steps 1 to 7 complete: the full experiment passed both criteria |
 | **Last updated** | 2026-12-23 |
-| **Next step** | Complete the full experiment, then grade the results |
+| **Next step** | The owner decides whether to continue developing Foresight |
 
 ## Objective
 
@@ -89,7 +89,7 @@ uv and Python 3.12 are installed. Access to the Anthropic API was confirmed on 2
 ## Budget
 
 - **Hard limit:** $35, raised from $20 by the owner
-- **Expected cost:** about $33 in total, including the $1.86 spent before the full experiment
+- **Expected cost:** the evaluation is complete. It cost $33.41 in total, including $31.55 for the full experiment
 
 The 25 single-turn jobs contain 282,551 input tokens, measured with free requests. Running them on all seven versions is estimated to cost about $6, assuming typical answer lengths. The first live check suggests that the pipeline costs more, perhaps $12 for 25 jobs on all versions, because it writes more text. The four largest documents account for about half of the single-turn input.
 
@@ -97,7 +97,7 @@ The 25 agent jobs would send about 376,000 input tokens on the original version,
 
 Running all 100 jobs once on the original version is estimated to cost $3.60, and on all seven versions about $34. These are rough estimates made before the pilot. Using the pilot results, the estimate for all seven versions is about $32 at standard prices.
 
-The full experiment uses the standard service at standard prices. The estimate leaves only about $2 below the limit, so the guard may stop the experiment before it is complete. See [decision 26](docs/decisions.md#26-higher-limit-and-standard-service).
+The full experiment used the standard service at standard prices. About $1.59 remains below the limit. See [decision 26](docs/decisions.md#26-higher-limit-and-standard-service).
 
 Before each call, the spending guard reserves the highest possible cost of that call. If the call could exceed the limit, the guard blocks it, saves progress and reports the remaining work. Paid calls are disabled by default.
 
