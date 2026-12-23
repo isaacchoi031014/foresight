@@ -1,0 +1,2208 @@
+[Federal Register Volume 91, Number 232 (Friday, December 4, 2026)]
+[Proposed Rules]
+[Pages 79626-79642]
+From the Federal Register Online via the Government Publishing Office [www.gpo.gov]
+[FR Doc No: 2026-24690]
+
+
+-----------------------------------------------------------------------
+
+ENVIRONMENTAL PROTECTION AGENCY
+
+40 CFR Parts 52 and 81
+
+[EPA-R05-OAR-2025-4182; FRL-13692-01-R5]
+
+
+Air Plan Approval; Illinois; Redesignation of the Illinois 
+Portion of the St. Louis, MO-IL Area to Attainment of the 2015 Ozone 
+Standards
+
+AGENCY: Environmental Protection Agency (EPA).
+
+ACTION: Proposed rule.
+
+-----------------------------------------------------------------------
+
+SUMMARY: The U.S. Environmental Protection Agency (EPA) is proposing to 
+approve the Illinois Environmental Protection Agency's (Illinois EPA's) 
+request to redesignate the Illinois portion of the St. Louis, MO-IL 
+area to attainment for the 2015 ozone National Ambient Air Quality 
+Standards (NAAQS). The EPA is also proposing to approve, as a revision 
+to the Illinois State Implementation Plan (SIP), the State's plan for 
+maintaining the 2015 ozone NAAQS through 2037 in the St. Louis area, 
+including 2037 volatile organic compound (VOC) and oxides of nitrogen 
+(NOX) motor vehicle emissions budgets (budgets) for the 
+Illinois portion of the St. Louis area. The EPA is also initiating the 
+adequacy process for these budgets. The EPA is proposing to approve the 
+Enhanced motor vehicle emissions Inspection and Maintenance (I/M) 
+Program certification, Clean Fuel Fleets Program (CFFP) certification, 
+and enhanced monitoring plan (EMP) certification SIP revisions 
+submitted by Illinois EPA, pursuant to Clean Air Act (CAA) section 110 
+and part D, because they satisfy Serious area SIP requirements of the 
+CAA for the Illinois portion of the St. Louis area under the 2015 ozone 
+NAAQS.
+
+DATES: Comments must be received on or before January 4, 2027.
+
+ADDRESSES: Submit your comments, identified by Docket ID No. EPA-R05-
+OAR-2025-4182 at https://www.regulations.gov, or via email to 
+[email protected]. For comments submitted at https://www.regulations.gov, follow the online instructions for submitting 
+comments. Once submitted, comments cannot be edited or removed from the 
+docket. The EPA may publish any comment received to its public docket. 
+Do not submit to the EPA's docket at https://www.regulations.gov any 
+information you consider to be Confidential Business Information (CBI), 
+Proprietary Business Information (PBI), or other information whose 
+disclosure is restricted by statute. Multimedia submissions (audio, 
+video, etc.) must be accompanied by a written comment. The written 
+comment is considered the official comment and should include 
+discussion of all points you wish to make. The EPA will generally not 
+consider comments or comment contents located outside of the primary 
+submission (i.e., on the web, cloud, or other file sharing system). For 
+additional submission methods, please contact the person identified in 
+the FOR FURTHER INFORMATION CONTACT section. For the full EPA public 
+comment policy, information about CBI, PBI, or multimedia submissions, 
+and general guidance on making effective comments, please visit https://www.epa.gov/dockets/commenting-epa-dockets.
+
+FOR FURTHER INFORMATION CONTACT: Alexis Bender, Air and Radiation 
+Division (AR-18J), Environmental Protection Agency, Region 5, 77 West 
+Jackson Boulevard, Chicago, Illinois 60604, telephone number: (312) 
+886-9497, email address: [email protected].
+
+SUPPLEMENTARY INFORMATION: Throughout this document, the use of ``we,'' 
+``us,'' or ``our'' is intended to refer to the EPA. We use multiple 
+acronyms and terms in this preamble. While this list may not be 
+exhaustive, to ease the reading of this preamble and for reference 
+purposes, the EPA defines the following terms and acronyms here:
+
+Agency U.S. Environmental Protection Agency
+AQS Air Quality System
+budgets Motor Vehicle Emissions Budgets
+CAA Clean Air Act
+CAIR Clean Air Interstate Rule
+Calcagni Memo September 4, 1992 EPA memorandum from John Calcagni, 
+titled ``Procedures for Processing Requests to Redesignate Areas to 
+Attainment''
+CART Classification and Regression Tree
+CBI Confidential Business Information
+CDD Clean Data Determination
+CERR Consolidated Emissions Reporting Rule
+CFFP Clean Fuel Fleets Program
+CPS Combined Pollutant Standards
+CSAPR Cross State Air Pollution Rule
+CTG Control Technology Guideline
+D.C. Circuit The United States Court of Appeals for the District of 
+Columbia Circuit
+EGUs Electric Generating Units
+EMP Enhanced Monitoring Plan
+EPA U.S. Environmental Protection Agency
+EV Electric Vehicle
+GDP Gross Domestic Product
+GHG Greenhouse Gas
+g/mi grams per mile
+GVWR Gross Vehicle Weight Rating
+Illinois EPA Illinois Environmental Protection Agency
+I/M Motor Vehicle Inspection and Maintenance
+LADCO Lake Michigan Air Directors Consortium
+MDNR Missouri Department of Natural Resources
+MOVES5 EPA's Motor Vehicle Emission Simulator version 5 emissions 
+model
+MPS Multi Pollutant Standards
+MY Model Year
+NAAQS National Ambient Air Quality Standards
+NMOG Non-Methane Organic Gases
+NOX Oxides of Nitrogen
+NSR New Source Review
+OBD On-Board Diagnostic
+OTC Ozone Transport Commission
+PAMS Photochemical Assessment Monitoring Stations
+PBI Proprietary Business Information
+PM Particulate Matter
+PM2.5 Particulate Matter<2.5 [micro]m in Diameter
+ppm Parts Per Million
+PSD Prevention of Significant Deterioration
+PSM Performance Standard Modeling
+RACM Reasonably Available Control Measures
+RACT Reasonably Available Control Technology
+RFP Reasonable Further Progress
+SIP State Implementation Plan
+SO2 Sulfur Dioxide
+U.S.C. United States Code
+VMT Vehicle Miles Traveled
+VOC Volatile Organic Compound
+VOM Volatile Organic Material
+
+Table of Contents
+
+I. What is the EPA proposing?
+II. What is the background for these actions?
+III. What are the criteria for redesignation?
+IV. What is the EPA's analysis of Illinois' redesignation request?
+V. Has the State adopted approvable motor vehicle emission budgets?
+VI. Enhanced I/M
+VII. Clean Fuel Fleets Program
+VIII. Enhanced Monitoring Program
+IX. What action is the EPA taking?
+X. Statutory and Executive Order Reviews
+
+I. What is the EPA proposing?
+
+    The EPA is proposing to determine that the Illinois portion of the 
+St. Louis area has met the requirements for redesignation under CAA 
+section 107(d)(3)(E), and the EPA is thus proposing to change the legal 
+designation of the Illinois portion of the St. Louis area from 
+nonattainment to attainment for the 2015 ozone NAAQS. The EPA is also 
+proposing to approve, as a revision to the Illinois SIP, the State's 
+maintenance plan for the area. The maintenance plan is intended to 
+ensure attainment of the 2015 ozone NAAQS through 2037 in the St. Louis 
+area. The EPA is proposing to approve
+
+[[Page 79627]]
+
+2037 VOC and NOX budgets for the Illinois portion of the St. 
+Louis area that are part of the maintenance plan. This action also 
+starts the adequacy process for these budgets. The EPA is also 
+proposing to approve several elements which meet CAA section 110 and 
+part D and the EPA's regulations for an area which is classified as 
+Serious nonattainment for the 2015 ozone NAAQS. These elements include 
+Enhanced I/M certification, CFFP certification, and EMP certification 
+SIP revisions submitted by Illinois EPA.
+
+II. What is the background for these actions?
+
+    Under CAA section 109, the EPA has established NAAQS for certain 
+air pollutants and conducts periodic reviews of the NAAQS to determine 
+whether they should be revised or whether new NAAQS should be 
+established. One such criteria pollutant is ground-level ozone.\1\ On 
+October 1, 2015, the EPA promulgated a revised 8-hour ozone NAAQS of 
+0.070 parts per million (ppm).\2\ In accordance with 40 CFR 50.19(b), 
+the 2015 ozone NAAQS is met in an area when the 3-year average of the 
+annual fourth-highest daily maximum 8-hour average ozone concentration 
+is equal to or less than 0.070 ppm.
+---------------------------------------------------------------------------
+
+    \1\ The EPA has primary and secondary standards for NAAQS, but 
+they have always been the same for ozone. The primary NAAQS 
+represent ambient air quality standards which the EPA has determined 
+are necessary to protect the public health with an adequate margin 
+of safety. The secondary NAAQS represent ambient air quality 
+standards which the EPA has determined are requisite to protect the 
+public welfare from any known or anticipated adverse effects 
+associated with the presence of such air pollutant in the ambient 
+air. 42 U.S.C. 7409(b).
+    \2\ 80 FR 65292 (Oct. 26, 2015).
+---------------------------------------------------------------------------
+
+    Upon promulgation of a new or revised NAAQS, CAA section 
+107(d)(1)(B) requires the EPA to designate as nonattainment any areas 
+that are violating the NAAQS, based on the most recent three years of 
+quality-assured ozone monitoring data. Effective August 3, 2018, the 
+St. Louis area, which includes Madison and St. Clair Counties in 
+Illinois and the city of St. Louis and Franklin (partial), St. Charles, 
+and St. Louis Counties in Missouri, was designated as a Marginal 
+nonattainment area for the 2015 ozone NAAQS.\3\ Effective July 14, 
+2021, the EPA expanded the St. Louis nonattainment area to include 
+Monroe County in Illinois and Jefferson County in Missouri.\4\ 
+Effective November 7, 2022, the EPA determined that the St. Louis area 
+did not attain the NAAQS by the Marginal area attainment date and the 
+area was reclassified as Moderate pursuant to CAA section 181(b)(2).\5\ 
+Effective January 16, 2025, the EPA determined the area did not attain 
+the NAAQS by the Moderate area attainment date, and the area was 
+reclassified by operation of law to Serious pursuant to CAA section 
+181(b).\6\ The EPA established Serious area SIP submission deadlines of 
+18 months after the effective date of the relevant reclassification by 
+rule at 40 CFR 51.1402(b)(1)(i). On December 30, 2025, Illinois EPA 
+submitted its request to redesignate the Illinois portion of the St. 
+Louis area to attainment for ozone NAAQS.
+---------------------------------------------------------------------------
+
+    \3\ 83 FR 25776 (June 4, 2018).
+    \4\ 86 FR 31438 (June 14, 2021).
+    \5\ 87 FR 60897 (Oct. 7, 2022).
+    \6\ 89 FR 101901 (Dec. 17, 2024).
+---------------------------------------------------------------------------
+
+III. What are the criteria for redesignation?
+
+    CAA section 107(d)(3)(E) allows redesignation of an area to 
+attainment of the NAAQS provided that: (1) the Administrator (EPA) 
+determines that the area has attained the NAAQS; (2) the Administrator 
+has fully approved the applicable implementation plan for the area 
+under CAA section 110(k); (3) the Administrator determines that the 
+improvement in air quality is due to permanent and enforceable 
+reductions in emissions resulting from implementation of the applicable 
+SIP, applicable Federal air pollutant control regulations, and other 
+permanent and enforceable emission reductions; (4) the Administrator 
+has fully approved a maintenance plan for the area as meeting the 
+requirements of CAA section 175A; and (5) the State containing the area 
+has met all requirements applicable to the area for the purposes of 
+redesignation under CAA section 110 and part D.
+    On April 16, 1992, the EPA provided guidance on redesignations in 
+the General Preamble for the Implementation of title I of the CAA 
+Amendments of 1990 and supplemented this guidance on April 28, 1992.\7\ 
+The EPA has provided further guidance on processing redesignation 
+requests in policy memoranda.
+---------------------------------------------------------------------------
+
+    \7\ 57 FR 13498 (Apr. 16, 1992) and 57 FR 18070 (Apr. 28, 1992), 
+respectively.
+---------------------------------------------------------------------------
+
+IV. What is the EPA's analysis of Illinois' redesignation request?
+
+A. Has the St. Louis area attained the 2015 ozone NAAQS?
+
+    To redesignate an area from nonattainment to attainment, the CAA 
+requires the EPA to determine that the area has attained the applicable 
+NAAQS.\8\ An area is attaining the 2015 ozone NAAQS if it meets the 
+standard, as determined in accordance with 40 CFR 50.19 and appendix U 
+of part 50, based on three complete, consecutive calendar years of 
+quality-assured air quality data for all monitoring sites in the area. 
+To attain the 2015 ozone NAAQS, the 3-year average of the annual 
+fourth-highest daily maximum 8-hour average ozone concentrations (ozone 
+design values) at each monitor must not exceed 0.070 ppm. The air 
+quality data must be collected and quality-assured in accordance with 
+40 CFR part 58 and recorded in the EPA's Air Quality System (AQS). 
+Ambient air quality monitoring data for the 3-year period must also 
+meet data completeness requirements. An ozone design value is valid if 
+daily maximum 8-hour average concentrations are available for at least 
+90% of the days within the ozone monitoring seasons on average, for the 
+3-year period, with a minimum data completeness of 75% during the ozone 
+monitoring season of any year during the 3-year period.\9\
+---------------------------------------------------------------------------
+
+    \8\ CAA section 107(d)(3)(E)(i).
+    \9\ The ozone season is defined by State in 40 CFR 58, appendix 
+D and section 4 of appendix U to 40 CFR part 50. The ozone seasons 
+for Illinois and Missouri are Mar.-Oct. See 80 FR 65292, 65466-67 
+(Oct. 26, 2015).
+---------------------------------------------------------------------------
+
+    On August 13, 2026, the EPA determined that the St. Louis area 
+attained the 2015 NAAQS based on ozone monitoring data for the 2023-
+2025 period and to suspend certain planning requirements related to 
+attainment of the NAAQS (clean data determinations, or ``CDDs'').\10\ A 
+summary of the monitoring data relied upon in those proposals is 
+presented in Table 1.
+---------------------------------------------------------------------------
+
+    \10\ 91 FR 52243 and 52246 (Aug. 13, 2026).
+
+[[Page 79628]]
+
+
+
+      Table 1--Annual Fourth-Highest Daily Maximum 8-Hour Ozone Concentrations and 3-Year Average of the Fourth-Highest Daily Maximum 8-Hour Ozone
+                                                       Concentrations for the St. Louis MO-IL Area
+--------------------------------------------------------------------------------------------------------------------------------------------------------
+                                                                                           2023 4th high   2024 4th high   2025 4th high     2023-2025
+                   State                               County                 Monitor          (ppm)           (ppm)           (ppm)       average (ppm)
+--------------------------------------------------------------------------------------------------------------------------------------------------------
+Illinois..................................  Madison.....................     17-119-0120           0.076           0.069           0.066           0.070
+                                                                             17-119-0122           0.078           0.066           0.067           0.070
+                                                                             17-119-3007           0.074           0.068           0.068           0.070
+                                            St. Clair...................     17-163-0010           0.077           0.064           0.061           0.067
+Missouri..................................  Jefferson...................     29-099-0019           0.078           0.061           0.071           0.070
+                                            St. Charles.................     29-183-1002           0.075           0.068           0.069           0.070
+                                                                             29-183-1004           0.073           0.067           0.070           0.070
+                                            St. Louis...................     29-189-0005           0.077           0.064           0.069           0.070
+                                                                             29-189-0014           0.078           0.066           0.066           0.070
+                                            St. Louis City..............     29-510-0085           0.077           0.066           0.066           0.069
+--------------------------------------------------------------------------------------------------------------------------------------------------------
+
+    The St. Louis area's 3-year ozone design value for 2023-2025 is 
+0.070 ppm, which meets the 2015 ozone NAAQS.\11\
+---------------------------------------------------------------------------
+
+    \11\ The monitor ozone design value for the monitor with the 
+highest 3-year averaged concentration.
+---------------------------------------------------------------------------
+
+    As discussed in section IV.D.3 of this preamble, Illinois EPA has 
+committed to continue monitoring ozone in this area to verify 
+maintenance of the 2015 ozone NAAQS.
+
+B. Has Illinois met all applicable requirements of CAA section 110 and 
+part D for the Illinois portion of St. Louis area, and does Illinois 
+have a fully approved SIP for the area under CAA section 110(k)?
+
+    For redesignation of an area from nonattainment to attainment of a 
+NAAQS, the CAA requires the EPA to determine that the State has met all 
+applicable requirements under CAA section 110 and part D of title I of 
+the CAA and that the State has a fully approved SIP under CAA section 
+110(k).\12\ The EPA proposes to find that Illinois has met all 
+applicable SIP requirements for purposes of redesignation under CAA 
+section 110 and part D (requirements specific to nonattainment areas 
+for the 2015 ozone NAAQS). The Illinois submittal included several 
+nonattainment plan elements to address the Serious nonattainment area 
+requirements for the Illinois portion of the St. Louis area for the 
+2015 ozone NAAQS. These include certifications for Enhanced I/M, CFFP, 
+and EMP. As discussed in sections VII. through IX. of this preamble, 
+the EPA is proposing to approve these elements as meeting the 
+requirements of CAA section 182(c) for the Illinois portion of the St. 
+Louis area under the 2015 ozone NAAQS. In addition, the EPA is 
+proposing approval of Illinois' Moderate VOC reasonably available 
+control technology (RACT) SIP and Moderate and Serious NOX 
+RACT SIPs in separate actions. With the exception of those SIP 
+elements, the EPA finds that all applicable requirements of the 
+Illinois SIP, for purposes of redesignation, have been fully approved 
+under CAA section 110(k). Recognizing that these SIP elements must be 
+approved on or before the EPA completes final rulemaking redesignating 
+the area, the EPA proposes to determine that, providing this occurs, 
+the EPA will have fully approved Illinois' SIP for the Illinois portion 
+of the St. Louis area under CAA section 110(k). In making these 
+proposed determinations, the EPA ascertained which requirements are 
+applicable for purposes of redesignation, and whether the required 
+Illinois SIP elements are fully approved under CAA section 110(k) and 
+part D of the CAA. As discussed further in this action, SIPs must be 
+fully approved only with respect to these applicable requirements of 
+the CAA.
+---------------------------------------------------------------------------
+
+    \12\ CAA section 107(d)(3)(E).
+---------------------------------------------------------------------------
+
+    As cited in section III., CAA section 107(d)(3)(E) lists the 
+criteria for redesignation. CAA section 107(d)(3)(E)(v) specifically 
+requires that ``the State containing such area has met all requirements 
+applicable to the area under section [110] of this title and part D of 
+this subchapter.'' Unlike the other four redesignation criteria, this 
+fifth criterion imposes an obligation on the State requesting 
+redesignation. The State's role is fulfilled, and the 18-month 
+statutory clock for the EPA to act begins running, once the State 
+provides a complete redesignation submittal to the EPA. Thus, under the 
+EPA's interpretation of that provision since the 1990 CAA Amendments 
+were passed, the EPA has construed the fifth redesignation criterion to 
+be satisfied if the State's complete submittal adequately addressed all 
+requirements applicable to redesignation as of the date on which it was 
+submitted. As set forth in the EPA's 1992 policy memorandum, 
+``Procedures for Processing Requests to Redesignate Areas to 
+Attainment,'' John Calcagni, Sep. 4, 1992 (``Calcagni Memo''), the EPA 
+explained: ``For the purpose of redesignation, a state must meet all 
+requirements of section 110 and part D that were applicable prior to 
+submittal of the complete redesignation request. When evaluating a 
+redesignation request, Regions should not consider whether the State 
+has met requirements that come due under the Act after submittal of a 
+redesignation request.'' \13\
+---------------------------------------------------------------------------
+
+    \13\ See Calcagni Memo at 4-5.
+---------------------------------------------------------------------------
+
+    The fifth criterion is phrased in the present perfect tense-- ``has 
+met''--which can suggest two different uses, both of which are 
+different from the present tense. Use of the present perfect tense can 
+either denote events that occurred in the past that have significance 
+in the present day, or it can denote events that began in the past and 
+continue to the present day. In the context of CAA section 107(d)(3)(E) 
+and the redesignation process itself, the EPA views the first meaning 
+as the better interpretation of the text. Consistent with the rest of 
+the redesignation process established by CAA section 107(d)(3), the 
+plain language of subsection (d)(3)(E) instructs the state containing 
+the nonattainment area to meet the requirements applicable to that area 
+at the time the State completes its role in the redesignation process 
+(i.e., provides its complete redesignation request to the EPA). That 
+action necessarily occurs before the EPA can make the determinations 
+required by the other four redesignation criteria (i.e., in the past), 
+but it retains significance until the EPA takes a final action 
+redesignating the area (i.e., in the present). The fifth redesignation 
+criterion differs from the other four in that it is the only one that 
+is directed at the state rather than the EPA Administrator. Since the 
+State
+
+[[Page 79629]]
+
+completes its role in the redesignation process when it provides a 
+complete submittal, the natural reading of what the State must include 
+in its submittal is to have met the requirements applicable to an area 
+at the time it makes its submittal.
+    The EPA has also previously explained that this interpretation best 
+reconciles the statutory deadlines for acting on a redesignation 
+request with the statutory timetable for SIP submissions.\14\ CAA 
+section 107(d)(3)(D) requires the EPA to approve or deny a 
+redesignation request with 18 months after submission. CAA section 
+110(k) allows the EPA up to 6 months to make a determination as to 
+whether a SIP submission is complete and 12 months after the date of 
+the completeness determination to take final action on the submission. 
+Even before the EPA receives a SIP submission, the State must develop 
+it through a state-level notice and comment rulemaking, which can 
+easily take more than a year. Congress recognized that the EPA would 
+need up to six months for a completeness review, and then another year 
+to conduct the rulemaking process. The EPA's construction of limiting 
+the requirements states need to have met and must be fully approved 
+into the SIP to those that were applicable as of the date of the 
+State's redesignation request submission avoids potential conflicts 
+between the timeframes required to act on SIP requirements and the 
+statute's 18-month timeframe for the EPA to act on redesignation 
+requests.
+---------------------------------------------------------------------------
+
+    \14\ 60 FR 12459, 12465-66 (Mar. 7, 1995).
+---------------------------------------------------------------------------
+
+    This factual and legal scenario is not new to St. Louis. In 1991, 
+St. Louis was designated and classified as a Moderate ozone 
+nonattainment area for the 1979 1-hour ozone NAAQS.\15\ On December 
+2002, Missouri and Illinois submitted to the EPA requests that the St. 
+Louis nonattainment area be redesignated to attainment for the 1-hour 
+standard.\16\ While the EPA was considering the States' redesignation 
+requests, it published a final action reclassifying the St. Louis area 
+to Serious pursuant to CAA section 181(b)(2), based on the area's 
+failure to attain the ozone standard by the statutory attainment date 
+for Moderate areas.\17\ The EPA established January 30, 2004, as the 
+deadline for submission of the SIP revisions associated with the 
+Serious area classification. The EPA approved the States' requests to 
+redesignate the St. Louis area, relying in part on the interpretation 
+articulated above--that because the States had met all of the 
+applicable requirements that had come due as of the time of its 
+redesignation request submission (i.e., Moderate area requirements), 
+and the EPA had fully approved those requirements into the SIP, the 
+relevant CAA section 107(d)(3)(E) redesignation were satisfied.\18\ 
+Environmental groups filed a petition for judicial review of the EPA's 
+redesignation of St. Louis, arguing that, among other things, the 
+states were required to have addressed the Serious area requirements 
+associated with the reclassification that had occurred during the 
+pendency of EPA's review of the redesignation request.\19\ The U.S. 
+Court of Appeals for the Seventh Circuit upheld the redesignation, 
+finding that St. Louis was not required to have met and the EPA to have 
+approved the Serious area requirements in order for the area to be 
+redesignated to attainment.\20\
+---------------------------------------------------------------------------
+
+    \15\ 56 FR 56694, 56751 (Nov. 6, 1991).
+    \16\ 68 FR 25418 (May 12, 2003); 68 FR 25442 (May 12, 2003).
+    \17\ 68 FR 4836 (Jan. 30, 2003).
+    \18\ 68 FR 25418, 24425 (May 12, 2003).
+    \19\ See Sierra Club v. EPA, 375 F.3d 537 (7th Cir. 2004).
+    \20\ Id. at 540-542.
+---------------------------------------------------------------------------
+
+    The EPA proposed and finalized in its CDD actions to determine that 
+the St. Louis area has attained the 2015 ozone standard under 40 CFR 
+51.1318.\21\ Once the determination is finalized, the requirements to 
+submit certain planning SIPs related to attainment, including 
+attainment demonstration requirements (the reasonably available control 
+measures (RACM) requirement of CAA section 172(c)(1), the reasonable 
+further progress (RFP) and attainment demonstration requirements of CAA 
+sections 172(c)(2) and (6) and 182(b)(1), and the requirement for 
+contingency measures of CAA section 172(c)(9)), would not be applicable 
+to the area as long as it continues to attain the NAAQS and would cease 
+to apply upon redesignation. In addition, in the context of 
+redesignations, the EPA has interpreted that certain requirements 
+related to attainment are not applicable for purposes of redesignation. 
+For example, in the General Preamble, the EPA stated that:
+---------------------------------------------------------------------------
+
+    \21\ 91 FR 52246 (Aug. 13, 2026).
+
+    The section 172(c)(9) requirements are directed at ensuring RFP 
+and attainment by the applicable date. These requirements no longer 
+apply when an area has attained the standard and is eligible for 
+redesignation. Furthermore, section 175A for maintenance plans 
+provides specific requirements for contingency measures that 
+effectively supersede the requirements of section 172(c)(9) for 
+these areas.22 23
+---------------------------------------------------------------------------
+
+    \22\ General Preamble, 57 FR 13498 at 13564 (April 16, 1992).
+    \23\ See Calcagni Memo at 6 (``The requirements for reasonable 
+further progress and other measures needed for attainment will not 
+apply for redesignations because they only have meaning for areas 
+not attaining the standard'' (September 4, 1992).
+
+    1. Illinois has met all requirements of CAA section 110 and part D 
+applicable to the Illinois portion of St. Louis area for purposes of 
+redesignation.
+a. Section 110 General Requirements for Implementation Plans
+    CAA section 110(a) specifies the programmatic requirements for 
+SIPs. CAA section 110(a)(2) provides that each SIP must have been 
+adopted by the State after reasonable public notice and hearing, and 
+that, among other things, each plan must: (1) include enforceable 
+emission limitations and other control measures, means or techniques 
+necessary to meet the requirements of the CAA; (2) provide for 
+establishment and operation of appropriate devices, methods, systems 
+and procedures necessary to monitor ambient air quality; (3) provide 
+for implementation of a permit program to regulate the modification and 
+construction of stationary sources within the areas covered by the 
+plan; (4) include provisions for the implementation of part C 
+prevention of significant deterioration (PSD) and part D new source 
+review (NSR) permit programs; (5) include provisions for stationary 
+source emission control measures, monitoring, and reporting; (6) 
+include provisions for air quality modeling; and, (7) provide for 
+public and local agency participation in planning and emission control 
+rule development.
+    CAA section 110(a)(2)(D) requires SIPs to contain measures to 
+prevent sources in a State from significantly contributing to 
+nonattainment in, or interfere with maintenance by, any other State 
+with respect to NAAQS, or from interfering with measures required to be 
+included in another States's SIP to prevent significant deterioration 
+of air quality or to protect visibility. To implement this provision, 
+the EPA has required certain States to establish programs to address 
+transport of certain air pollutants, e.g., NOX SIP call, the 
+Clean Air Interstate Rule (CAIR), and the Cross State Air Pollution 
+Rule (CSAPR). However, like many of the CAA section 110(a)(2) 
+requirements, CAA section 110(a)(2)(D) SIP requirements are not linked 
+with a particular area's ozone designation and classification. The EPA 
+concludes that the SIP requirements linked with the area's ozone 
+designation and classification are the relevant measures to evaluate 
+when reviewing a
+
+[[Page 79630]]
+
+redesignation request for the area. CAA section 110(a)(2)(D) 
+requirements, where applicable, continue to apply to a State regardless 
+of the designation of any one particular area within the State. Thus, 
+we believe these requirements are not applicable requirements for 
+purposes of redesignation.\24\
+---------------------------------------------------------------------------
+
+    \24\ 65 FR 37890 (June 19, 2000); 66 FR 53094 (Oct. 19, 2001); 
+and 68 FR 25418, 25426-27 (May 12, 2003).
+---------------------------------------------------------------------------
+
+    In addition, the EPA believes that other CAA section 110 elements 
+that are neither connected with nonattainment plan submissions nor 
+linked with an area's ozone attainment status are not applicable 
+requirements for purposes of redesignation. The area will still be 
+subject to these requirements after the area is redesignated to 
+attainment of the 2015 ozone NAAQS. CAA section 110 and part D 
+requirements which are linked with a particular area's designation and 
+classification are the relevant measures to evaluate in reviewing a 
+redesignation request. This approach is consistent with CAA section 184 
+ozone transport requirements.\25\
+---------------------------------------------------------------------------
+
+    \25\ See Reading, Pennsylvania proposed and final rulemakings, 
+61 FR 53174-53176 (Oct. 10, 1996) and 62 FR 24826 (May 7, 1997); 
+Cleveland-Akron-Loraine, Ohio final rulemaking, 61 FR 20458 (May 7, 
+1996); and Tampa, Florida final rulemaking, 60 FR 62748 (Dec. 7, 
+1995). See also the discussion of this issue in the Cincinnati, Ohio 
+ozone redesignation (65 FR 37890, June 19, 2000), and the 
+Pittsburgh, Pennsylvania ozone redesignation (66 FR 50399, Oct. 19, 
+2001).
+---------------------------------------------------------------------------
+
+    We have reviewed Illinois' SIP and propose to find that it meets 
+the general SIP requirements under CAA section 110, to the extent those 
+requirements are applicable for purposes of redesignation. In any case, 
+on May 8, 2022, the EPA approved elements of the SIP submitted by 
+Illinois to meet the requirements of CAA section 110 for the 2015 ozone 
+standard.\26\
+---------------------------------------------------------------------------
+
+    \26\ 87 FR 20715 (May 8, 2022).
+---------------------------------------------------------------------------
+
+b. Part D Requirements
+    CAA section 172(c) sets forth the basic requirements of air quality 
+plans for States with nonattainment areas that are required to submit 
+such plans pursuant to CAA section 172(b). Subpart 2 of part D, which 
+includes CAA section 182, establishes specific requirements for ozone 
+nonattainment areas depending on the areas' nonattainment 
+classifications.
+    The St. Louis area is classified as Serious under CAA title I, part 
+D, subpart 2 for the 2015 ozone NAAQS. As such, the area is subject to 
+both the general ozone SIP requirements contained in subpart 1 
+contained in CAA sections 172(c) and 176. Similarly, the area is 
+subject to the subpart 2 requirements contained in CAA section 182(a) 
+(Marginal nonattainment area requirements), CAA section 182(b) 
+(Moderate nonattainment area requirements), and CAA section 182(c) 
+(Serious nonattainment area requirements). A thorough discussion of the 
+requirements contained in CAA sections 172(c) and 182 can be found in 
+the ``General Preamble for Implementation of Title I of the Clean Air 
+Act Amendments of 1990''.\27\ As discussed in section IV.B. of this 
+preamble, though the area is subject to requirements associated with 
+the Serious classification, and though the State has made submissions 
+addressing many of these requirements, the requirements coming due 
+after a complete redesignation request is submitted are not 
+``applicable'' for purposes of redesignation.
+---------------------------------------------------------------------------
+
+    \27\ 57 FR 13498 (Apr. 16, 1992)
+---------------------------------------------------------------------------
+
+i. Subpart 1 CAA Section 172 Requirements
+    CAA section 172 sets forth the general requirements for SIPs in 
+nonattainment areas. More specifically, CAA section 172(c) sets forth 
+each of the plan revisions required to be submitted. However, a State 
+with area(s) in nonattainment for ozone meets the specific requirements 
+of CAA section 172(c), including the attainment demonstration and RACM 
+under CAA section 172(c)(1), RFP under CAA section 172(c)(2), and 
+contingency measures under CAA section 172(c)(9), by meeting the plan 
+submissions and requirements for ozone nonattainment areas under Part 
+D, subpart 2, CAA section 182.\28\
+---------------------------------------------------------------------------
+
+    \28\ 42 U.S.C. 7511a(a).
+---------------------------------------------------------------------------
+
+    CAA section 172(c)(3) requires submission and approval of a 
+comprehensive, accurate and current inventory of actual emissions. 
+States meet this requirement by complying with the inventory 
+requirement prescribed in CAA section 182(a)(1), discussed below in 
+section iii.
+    CAA section 172(c)(4) requires the identification and 
+quantification of allowable emissions for major new and modified 
+stationary sources in an area, and CAA section 172(c)(5) requires 
+permits for the construction and operation of new and modified major 
+stationary sources anywhere in the nonattainment area. The EPA approved 
+the Illinois nonattainment NSR program as meeting the requirements of 
+CAA sections 172(c)(4) and 172(c)(5).\29\ Nonetheless, the EPA has 
+determined that, since PSD requirements will apply after redesignation, 
+areas being redesignated need not comply with the requirement that NSR 
+programs be approved prior to redesignation, provided that the area 
+demonstrates maintenance of the NAAQS without a part D NSR program. A 
+more detailed rationale for this view is described in the memorandum 
+from Mary Nichols, Assistant Administrator for Air and Radiation, 
+entitled, ``Part D New Source Review Requirements for Areas Requesting 
+Redesignation to Attainment.'' \30\ The EPA approved Illinois' PSD 
+program on September 9, 2021.\31\
+---------------------------------------------------------------------------
+
+    \29\ 83 FR 50551 (Oct. 9, 2018)
+    \30\ See rulemakings for Detroit, Michigan (60 FR 12467-12468 
+(Mar. 7, 1995)); Cleveland-Akron-Lorain, Ohio (61 FR 20458, 20469-
+20470 (May 7, 1996)); Louisville, Kentucky (66 FR 53665 (Oct. 23, 
+2001)); and Grand Rapids, Michigan (61 FR 31834-31837 (June 21, 
+1996)).
+    \31\ 86 FR 50459 (Sep. 9, 2021).
+---------------------------------------------------------------------------
+
+    CAA section 172(c)(6) requires the SIP to contain control measures 
+necessary to provide for attainment of the NAAQS. Because attainment 
+has been reached, no additional measures are needed to provide for 
+attainment.
+    CAA section 172(c)(7) requires the SIP to meet the applicable 
+provisions of CAA section 110(a)(2). As noted above, we believe the 
+Illinois SIP meets the requirements of CAA section 110(a)(2) for 
+purposes of redesignation.
+ii. CAA Section 176(c) Conformity Requirements
+    CAA section 176(c) requires that federally supported or funded 
+activities conform to the purpose of the SIP. The requirement to 
+determine conformity applies to transportation plans, programs, and 
+projects that are developed, funded or approved under title 23 of the 
+United States Code (U.S.C.) and the Federal Transit Act (transportation 
+conformity) as well as to all other federally supported or funded 
+projects (general conformity).
+    Under 40 CFR 51.390, States are required to include specific 
+criteria and procedures for certain aspects of the transportation 
+conformity process in a ``conformity SIP.'' A State conformity SIP must 
+be consistent with Federal conformity regulations relating to 
+consultation, enforcement and enforceability that the EPA promulgated 
+pursuant to its authority under the CAA.\32\
+---------------------------------------------------------------------------
+
+    \32\ CAA section 176(c)(4)(E) requires States to submit 
+revisions to their SIPs to reflect certain Federal criteria and 
+procedures for determining transportation conformity. Conformity 
+SIPs are different from SIPs that include motor vehicle emissions 
+budgets, such as control strategy SIPs and maintenance plans, that 
+are used in making transportation conformity determinations.
+---------------------------------------------------------------------------
+
+    The EPA's longstanding interpretation is that the conformity SIP 
+requirements
+
+[[Page 79631]]
+
+are not considered when evaluating a redesignation request under CAA 
+section 107(d) because State conformity rules are still required after 
+redesignation and Federal conformity rules apply where State conformity 
+rules have not been approved.\33\ Nonetheless, Illinois has an approved 
+conformity SIP for the Illinois portion of St. Louis area.\34\
+---------------------------------------------------------------------------
+
+    \33\ See Wall v. EPA, 265 F.3d 426 (6th Cir. 2001) (upholding 
+this interpretation); see also 60 FR 62748 (Dec. 7, 1995) 
+(redesignation of Tampa, Florida).
+    \34\ 62 FR 67000 (Dec. 23, 1997).
+---------------------------------------------------------------------------
+
+iii. Subpart 2 Requirements: CAA Sections 182(a), 182(b), 182(c), and 
+182(f)
+    CAA section 182, under Part D, sets forth specific, additional 
+provisions applicable to SIPs for ozone nonattainment areas. CAA 
+section 182(a)(1) requires States to submit a comprehensive, accurate, 
+and current inventory of actual emissions from sources of 
+NOX and VOC emitted within the boundaries of the ozone 
+nonattainment area within two years of designation. The EPA approved 
+Illinois' 2017 base year emissions inventory for the Illinois portion 
+of the St. Louis area.\35\ Under CAA section 182(a)(2)(A), States with 
+ozone nonattainment areas that were designated prior to the enactment 
+of the 1990 CAA amendments were required to submit, within six months 
+of classification, all rules and corrections to existing VOC RACT rules 
+that were required under CAA section 172(b)(3) prior to the 1990 CAA 
+amendments. The St. Louis area is not subject to this CAA section 
+182(a)(2) RACT ``fix up'' requirement for the 2015 ozone NAAQS because 
+it was designated as nonattainment for this standard after the 
+enactment of the 1990 CAA amendments. To the extent that this 
+requirement applied to the St. Louis area, Illinois complied with this 
+requirement under the prior 1-hour ozone NAAQS.\36\
+---------------------------------------------------------------------------
+
+    \35\ 88 FR 55383 (Aug. 15, 2023)
+    \36\ 59 FR 46562 (Sep. 9, 1994).
+---------------------------------------------------------------------------
+
+    CAA section 182(a)(2)(B) requires each State with a Marginal ozone 
+nonattainment area that implemented or was required to implement a 
+vehicle I/M program prior to the 1990 CAA amendments to submit a SIP 
+revision for an I/M program no less stringent than that required prior 
+to the 1990 CAA amendments or already in the SIP at the time of the CAA 
+amendments, whichever is more stringent. For the purposes of the 2015 
+ozone NAAQS and the consideration of Illinois' redesignation request 
+for this standard, the St. Louis area is not subject to the CAA section 
+182(a)(2)(B) requirement because the St. Louis area was designated as 
+nonattainment for the 2015 ozone NAAQS after the enactment of the 1990 
+CAA amendments.
+    Regarding the permitting and offset requirements of CAA sections 
+182(a)(2)(C), 182(a)(4), and 182(b)(5), Illinois currently has a fully 
+approved part D NSR program in place. The EPA approved the Illinois 
+nonattainment NSR program on October 9, 2018.\37\ In addition, on May 
+14, 2026, EPA approved Illinois' certification that Illinois' existing 
+nonattainment NSR program is sufficient to meet Moderate requirements 
+under the 2015 ozone NAAQS.\38\ Furthermore, the EPA approved Illinois' 
+PSD program on September 9, 2021.\39\
+---------------------------------------------------------------------------
+
+    \37\ 83 FR 50551 (Oct. 9, 2018).
+    \38\ 91 FR 27207 (May 14, 2026).
+    \39\ 86 FR 50459 (Sep. 9, 2021).
+---------------------------------------------------------------------------
+
+    CAA section 182(a)(3) requires States to submit periodic emission 
+inventories and a revision to the SIP to require the owners or 
+operators of stationary sources to annually submit emission statements 
+documenting actual VOC and NOX emissions. As discussed in 
+section IV.D.4. of this proposed rule, Illinois must continue to update 
+its emissions inventory at least once every three years consistent with 
+the requirements of 40 CFR part 51, subpart A, and in 40 CFR 51.122. 
+The EPA approved Illinois' emission statement SIP for the Illinois 
+portion of the St. Louis area on January 24, 2020.\40\
+---------------------------------------------------------------------------
+
+    \40\ 85 FR 4231 (Jan. 24, 2020).
+---------------------------------------------------------------------------
+
+    CAA section 182(b)(1) requires the submission of an attainment 
+demonstration and RFP plan. Illinois submitted an attainment 
+demonstration and RFP plan for the Illinois portion of the St. Louis 
+area on December 18, 2024. The EPA approved Illinois' RFP plan on May 
+14, 2026.\41\ However, because attainment has been reached, CAA section 
+182(b)(1) requirements are no longer considered to be applicable if the 
+area continues to attain the standard. If the EPA redesignates the 
+area, the EPA will take no further action on the attainment 
+demonstration submitted by Illinois.
+---------------------------------------------------------------------------
+
+    \41\ 91 FR 27207 (May 14, 2026).
+---------------------------------------------------------------------------
+
+    CAA section 182(b)(2) requires States with Moderate nonattainment 
+areas to implement VOC RACT with respect to each of the following: (1) 
+all sources covered by a Control Technology Guideline (CTG) document 
+issued between November 15, 1990, and the date of attainment; (2) all 
+sources covered by a CTG issued prior to November 15, 1990; and (3) all 
+other major non-CTG stationary sources. On December 18, 2024, Illinois 
+submitted its Moderate VOC RACT and supplemented the submittal on 
+August 13, 2025. The EPA proposed to approve Illinois' Moderate VOC 
+RACT SIP submittal for the Illinois portion of the St. Louis area.\42\ 
+The EPA will not consider finalizing this redesignation until we have 
+fully approved Illinois' Moderate VOC RACT SIP.
+---------------------------------------------------------------------------
+
+    \42\ 91 FR 50746 (Sept. 6, 2026)
+---------------------------------------------------------------------------
+
+    CAA section 182(b)(3) requires States to adopt Stage II gasoline 
+vapor recovery regulations. On May 16, 2012, the EPA determined that 
+the use of onboard vapor recovery technology for capturing gasoline 
+vapor when gasoline-powered vehicles are refueled is in widespread use 
+throughout the highway motor vehicle fleet and waived the requirement 
+that current and former ozone nonattainment areas implement Stage II 
+vapor recovery systems on gasoline pumps.\43\
+---------------------------------------------------------------------------
+
+    \43\ 77 FR 28772 (May 16, 2012).
+---------------------------------------------------------------------------
+
+    CAA section 182(b)(4) requires a Basic vehicle I/M program in each 
+State with a Moderate ozone nonattainment area. The EPA approved 
+Illinois' Enhanced I/M program on February 22, 1999 and August 13, 2014 
+for previous ozone NAAQS.\44\ On May 14, 2026, the EPA approved 
+Illinois' certification that its current I/M program meets the Basic I/
+M requirement for the Illinois portion of the St. Louis area under the 
+2015 ozone NAAQS.\45\ As discussed below, Illinois EPA also submitted a 
+certification to meet the Enhanced I/M requirements of CAA section 
+182(c)(3).
+---------------------------------------------------------------------------
+
+    \44\ 64 FR 8517 (Feb. 22, 1999) and 79 FR 47377 (Aug. 13, 2014), 
+respectively.
+    \45\ 91 FR 27207 (May 14, 2026).
+---------------------------------------------------------------------------
+
+    CAA section 182(c) contains the requirements for areas classified 
+as Serious. The area is subject to Serious requirements, and the EPA is 
+proposing, in accordance with requests by the State, to approve 
+certifications addressing several Serious requirements. Regardless, as 
+discussed in section IV.B. of this preamble, the requirements coming 
+due after submission of a complete redesignation request are not 
+``applicable'' for purposes of redesignation.
+    CAA section 182(c)(1) requires States with nonattainment areas 
+classified Serious or higher to adopt and implement a program to 
+improve air monitoring for ambient concentrations of ozone, 
+NOX and VOC. The EPA initiated the Photochemical Assessment 
+Monitoring Stations (PAMS) program in February 1993. The PAMS program 
+required the establishment of an enhanced monitoring network in all 
+ozone nonattainment areas classified as
+
+[[Page 79632]]
+
+Serious, Severe, or Extreme. On February 25, 1994, the EPA approved 
+Illinois' SIP revision establishing enhanced monitoring of ozone and 
+ozone precursors (EMP).\46\ For the requirements adopted after a more 
+stringent classification change as discussed above, the EPA is 
+proposing to approve the Illinois EMP certification for the 2015 ozone 
+NAAQS.
+---------------------------------------------------------------------------
+
+    \46\ 59 FR 9091 (Feb. 25, 1994).
+---------------------------------------------------------------------------
+
+    CAA section 182(c)(3) requires States with ozone nonattainment 
+areas classified as Serious or higher to adopt and implement an 
+Enhanced I/M program in the urbanized portions of the nonattainment 
+area. The goal of I/M programs is to identify and repair high-emitting 
+vehicles to improve air quality in areas that are not attaining the 
+NAAQS.\47\ The CAA generally requires I/M programs for areas across the 
+country that meet certain criteria, such as air quality status, 
+population, and/or geographic location. Illinois adopted and the EPA 
+approved an Enhanced I/M program in the St. Louis area under previous 
+ozone standards. The EPA approved Illinois' Enhanced I/M program for 
+previous ozone NAAQS on February 22, 1999, with a subsequent approval 
+on August 13, 2014.\48\ These EPA-approved I/M program requirements, 
+that are incorporated into the Illinois SIP, remain in place. As 
+discussed in section VII of this preamble, EPA is proposing to approve 
+Illinois' certification that its current I/M program meets the Enhanced 
+I/M requirements for the Illinois portion of the St. Louis 
+nonattainment area under the 2015 ozone NAAQS.
+---------------------------------------------------------------------------
+
+    \47\ For more information, see Overview of Vehicle Inspection 
+and Maintenance (I/M) Programs (EPA- 420-F-21-067, Oct. 2021) at 
+https://nepis.epa.gov/Exe/ZyPDF.cgi?Dockey=P1013CC0.pdf.
+    \48\ 64 FR 8517 (Feb. 22, 1999) and 79 FR 47377 (Aug. 13, 2014), 
+respectively.
+---------------------------------------------------------------------------
+
+    CAA section 182(c)(4) requires States with ozone nonattainment 
+areas classified as Serious or higher with 1980 populations greater 
+than 250,000 to submit a SIP revision that either provides for 
+implementation of a CFFP or provides for a substitute program. For the 
+reasons discussed in section VIII. of this preamble, the EPA is 
+proposing to approve Illinois' certification the state has satisfied 
+that the CFFP requirement for the 2015 NAAQS for the Illinois portion 
+of the St, Louis area.
+    CAA sections 182(b)(2) and 182(c) also require States with Serious 
+nonattainment areas to implement VOC RACT with a more stringent 
+requirement that a ``major source'' in Serious nonattainment areas is 
+one that emits, or has the potential to emit, at least 50 tons per year 
+of volatile organic compounds. Illinois has not submitted VOC RACT that 
+incorporates facilities at the Serious major source threshold. The 
+other remaining CAA section 182(c) requirements for areas classified as 
+Serious include: an attainment demonstration, RFP, RFP contingency 
+measures, and a transportation control demonstration. These elements 
+are not needed to redesignate the Illinois portion because the area has 
+attained the 2015 ozone NAAQS. This rationale is further supported in 
+40 CFR 51.1318, the General Preamble, and the Calcagni Memo at 6 (``The 
+requirements for reasonable further progress and other measures needed 
+for attainment will not apply for redesignations because they only have 
+meaning for areas not attaining the standard.''). These provisions 
+support that the CAA does not require areas that are meeting the ozone 
+standard to make the SIP submissions to the EPA described in the 
+provisions as long as the areas continue to meet the standard.
+    CAA section 182(f) establishes NOX requirements for 
+ozone nonattainment areas. CAA section 182(f)(1) generally requires 
+major sources of NOX to be covered by the same levels of 
+emission controls as required for major sources of VOC. Since CAA 
+section 182(b)(2)(C) requires areas classified as Moderate (or above) 
+to implement RACT for major VOC sources, these ozone nonattainment 
+areas are also required to implement NOX RACT for major 
+sources of NOX. Illinois submitted a SIP to address 
+NOX RACT requirements at the Moderate and Serious major 
+source thresholds on May 12, 2025. The EPA proposed to approve 
+Illinois' Moderate and Serious NOX RACT SIP for the Illinois 
+portion of the St. Louis area.\49\ The EPA will not finalize this 
+redesignation until the EPA has approved Illinois' NOX RACT 
+SIP.
+---------------------------------------------------------------------------
+
+    \49\ 91 FR 50746 (Sept. 6, 2026).
+---------------------------------------------------------------------------
+
+    Thus, as discussed above, the EPA finds that the Illinois portion 
+of St. Louis area satisfies all applicable requirements for purposes of 
+redesignation under CAA section 110 and part D of the CAA.
+    2. The Illinois portion of the St. Louis area has a fully approved 
+SIP for purposes of redesignation under CAA section 110(k).
+    At various times, Illinois has adopted and submitted, and the EPA 
+has approved, provisions addressing the required SIP elements 
+applicable for the ozone NAAQS. As discussed above, if the EPA 
+finalizes approval of Illinois' Moderate VOC RACT, and Moderate and 
+Serious NOX RACT SIPs, the EPA will have fully approved the 
+Illinois SIP for the Illinois portion of St. Louis under CAA section 
+110(k) for all requirements applicable for purposes of redesignation 
+under the 2015 ozone NAAQS. The EPA may rely on prior SIP approvals in 
+approving a redesignation request.\50\ Additional measures may also be 
+approved in conjunction with a redesignation action.\51\
+---------------------------------------------------------------------------
+
+    \50\ Calcagni Memo at 3; Southwestern Pennsylvania Growth 
+Alliance v. Browner, 144 F.3d 984, 989-990 (6th Cir. 1998); Wall v. 
+EPA, 265 F.3d 426.
+    \51\ 68 FR 25426 (May 12, 2003) and citations therein.
+---------------------------------------------------------------------------
+
+C. Are the air quality improvements in the St. Louis area due to 
+permanent and enforceable emission reductions?
+
+    To redesignate an area from nonattainment to attainment, CAA 
+section 107(d)(3)(E)(iii) requires the EPA to determine that the air 
+quality improvement in the area is due to permanent and enforceable 
+reductions in emissions resulting from the implementation of the SIP 
+and applicable Federal air pollution control regulations and other 
+permanent and enforceable emission reductions. The EPA proposes to 
+determine that Illinois has demonstrated that the observed ozone air 
+quality improvement in the St. Louis area is due to permanent and 
+enforceable reductions in VOC and NOX emissions resulting 
+from State measures adopted into the SIP and Federal measures.
+    In making this demonstration, the State has calculated the change 
+in emissions between 2017 and 2023. The reduction in emissions and the 
+corresponding improvement in air quality over this time period can be 
+attributed to several regulatory control measures that the St. Louis 
+area and upwind areas have implemented in recent years. In addition, 
+Illinois provided an analysis to demonstrate the improvement in air 
+quality was not due to unusually favorable meteorology. Based on the 
+information summarized below, the EPA proposes to find that Illinois 
+has adequately demonstrated that the improvement in air quality is due 
+to permanent and enforceable emissions reductions.
+    1. Permanent and enforceable emission controls implemented.
+a. Regional NOX Controls
+    CAIR/CSAPR. Under the ``good neighbor'' provision of CAA section 
+110(a)(2)(D)(i)(I), States are required to address interstate transport 
+of air pollution. Specifically, the good neighbor provision provides 
+that each State's SIP must contain provisions prohibiting emissions 
+from within that
+
+[[Page 79633]]
+
+State which will contribute significantly to nonattainment of the 
+NAAQS, or interfere with maintenance of the NAAQS, in any other State.
+    On May 12, 2005, the EPA published CAIR, which required eastern 
+States, including Illinois, to prohibit emissions consistent with 
+annual and ozone season NOX budgets and annual sulfur 
+dioxide (SO2) budgets.\52\ CAIR addressed the good neighbor 
+provision for the 1997 ozone NAAQS and 1997 fine particulate matter 
+(PM2.5) NAAQS and was designed to mitigate the impact of 
+transported NOX emissions, a precursor of both ozone and 
+PM2.5, as well as transported SO2 emissions, 
+another precursor of PM2.5. The United States Court of 
+Appeals for the District of Columbia Circuit (D.C. Circuit) remanded 
+CAIR to the EPA for replacement in 2008.\53\ While the EPA worked on 
+developing a replacement rule, implementation of the CAIR program 
+continued as planned with the NOX annual and ozone season 
+programs beginning in 2009 and the SO2 annual program 
+beginning in 2010.
+---------------------------------------------------------------------------
+
+    \52\ 70 FR 25152 (May 12, 2005).
+    \53\ See North Carolina v. EPA, 531 F.3d 896, modified, 550 F.3d 
+1176 (2008).
+---------------------------------------------------------------------------
+
+    On August 8, 2011, acting on the D.C. Circuit's remand, the EPA 
+published CSAPR to replace CAIR and to address the good neighbor 
+provision for the 1997 ozone NAAQS, the 1997 PM2.5 NAAQS, 
+and the 2006 PM2.5 NAAQS.\54\ Through Federal Implementation 
+Plans, CSAPR required electric generating units (EGUs) in eastern 
+States, including Illinois, to meet annual and ozone season 
+NOX budgets and annual SO2 budgets implemented 
+through new trading programs. After delays caused by litigation, the 
+EPA started implementing the CSAPR trading programs in 2015, 
+simultaneously discontinuing administration of the CAIR trading 
+programs. On October 26, 2016, the EPA published the CSAPR Update, 
+which established, starting in 2017, a new ozone season NOX 
+trading program for EGUs in eastern States, including Illinois, to 
+address the good neighbor provision for the 2008 ozone NAAQS.\55\ The 
+CSAPR Update was estimated to result in a 20% reduction in ozone season 
+NOX emissions from EGUs in the eastern United States, a 
+reduction of 80,000 tons in 2017 compared to 2015 levels. On April 30, 
+2021, the EPA published the Revised CSAPR Update, which fully resolved 
+the obligations of eastern States, including Illinois, under the good 
+neighbor provision for the 2008 ozone NAAQS.\56\ The Revised CSAPR 
+Update is estimated to reduce ozone season NOX emissions 
+from EGUs by 17,000 tons beginning in 2021, compared to emissions 
+without the rule. The reduction in NOX emissions from the 
+implementation of CAIR and then CSAPR occurred by the attainment years 
+and additional emission reductions will occur throughout the 
+maintenance period.
+---------------------------------------------------------------------------
+
+    \54\ 76 FR 48208 (Aug. 8, 2011).
+    \55\ 81 FR 74504 (Oct. 26, 2016).
+    \56\ 82 FR 23054 (Apr. 30, 2021).
+---------------------------------------------------------------------------
+
+b. Federal Emission Control Measures
+    Reductions in VOC and NOX emissions have occurred 
+Statewide and in upwind areas because of Federal emission control 
+measures. Federal emission control measures include the following:
+    Tier 2 Emission Standards for Vehicles and Gasoline Sulfur 
+Standards. On February 10, 2000, the EPA promulgated Tier 2 motor 
+vehicle emission standards and gasoline sulfur control 
+requirements.\57\ These emission control requirements result in lower 
+VOC and NOX emissions from new cars and light duty trucks, 
+including sport utility vehicles. With respect to fuels, this rule 
+required refiners and importers of gasoline to meet lower standards for 
+sulfur, which were phased in between 2004 and 2006. By 2006, refiners 
+and importers were required to meet a 30 ppm average sulfur level, with 
+a maximum cap of 80 ppm. This reduction in fuel sulfur content ensures 
+the effectiveness of low emission-control technologies. The Tier 2 
+tailpipe standards established in this rule were phased in for new 
+vehicles between 2004 and 2009. At the time of promulgation of Tier 2 
+standards, the EPA estimated that this rule would cut NOX 
+and VOC emissions from light-duty vehicles and light-duty trucks by 
+approximately 76% and 28%, respectively. NOX and VOC 
+reductions from medium-duty passenger vehicles included as part of the 
+Tier 2 vehicle program were estimated to be approximately 37,000 and 
+9,500 tons per year nationally, respectively, when fully implemented. 
+As discussed below, the Tier 2 vehicle and gasoline sulfur standards 
+were replaced by the Tier 3 emission standards for vehicles and 
+gasoline sulfur standards beginning on January 1, 2017.
+---------------------------------------------------------------------------
+
+    \57\ 65 FR 6698 (Feb. 10, 2000).
+---------------------------------------------------------------------------
+
+    Tier 3 Emission Standards for Vehicles and Gasoline Sulfur 
+Standards. On April 28, 2014, the EPA promulgated Tier 3 motor vehicle 
+emission and fuel standards to reduce both tailpipe and evaporative 
+emissions and to further reduce the sulfur content in fuels.\58\ The 
+rule was phased in between 2017 and 2025. Tier 3 sets new tailpipe 
+standards for non-methane organic gases (NMOG) and NOX, 
+presented as NMOG+NOX, and for particulate matter. The VOC 
+and NOX tailpipe standards for light-duty vehicles represent 
+approximately an 80% reduction in fleet average NMOG+NOX and 
+a 70% reduction in per-vehicle particulate matter (PM) standards, 
+relative to the fleet average at the time of phase-in. Heavy-duty 
+tailpipe standards represent about a 60% reduction in both fleet 
+average NMOG+NOX and per-vehicle PM standards. The 
+evaporative emissions requirements in the rule will result in 
+approximately a 50% reduction from previous standards and apply to all 
+light-duty and on-road gasoline-powered heavy-duty vehicles. Finally, 
+the rule lowered the sulfur content of gasoline to an annual average of 
+10 ppm starting in January 2017. As projected by the EPA's estimates 
+and demonstrated in the on-road emission modeling for the St. Louis 
+area, some of these emission reductions occurred by the attainment 
+years and additional emission reductions will occur throughout the 
+maintenance period, as older vehicles are replaced with newer, 
+compliant model years.
+---------------------------------------------------------------------------
+
+    \58\ 79 FR 23414 (Apr. 28, 2014).
+---------------------------------------------------------------------------
+
+    Heavy-Duty Diesel Engine Rules. On October 6, 2000, the EPA issued 
+a rule for on-road heavy-duty diesel engines that includes standards 
+limiting the sulfur content of diesel fuel.\59\ Emissions standards for 
+NOX, VOC and PM were phased in between model years 2007 and 
+2010. In addition, the rule reduced the highway diesel fuel sulfur 
+content to 15 parts per million by 2007, leading to additional 
+reductions in combustion NOX and VOC emissions. The EPA has 
+estimated future year emission reductions due to implementation of this 
+rule. The EPA estimated that by 2015 NOX and VOC emissions 
+would decrease nationally by 1,260,000 tons and 54,000 tons, 
+respectively, and that by 2030 NOX and VOC emissions will 
+decrease nationally by 2,570,000 tons and 115,000 tons, respectively. 
+As projected by these estimates and demonstrated in the on-road 
+emission modeling for the St. Louis area, some of these emissions 
+reductions occurred by the attainment years and additional emission 
+reductions will occur throughout the maintenance period as older 
+vehicles are replaced with newer, compliant model years.
+---------------------------------------------------------------------------
+
+    \59\ 65 FR 59896 (Oct. 6, 2000).
+---------------------------------------------------------------------------
+
+    Nonroad Diesel Rule. On June 29, 2004, the EPA issued a rule 
+adopting
+
+[[Page 79634]]
+
+emissions standards for nonroad diesel engines and sulfur reductions in 
+nonroad diesel fuel.\60\ This rule applies to diesel engines used 
+primarily in construction, agricultural, and industrial applications. 
+Emission standards were phased in for the 2008 through 2015 model years 
+based on engine size. The sulfur limits for nonroad diesel fuels were 
+phased in from 2007 through 2012. The EPA estimates that when fully 
+implemented, compliance with this rule will cut NOX 
+emissions from these nonroad diesel engines by approximately 90%. As 
+projected by these estimates and demonstrated in the nonroad emissions 
+modeling for the St. Louis area, some of these emission reductions 
+occurred by the attainment years and additional emission reductions 
+will occur throughout the maintenance period as older engines are 
+replaced with newer, compliant model years.
+---------------------------------------------------------------------------
+
+    \60\ 69 FR 38958 (June 29, 2004).
+---------------------------------------------------------------------------
+
+    Nonroad Spark-Ignition Engines and Recreational Engine Standards. 
+On November 8, 2002, the EPA adopted emission standards for large 
+spark-ignition engines such as those used in forklifts and airport 
+ground-service equipment; recreational vehicles such as off-highway 
+motorcycles, all-terrain vehicles, and snowmobiles; and recreational 
+marine diesel engines.\61\ These emission standards were phased in from 
+model years 2004 through 2012. When fully implemented, the EPA 
+estimates an overall 72% reduction in national VOC emissions from these 
+engines and an 80% reduction in national NOX emissions. As 
+projected by these estimates and demonstrated in the nonroad emission 
+modeling for the St. Louis area, some of these emission reductions 
+occurred by the attainment years and additional emission reductions 
+will occur throughout the maintenance period as older engines are 
+replaced with newer, compliant model years.
+---------------------------------------------------------------------------
+
+    \61\ 67 FR 68242 (Nov. 8, 2002).
+---------------------------------------------------------------------------
+
+    Category 3 Marine Diesel Engine Standards. On April 30, 2010, the 
+EPA issued emission standards for marine compression-ignition engines 
+at or above 30 liters per cylinder.\62\ Tier 2 emission standards apply 
+beginning in 2011 and are expected to result in a 15 to 25% reduction 
+in NOX emissions from these engines. Final Tier 3 emission 
+standards apply beginning in 2016 and are expected to result in 
+approximately an 80% reduction in NOX from these engines. As 
+projected by these estimates and demonstrated in the nonroad emission 
+modeling for the St. Louis area, some of these emission reductions 
+occurred by the attainment years and additional emission reductions 
+will occur throughout the maintenance period as older engines are 
+replaced with newer, compliant model years.
+---------------------------------------------------------------------------
+
+    \62\ 75 FR 22896 (Apr. 30, 2010).
+---------------------------------------------------------------------------
+
+c. Control Measures Adopted by Illinois
+    Illinois' Multi Pollutant Standards (MPS) Amendment. The MPS 
+amendment was SIP approved on July 26, 2021.\63\ The rule contains 
+emission control requirements for certain coal-fired EGUs. Illinois EPA 
+estimated that statewide, the rule will result in a 6,500 ton reduction 
+in NOX emissions from 2021 to 2023 for EGUs regulated under 
+the MPS, equivalent to a 61% reduction in NOX.
+---------------------------------------------------------------------------
+
+    \63\ 86 FR 33527 (July 26, 2021).
+---------------------------------------------------------------------------
+
+    Illinois' Combined Pollutant Standards (CPS) Amendment. The CPS 
+amendment was SIP approved on March 30, 2018. The rule amended the 
+requirements applicable to certain coal-fired EGUs.\64\ Illinois EPA 
+estimated that statewide, the rule will result in a 2,000-ton reduction 
+in NOX emissions from 2019 to 2023 for EGUs regulated under 
+the CPS, equivalent to a 75% reduction in NOX.
+---------------------------------------------------------------------------
+
+    \64\ 83 FR 8612 (Mar. 30, 2018).
+---------------------------------------------------------------------------
+
+    NOX RACT Categories. NOX RACT rules for 
+Stationary Reciprocating Internal Combustion Engines and Stationary 
+Turbines became effective July 1, 2025. The NOX RACT 
+categories are a part of a larger RACT package submitted by Illinois, 
+proposed on by the EPA.\65\
+---------------------------------------------------------------------------
+
+    \65\ 91 FR 50746 (Aug. 8. 2026).
+---------------------------------------------------------------------------
+
+    VOC RACT for Aerospace Manufacturing Rework Operations. 
+Conservatively, the aerospace coating rule revisions would amount to a 
+VOC emission reduction of 8.63 typ. This rule was approved into the SIP 
+on May 11, 2023.\66\
+---------------------------------------------------------------------------
+
+    \66\ 88 FR 21490 (May 11, 2023).
+---------------------------------------------------------------------------
+
+2. Emission Reductions
+    Illinois is using a 2017 emissions inventory to represent 
+nonattainment level emissions (nonattainment year inventory or 
+nonattainment inventory), which is appropriate because it was one of 
+the years used to designate the area as nonattainment. Illinois is 
+using a 2023 emissions inventory to represent attainment level 
+emissions (attainment year inventory or attainment inventory), which is 
+appropriate because it is one of the years in the 2023-2025 period used 
+to demonstrate monitored attainment with the NAAQS.
+    For both 2017 and 2023, Illinois has provided inventories for 
+point, nonpoint, on-road, and nonroad sources. The point source 
+category includes facilities that report their emissions directly to 
+Illinois EPA. Nonpoint sources, sometimes called area sources, include 
+emissions from sources that are more ubiquitous, such as consumer 
+products or architectural coatings. On-road sources are vehicles that 
+are primarily used on public roadways, such as cars, trucks, and 
+motorcycles. Nonroad sources include engine-based emissions that do not 
+occur on roads, such as airport equipment, landscaping, and rail 
+emissions.
+    For the point source category, emissions for both 2023 and 2017 
+were compiled from annual emissions reports submitted to the Illinois 
+EPA by the sources. For the nonpoint source category, 2023 emissions 
+were calculated using an emission factor multiplied by an activity 
+rate, e.g., population, employment, amount of fuel burned, etc., for 
+each source category and each county. 2017 nonpoint emissions were 
+calculated by back casting from 2023 nonpoint emissions using 
+population as an activity surrogate. For the on-road category, 2023 
+emissions were calculated using the EPA's Motor Vehicle Emission 
+Simulator version 5 (MOVES5) emissions model with vehicle miles 
+traveled data provided by the Illinois Department of Transportation. 
+For 2017, Illinois EPA calculated emissions based on a linear 
+backcasting of the MOVES5 model runs for 2023, 2030, and 2037. For the 
+nonroad category, 2023 emissions were obtained from EPA's 2022v2 
+emissions inventory and modeling platform as they were the best 
+available representation of emissions. 2017 and 2023 emissions 
+estimates are presented in Table 2.
+
+[[Page 79635]]
+
+
+
+  Table 2--NOX and VOC Emissions in the Illinois Portion of St. Louis Area for the 2017 Nonattainment Year and
+                                              2023 Attainment Year
+                                           [Tons per ozone season day]
+----------------------------------------------------------------------------------------------------------------
+                                                   NOX                                      VOC
+                                --------------------------------------------------------------------------------
+        Source category                                     Net change                              Net change
+                                    2017        2023       (2017-2023)       2017        2023       (2017-2023)
+----------------------------------------------------------------------------------------------------------------
+Illinois:
+    Point......................       12.11        6.14           -5.97         9.79        5.58           -4.21
+    Nonpoint...................        1.93        1.47           -0.46        25.01       18.38           -6.63
+    On-road....................       23.92       18.97           -4.95        13.13       10.93           -2.20
+    Nonroad....................        8.16        7.84           -0.32         2.31        2.24           -0.07
+                                --------------------------------------------------------------------------------
+        Total..................       46.12       34.42          -11.70        50.24       37.13          -13.11
+Missouri:
+    Point......................       72.43       47.83          -24.60        11.95        9.58           -2.37
+    Nonpoint...................        5.30        5.15           -0.15        69.64       69.95            0.31
+    On-road....................       73.65       31.24          -42.41        34.36       20.76          -13.60
+    Nonroad....................       26.74       11.56          -15.18        23.97       22.40           -1.57
+                                --------------------------------------------------------------------------------
+        Total..................      178.12       95.78          -82.34       139.92      122.69          -17.23
+Entire Area:
+    Point......................       84.54       53.97          -30.57        21.74       15.16           -6.58
+    Nonpoint...................        7.23        6.61           -0.62        94.65       88.33           -6.32
+    On-road....................       97.57       50.21          -47.36        47.49       31.69          -15.80
+    Nonroad....................       34.90       19.40         -15.50-        26.28       24.64           -1.64
+                                --------------------------------------------------------------------------------
+        Total..................      224.24      130.19          -94.05       190.16      159.82          -30.34
+----------------------------------------------------------------------------------------------------------------
+
+    As shown in Table 2, NOX and VOC emissions in the St. 
+Louis area decreased by 94.05 tons per ozone season day and 30.34 tons 
+per ozone season day, respectively, between 2017 and 2023. 
+NOX and VOC emissions in the Illinois portion of St. Louis 
+area also declined by 11.7 tons per ozone season day and 13.11 tons per 
+ozone season day, respectively, between 2017 and 2023.
+3. Meteorology and Temporary Adverse Economic Conditions
+    CAA section 107(d)(3)(E) requires that a redesignation of a 
+nonattainment area may only be approved if improvement in air quality 
+is due to permanent and enforceable reductions. Illinois EPA 
+demonstrated that attainment of the 2015 ozone NAAQS in the Illinois 
+portion of the St. Louis area is not based on meteorology or on 
+temporary adverse economic conditions; rather, attainment of the 
+standard has resulted from implementation of the State plan and 
+applicable Federal regulations. Illinois performed several analyses to 
+further support its demonstration that the improvement in air quality 
+is due to permanent and enforceable emission reductions, and not 
+unusually favorable meteorology or temporary adverse economic 
+conditions.
+    Illinois EPA provided a classification and regression tree (CART) 
+analysis conducted by the Lake Michigan Air Directors Consortium 
+(LADCO). LADCO's analysis was based on ozone monitoring data from years 
+2001 to 2022. The analysis does not include 2015 because of data 
+quality issues identified, 2023 due to high wildfire smoke influence, 
+or 2024 because the meteorological data for this year was not yet 
+complete at the time of analysis. The goal of the analysis was to 
+determine the meteorological conditions associated with high ozone 
+episodes in the Metro-East airshed and to construct trends for the days 
+identified as sharing similar meteorological characteristics.
+    Regression trees, where each branch describes the meteorological 
+conditions associated with different ozone concentrations, were 
+developed to classify each summer day (May-September). Although the 
+exact selection of predictive variables changes from site to site, the 
+universally common predictors are temperature, wind direction, and 
+relative humidity. These are included in the dataset as daily averages 
+and maximums as well as averages at 11 specific times throughout the 
+day (7-10 a.m., 1-4 p.m., etc.). Similar days were assigned to nodes, 
+which are equivalent to branches of the regression tree. By grouping 
+days with similar meteorology, the influence of meteorological 
+variability on the underlying trend over long periods in ozone 
+concentrations is partially removed; the remaining trend is presumed to 
+be due to trends in precursor emissions or other non-meteorological 
+influences. The most common meteorological conditions for the St. Louis 
+area are average afternoon temperature, maximum daily temperature, 
+average midday relative humidity, and average daily relative humidity. 
+The CART analysis shows that the meteorological conditions that are 
+commonly associated with high ozone days for the St. Louis area are 
+average afternoon temperature and maximum daily temperature. The CART 
+analysis showed the resulting trends in all high ozone nodes declining 
+over the period of time examined. Furthermore, when monitored ozone has 
+historically been at its highest under meteorological conditions, ozone 
+concentrations declined over the period under similar meteorological 
+conditions. This analysis demonstrates that lower ozone values are not 
+caused by favorable meteorological conditions and that progress in 
+reducing ozone precursor emissions is the primary reason for lower 8-
+hour ozone concentrations in the St. Louis area.
+    Illinois EPA also examined the relationship between the average 
+temperature during the summer and number of days with a high over 80 
+[deg]F for the St. Louis area and the average ozone design value for 
+the years 2001-2024. Illinois found that while the average summer 
+temperature and number of days above 80 [deg]F has generally trended 
+upward from 2001 to 2024, the average ozone design value for the St. 
+Louis area has trended downward during the same time period.
+
+[[Page 79636]]
+
+    Illinois EPA conducted an additional analysis to assess whether the 
+improvement in air quality was caused by temporary adverse economic 
+conditions, especially the economic conditions associated with the 
+COVID-19 pandemic that first impacted Illinois in 2020. Temporary 
+adverse economic conditions would generally be indicated in employment 
+statistics and gross domestic product (GDP). Illinois conducted 
+analysis of the employment for the St. Louis Metropolitan Statistical 
+Area against the average ozone design value of the St. Louis 
+nonattainment area from 2001-2024 and the GDP for all industries in St. 
+Louis County against the average ozone design value of the St. Louis 
+nonattainment area from 2001-2024. The analysis indicated no 
+correlation between the total employment and GDP in the St. Louis 
+metropolitan area and the ozone design value. Additionally, potential 
+impacts associated with COVID-19 did not correspond with any 
+improvement in ozone during the same year. An increase in employment 
+and GDP in 2021 also did not correspond with a deterioration in ozone. 
+Using the employment for the St. Louis Metropolitan Statistical Area 
+and GDP for St. Louis County, the county with the highest population in 
+the St. Louis nonattainment area, as a measure of economic conditions, 
+Illinois demonstrated that the decrease in ozone concentrations leading 
+to attainment of the 2015 ozone standard in the St. Louis area was not 
+due to temporary adverse economic conditions.
+    As discussed above, Illinois identified numerous Federal rules that 
+resulted in the reduction of VOC and NOX emissions from 2017 
+to 2023. In addition, Illinois' analyses of meteorological variables 
+associated with ozone formation demonstrate that the improvement in air 
+quality in the area between the year violations occurred and the year 
+attainment was achieved is not due to unusually favorable meteorology. 
+Illinois also showed that emissions reductions were not due to 
+temporary adverse economic conditions but rather were consistent with a 
+long-term trends. Therefore, the EPA proposes to find that Illinois has 
+shown that the air quality improvements in the St. Louis area are due 
+to permanent and enforceable emissions reductions.
+
+D. Does Illinois have a fully approvable ozone maintenance plan for the 
+Illinois portion of St. Louis area?
+
+    To redesignate an area from nonattainment to attainment, CAA 
+section 107(d)(3)(E)(iv) requires the EPA to determine that the area 
+has a fully approved maintenance plan pursuant to CAA section 175A. CAA 
+section 175A sets forth the elements of a maintenance plan for areas 
+seeking redesignation from nonattainment to attainment. Under CAA 
+section 175A, the maintenance plan must demonstrate continued 
+attainment of the NAAQS for at least 10 years after the Administrator 
+approves a redesignation to attainment. Eight years after the 
+redesignation, the State must submit a revised maintenance plan which 
+demonstrates that attainment of the NAAQS will continue for an 
+additional 10 years beyond the initial 10-year maintenance period. To 
+address the possibility of future NAAQS violations, the maintenance 
+plan must contain contingency measures, as the EPA deems necessary, to 
+ensure prompt correction of the future NAAQS violation.
+    The Calcagni Memo provides further guidance on the content of a 
+maintenance plan, explaining that the plan should address five 
+elements: (1) an attainment emission inventory; (2) a maintenance 
+demonstration; (3) a commitment for continued air quality monitoring; 
+(4) a process for verification of continued attainment; and (5) a 
+contingency plan. In conjunction with its request to redesignate the 
+Illinois portion of St. Louis area to attainment for the 2015 ozone 
+NAAQS, Illinois submitted a plan for maintenance of the 2015 ozone 
+NAAQS through 2037, more than 10 years after the expected effective 
+date of the redesignation to attainment. As discussed below, the EPA 
+proposes to find that Illinois' ozone maintenance plan includes the 
+necessary components and to approve the maintenance plan as a revision 
+to the Illinois SIP.
+1. Attainment Inventory
+    The EPA is proposing to determine that the Illinois portion of St. 
+Louis area has attained the 2015 ozone NAAQS based on monitoring data 
+for the period of 2023-2025. Illinois selected 2023 as the attainment 
+emissions inventory year to establish attainment emission levels for 
+VOC and NOX. The attainment emissions inventory identifies 
+the levels of emissions in the St. Louis area that are sufficient to 
+attain the 2015 ozone NAAQS. The derivation of the attainment year 
+emissions is discussed in section IV.C.2. of this proposed rule. The 
+emissions for the 2023 attainment year, by source category, are 
+summarized in Table 2.
+2. Has the State demonstrated maintenance of the ozone standard in the 
+St. Louis area?
+    Illinois has demonstrated maintenance of the 2015 ozone NAAQS 
+through 2037 by showing that current and future emissions of VOC and 
+NOX for the St. Louis area remain at or below attainment 
+year emission levels. A maintenance demonstration need not be based on 
+modeling.\67\
+---------------------------------------------------------------------------
+
+    \67\ See Sierra Club v. EPA, 375 F. 3d 537 (7th Cir. 2004); see 
+also 66 FR 53094, 53099-53100 (Oct. 19, 2001), 68 FR 25413, 25430-
+25432 (May 12, 2003).
+---------------------------------------------------------------------------
+
+    Illinois is using emissions inventories for the years 2023, 2030, 
+and 2037 to demonstrate maintenance. As discussed above, 2023 was 
+selected as the attainment year because it is one of the years in the 
+2023-2025 period used to demonstrate monitored attainment of the NAAQS. 
+2037 was selected because it is more than 10 years after the expected 
+effective date of the redesignation to attainment, and 2030 was 
+selected as a midpoint to demonstrate that emissions are not expected 
+to increase between the 2023 attainment year and the 2037 final 
+maintenance year.
+    Illinois EPA assumed 2030 and 2037 point and nonpoint emissions 
+would remain at 2023 levels. Illinois EPA considers this to be a 
+conservative assumption because point and nonpoint source emissions are 
+unlikely to increase and are likely to decrease. Illinois EPA notes 
+that the PSD program prevents new or modified sources from 
+deteriorating air quality in maintenance areas.
+    On-road and nonroad emissions were calculated for 2030 and 2037 
+using the MOVES5 model. Total vehicle miles traveled (VMT) for 2030 and 
+2037 were assumed to increase at a rate of 1.5 percent per year from 
+2023. This rate of increase in VMT is based on historical VMT and 
+population trends in the Illinois portion of the St. Louis area. For 
+the nonroad category, the 2030 and 2037 emissions were derived from 
+EPA's 2022v2 emissions inventory and modeling platform.
+    Emissions data for the 2023 attainment year, 2030 interim year, and 
+2037 maintenance year are shown in Tables 3 and 4 below. Data are 
+expressed in terms of tons per ozone season day.
+
+[[Page 79637]]
+
+
+
+     Table 3--NOX Emissions in the St. Louis Area for the 2023 Attainment Year, 2030 Interim Year, and 2037
+                                                Maintenance Year
+                                           [Tons per ozone season day]
+----------------------------------------------------------------------------------------------------------------
+                                                                                                    Net change
+                 Source category                       2023            2030            2037         (2023-2037)
+----------------------------------------------------------------------------------------------------------------
+Illinois:
+    Point.......................................            6.14            6.14            6.14            0.00
+    Nonpoint....................................            1.47            1.47            1.47            0.00
+    On-road.....................................           18.97            4.98            2.68          -16.29
+    Nonroad.....................................            7.84            7.20            6.99           -0.85
+                                                 ---------------------------------------------------------------
+        Total...................................           34.42           19.79           17.28          -17.14
+Missouri:
+    Point.......................................           47.83           46.28           46.25           -1.58
+    Nonpoint....................................            5.15            5.00            4.83           -0.32
+    On-road.....................................           31.24           18.24           10.07          -21.17
+    Nonroad.....................................           11.56           18.93           18.79            7.23
+                                                 ---------------------------------------------------------------
+        Total...................................           95.78           88.45           79.94          -15.84
+Entire Area:
+    Point.......................................           53.97           52.42           52.39           -1.58
+    Nonpoint....................................            6.61            6.47            6.30           -0.31
+    On-road.....................................           50.21           23.22           12.75          -37.46
+    Nonroad.....................................           29.10           26.13           25.78           -3.32
+                                                 ---------------------------------------------------------------
+        Total...................................          139.89          108.24           97.22          -42.67
+----------------------------------------------------------------------------------------------------------------
+
+
+     Table 4--VOC Emissions in the St. Louis Area for the 2023 Attainment Year, 2030 Interim Year, and 2037
+                                                Maintenance Year
+                                           [Tons per ozone season day]
+----------------------------------------------------------------------------------------------------------------
+                                                                                                    Net change
+                 Source category                       2023            2030            2037         (2023-2037)
+----------------------------------------------------------------------------------------------------------------
+Illinois:
+    Point.......................................            5.58            5.58            5.58            0.00
+    Nonpoint....................................           18.38           18.38           18.38            0.00
+    On-road.....................................           10.93            4.49            3.46           -7.47
+    Nonroad.....................................            2.24            2.11            2.09           -0.15
+                                                 ---------------------------------------------------------------
+        Total...................................           37.13           30.56           29.51           -7.62
+Missouri:
+    Point.......................................            9.58            9.52            9.51           -0.07
+    Nonpoint....................................           69.95           70.30           70.76            0.81
+    On-road.....................................           20.76           16.91           12.74           -8.02
+    Nonroad.....................................           22.40           22.24           22.50            0.10
+                                                 ---------------------------------------------------------------
+        Total...................................          122.69          118.97          115.51           -7.18
+Entire Area:
+    Point.......................................           15.16           15.10           15.09           -0.07
+    Nonpoint....................................           88.33           88.68           89.14            0.81
+    On-road.....................................           31.69           21.40           16.20          -15.49
+    Nonroad.....................................           24.64           24.35           24.59           -0.05
+                                                 ---------------------------------------------------------------
+        Total...................................          159.82          149.53          145.02          -14.80
+----------------------------------------------------------------------------------------------------------------
+
+    As shown in Tables 3 and 4, NOX and VOC emissions in the 
+St. Louis area are projected to decrease by 42.67 tons per ozone season 
+day and 14.80 tons per ozone season day, respectively, between 2023 and 
+2037. NOX and VOC emissions in the Illinois portion of St. 
+Louis area are projected to decrease by 17.14 tons per ozone season day 
+and 7.62 tons per ozone season day, respectively, between the 2023 
+attainment year and 2037 maintenance year. Illinois' maintenance 
+demonstration for the St. Louis area shows maintenance of the 2015 
+ozone NAAQS by providing emissions information to support the 
+demonstration that future emissions of NOX and VOC will 
+remain at or below 2023 emission levels when considering both future 
+source growth and implementation of future controls.
+    On February 12, 2026, the EPA finalized the rescission of the 
+Endangerment Finding and repealed all greenhouse gas (GHG) emission 
+standards for light-duty, medium-duty, and heavy-duty vehicles and 
+engines (``Endangerment Finding Rescission Rule'').\68\ Due to this 
+action, aspects of the State's planning assumptions from MOVES5 are no 
+longer entirely consistent with the latest information. The EPA 
+recognizes that States have relied on MOVES4 and MOVES5, including the 
+national default electric
+
+[[Page 79638]]
+
+vehicle (EV) projections tied in part to the implementation of these 
+now-repealed standards, in developing some SIP actions that have been 
+submitted to the EPA.
+---------------------------------------------------------------------------
+
+    \68\ See Rescission of the Greenhouse Gas Endangerment Finding 
+and Motor Vehicle Greenhouse Gas Emission Standards Under the Clean 
+Air Act, 91 FR 7686 (Feb. 18, 2026).
+---------------------------------------------------------------------------
+
+    The St. Louis maintenance plan was developed using MOVES5 and the 
+latest EPA guidance on the use of MOVES in SIP development that was 
+available at the time. Per the EPA's MOVES Policy Guidance, States 
+``should use the latest version of MOVES that is available at the time 
+that a SIP is developed.'' \69\ In this guidance, the EPA also stated 
+that an earlier version of MOVES can be used in SIP development if 
+significant work has already been completed on a SIP using that earlier 
+version.\70\ Therefore, the State developed this SIP based on an 
+emissions model that the EPA expected States to use. In addition, the 
+EPA indicated that for fuel type distributions for onroad vehicles that 
+include estimates of EVs, States should use local data if available and 
+could rely on the default information within the model as planning 
+assumptions.\71\ Therefore, based on EPA's statements in the EPA's 
+MOVES Policy and Technical Guidance, the State reasonably relied on the 
+assumptions in MOVES5.
+---------------------------------------------------------------------------
+
+    \69\ See Section 2.1 (page 10) of ``MOVES5 Policy Guidance: Use 
+of MOVES for State Implementation Plan Development, Transportation 
+Conformity, General Conformity, and Other Purposes'' (EPA-420-B-24-
+038, Nov. 2024).
+    \70\ Id.
+    \71\ See Section 4.8.3 (page 56) of ``MOVES5 Technical Guidance: 
+Using MOVES to Prepare Emission Inventories for State Implementation 
+Plans and Transportation Conformity'' (EPA-420-B-24-043, Nov. 2024).
+---------------------------------------------------------------------------
+
+    As a general principle, the SIP is an iterative document, subject 
+to various revisions over time. This is because the SIP revision 
+process is cyclical by nature per the different obligations under the 
+CAA. The EPA acknowledges the significant amount of time and resources 
+required by States to develop a SIP revision. In the evaluation of this 
+SIP submittal, the EPA is considering the modeling and information 
+provided by Illinois and affirming that Illinois relied on the latest 
+EPA model and guidance information available at the time it developed 
+the SIP. To acknowledge and accommodate reliance interests States may 
+have had in MOVES5 based on the EPA's statements in the EPA's MOVES 
+Policy and Technical Guidance, and to treat all States consistently 
+that submitted SIPs prior to or shortly after the Endangerment Finding 
+Rescission Rule where significant work had been completed, the EPA is 
+proposing to find that Illinois appropriately estimated onroad mobile 
+source emissions for this SIP based on MOVES5.
+3. Continued Air Quality Monitoring
+    Illinois has committed to continue monitoring ozone levels 
+according to an EPA approved monitoring plan, as required to ensure 
+maintenance of the ozone NAAQS. Illinois remains obligated to meet 
+monitoring requirements, to continue to quality assure monitoring data 
+in accordance with 40 CFR part 58, and to enter all data into the AQS 
+in accordance with Federal guidelines.
+4. Verification of Continued Attainment
+    Illinois has confirmed that it has legal authority to enforce and 
+implement the requirements of its SIP. This includes the authority to 
+adopt, implement, and enforce any subsequent emission control measures 
+determined to be necessary to correct future ozone attainment problems.
+    Illinois will continue to operate the ozone monitors located in the 
+Illinois portion of St. Louis area and periodically update the area's 
+emissions inventory in order to confirm continued attainment. Illinois 
+EPA will work with the EPA to ensure the adequacy of the monitoring 
+network should changes in the location of an ozone monitor become 
+necessary.
+    In addition, to track future levels of emissions, Illinois will 
+continue to develop and submit to EPA updated emission inventories for 
+all source categories at least once every three years, consistent with 
+the requirements of 40 CFR part 51, subpart A, and 40 CFR 51.122. The 
+Consolidated Emissions Reporting Rule (CERR) was promulgated by EPA on 
+June 10, 2002.\72\ The CERR was replaced by the Annual Emissions 
+Reporting Requirements on December 17, 2008, and revised on February 
+19, 2015.\73\ The most recent triennial inventory for Illinois was 
+compiled for 2020, and 2023 is in progress. Point source facilities 
+covered by Illinois' emission statement program will continue to submit 
+VOC and NOX emissions on an annual basis.
+---------------------------------------------------------------------------
+
+    \72\ 67 FR 39602 (June 10, 2002).
+    \73\ 73 FR 76539 (Dec. 17, 2008) and 80 FR 8787 (Feb. 19, 2015).
+---------------------------------------------------------------------------
+
+5. What is the contingency plan for the Illinois area?
+    CAA section 175A requires that the State adopt a maintenance plan 
+as a SIP revision that includes such contingency measures as the EPA 
+deems necessary to ensure that the State will promptly correct a 
+violation of the NAAQS that occurs after redesignation of the area to 
+attainment of the NAAQS. The maintenance plan must identify: the 
+contingency measures to be considered and, if needed for maintenance, 
+adopted and implemented; a schedule and procedure for adoption and 
+implementation; and a time limit for action by the State. The State 
+should also identify specific indicators to be used to determine when 
+the contingency measures need to be considered, adopted, and 
+implemented. The maintenance plan must include a commitment that the 
+State will implement all measures with respect to the control of the 
+pollutant that were contained in the SIP before redesignation of the 
+area to attainment in accordance with CAA section 175A(d).
+    As required by CAA section 175A, Illinois has adopted a contingency 
+plan for the Illinois portion of St. Louis area to address possible 
+future ozone air quality problems. The contingency plan adopted by 
+Illinois has two levels of response, a Level I response and a Level II 
+response.
+    In Illinois' plan, a Level I response will be triggered in the 
+event that: (1) the fourth highest monitored 8-hour average ozone 
+concentration exceeds 70 ppb in any year at any monitoring station in 
+the St. Louis area (including sites in Missouri and Illinois) or (2) 
+the maintenance area's NOX or Volatile Organic Material 
+(VOM) emissions inventories increase more than 5% above the levels 
+included in the 2023 emissions inventories. As a response to a Level I 
+trigger, Illinois will evaluate air quality or determine if adverse 
+emissions trends are likely to continue. Illinois EPA will coordinate 
+with LADCO and the Missouri Department of Natural Resources (MDNR) to 
+evaluate the causes of high ozone levels or the emissions trends and to 
+determine if control provisions are needed to ensure continued 
+attainment of the 2015 ozone NAAQS. The study shall be completed within 
+9 months of the certification of the ozone data showing an exceedance. 
+If necessary, control provisions shall be adopted within 18 months of 
+determination and implemented as expeditiously as practicable, taking 
+into consideration the ease of implementation and the technical and 
+economic feasibility of the selected provisions. Illinois commits to 
+compiling VOM and NOX emissions inventories every three 
+years for the duration of the Maintenance Plan to facilitate the 
+emissions trends analysis included in the contingency plan under Level 
+I.
+    A Level II response will be triggered when a violation of the 2015 
+ozone NAAQS occurs at any monitoring station in the St. Louis area 
+(including sites in Missouri and Illinois). As a
+
+[[Page 79639]]
+
+result of a Level II trigger, Illinois will conduct a thorough analysis 
+to determine appropriate provisions to address the cause of the 
+violation. In order to select appropriate corrective provisions, 
+Illinois will work with LADCO and the MDNR to conduct a comprehensive 
+study to determine the causes of the violation and the control 
+provisions necessary to mitigate the problem. The analysis shall be 
+completed within 6 months of the certification of the ozone data 
+showing a violation. If necessary, the appropriate selected provisions 
+shall be implemented within 18 months of the certification date of the 
+ozone data showing a violation. The analysis will examine the following 
+factors:
+     the number, location, and severity of the ambient ozone 
+exceedances;
+     the weather patterns contributing to the ozone levels;
+     potential contributing emissions sources;
+     the geographic applicability of possible contingency 
+measures;
+     emissions trends, including timeliness of implementation 
+of scheduled control measures;
+     current and recently identified control technologies; and
+     air quality contributions from outside the maintenance 
+area.
+    Illinois included a potential but not entirely exhaustive list of 
+contingency measures in its maintenance plan. However, Illinois is not 
+limited to the measures on this list. To qualify as a contingency 
+measure, emissions reductions from that measure must not be factored 
+into the emissions projections used in the maintenance plan.
+Point Source
+     Broader geographic applicability of existing provisions, 
+if determined to be an issue;
+     Oil and Gas Sector Emission Guidelines, once finalized by 
+EPA;
+     Revisions to Illinois NOX State rules for 
+boilers and engines.
+     Implementation of Ozone Transport Commission (OTC) model 
+rules for above ground storage tanks;
+Area Source
+     Current California Commercial and Consumer Products--
+Aerosol Adhesive Coatings, Dual Purpose Air Freshener/Disinfectant, 
+etc.
+    The EPA has concluded that Illinois' maintenance plan adequately 
+addresses the five basic components of a maintenance plan: attainment 
+inventory, maintenance demonstration, monitoring network, verification 
+of continued attainment, and a contingency plan. In addition, as 
+required by CAA section 175A(b), Illinois has committed to submit to 
+the EPA an updated ozone maintenance plan eight years after 
+redesignation of the Illinois portion of the St. Louis area to cover an 
+additional ten years beyond the initial 10-year maintenance period. 
+Thus, the EPA finds that the maintenance plan SIP revision submitted by 
+Illinois for the St. Louis area meets the requirements of CAA section 
+175A, and EPA proposes to approve it as a revision to the Illinois SIP.
+
+V. Has the State adopted approvable motor vehicle emission budgets?
+
+A. Motor Vehicle Emission Budgets
+
+    Under CAA section 176(c), new transportation plans, transportation 
+improvement programs, or projects that receive Federal funding or 
+support, such as the construction of new highways, must ``conform'' to 
+(i.e., be consistent with) the purpose of the SIP. Conformity to the 
+purpose of the SIP means that transportation activities will not cause 
+or contribute to any new air quality violations, increase the frequency 
+or severity of any existing air quality problems, or delay timely 
+attainment or any required interim emissions reductions or any other 
+milestones. Regulations at 40 CFR part 93 set forth EPA policy, 
+criteria, and procedures for demonstrating and ensuring conformity of 
+transportation activities to a SIP. Transportation conformity is a 
+requirement for nonattainment and maintenance areas for transportation-
+related criteria pollutants, including ozone.
+    Under the CAA, States are required to submit, at various times, 
+control strategy SIPs for nonattainment areas and maintenance plans for 
+areas seeking redesignations to attainment of the ozone standard and 
+maintenance areas.\74\ These control strategy SIPs (including 
+reasonable further progress plans and attainment plans) and maintenance 
+plans must include motor vehicle emissions budgets for criteria 
+pollutants, including ozone, and their precursor pollutants (VOC and 
+NOX) to address pollution from on-road transportation 
+sources. The budgets are the portion of the total allowable emissions 
+that are allocated to highway and transit vehicle use that, together 
+with emissions from other sources in the area, will provide for 
+attainment or maintenance.\75\
+---------------------------------------------------------------------------
+
+    \74\ See the SIP requirements for the 2015 ozone standard in 
+EPA's implementation rule, 83 FR 62998 (Dec. 6, 2018).
+    \75\ See 40 CFR 93.101.
+---------------------------------------------------------------------------
+
+    Under 40 CFR part 93, a budget for an area seeking redesignation to 
+attainment must be established, at minimum, for the last year of the 
+maintenance plan. A State may establish budgets for other years as 
+well.\76\ The budget serves as a ceiling on emissions from an area's 
+planned transportation system, because as part of a transportation 
+conformity determination, estimated pollutants from the planned 
+transportation system must be less than or equal to the budgets 
+established by the SIP.\77\
+---------------------------------------------------------------------------
+
+    \76\ See 40 CFR 93.118(b)(2).
+    \77\ See 40 CFR 93.118(a).
+---------------------------------------------------------------------------
+
+    As previously discussed, Illinois' maintenance plan includes 
+NOX and VOC budgets for 2037, the last year of the 
+maintenance period. The EPA has reviewed Illinois' NOX and 
+VOC budgets for the area and is proposing to approve them in this 
+rulemaking.\78\ We are also starting the adequacy review process for 
+these budgets to determine if they meet the adequacy criteria in the 
+transportation conformity regulations.\79\ Illinois' December 30, 2025, 
+maintenance plan submission, including the budgets for this area, is 
+available for public comment via this proposed rulemaking. During the 
+comment period for this notice, the public can comment on the adequacy 
+of the budgets in addition to other aspects of this proposed rule.
+---------------------------------------------------------------------------
+
+    \78\ See 40 CFR 93.118(f)(2) for requirements associated with 
+making adequacy findings through rulemaking on a submitted SIP.
+    \79\ See 40 CFR 93.118(e)(4) for the adequacy criteria and 40 
+CFR 93.118(f)(2) for the adequacy process.
+---------------------------------------------------------------------------
+
+    The EPA also uses the adequacy criteria to assess whether budgets 
+are approvable. While we have not yet made an adequacy finding because 
+this notice starts the adequacy process, the EPA is proposing to 
+approve the budgets based on these criteria. Specifically, the 
+submission was endorsed by the Governor's designee, and Illinois held a 
+public hearing on December 12, 2025. The budgets were developed as part 
+of an interagency consultation process which includes Federal, State, 
+and local agencies. The budgets were clearly identified and precisely 
+quantified. These budgets, when considered together with all other 
+emissions sources, are consistent with maintenance of the 2015 ozone 
+NAAQS.
+
+[[Page 79640]]
+
+
+
+  Table 5--Motor Vehicle Emissions Budgets for the Illinois Portion of St. Louis Area for the 2037 Maintenance
+                                                      Year
+                                           [Tons per ozone season day]
+----------------------------------------------------------------------------------------------------------------
+                                                                         2037 maintenance year
+                                    2023 attainment  -----------------------------------------------------------
+                                    year emissions     Projected on-road     Safety margin
+                                                           emissions          allocation       Total 2037 budget
+----------------------------------------------------------------------------------------------------------------
+NOX.............................               18.97                2.68               11.52               14.20
+VOC.............................               10.93                3.46                3.24                6.70
+----------------------------------------------------------------------------------------------------------------
+
+    As shown in Table 5, the 2037 budgets are larger than the estimated 
+2037 on-road sector emissions. To accommodate future variations in VMT 
+in the area, Illinois EPA allocated to the onroad mobile sector a 
+portion of the safety margin, as described further below.\80\ Illinois 
+has demonstrated that the St. Louis area can maintain the 2015 ozone 
+NAAQS in the 2037 maintenance year with onroad mobile source emissions 
+in the Illinois portion of the St. Louis area of 14.20 tons per ozone 
+season day of NOX and 6.70 tons per ozone season day of 
+VOCs. Despite partial allocation of the safety margin, onroad emissions 
+will remain under emission levels in the 2019 attainment year. The EPA 
+is initiating the adequacy process and proposing to approve the budgets 
+for use to determine transportation conformity in the Illinois portion 
+of St. Louis area, because the EPA has determined that the area can 
+maintain attainment of the 2015 ozone NAAQS for the relevant 
+maintenance period with onroad mobile source emissions at the levels of 
+the budgets.
+---------------------------------------------------------------------------
+
+    \80\ Allocation of a safety margin to an area's motor vehicle 
+emissions budgets is provided for by the transportation conformity 
+rule. See 40 CFR 93.124(a).
+---------------------------------------------------------------------------
+
+B. What is a safety margin?
+
+    A ``safety margin'' is the amount by which the total projected 
+emissions from all sources of a given pollutant are less than the total 
+emissions that would satisfy the applicable requirement for 
+maintenance.\81\ As noted in Tables 3 and 4, the emissions in the 
+Illinois portion of St. Louis area are projected to have safety margins 
+of 17.14 tons per ozone season day for NOX and 7.62 tons per 
+ozone season day for VOC in 2037 (the difference between emissions in 
+the 2023 attainment year, and projected emissions in the 2037 
+maintenance year, for all sources in the Illinois portion of St. Louis 
+area). Even if emissions are greater than projected emissions in the 
+2037 maintenance year by the full amount of the safety margin, the 
+counties would still demonstrate maintenance since emission levels 
+would equal those in the attainment year.
+---------------------------------------------------------------------------
+
+    \81\ See 40 CFR 93.101.
+---------------------------------------------------------------------------
+
+    As shown in Table 5, Illinois is allocating a portion of that 
+safety margin to the mobile source sector. Specifically, in 2037, 
+Illinois is allocating 11.52 tons per ozone season day of the 
+NOX safety margin and 3.24 tons per ozone season day of the 
+VOC safety margin to the NOX and VOC budgets, respectively. 
+Illinois is not requesting that the entire available safety margins 
+reflected in the demonstration of maintenance be allocated to budgets. 
+In fact, the amount allocated to the budgets represents only a portion 
+of the 2037 safety margins. Therefore, even though the State is 
+requesting budgets that exceed the projected on-road mobile source 
+emissions for 2037 contained in the demonstration of maintenance, the 
+increase in on-road mobile source emissions that can be considered for 
+transportation conformity purposes is within the safety margins of the 
+ozone maintenance demonstration. Further, once allocated to mobile 
+sources, these safety margins will not be available for use by other 
+sources.
+
+VI. Enhanced I/M
+
+    Consistent with the I/M regulations, a State with an existing I/M 
+program would need to conduct and submit a performance standard 
+modeling (PSM) analysis as well as make any necessary program revisions 
+as part of their Serious area SIP submission to ensure that their I/M 
+program is operating at or above the Enhanced I/M performance standard 
+level for the 2015 ozone NAAQS. When certifying that an existing I/M 
+program meets applicable I/M requirements for a new NAAQS, it is 
+necessary that the State ensures that an I/M program reflects the I/M 
+rule's required elements for an Enhanced I/M program and the applicable 
+classification for the new ozone NAAQS. If an I/M program for a 
+previous NAAQS contains the required elements for a new NAAQS (e.g., 
+such as on-road mobile source testing for an Enhanced I/M program) then 
+the State may determine through the performance standard modeling 
+analysis that an existing SIP-approved program would meet the 
+applicable performance standard for purposes of the 2015 ozone NAAQS 
+without modification.
+    Illinois EPA is certifying that the existing SIP-approved I/M 
+program meets the Enhanced I/M program requirements of CAA section 
+182(c)(3) for the Illinois portion of the St. Louis area under the 2015 
+ozone NAAQS. The Illinois Vehicle Emission Inspection Law of 2005 
+authorizes the State to implement I/M programs to reduce to reduce air 
+pollution from motor vehicles in these areas.\82\ In addition, the 
+requirements for the State's I/M programs are found in the Illinois 
+Administrative Code (Ill. Adm. Code) Title 35, Parts 240 and 276. The 
+Illinois I/M programs require on-board diagnostic (OBD) testing of 
+gasoline-fueled and hybrid motor vehicles up to 8,500 pounds gross 
+vehicle weight rating (GVWR) that are 1996 model year (MY) and newer 
+but more than four MYs old, as well as the OBD testing of gasoline-
+fueled and hybrid vehicles between 8,501 and 14,000 pounds GVWR that 
+are 2007 MY and newer but more than four MYs old.
+---------------------------------------------------------------------------
+
+    \82\ See 625 ILCS 5/13C.
+---------------------------------------------------------------------------
+
+    In conjunction with its SIP submission, Illinois EPA conducted an 
+Enhanced I/M PSM analysis demonstrating that the existing SIP-approved 
+I/M program in the Illinois portion of the St. Louis nonattainment area 
+continues to meet or exceed the Federal Enhanced I/M performance 
+standard for areas designated and classified under the 2015 ozone 
+standard, as detailed at 40 CFR 51.351(i), which states that the actual 
+I/M program must achieve the same or lower emissions levels of NOx and 
+VOCs as the Federal benchmark Enhanced program to within 0.02 grams per 
+mile (g/mi) through the applicable attainment date for the 2015 ozone 
+NAAQS. EPA recently approved a similar demonstration for the area's 
+2015 ozone NAAQS Moderate requirement on May 14, 2026.\83\
+---------------------------------------------------------------------------
+
+    \83\ 91 FR 27207 (May 14, 2026).
+
+---------------------------------------------------------------------------
+
+[[Page 79641]]
+
+    During our review, the EPA found an apparent typographical error in 
+the State's performance standard modeling results in Table 5.2 of 
+Illinois' SIP submission. After consultation with the State, Illinois 
+EPA verified the table was in error, but, nevertheless, decided to 
+provide an updated Enhanced I/M performance standard modeling analysis. 
+On August 5, 2026, the State submitted to the EPA the updated modeling 
+demonstration as a technical correction. The documentation for this 
+updated Enhanced I/M performance standard modeling may be found in the 
+docket.
+    Illinois performed the modeling analysis using the EPA's mobile 
+source emissions model, MOVES5, which was the latest model version at 
+the time the analysis was performed. The modeling was conducted in 
+accordance with EPA's I/M rule and performance standard modeling 
+guidance.\84\ The State used an appropriate representative county 
+(Madison County, IL) and the correct analysis year (2026, the attaining 
+ozone season) in its analysis.
+---------------------------------------------------------------------------
+
+    \84\ See guidance ``Performance Standard Modeling for New and 
+Existing Vehicle Inspection and Maintenance (I/M) Programs Using the 
+MOVES Mobile Source Emissions Model,'' EPA-420-B-22-034 (October 
+2022).
+---------------------------------------------------------------------------
+
+    Table 6 below shows the results of Illinois' updated I/M 
+performance standard modeling analysis comparing the average fleet 
+emission rates of the current I/M program to that of the Federal 
+Enhanced I/M benchmark performance standard for the Illinois portion of 
+the St. Louis nonattainment area as represented by Madison County. For 
+all ozone precursors, the analysis shows that the area's current I/M 
+program achieves the same or lower fleetwide emission rate as the model 
+benchmark program of the Enhanced I/M performance standard to within 
+0.02 g/mi.
+
+                   Table 6--Enhanced I/M Performance Standard Modeling Results for the IL portion of the St. Louis Nonattainment Area
+                                    [madison county, 2026 July weekday, NOx and VOC emission rates in grams per mile]
+--------------------------------------------------------------------------------------------------------------------------------------------------------
+                                                                                             Benchmark
+                                                   Existing I/M          Benchmark         Enhanced I/M
+                   Pollutant                          program          Enhanced I/M      program to within  Does existing I/M program meet the standard?
+                                                                          program            0.02 g/mi
+--------------------------------------------------------------------------------------------------------------------------------------------------------
+NOx...........................................               0.349               0.350               0.370  Yes.
+VOC...........................................               0.226               0.222               0.242  Yes.
+--------------------------------------------------------------------------------------------------------------------------------------------------------
+
+    Illinois' demonstration supports its certification that the current 
+I/M program meets the applicable Enhanced I/M performance standard 
+requirements in 40 CFR part 51, subpart S for the Illinois portion of 
+the St. Louis area. We are proposing to approve Illinois' I/M program 
+SIP element as meeting Serious I/M requirements for the Illinois 
+portion of the St. Louis nonattainment area under the 2015 ozone NAAQS.
+
+VII. Clean Fuel Fleets Program
+
+    CAA section 182(c)(4) requires States with ozone nonattainment 
+areas classified as Serious or higher with 1980 populations greater 
+than 250,000 to submit a SIP revision to either ``include such measures 
+as may be necessary to ensure the effectiveness of the applicable 
+provisions of the clean-fuel vehicle program prescribed under part C of 
+subchapter II of this chapter'' or to provide ``a substitute for all or 
+a portion of the clean-fuel vehicle program prescribed under part C of 
+subchapter II of this chapter.'' \85\ The EPA approved Illinois' CFFP 
+on March 19, 1996.\86\ CAA sections 243 and 245 included numerical 
+standards for the CFFP that were intended to encourage innovation and 
+reduce emissions for fleets of motor vehicles in certain nonattainment 
+areas as compared to conventionally fueled vehicles available at the 
+time. As originally adopted, those Clean Fuel Fleet standards were 
+substantially more stringent than the standards that applied to 
+vehicles and engines generally. Now that the EPA has begun implementing 
+Tier 3 emission standards in 40 CFR part 86, subpart S, the Clean Fuel 
+Fleet standards are either less stringent than or equivalent to the 
+standards that apply to vehicles and engines generally. On June 29, 
+2021, the EPA published a final rule in which EPA revised the Clean 
+Fuel Fleets requirements in 40 CFR part 88 to state that vehicles and 
+engines certified to current emission standards under 40 CFR part 86 or 
+1036 are deemed to also meet the Clean Fuel Fleet standards as Ultra 
+Low-Emission Vehicles.\87\ Since vehicle emission standards have only 
+become more stringent since Illinois' program was approved, the CAA 
+section 182(c)(4) CFFP requirement remains satisfied without the need 
+for further action by the State. Therefore, the EPA is proposing to 
+approve Illinois' certification that the state has satisfied the CFFP 
+requirement of CAA section 182(c)(4) for the 2015 ozone NAAQS.
+---------------------------------------------------------------------------
+
+    \86\ 61 FR 11139 (Mar. 19, 1996).
+    \87\ 86 FR 34308 (June 29, 2021).
+---------------------------------------------------------------------------
+
+VIII. Enhanced Monitoring Program
+
+    CAA section 182(c)(1) requires States with nonattainment areas 
+classified Serious or higher to adopt and implement a program to 
+improve air monitoring for ambient concentrations of ozone, 
+NOX and VOC. The EPA initiated the PAMS program in February 
+1993. The PAMS program required the establishment of an enhanced 
+monitoring network in all ozone nonattainment areas classified as 
+Serious, Severe, or Extreme. On February 25, 1995, the EPA approved 
+Illinois' SIP revision establishing an enhanced monitoring program.\88\
+---------------------------------------------------------------------------
+
+    \88\ 59 FR 9091 (Feb. 25, 1995).
+---------------------------------------------------------------------------
+
+    Since that time, the EPA concluded that requiring enhanced 
+monitoring for ozone nonattainment areas classified as Moderate or 
+above is appropriate for the purposes of monitoring ambient air quality 
+and better understanding ozone pollution. In the EPA's revision to the 
+ozone standard on October 1, 2015, the EPA relied on the authority 
+provided in CAA sections 103(c), 110(a)(2)(B), 114(a) and 301(a)(1) to 
+expand the PAMS applicability to areas other than those that are 
+Serious or above ozone nonattainment and substantially revise the PAMS 
+requirements in 40 CFR part 58 appendix D.\89\ Specifically, this rule 
+required States with Moderate and above ozone nonattainment areas to 
+develop and implement an EMP. These plans should detail enhanced ozone 
+and ozone precursor monitoring activities to be performed to better 
+understand area-specific ozone issues.
+---------------------------------------------------------------------------
+
+    \89\ 80 FR 65292 (Oct. 1, 2025).
+
+---------------------------------------------------------------------------
+
+[[Page 79642]]
+
+    To meet this requirement, Illinois submitted its updated EMP as 
+part of the Illinois Ambient Air Monitoring 2019 Network Plan, which 
+has been approved by the EPA. More recently, Illinois EPA submitted an 
+updated EMP as part of its submittal of the Illinois Ambient Air 
+Monitoring 2025 Network Plan, which has been approved by the EPA. 
+Illinois will continue to meet the CAA 182(c)(1) EMP requirements by 
+including the plan in subsequent Ambient Air Monitoring Network Plans 
+and to update the plan as necessary. These network plans are subject to 
+EPA review and approval on an annual basis. Therefore, the EPA is 
+proposing to approve Illinois EPA's certification that the Illinois 
+portion of the St. Louis area has satisfied the EMP requirements of CAA 
+section 182(c)(1) for the 2015 ozone NAAQS.
+
+IX. What action is the EPA taking?
+
+    The EPA is proposing to determine that the Illinois portion of the 
+St. Louis area has met the requirements for redesignation under CAA 
+section 107(d)(3)(E), and to change the legal designation of the 
+Illinois portion of the St. Louis area from nonattainment to attainment 
+for the 2015 ozone NAAQS. The EPA is also proposing to approve, as a 
+revision to the Illinois SIP, the State's maintenance plan for the area 
+(such approval being one of the CAA criteria for redesignation to 
+attainment status). The maintenance plan is designed to keep the St. 
+Louis area in attainment of the 2015 ozone NAAQS through 2037. The EPA 
+is proposing to approve Illinois' 2037 VOC and NOX budgets 
+for the Illinois portion of the St. Louis area that are part of the 
+maintenance plan. The EPA is also initiating the adequacy process for 
+these budgets. The EPA is also proposing to approve several elements 
+which meet CAA section 110 and part D of the CAA and the EPA's 
+regulations for an area which is classified as Serious nonattainment 
+for the 2015 ozone NAAQS. These elements include Enhanced I/M 
+certification, CFFP certification, and EMP certification SIP revisions 
+submitted by Illinois EPA.
+
+X. Statutory and Executive Order Reviews
+
+    Under the CAA, redesignation of an area to attainment and the 
+accompanying approval of a maintenance plan under CAA section 
+107(d)(3)(E) are actions that affect the status of a geographical area 
+and do not impose any additional regulatory requirements on sources 
+beyond those imposed by State law. A redesignation to attainment does 
+not in and of itself create any new requirements, but rather results in 
+the applicability of requirements contained in the CAA for areas that 
+have been redesignated to attainment. Moreover, the Administrator is 
+required to approve a SIP submission that complies with the provisions 
+of the CAA and applicable Federal regulations. 42 U.S.C. 7410(k); 40 
+CFR 52.02(a). Thus, in reviewing SIP submissions, EPA's role is to 
+approve State choices, provided that they meet the criteria of the CAA. 
+Accordingly, the proposed actions to approve Illinois' SIP submissions 
+merely approve State law as meeting Federal requirements and do not 
+impose additional requirements beyond those imposed by State law. For 
+these reasons, this action:
+     Is not a significant regulatory action subject to review 
+by the Office of Management and Budget under Executive Order 12866 (58 
+FR 51735, October 4, 1993);
+     Is not an Executive Order 14192 (90 FR 9065, February 6, 
+2025) regulatory action because this action is not significant under 
+Executive Order 12866;
+     Does not impose an information collection burden under the 
+provisions of the Paperwork Reduction Act (44 U.S.C. 3501 et seq.);
+     Is certified as not having a significant economic impact 
+on a substantial number of small entities under the Regulatory 
+Flexibility Act (5 U.S.C. 601 et seq.);
+     Does not contain any unfunded mandate or significantly or 
+uniquely affect small governments, as described in the Unfunded 
+Mandates Reform Act of 1995 (Pub. L. 104-4);
+     Does not have federalism implications as specified in 
+Executive Order 13132 (64 FR 43255, August 10, 1999);
+     Is not subject to Executive Order 13045 (62 FR 19885, 
+April 23, 1997) because it approves a State program;
+     Is not a significant regulatory action subject to 
+Executive Order 13211 (66 FR 28355, May 22, 2001); and
+     Is not subject to requirements of section 12(d) of the 
+National Technology Transfer and Advancement Act of 1995 (15 U.S.C. 272 
+note) because application of those requirements would be inconsistent 
+with the CAA.
+    In addition, the SIP is not approved to apply on any Indian 
+reservation land or in any other area where EPA or an Indian Tribe has 
+demonstrated that a Tribe has jurisdiction. In those areas of Indian 
+country, the rulemaking does not have Tribal implications and will not 
+impose substantial direct costs on Tribal governments or preempt Tribal 
+law as specified by Executive Order 13175 (65 FR 67249, November 9, 
+2000).
+
+List of Subjects
+
+40 CFR Part 52
+
+    Environmental protection, Air pollution control, Incorporation by 
+reference, Intergovernmental relations, Nitrogen dioxide, Ozone, 
+Reporting and recordkeeping requirements, Volatile organic compounds.
+
+40 CFR Part 81
+
+    Environmental protection, Air pollution control, National parks, 
+Wilderness areas.
+
+    Dated: November 30, 2026.
+Anne Vogel,
+Regional Administrator, Region 5.
+[FR Doc. 2026-24690 Filed 12-3-26; 8:45 am]
+BILLING CODE 6569-50-P

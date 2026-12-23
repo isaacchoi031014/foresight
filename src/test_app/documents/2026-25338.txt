@@ -1,0 +1,413 @@
+[Federal Register Volume 91, Number 238 (Monday, December 14, 2026)]
+[Proposed Rules]
+[Pages 82167-82170]
+From the Federal Register Online via the Government Publishing Office [www.gpo.gov]
+[FR Doc No: 2026-25338]
+
+
+=======================================================================
+-----------------------------------------------------------------------
+
+ENVIRONMENTAL PROTECTION AGENCY
+
+40 CFR Part 52
+
+[EPA-R06-OAR-2026-3301; FRL-13698-01-R6]
+
+
+Air Plan Approval; Texas; Updates to Public Participation for Air 
+Quality Permit Applications
+
+AGENCY: Environmental Protection Agency (EPA).
+
+ACTION: Proposed rule.
+
+-----------------------------------------------------------------------
+
+SUMMARY: Pursuant to the Federal Clean Air Act (CAA or the Act), the 
+Environmental Protection Agency (EPA) is proposing to approve revisions 
+to the Texas State Implementation Plan (SIP) submitted by the Texas 
+Commission on Environmental Quality (TCEQ) on April 14, 2026, to update 
+the public participation requirements for air quality permit 
+applications.
+
+DATES: Written comments must be received on or before January 13, 2027.
+
+ADDRESSES: Submit your comments, identified by Docket No. EPA-R06-OAR-
+2026-3301, at https://www.regulations.gov or via email to 
+[email protected]. Follow the online instructions for submitting 
+comments. Once submitted, comments cannot be edited or removed from 
+Regulations.gov. The EPA may publish any comment received to its public 
+docket. Do not submit electronically any information you consider to be 
+Confidential Business Information (CBI) or other information whose 
+disclosure is restricted by statute. Multimedia submissions (audio, 
+video, etc.) must be accompanied by a written comment. The written 
+comment is considered the official comment and should include 
+discussion of all points you wish to make. The EPA will generally not 
+consider comments or comment contents located outside of the primary 
+submission (i.e., on the web, cloud, or other file sharing system). For 
+additional submission methods, please contact Adina Wiley; telephone 
+number: (214) 665-2115; email address: [email protected]. For the 
+full EPA public comment policy, information about CBI or multimedia 
+submissions, and general guidance on making effective comments, please 
+visit https://www.epa.gov/dockets/commenting-epa-dockets.
+    Docket: The index to the docket for this proposed action is 
+available electronically at https://www.regulations.gov. While all 
+documents in the docket are listed in the index, some information may 
+not be publicly available due to docket file size restrictions or 
+content (e.g., CBI).
+
+FOR FURTHER INFORMATION CONTACT: Adina Wiley; EPA Region 6 Office; Air 
+Permits Section (ARPE); telephone number: (214) 665-2115; email 
+address: [email protected]. We encourage the public to submit 
+comments via https://www.regulations.gov. Please call or email the 
+contact listed above if you need alternative access to material indexed 
+but not provided in the docket.
+
+SUPPLEMENTARY INFORMATION: Throughout this proposed rule, the use of 
+``we,'' ``us,'' or ``our'' is intended to refer to the EPA. We use 
+multiple abbreviations and terms in this proposed rule. While this list 
+may not be exhaustive, for ease of reading and for reference purposes, 
+the EPA defines the following terms and acronyms here:
+
+CAA--Clean Air Act
+NNSR--Nonattainment New Source Review
+NSR--New Source Review
+PSD--Prevention of Significant Deterioration
+SIP--State Implementation Plan
+TAC--Texas Administrative Code
+TCEQ--Texas Commission on Environmental Quality
+TSD--Technical Support Document
+
+Table of Contents
+
+I. Executive Summary
+    A. What action is the EPA taking?
+    B. What is the legal authority and what are the requirements?
+II. Background
+III. Summary of Texas's April 14, 2026, SIP Submittal
+IV. The EPA's Evaluation of Texas's April 14, 2026, SIP Submittal
+    A. Revisions to 30 TAC Chapter 39, Subchapter H--Applicability 
+and General Provisions
+    B. Revisions to 30 TAC Chapter 39, Subchapter K--Public Notice 
+of Air Quality Applications
+    C. Revisions to 30 TAC Chapter 55, Subchapter E--Public Comments 
+and Public Meetings
+V. Incorporation by Reference
+VI. Statutory and Executive Order Reviews
+
+I. Executive Summary
+
+A. What action is the EPA taking?
+
+    The EPA is proposing to approve revisions to the Texas SIP public 
+participation requirements for air quality permit applications 
+submitted by the TCEQ on April 14, 2026. The EPA is proposing approval 
+of the submitted portions of new 30 TAC Sections 39.1 and 39.606, and 
+revisions to 30 TAC Sections 39.402, 39.405, 39.407, 39.409, 39.411, 
+39.412, 39.419, 39.420, 39.426, 39.601, 39.603, 39.604, 39.605, 55.152, 
+and 55.154.
+    The EPA is not acting on non-SIP provisions that were adopted on 
+January 28, 2026, and incorrectly submitted as part of the April 14, 
+2026, SIP revision. In a letter dated November 6, 2026, the EPA 
+returned 30 TAC Sections 39.419(a)(1)(B), 39.419(c), 39.606(c)(1) and 
+39.606(c)(2) to the TCEQ. These provisions were returned because they 
+were not appropriate for inclusion in the Texas SIP because they either 
+implement CAA section 112(g) or address State-only requirements that 
+have not been previously SIP-approved.
+    As part of our review of the April 14, 2026, submittal, we found 
+several errors in the table titled ``EPA Approved Regulations in the 
+Texas SIP'' at 40 CFR 52.2270(c). We propose that upon finalization of 
+today's proposed rulemaking, the amendatory language at 40 CFR 
+52.2270(c) shall include the following annotations:
+     The entry for 30 TAC Section 39.402 will show the SIP 
+includes 30 TAC Section 39.402(a)(1)-(a)(6), (a)(8), (a)(10), and 
+(a)(11);
+     The entry for 30 TAC Section 39.405 will show the SIP 
+includes 30 TAC Section 39.405(f)(3), (g)-(i), and (k);
+     The entry for 30 TAC Section 39.411 will show the SIP 
+includes 39.411(a), 39.411(e)(1)-(4)(A)(i) and (iii),
+
+[[Page 82168]]
+
+(4)(B), (e)(5)(A)-(F)(i) and (iii), (e)(6)-(10), (e)(11)(A)(i), 
+(e)(11)(A)(iii)-(vii), (e)(11)(B)-(F), (e)(13)-(15), (f)(1)-(8), (g), 
+and (h);
+     The entry for 30 TAC Section 39.418 will show the SIP 
+includes 30 TAC Section 39.418(a), (b)(2)(A), (b)(3), and (c);
+     The entry for 30 TAC Section 39.419 will show the SIP 
+includes 30 TAC Section 39.419(a)(1)(A), (a)(2), (b)-(e);
+     The entry for 30 TAC Section 39.420 will show the SIP 
+includes 30 TAC Section 39.420(c)(1)(A)--(D)(i)(I) and (D)(i)(II), 
+(D)(ii), (c)(2), and (d)-(e);
+     The entry for 30 TAC Section 39.426 will show the SIP 
+includes 30 TAC Section 39.426(a)(1)(A), (a)(2)-(3), (b)(1), (b)(3), 
+(b)(5)-(8), and (c)-(g);
+     The entry for 30 TAC Section 39.606 will show the SIP 
+includes 30 TAC Section 39.606(a), (b), (c)(3), (d)(1)-(3) and (5), and 
+(e)-(i);
+     The entry for 30 TAC Section 55.152 will show the SIP 
+includes 30 TAC Section 55.152(a)(1)-(a)(4), (a)(7), (a)(8) and (b);
+     The entry for 30 TAC Section 55.154 will show the SIP 
+includes 30 TAC Section 55.154(a), (b), (c)(1)-(3) and (5), and (d)-
+(g); and
+     The entry for 30 TAC Section 55.156 will show the SIP 
+includes 30 TAC Section 55.156(a), (b), (c)(1), and (g).
+
+B. What is the legal authority and what are the requirements?
+
+    The EPA is proposing this action in accordance with CAA section 110 
+and the Agency's implementing regulations, policy, and guidance 
+regarding SIP submission and NSR permitting at 40 CFR part 51, subpart 
+F and I, respectively.
+
+II. Background
+
+    CAA section 110 requires States to develop air pollution 
+regulations and control strategies to ensure that air quality meets the 
+EPA's National Ambient Air Quality Standards (NAAQS). These ambient 
+standards are established under CAA section 109 and they address six 
+criteria pollutants: carbon monoxide, nitrogen dioxide, ozone, lead, 
+particulate matter, and sulfur dioxide. The State's air regulations are 
+contained in its SIP, the State's clean air plan. Each State is 
+responsible for developing SIPs to demonstrate how the NAAQS will be 
+achieved, maintained, and enforced. The SIP must be submitted to the 
+EPA for approval and any changes a State makes to the approved SIP also 
+must be submitted to the EPA for approval. When reviewing SIP 
+submissions, the EPA's role is to approve State choices provided they 
+are consistent with the CAA and any applicable Federal regulations 
+pertaining to the specific submitted SIP revision(s) being acted on.
+    CAA section 110(a)(2)(C) requires States to develop and submit to 
+the EPA for approval into the SIP, preconstruction review and 
+permitting programs applicable to certain new and modified stationary 
+sources of air pollutants for attainment/unclassifiable and 
+nonattainment areas that cover both major and minor new sources and 
+modifications, collectively referred to as the NSR SIP. The CAA NSR SIP 
+program is composed of three separate programs: Prevention of 
+Significant Deterioration (PSD), Nonattainment New Source Review 
+(NNSR), and minor NSR. PSD is established in part C of title I of the 
+CAA and applies in areas that meet the NAAQS, ``attainment areas,'' as 
+well as areas where there is insufficient information to determine if 
+the area meets the NAAQS, ``unclassifiable areas.'' The NNSR program is 
+established in part D of title I of the CAA and applies in areas that 
+are not in attainment of the NAAQS, ``nonattainment areas.'' The minor 
+NSR program addresses construction or modification activities that do 
+not emit, or have the potential to emit, beyond certain major source/
+major modification thresholds and thus do not qualify as ``major'' and 
+applies regardless of the designation of the area in which a source is 
+located. The EPA regulations governing criteria, including public 
+participation and notice requirements, that States must satisfy for the 
+EPA's approval of their NSR programs as part of the SIP are contained 
+in 40 CFR 51.160 through 51.166.
+
+III. Summary of Texas's April 14, 2026, SIP Submittal
+
+    On April 14, 2026, the TCEQ submitted revisions to the Texas SIP to 
+update the public participation requirements for air quality permit 
+applications to satisfy Texas Senate Bill 1397 (the Sunset bill) from 
+the 88th Texas Regular Legislative Session, 2023. The submitted 
+revisions also remove obsolete date references and correct grammar and 
+formatting. The submitted revisions were adopted on January 28, 2026, 
+and became effective on February 18, 2026.
+
+IV. The EPA's Evaluation of Texas's April 14, 2026, SIP Submittal
+
+    The following section addresses the EPA's evaluation of the Apri 
+14, 2026, SIP submittal. The accompanying Technical Support Document 
+(TSD) for this proposed action is available in the docket. The EPA 
+proposes to find that the April 14, 2026, SIP revision was developed in 
+accordance with the CAA and the State provided reasonable notice and 
+public hearing. The revisions are generally administrative or 
+procedural and serve to provide clarity to the existing public 
+participation requirements and will not affect emissions from regulated 
+sources. The April 14, 2026, submitted revisions to the Texas SIP will 
+not interfere with any applicable requirement concerning attainment and 
+reasonable further progress, or any other applicable requirement of the 
+CAA.
+
+A. Revisions to 30 TAC Chapter 39, Subchapter H--Applicability and 
+General Provisions
+
+    New 30 TAC Section 39.1 establishes definitions used throughout 30 
+TAC Chapter 39, Public Notice. Submitted revisions to 30 TAC Section 
+39.402(a)(10) and (11) are a renumbering of existing SIP-approved 
+requirements. Submitted revisions to 30 TAC Section 39.405(g)(1)-(3) 
+clarify the existing SIP-approved requirements that the application 
+must be available continuously throughout the applicable public notice 
+period. New 30 TAC Section 39.405(l) establishes the process the TCEQ 
+will use to make electronic copies of permit applications and draft 
+permits available on the TCEQ website. Submitted revisions to 30 TAC 
+Section 39.407 clarify that a person requesting to be on a mailing list 
+must provide a complete and valid United States Postal service mailing 
+address. New 30 TAC Section 39.409(a) is a renumbering and reformatting 
+of existing SIP-approved requirements. New 30 TAC Section 39.409(b) 
+establishes how comments are considered timely and new 30 TAC Section 
+39.409(c) provides that the TCEQ Executive Director may extend any 
+comment period for good cause. Submitted revisions to 30 TAC Section 
+39.411(e)(5) restructure and reformat the existing SIP-approved 
+requirements. Revisions to 30 TAC Section 39.411(e)(11)(A)(iv) correct 
+an obsolete date reference. New 30 TAC Section 39.411(e)(11)(A)(v) 
+establishes new public notice requirements for initial registrations 
+for concrete batch plant standard permits received after March 1, 2026. 
+Revisions to 30 TAC Section 39.411(e)(11)(A)(vi) establish an 
+implementation date for new public notice requirements for applications 
+for air permit applications under 30 TAC Chapter 116, Subchapters B and 
+G. Submitted revisions to 30 TAC Section 39.411(e)(11)(A)(vii) update 
+internal cross-references. Revisions to 30 TAC
+
+[[Page 82169]]
+
+Section 39.411(e)(11)(D) update grammar and formatting. Revisions to 30 
+TAC Section 39.411(e)(13) clarify the existing requirements of who can 
+request a contested case hearing. Submitted revisions to 30 TAC 
+39.411(e)(14) and (e)(15) are renumbering of previous SIP-approved 
+requirements at 30 TAC Section 39.411(e)(15) and (e)(16), respectively. 
+New 30 TAC Section 39.411(f)(3) establish the implementation date for 
+requiring the electronic posting of applications and draft permits on 
+the TCEQ website. Submitted revisions to 30 TAC Sections (f)(4) and 
+(f)(5) update grammar and formatting. Submitted revisions to 30 TAC 
+Sections 39.411(g) and (h) update internal cross-references. Submitted 
+revisions to 30 TAC Section 39.412(b) update internal cross-references 
+and clarify that signs must remain in place and legible throughout the 
+public comment period until final action is taken on the permit 
+application. Submitted revisions to 30 TAC Section 39.419 restructure 
+and reformat existing provisions. Previous requirements at 30 TAC 
+Section 39.419(e)(1) have been moved to 30 TAC Section 39.419(a)(1)(A) 
+and (a)(2). New 30 TAC Section 39.419(d) provides that mailed notice 
+for air quality permit applications is conducted under 30 TAC Section 
+39.602. Previous requirements at 30 TAC Section 39.419(d) have been 
+moved to 30 TAC Section 39.419(e). Submitted revisions to 30 TAC 
+Section 39.420(c) correct grammar and formatting.
+    The EPA proposes to find that the submitted revisions to 30 TAC 
+Chapter 39, Subchapter H are appropriate for inclusion in the Texas 
+SIP. Many of the submitted revisions are non-substantive revisions to 
+correct grammar and formatting, renumbering existing requirements, 
+updating internal cross-references, and removal of obsolete references. 
+Approval of these non-substantive changes is necessary to maintain 
+regulatory consistency and provide for proper implementation of the 
+Texas SIP. New requirements establishing definitions in 30 TAC Section 
+39.1 are necessary for inclusion in the Texas SIP because they support 
+the SIP-approved public participation requirements for air quality 
+permit applications. The submitted revisions to 30 TAC Section 39.405 
+will expand public participation for air quality permit applications by 
+providing for electronic posting of materials on the agency website and 
+promote clarity in the existing regulations.
+
+B. Revisions to 30 TAC Chapter 39, Subchapter K--Public Notice of Air 
+Quality Applications
+
+    The submitted revisions to 30 TAC Section 39.601 remove an obsolete 
+date reference and clarify that the requirements of 30 TAC Chapter 39, 
+Subchapter K apply to air quality permit applications. The submitted 
+revisions to 30 TAC Section 39.603(c) remove an obsolete date reference 
+from the existing SIP-approved requirements. Submitted revisions to 30 
+TAC Section 39.604(b) clarify the existing SIP-approved sign posting 
+requirements to state that signs must be displayed continuously 
+throughout the entirety of all comment periods on air quality permit 
+application. Submitted revisions to 30 TAC Section 39.605(1)(D) remove 
+an obsolete date reference. New 30 TAC Section 39.606(a), (b)(1), (3)-
+(6), (c)(3), (d)(1)-(3), (5), and (e)-(i) establish the procedures for 
+requesting contested case hearings for certain air quality permit 
+applications.
+    The EPA is proposing to find that the submitted revisions to 30 TAC 
+Chapter 39, Subchapter K are appropriate for inclusion in the Texas 
+SIP. These revisions clean up existing requirements by removing 
+obsolete references, more clearly explain existing regulatory 
+requirements, and establish new procedures for public participation and 
+contested case hearings.
+
+C. Revisions to 30 TAC Chapter 55, Subchapter E--Public Comments and 
+Public Meetings
+
+    The submitted revisions to 30 TAC Sections 55.152 clarify the 
+procedures the TCEQ will use to extend a comment period. New 30 TAC 
+Section 55.152(b)(1) is a reformat of the current SIP-approved 
+requirements and states that a public comment period is automatically 
+extended to the close of any public meeting for permit applications. 
+New 30 TAC Section 55.152(b)(2) is specific to air quality permit 
+applications and requires automatic extension of the public comment 
+period for 36 hours following the close of any public meeting for 
+permit applications with consolidated Notice of Receipt of Application 
+and Intent to Obtain Permit and Notice of Application and Preliminary 
+Decision. New 30 TAC Section 55.152(c) requires notice of extension of 
+comment period to comply with the requirements at 30 TAC Section 
+39.422. New 30 TAC Section 55.152(d) clarifies that timely comments are 
+those received by the end of the comment period. The submitted revision 
+30 TAC Section 55.154(a) clarifies that a public meeting is for the 
+taking of public comment and is not a contested case hearing.
+    The EPA is proposing to find that the submitted revisions to 30 TAC 
+Sections 55.152 and 55.154 are appropriate for inclusion in the Texas 
+SIP; these revisions promote clarity in the public participation 
+process and establish procedures for extending comment periods.
+
+V. Incorporation by Reference
+
+    In this proposed action, we are proposing to include in a final 
+rule regulatory text that includes incorporation by reference. In 
+accordance with the requirements of 1 CFR 51.5, we are proposing to 
+incorporate by reference revisions to the Texas regulations as 
+described in section I.A. of this preamble, Executive Summary, ``What 
+Action is the EPA Taking?''. We have made, and will continue to make, 
+these documents generally available electronically through https://www.regulations.gov (please contact the person identified in the FOR 
+FURTHER INFORMATION CONTACT section of this preamble for more 
+information).
+
+V. Statutory and Executive Order Reviews
+
+    Under the CAA, the Administrator is required to approve a SIP 
+submission that complies with the provisions of the Act and applicable 
+Federal regulations. 42 U.S.C. 7410(k); 40 CFR 52.02(a). Thus, in 
+reviewing SIP submissions, the EPA's role is to approve State choices, 
+provided that they meet the criteria of the CAA. Accordingly, this 
+action merely proposes to approve State law as meeting Federal 
+requirements and does not impose additional requirements beyond those 
+imposed by State law. For that reason, this action:
+     Is not a significant regulatory action subject to review 
+by the Office of Management and Budget under Executive Order 12866 (58 
+FR 51735, October 4, 1993);
+     Is not an Executive Order 14192 (90 FR 9065, February 6, 
+2025) regulatory action because this action is not significant under 
+Executive Order 12866;
+     Does not impose an information collection burden under the 
+provisions of the Paperwork Reduction Act (44 U.S.C. 3501 et seq.);
+     Is certified as not having a significant economic impact 
+on a substantial number of small entities under the Regulatory 
+Flexibility Act (5 U.S.C. 601 et seq.);
+     Does not contain any unfunded mandate or significantly or 
+uniquely affect small governments, as described
+
+[[Page 82170]]
+
+in the Unfunded Mandates Reform Act of 1995 (Pub. L. 104-4);
+     Does not have federalism implications as specified in 
+Executive Order 13132 (64 FR 43255, August 10, 1999);
+     Is not subject to Executive Order 13045 (62 FR 19885, 
+April 23, 1997) because it approves a State program;
+     Is not a significant regulatory action subject to 
+Executive Order 13211 (66 FR 28355, May 22, 2001); and
+     Is not subject to requirements of Section 12(d) of the 
+National Technology Transfer and Advancement Act of 1995 (15 U.S.C. 272 
+note) because application of those requirements would be inconsistent 
+with the Clean Air Act.
+    In addition, the SIP is not proposed to apply on any Indian 
+reservation land or in any other area where the EPA or an Indian Tribe 
+has demonstrated that a Tribe has jurisdiction. In those areas of 
+Indian country, the proposed rule does not have Tribal implications and 
+will not impose substantial direct costs on Tribal governments or 
+preempt Tribal law as specified by Executive Order 13175 (65 FR 67249, 
+November 9, 2000).
+
+List of Subjects in 40 CFR Part 52
+
+    Environmental protection, Air pollution control, Carbon monoxide, 
+Incorporation by reference, Intergovernmental relations, Lead, Nitrogen 
+dioxide, Ozone, Particulate matter, Reporting and recordkeeping 
+requirements, Sulfur oxides, Volatile organic compounds.
+
+    Authority:  42 U.S.C. 7401 et seq.
+
+    Dated: December 2, 2026.
+Walter Mason,
+Regional Administrator, Region 6.
+[FR Doc. 2026-25338 Filed 12-11-26; 8:45 am]
+BILLING CODE 6569-60-P

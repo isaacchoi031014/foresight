@@ -1,0 +1,1449 @@
+[Federal Register Volume 91, Number 232 (Friday, December 4, 2026)]
+[Proposed Rules]
+[Pages 79551-79562]
+From the Federal Register Online via the Government Publishing Office [www.gpo.gov]
+[FR Doc No: 2026-24659]
+
+
+=======================================================================
+-----------------------------------------------------------------------
+
+DEPARTMENT OF HEALTH AND HUMAN SERVICES
+
+Food and Drug Administration
+
+21 CFR Parts 16 and 1100
+
+[Docket No. FDA-2026-N-3565]
+RIN 0910-AI05
+
+
+Administrative Detention of Tobacco Products
+
+AGENCY: Food and Drug Administration, HHS.
+
+ACTION: Proposed rule.
+
+-----------------------------------------------------------------------
+
+SUMMARY: The Food and Drug Administration is proposing to establish 
+requirements for the administrative detention of tobacco products 
+believed to be adulterated or misbranded under the Federal Food, Drug, 
+and Cosmetic Act. This action, if finalized, will allow FDA to detain 
+such products if encountered during inspections of facilities or 
+vehicles where tobacco products are manufactured, processed, packed, 
+held, or transported for introduction into interstate commerce or after 
+such introduction. FDA is taking this action to protect the public 
+health by establishing procedures to prevent distribution or use of 
+these products while FDA considers further action, including legal 
+action, where appropriate.
+
+[[Page 79552]]
+
+
+DATES: Either electronic or written comments on the proposed rule must 
+be submitted by February 2, 2027.
+
+ADDRESSES: You may submit comments as follows. Please note that late, 
+untimely filed comments will not be considered. The https://www.regulations.gov electronic filing system will accept comments until 
+11:59 p.m. Eastern Time at the end of February 2, 2027. Comments 
+received by mail/hand delivery/courier (for written/paper submissions) 
+will be considered timely if they are received on or before that date.
+
+Electronic Submissions
+
+    Submit electronic comments in the following way:
+     Federal eRulemaking Portal: https://www.regulations.gov. 
+Follow the instructions for submitting comments. Comments submitted 
+electronically, including attachments, to https://www.regulations.gov 
+will be posted to the docket unchanged. Because your comment will be 
+made public, you are solely responsible for ensuring that your comment 
+does not include any confidential information that you or a third party 
+may not wish to be posted, such as medical information, your or anyone 
+else's Social Security number, or confidential business information, 
+such as a manufacturing process. Please note that if you include your 
+name, contact information, or other information that identifies you in 
+the body of your comments, that information will be posted on https://www.regulations.gov.
+     If you want to submit a comment with confidential 
+information that you do not wish to be made available to the public 
+submit the comment as a written/paper submission and in the manner 
+detailed (see ``Written/Paper Submissions'' and ``Instructions'').
+
+Written/Paper Submissions
+
+    Submit written/paper submissions as follows:
+     Mail/Hand Delivery/Courier (for written/paper 
+submissions): Dockets Management Staff (HFA-305), Food and Drug 
+Administration, 5630 Fishers Lane, Rm. 1061, Rockville, MD 20852.
+     For written/paper comments submitted to the Dockets 
+Management Staff, FDA will post your comment, as well as any 
+attachments, except for information submitted, marked and identified, 
+as confidential, if submitted as detailed in ``Instructions.''
+    Instructions: All submissions received must include the Docket No. 
+FDA-2026-N-3565 for ``Administrative Detention of Tobacco Products.'' 
+Received comments, those submitted in a timely manner (see ADDRESSES), 
+will be placed in the docket and, except for those submitted as 
+``Confidential Submissions,'' publicly viewable at https://www.regulations.gov or at the Dockets Management Staff between 9 a.m. 
+and 4 p.m., Monday through Friday, 240-402-7500.
+     Confidential Submissions--To submit a comment with 
+confidential information that you do not wish to be made publicly 
+available, submit your comments only as a written/paper submission. You 
+should submit two copies total. One copy will include the information 
+you claim to be confidential with a heading or cover note that states 
+``THIS DOCUMENT CONTAINS CONFIDENTIAL INFORMATION.'' The Agency will 
+review this copy, including the claimed confidential information, in 
+its consideration of comments. The second copy, which will have the 
+claimed confidential information redacted/blacked out, will be 
+available for public viewing and posted on https://www.regulations.gov. 
+Submit both copies to the Dockets Management Staff. If you do not wish 
+your name and contact information to be made publicly available, you 
+can provide this information on the cover sheet and not in the body of 
+your comments and you must identify this information as 
+``confidential.'' Any information marked as ``confidential'' will not 
+be disclosed except in accordance with 21 CFR 10.20 and other 
+applicable disclosure law. For more information about FDA's posting of 
+comments to public dockets, see 80 FR 56469, September 18, 2015, or 
+access the information at: https://www.govinfo.gov/content/pkg/FR-2015-09-18/pdf/2015-23389.pdf.
+    Docket: For access to the docket to read background documents, the 
+plain language summary of the proposed rule of not more than 100 words 
+as required by the ``Providing Accountability Through Transparency 
+Act,'' or the electronic and written/paper comments received, go to 
+https://www.regulations.gov and insert the docket number, found in 
+brackets in the heading of this document, into the ``Search'' box and 
+follow the prompts and/or go to the Dockets Management Staff, 5630 
+Fishers Lane, Rm. 1061, Rockville, MD 20852, 240-402-7500.
+
+FOR FURTHER INFORMATION CONTACT: Dhanya John (Office of Regulations) or 
+Anthony Villa (Office of Compliance and Enforcement), Center for 
+Tobacco Products, Food and Drug Administration, 10903 New Hampshire 
+Ave., Silver Spring, MD 20993-0002, 877-287-1373, 
+[email protected].
+
+SUPPLEMENTARY INFORMATION:
+
+Table of Contents
+
+I. Executive Summary
+    A. Purpose of the Proposed Rule
+    B. Summary of the Major Provisions of the Proposed Rule
+    C. Legal Authority
+    D. Costs and Benefits
+II. Table of Abbreviations/Commonly Used Acronyms in This Document
+III. Background
+    A. Introduction
+    B. Need for the Regulation
+IV. Legal Authority
+V. Description of the Proposed Rule
+    A. Proposed Revisions to Part 1100
+    B. Proposed Revisions to Part 16
+VI. Proposed Effective Date
+VII. Preliminary Economic Analysis of Impacts
+VIII. Analysis of Environmental Impact
+IX. Paperwork Reduction Act of 1995
+X. Federalism
+XI. Severability
+XII. Consultation and Coordination With Indian Tribal Governments
+
+I. Executive Summary
+
+A. Purpose of the Proposed Rule
+
+    This proposed rule would set forth procedures for the Food and Drug 
+Administration (FDA, the Agency, or we) to administratively detain 
+tobacco products believed to be adulterated or misbranded that are 
+encountered during inspections of facilities where tobacco products are 
+manufactured, processed, packed, or held for introduction into 
+interstate commerce or after such introduction or vehicles used for 
+their transport or holding. Federal law prohibits the adulteration or 
+misbranding of a tobacco product in interstate commerce, as well as the 
+introduction, delivery for introduction, or receipt in interstate 
+commerce of adulterated or misbranded tobacco products.
+    If finalized, this rule would help protect the public health by 
+establishing procedures to prevent the distribution and subsequent use 
+of tobacco products FDA has reason to believe are adulterated or 
+misbranded until FDA has had time to consider what action it should 
+take concerning such products, including whether to initiate legal 
+action, such as a seizure under section 304 of the Federal Food, Drug 
+and Cosmetic Act (FD&C Act) (21 U.S.C. 334) or an injunction under 
+section 302 of the FD&C Act (21 U.S.C. 332).
+
+B. Summary of the Major Provisions of the Proposed Rule
+
+    The proposed rule would establish requirements for the 
+administrative detention of tobacco products. Proposed 21 CFR 1100.100 
+describes the criteria for ordering detention and the detention period; 
+issuance, approval, and
+
+[[Page 79553]]
+
+termination of the detention order; movement of detained products; 
+labeling and marking of detained products; and any appeal of the 
+detention order. FDA is also proposing to amend the scope of FDA's part 
+16 regulatory hearing procedures to include the administrative 
+detention of tobacco products.
+
+C. Legal Authority
+
+    We are issuing this proposed rule under section 304(g) of the FD&C 
+Act (21 U.S.C. 334) (as amended by section 103(d) of Family Smoking 
+Prevention and Tobacco Control Act (Pub. L. 111-31) (Tobacco Control 
+Act) and sections 701, 703, 704, and 909 of the FD&C Act (21 U.S.C. 
+371, 374, and 387i). Section 304(g) of the FD&C Act provides FDA with 
+the authority to administratively detain tobacco products that are 
+believed to be adulterated or misbranded in accordance with prescribed 
+regulations. Section 701(a) of FD&C Act gives FDA general rulemaking 
+authority to issue regulations for the efficient enforcement of the 
+FD&C Act. Section 703 of the FD&C Act provides FDA with authority to 
+access and copy records of tobacco products in interstate commerce. 
+Section 704 of the FD&C Act provides FDA with general inspection 
+authority. Section 909 of the FD&C Act provides FDA with authority to 
+require records and reports on tobacco products.
+
+D. Costs and Benefits
+
+    This proposed rule would, if finalized, establish requirements for 
+the administrative detention of tobacco products. This would establish 
+procedures for FDA to order a tobacco product detained for a limited 
+period, for up to 30 days, if there is reason to believe the tobacco 
+product is adulterated or misbranded. We discuss unquantified benefits 
+to consumers if adulterated or misbranded tobacco products are 
+prevented from entering commerce either directly through administrative 
+detention or deterrence. We quantify costs to industry from reading and 
+understanding the rule, and to FDA for marking the detained tobacco 
+product and preparing for the administrative detention appeals. We 
+estimate that the annualized costs over 10 years would range from $0.03 
+million to $1.19 million, with a primary estimate of $0.45 million, at 
+a 7 percent discount rate and from $0.02 million to $0.98 million, with 
+a primary estimate of $0.37 million, at a 3 percent discount rate.
+
+II. Table of Abbreviations/Commonly Used Acronyms in This Document
+
+------------------------------------------------------------------------
+     Abbreviation/acronym                    What it means
+------------------------------------------------------------------------
+CTP..........................  Center for Tobacco Products.
+E.O..........................  Executive Order.
+ENDS.........................  Electronic Nicotine Delivery Systems.
+FDA..........................  Food and Drug Administration.
+FD&C Act.....................  Federal Food, Drug, and Cosmetic Act.
+OII..........................  Office of Inspections and Investigations.
+Tobacco Control Act..........  Family Smoking Prevention and Tobacco
+                                Control Act.
+------------------------------------------------------------------------
+
+III. Background
+
+A. Introduction
+
+    The Tobacco Control Act was enacted on June 22, 2009. It amended 
+the FD&C Act and provided FDA with the authority to regulate tobacco 
+products. Section 103(d) of the Tobacco Control Act amended section 
+304(g) of the FD&C Act to authorize the administration detention of 
+tobacco products that FDA has reason to believe are adulterated \1\ or 
+misbranded.\2\
+---------------------------------------------------------------------------
+
+    \1\ A tobacco product is adulterated if, among other things, it: 
+(1) consists in whole or in part of any filthy, putrid, or 
+decomposed substance or is otherwise contaminated by any added 
+poisonous or added deleterious substance that may render the product 
+injurious to health; (2) has been prepared, packed, or held under 
+insanitary conditions whereby it may have been contaminated with 
+filth, or whereby it may have been rendered injurious to health; (3) 
+its package is composed, in whole or in part, of any poisonous or 
+deleterious substance which may render the contents injurious to 
+health; or (4) it is required by section 910(a) to have premarket 
+review and does not have an order in effect under section 
+910(c)(1)(A)(i) of the FD&C Act (21 U.S.C. 387j(c)(1)(A)(i)) and 
+section 902(1) through (3) and (6) of the FD&C Act (21 U.S.C. 
+387b(1) through (3) and (6)).
+    \2\ A tobacco product is misbranded if, for example, its 
+labeling is false or misleading in any particular or if the product 
+does not bear labeling that is required by an applicable tobacco 
+product standard established under section 907 of the FD&C Act (21 
+U.S.C. 387g) (section 903(a)(1) and (9) of the FD&C Act (21 U.S.C. 
+387c(a)(1) and (9)).
+---------------------------------------------------------------------------
+
+    This proposed rule, if finalized, would implement FDA's authority 
+to detain tobacco products FDA has reason to believe are adulterated or 
+misbranded. Administrative detention allows FDA to protect the public 
+health by preventing the distribution or use of tobacco products 
+encountered during inspections that may be adulterated or misbranded 
+until FDA has had time to consider the appropriate action to take and, 
+where appropriate, to initiate legal action under sections 302 
+(injunction) or 304 (seizure) of the FD&C Act.
+    Section 304(g) of the FD&C Act provides FDA with the authority, in 
+accordance with prescribed regulations, to administratively detain 
+tobacco products that are believed to be adulterated or misbranded. 
+Currently, there are no regulations for the administrative detention of 
+tobacco products. Thus, the Agency is issuing this proposed rule to 
+promulgate such regulations.
+
+B. Need for the Regulation
+
+    Federal law prohibits the adulteration or misbranding of a tobacco 
+product in interstate commerce, as well as the introduction, delivery 
+for introduction, or receipt in interstate commerce of adulterated or 
+misbranded tobacco products.
+    There are a variety of situations in which administrative detention 
+authority would be useful to prevent adulterated or misbranded tobacco 
+products from being distributed prior to legal action being initiated. 
+For example, this authority would be useful if FDA encounters, during 
+inspections, smokeless tobacco products that FDA has reason to believe 
+are adulterated due to contamination with non-tobacco-related 
+materials, such as metal shavings or objects.\3\ Additionally, FDA 
+would be able to protect the public health through the detention of new 
+tobacco products, such as electronic nicotine delivery system (ENDS) 
+tobacco products, encountered during inspections that are believed to 
+lack marketing authorization or are believed to be marketed despite 
+receiving a ``marketing denied,'' \4\ ``not exempt,'' \5\
+
+[[Page 79554]]
+
+or ``not substantially equivalent'' \6\ order. A tobacco product that 
+does not have marketing authorization in effect under section 
+910(c)(1)(A)(i) of the FD&C Act (21 U.S.C. 387j(c)(1)(A)(i)) and is not 
+otherwise exempt from the premarket review requirement is adulterated 
+under section 902(6)(A) of the FD&C Act (21 U.S.C. 387b(6)(A)). In 
+addition, a tobacco product is misbranded under section 903(a)(6) of 
+the FD&C Act (21 U.S.C. 387c(a)(6)) if a notice or other information 
+respecting the product was not provided as required by section 905(j) 
+of the FD&C Act (21 U.S.C. 387e(j)).
+---------------------------------------------------------------------------
+
+    \3\ A tobacco product is adulterated if, among other things, it 
+consists in whole or in part of any filthy, putrid, or decomposed 
+substance or is otherwise contaminated by any added poisonous or 
+added deleterious substance that may render the product injurious to 
+health (section 902(1) of the FD&C Act).
+    \4\ An order under section 910(c)(1)(A)(ii) of the FD&C Act 
+stating that the tobacco product may not be introduced or delivered 
+for introduction into interstate commerce.
+    \5\ This is a negative marketing order issued after premarket 
+review under section 905(j)(3) of the FD&C Act (21 U.S.C. 
+387e(j)(3)).
+    \6\ After review of a substantial equivalence (SE) report, which 
+is a submission under section 905(j)(1)(A)(i) of the FD&C Act, FDA 
+will issue an order that the new tobacco product cannot be marketed 
+if FDA finds that: (1) The information submitted in the SE Report 
+does not establish that the new tobacco product is substantially 
+equivalent to a predicate tobacco product that was commercially 
+marketed (other than for test marketing) in the United States on 
+February 15, 2007; or (2) the new tobacco product is not in 
+compliance with the Federal Food, Drug, and Cosmetic Act (21 CFR 
+1107.48).
+---------------------------------------------------------------------------
+
+    The premarket review requirements of chapter IX of the FD&C Act 
+apply to all new tobacco products, including ENDS products (e.g., 
+electronic cigarettes and e-liquids). This rule, if finalized, would 
+set forth the procedures for FDA to take administrative action in the 
+context of an inspection and prevent new tobacco products that have not 
+undergone scientific review and authorization from being distributed 
+while FDA considers the appropriate action to take and, where 
+appropriate, initiates legal action.
+    A regulation setting forth the administrative detention procedures 
+will facilitate FDA action on tobacco products believed to be 
+adulterated or misbranded. Most states and territories generally do not 
+currently have the authority to embargo adulterated and misbranded 
+tobacco products. Further, where such State authority exists, the FDA-
+regulated products covered by embargo authority and the time allowed 
+for the embargo varies by states and territories. The proposed 
+administrative detention rule would help prevent further distribution 
+or use of potentially adulterated or misbranded tobacco products. FDA 
+invites comments on State experience with embargos of adulterated or 
+misbranded tobacco products.
+    The rule, if finalized, will further help the Agency prevent 
+potentially adulterated or misbranded tobacco products from reaching 
+U.S. consumers. This rule could also further help the Agency 
+administratively detain potentially adulterated or misbranded tobacco 
+products that are likely to be moved before other regulatory and 
+enforcement actions can be taken. With an administrative detention rule 
+in place (i.e., this rulemaking, if finalized), FDA may, during an FDA 
+inspection carried out under section 704(a)(1),\7\ detain for up to 30 
+days those products believed to be adulterated or misbranded, thereby 
+preventing their movement and better ensuring the protection of the 
+American public's health.
+---------------------------------------------------------------------------
+
+    \7\ See discussion of FDA's inspectional authority under section 
+704(a)(1) in Section IV of this document.
+---------------------------------------------------------------------------
+
+    Notably, FDA already has regulations in place to establish 
+procedures under section 304(g) of the FD&C Act to administratively 
+detain medical devices and drugs, and section 304(h) of the FD&C Act to 
+administratively detain food. There are currently no regulations in 
+place establishing procedures for FDA to exercise administrative 
+detention authority over tobacco products, a regulatory tool on which 
+FDA has long relied for these other regulated product categories. FDA 
+has already found that administrative detention has prevented 
+adulterated and misbranded products from entering interstate commerce 
+across other product categories, such as drugs and food. For example, 
+FDA has detained foods containing unapproved and unsafe ingredients, 
+foods manufactured under conditions that violated good manufacturing 
+practices, and food and drugs from warehouses with rodent and pest 
+infestations.
+    Other FDA regulatory and enforcement tools for tobacco products, 
+such as recalls, injunctions, and seizures, require a finding that 
+there has been a violation, but administrative detention can occur at 
+an earlier stage when FDA has ``reason to believe'' that a tobacco 
+product is adulterated or misbranded. Because administrative detention 
+can be used before initiating these other regulatory and enforcement 
+actions, the administrative detention authority improves FDA's ability 
+to respond to potentially adulterated or misbranded tobacco products.
+
+IV. Legal Authority
+
+    We are issuing this proposed rule under section 304(g) of the FD&C 
+Act (as amended by section 103(d) of Tobacco Control Act) and sections 
+701, 703, 704, and 909 of the FD&C Act. Section 304(g) of the FD&C Act 
+provides FDA with administrative detention authority with respect to 
+tobacco products in accordance with prescribed regulations. Section 
+304(g)(1) of the FD&C Act states that ``[i]f during an inspection 
+conducted under section 704 of a facility or a vehicle, a device, drug, 
+or tobacco product, which the officer or employee making the inspection 
+has reason to believe is adulterated or misbranded is found in such 
+facility or vehicle, such officer or employee may order the device, 
+drug, or tobacco product, detained . . . for a reasonable period which 
+may not exceed twenty days . . .'' Section 304(g)(1) of the FD&C Act 
+also provides that, in the event ``the Secretary determines that a 
+period of detention greater than twenty days is required to institute 
+an action under subsection (a) or section 302,'' the Secretary ``may 
+authorize a detention period of not to exceed thirty days.'' Section 
+701 of the FD&C Act gives FDA general rulemaking authority to issue 
+regulations for the efficient enforcement of the FD&C Act. Section 
+703(a) of the FD&C Act provides FDA, with respect to any tobacco 
+product, with authority to have ``access to and to copy all records 
+showing the movement in interstate commerce . . . or the holding 
+thereof during or after such movement, and the quantity, shipper, and 
+consignee thereof.'' Further, ``it shall be unlawful for any such 
+carrier or person to fail to permit such access to and copying of any 
+such record so requested when such request is accompanied by a 
+statement in writing . . . .'' Section 704(a)(1) of the FD&C Act 
+provides FDA with general inspection authority concerning a tobacco 
+product, allowing FDA to enter and inspect at a reasonable time any 
+factory, warehouse, or establishment where tobacco products are 
+``manufactured, processed, packed, or held, for introduction into 
+interstate commerce or after such introduction, or to enter any vehicle 
+being used to transport or hold'' tobacco products in interstate 
+commerce. Section 704(a)(1) also authorizes FDA to inspect ``all things 
+therein (including records, files, papers, processes, controls, and 
+facilities) bearing on whether . . . tobacco products which are 
+adulterated or misbranded . . . or which may not be manufactured, 
+introduced into interstate commerce, or sold, or offered for sale by 
+reason of any provision of this chapter, have been or are being 
+manufactured, processed, packed, transported, or held in any such 
+place, or otherwise bearing on violation of this chapter.'' Section 
+909(a) of the FD&C Act authorizes FDA to require tobacco product 
+manufacturers and importers to establish and maintain records, make 
+reports, and provide information as FDA may be regulation reasonably 
+require to assure tobacco products are not
+
+[[Page 79555]]
+
+adulterated or misbranded and to otherwise protect public health.
+
+V. Description of the Proposed Rule
+
+    We are proposing to amend 21 CFR parts 1100 and 16 to establish 
+requirements for the administrative detention of tobacco products. 
+Proposed Sec.  1100.100 describes the criteria for ordering detention 
+and the detention period; the issuance, approval, and termination of 
+the detention order; movement of detained products; the labeling and 
+marking of detained products; any appeal of the detention order; and 
+recordkeeping requirements related to detentions. The proposed 
+provisions are closely modeled on the current regulations for the 
+administrative detention of devices (21 CFR 800.55) and the 
+administrative detention of drugs intended for human or animal use (21 
+CFR 1.980). The Agency has proposed the same substantive requirements 
+found in device and drug regulations for the detention of tobacco 
+products except for recordkeeping. As a result of organizational 
+structure, there are also differences in the officials who approve the 
+detention orders and who preside over appeal hearings. See section 
+V.A.11 for a discussion of the proposed recordkeeping requirements, 
+section V.A.4 (approval of detention order), and section V.A.7 (appeal 
+of detention order).
+    We are also proposing to revise Sec.  16.1 so that the scope of 
+part 16 regulatory hearing procedures would also include the 
+administrative detention of tobacco products.
+
+A. Proposed Revisions to Part 1100
+
+    FDA's administrative detention authority with respect to tobacco 
+products would provide tools to protect the public health through the 
+detention of tobacco products believed to be adulterated or misbranded. 
+For example, FDA could detain smokeless tobacco products encountered 
+during inspections that FDA has reason to believe are adulterated due 
+to contamination with non-tobacco-related materials, such as metal 
+shavings or objects. This proposed regulation, if finalized, also would 
+provide an additional tool to take action against tobacco products that 
+have not received required marketing authorization. For example, FDA 
+could detain unauthorized ENDS products observed during an inspection 
+to halt further distribution because such products would be adulterated 
+under section 902(6)(A) of the FD&C Act.
+1. General
+    Proposed Sec.  1100.100(a) sets forth the procedures for detention 
+of tobacco products believed to be adulterated or misbranded. Proposed 
+Sec.  1100.100(a) describes the objective of administrative detention, 
+which is to prevent distribution or use of tobacco products encountered 
+during inspections that are believed to be adulterated or misbranded 
+until FDA has had time to consider what action it should take 
+concerning the tobacco products and whether to initiate legal action, 
+if appropriate. Proposed Sec.  1100.100(a) also explains that tobacco 
+products that FDA orders detained may not be used, moved, altered, or 
+tampered with in any manner by any person during the detention period, 
+until FDA terminates the detention order under proposed Sec.  
+1100.100(j) or the detention period expires, whichever occurs first.
+2. Criteria for Ordering Detention
+    Proposed Sec.  1100.100(b) sets forth the criteria for determining 
+the circumstances under which administrative detention will be used. 
+Proposed Sec.  1100.100(b) explains that the administrative detention 
+of tobacco products may be ordered, in accordance with other sections 
+of proposed Sec.  1100.100, when an authorized FDA representative, to 
+include those described in FDA's staff manual guides,\8\ during an 
+inspection under section 704 of the FD&C Act, has reason to believe 
+that a tobacco product, as defined in section 201(rr) of FD&C Act (21 
+U.S.C. 321(rr)), is adulterated or misbranded.
+---------------------------------------------------------------------------
+
+    \8\ FDA Staff Manual Guide (SMG), Volume II, SMG 1410.32 
+describes delegations of authority for enforcement activities. 
+Available at https://www.fda.gov/about-fda/staff-manual-guides/delegations-authority-volume-ii-1400.
+---------------------------------------------------------------------------
+
+3. Issuance of Detention Order
+    Proposed Sec.  1100.100(d) provides for the issuance of the 
+detention order. Proposed Sec.  1100.100(d)(1) explains that, when 
+issued in a facility, the detention order must be:
+     issued in writing, in the form of a detention notice;
+     signed by the authorized FDA representative who has reason 
+to believe that the tobacco products are adulterated or misbranded; and
+     issued to the owner, operator, or agent in charge of the 
+place where the tobacco products are located.
+    The detention order could be issued to the president of the firm, a 
+plant manager, or a similar person who has custody, control, or 
+authority over the tobacco products. Proposed Sec.  1100.100(d)(1) 
+explains that if the owner of the tobacco products is different from 
+the owner, operator, or agent in charge of the place where the tobacco 
+products are detained, a copy of the detention order must be provided 
+to the owner of the tobacco product or the owner's representative if 
+the owner's identity can be readily determined.
+    Proposed Sec.  1100.100(d)(2) explains that if the detention of 
+tobacco products in a vehicle or other carrier is ordered, a copy of 
+the detention order must be provided to the shipper of record if their 
+identity can be readily determined. A copy of the detention order must 
+also be provided to the owner of the vehicle or other carrier and the 
+owner of the tobacco products if their identity can be readily 
+determined.
+    A vehicle or other carrier used to transport or hold tobacco 
+products in interstate commerce is subject to inspection under section 
+704 of the FD&C Act.
+    Proposed Sec.  1100.100(d)(3) explains the information that would 
+have to be included in the detention order: \9\
+---------------------------------------------------------------------------
+
+    \9\ FDA is proposing that the detention order would be issued on 
+existing FDA Form-2289.
+---------------------------------------------------------------------------
+
+     a statement that the tobacco products identified in the 
+order are detained for the period specified;
+     a brief, general statement of the reasons for the 
+detention;
+     the location of the tobacco products;
+     a statement that the tobacco products are not to be used, 
+moved, altered, or tampered with in any manner during that period 
+except as permitted under paragraph (h) of this section;
+     identification of the detained tobacco products;
+     the detention order number;
+     the date and time of the detention order;
+     the period of the detention;
+     the text of section 304(g) of the FD&C Act and Sec.  
+1100.100(g)(1) and (g)(2);
+     a statement that any informal hearing on an appeal of a 
+detention order will be conducted as a regulatory hearing under part 16 
+of this chapter (with certain exceptions described in Sec.  
+1100.100(g)(3));
+     the location and telephone number of the FDA/Office of 
+Inspections and Investigations (OII) Division and the name and contact 
+information of the FDA/OII official approving the detention order.
+4. Approval of a Detention Order
+    Proposed Sec.  1100.100(e) sets out the requirements for the 
+approval of a detention order. Proposed Sec.  1100.100(e)
+
+[[Page 79556]]
+
+explains that a detention order would only be issued after approval by 
+an FDA/OII Division Director or FDA/OII official senior to such 
+Division Director.\10\ Proposed Sec.  1100.100(e) also explains that if 
+prior written approval of a detention order is not feasible, prior oral 
+approval must be obtained prior to the issuance of a detention order. 
+The oral approval would have to be confirmed by written memorandum 
+within FDA as soon as possible.
+---------------------------------------------------------------------------
+
+    \10\ Because the Division of Tobacco Inspectorate (https://www.fda.gov/about-fda/oii-inspectorates/division-tobacco-inspectorate-dti) in FDA's Office of Inspections and Investigations 
+is not organized geographically, unlike other FDA-regulated products 
+such as drugs and devices, and to ensure there are appropriate 
+individuals available, this proposed regulation provides that a 
+detention order would be issued only after approval by an FDA/OII 
+Division Director or FDA/OII official senior to such Division 
+Director (proposed Sec.  1100.100(e)). Relatedly, other functions, 
+such as extending a detention order (proposed Sec.  1100.100 (c)) 
+and terminating a detention order (proposed Sec.  1100.100(j)) 
+contain similar language. In contrast, for the administrative 
+detention of drugs and devices, the detention order is approved by 
+the FDA Division Director in whose division the drugs or devices are 
+located (see 21 CFR 1.980(e) and 21 CFR 800.55(e), respectively).
+---------------------------------------------------------------------------
+
+5. Detention Period
+    Proposed Sec.  1100.100(c) explains the period of the 
+administrative detention; that is, the length of time tobacco products 
+may be detained. Proposed Sec.  1100.100(c) explains that the detention 
+would be for a reasonable period that may not exceed 20 calendar days 
+after the detention order is issued unless the FDA/OII Division 
+Director or an FDA/OII official senior to such FDA/OII Division 
+Director approving or who approved the detention order determines that 
+a greater period is required to seize the tobacco products, to 
+institute injunction proceedings, or to evaluate the need for legal 
+action. In this case, administrative detention may be authorized for 10 
+additional calendar days. The additional 10-calendar-day detention 
+period may be ordered at the time the detention order is issued or at 
+any time before the original 20-day detention period has expired. 
+Proposed Sec.  1100.100(c) also explains that the entire detention 
+period may not exceed 30 calendar days, except when the detention 
+period is extended under proposed Sec.  1100.100(g)(6). The period of 
+the detention may be extended under proposed Sec.  1100.100(g)(6) if 
+there is a regulatory hearing on the appeal of a detention order and 
+the regulatory hearing is scheduled for a date that is after the 
+expiration of the detention order. In such cases, the detention may 
+continue until the date of the FDA decision on the appeal of the 
+detention.
+6. Labeling or Marking a Detained Tobacco Product
+    Proposed Sec.  1100.100(f) sets out the requirements for labeling 
+or marking a detained tobacco product. Proposed Sec.  1100.100(f) 
+explains that an authorized FDA representative issuing a detention 
+order would label or mark the detained tobacco products with official 
+FDA tags that include the following information:
+     a statement that the tobacco products are detained by the 
+U.S. Government in accordance with section 304(g) of the FD&C Act;
+     a statement that the tobacco products must not be used, 
+moved, altered, or tampered with in any manner for the period 
+specified, except as permitted under paragraph (h) of this section.
+     a statement that the violation of a detention order or the 
+removal or alteration of the tag is punishable by fine or imprisonment 
+or both (sections 301(r) and 303 of the FD&C Act (21 U.S.C. 331(r) and 
+333));
+     the detention order number;
+     the date and time of the detention order;
+     the detention period; and
+     the name of the FDA representative who issued the 
+detention order.
+    The FDA representative who issues the detention order must ensure 
+the requirements of proposed Sec.  1100.100(f) are met. Any requirement 
+that the tobacco products be labeled or marked would continue during 
+any appeal under proposed Sec.  1100.100(g).
+7. Appeal of a Detention Order
+    Proposed Sec.  1100.100(g) describes the procedure for the appeal 
+of a detention order. Proposed Sec.  1100.100(g)(1) explains that a 
+person who would be entitled to claim the tobacco product, if it were 
+seized under section 304(a) of the FD&C Act, may appeal a detention 
+order. Proposed Sec.  1100.100(g)(1) also explains that any appeal 
+would have to be submitted in writing to the FDA/OII official who 
+approved the detention order, within 5 working days of its receipt.\11\ 
+Proposed Sec.  1100.100(g)(1) further explains that if the appeal 
+includes a request for an informal hearing, the appellant must request 
+either that a hearing be held within 5 working days after the appeal is 
+filed or at a later date which must not be later than 20 calendar days 
+after receipt of a detention order. The hearing of an appeal is an 
+informal hearing as defined in section 201(x) of the FD&C Act (21 U.S.C 
+321(x)).
+---------------------------------------------------------------------------
+
+    \11\ Proposed Sec.  1100.100(g)(4) provides that the presiding 
+officer of a regulatory hearing on an appeal of a detention order, 
+who also must decide the appeal, must be an FDA official who is 
+senior or equivalent to the FDA/OII official who approved the 
+detention order. As explained in footnote 9, the rationale behind 
+this difference compared to other FDA-regulated products, such as 
+drugs and devices, is the unique non-geographical structure of the 
+Division of Tobacco Inspectorate and the need to ensure there are 
+appropriate individuals available to take on this adjudicatory role.
+---------------------------------------------------------------------------
+
+    Proposed Sec.  1100.100(g)(2) explains that the appellant of a 
+detention order would need to state the ownership or proprietary 
+interest the appellant has in the detained tobacco products. 
+Additionally, proposed Sec.  1100.100(g)(2) explains that if the 
+detained tobacco products are located at a place other than an 
+establishment owned or operated by the appellant, the appellant would 
+have to include documents showing that the appellant would have 
+legitimate authority to claim the tobacco products, if seized.
+    Proposed Sec.  1100.100(g)(3) explains that any informal hearing on 
+an appeal of a detention order would be conducted as a regulatory 
+hearing in accordance with part 16, with some exceptions. Proposed 
+Sec.  1100.100(g)(3)(i) explains that the detention order under Sec.  
+1100.100(d), rather than the notice under Sec.  16.22(a), would provide 
+notice of opportunity for a hearing under this section and would be 
+part of the administrative record of the regulatory hearing under Sec.  
+16.80(a). This change would allow FDA to use a standardized, personally 
+delivered form that serves both as the detention order and as the 
+notice of opportunity for a hearing. In addition, the detention order, 
+rather than the notice under Sec.  16.22(a), would be part of the 
+administrative record of a regulatory hearing under Sec.  1100.100. 
+Proposed Sec.  1100.100(g)(3)(ii), provides that a request for a 
+hearing under Sec.  1100.100 should be addressed to the FDA/OII 
+official who approved the detention order rather than the ``designated 
+FDA employee'' stated in Sec.  16.22(b).
+    Proposed Sec.  1100.100(g)(3)(iii), explains that Sec.  16.24(e) 
+would not apply to a hearing under Sec.  1100.100. Section 16.24(e) 
+states that a hearing may not be required to be held at a time less 
+than 2 working days after receipt of the request for a hearing. Under 
+proposed Sec.  1100.100(g)(1), the appellant must request that a 
+hearing be held within 5 working days after the appeal is filed or that 
+the hearing be held at a later date, which must not be later than 20 
+calendar days after receipt of the detention order. The final 
+exception, as proposed in Sec.  1100.100(g)(3)(iv), provides that Sec.  
+1100.100(g)(4), rather than Sec.  16.42(a), describes the FDA employees 
+who would preside at hearings under this section. Proposed
+
+[[Page 79557]]
+
+Sec.  1100.100(g)(4) explains that the presiding officer of a 
+regulatory hearing on an appeal of a detention order, who also would 
+decide the appeal, must be an FDA official who is senior or equivalent 
+to the FDA/OII official who approved the detention order.
+    Proposed Sec.  1100.100(g)(5) explains that if the appellant 
+requests that the regulatory hearing be held within 5 working days 
+after the appeal is filed, the presiding officer would need to both 
+hold the hearing and render a decision within 5 working days. The 
+rendered decision would have to either affirm or revoke the detention 
+order.
+    Proposed Sec.  1100.100(g)(6) explains that if the appellant 
+requests that the regulatory hearing be held at a date later than 5 
+working days of when the appeal is filed, but not later than 20 
+calendar days after receipt of a detention order, the presiding officer 
+would need to hold the hearing at a date agreed on by FDA and the 
+appellant. Proposed Sec.  1100.100(g)(6) explains that the presiding 
+officer would need to decide whether to affirm or revoke the detention 
+within 5 working days after the conclusion of the hearing. Proposed 
+Sec.  1100.100(g)(6) goes on to explain that if the 5-working-day 
+period for making the decision does not end until after the otherwise 
+applicable 20-calendar-day or 30-calendar-day detention period, the 
+detention period would be extended to the date of the decision.
+    Proposed Sec.  1100.100(g)(7) explains that if the appellant 
+appeals the detention order, but does not request a regulatory hearing, 
+the presiding officer would need to render a decision on the appeal 
+affirming or revoking the detention within 5 working days after the 
+receipt of the appeal.
+    Proposed Sec.  1100.100(g)(8) explains that if the presiding 
+officer affirms a detention order, the tobacco products would continue 
+to be detained until FDA terminates the detention under proposed Sec.  
+1100.100(j) or the detention period expires, whichever occurs first.
+    Proposed Sec.  1100.100(g)(9) explains that if the presiding 
+officer revokes a detention order, FDA must terminate the detention 
+under Sec.  1100.100(j). FDA would terminate the detention order after 
+the presiding officer issues the revocation.
+8. Movement of Detained Tobacco Products
+    Proposed Sec.  1100.100(h) explains that detained tobacco products 
+must not be moved within or from the place where they have been ordered 
+detained until they have been released by FDA or the expiration of the 
+detention period applicable to such order, whichever occurs first.
+9. Actions Involving Adulterated or Misbranded Tobacco Products
+    Proposed Sec.  1100.100(i) describes actions involving adulterated 
+or misbranded tobacco products. Proposed Sec.  1100.100(i) explains 
+that if FDA determines that the detained tobacco products are 
+adulterated or misbranded, or both, the Agency may initiate legal 
+action against the tobacco products or the responsible individuals, or 
+both.
+10. Detention Termination
+    Proposed Sec.  1100.100(j) describes the termination of the 
+administrative detention. An FDA/OII Division Director or FDA/OII 
+official senior to such FDA/OII Division Director must approve the 
+termination of the detention order. If FDA decides to terminate a 
+detention or when the detention period expires, whichever occurs first, 
+an FDA representative would issue a detention termination notice 
+releasing the tobacco products to any person who received the original 
+detention order or that person's representative and would remove, or 
+authorize in writing the removal of, the required labels or tags.
+11. Recordkeeping Requirements
+    Proposed Sec.  1100.100(k) sets out the recordkeeping requirements 
+for an administrative detention of tobacco products. Proposed Sec.  
+1100.100(k)(1) explains that after issuance of a detention order under 
+proposed Sec.  1100.100(d), the owner, operator, or agent in charge of 
+any factory, warehouse, other establishment, consulting laboratory, or 
+vehicle or carrier where detained tobacco products are manufactured, 
+processed, packed, or held, must have, or establish, and maintain 
+adequate records relating to how the detained tobacco products may have 
+become adulterated or misbranded and records on any distribution of the 
+tobacco products before and after the detention period. Examples of 
+these types of records that the owner, operator, or agent in charge of 
+any factory, warehouse, other establishment, or consulting laboratory 
+must have, or establish, and maintain include records regarding 
+cleaning, sanitation, handling, storage, and distribution (including 
+lack thereof), which can show how the tobacco products became 
+adulterated due to contamination; production process records (including 
+acceptance), which can show when a tobacco product is nonconforming; 
+and shipping and distribution records, which can show distribution of 
+tobacco products from affected or related batches that could also be 
+adulterated or misbranded.
+    Examples of documents demonstrating movement in interstate commerce 
+or holding during or after such movement that carriers would maintain 
+include records of movement of tobacco products and the quantity, 
+shipper, and consignee. Distribution records can also show that 
+potentially adulterated or misbranded tobacco products were moved in 
+interstate commerce. Knowing where potentially adulterated or 
+misbranded tobacco products were distributed is important if they are 
+later determined to be violative; removing violative tobacco products 
+from the market protects the public health by preventing public 
+consumption of these products. Proposed Sec.  1100.100(k)(1) also 
+explains that the records required under this paragraph would need to 
+be provided to FDA on request for review and copying. Proposed Sec.  
+1100.100(k)(1) provides that any FDA request for access to records 
+required under this paragraph would have to be made at a reasonable 
+time (e.g., during business hours), would have to state the reason or 
+purpose for the request, and would have to identify to the extent 
+practicable the information or type of information sought in the 
+records to which access is requested.
+    Proposed Sec.  1100.100(k)(2) explains that the records required 
+under this paragraph would need to be maintained for a period of 4 
+years after the issuance of the detention order or until the facility 
+receives its next biennial inspection, whichever is first. FDA has 
+selected 4 years to help ensure that the records will be available for 
+at least one biennial FDA inspection under sections 704 and 905(g) of 
+the FD&C Act.\12\ FDA's biennial inspections under section 905(g) of 
+the FD&C Act are required to occur at least once in every 2-year period 
+after a manufacturer registers an establishment with FDA.
+---------------------------------------------------------------------------
+
+    \12\ For the administrative detention of drugs and devices, the 
+recordkeeping period is ``a maximum period of 2 years after the 
+issuance of the detention order or for such other shorter period as 
+FDA directs'' (see 21 CFR 1.980(k)(2) and 800.55 (k)(2), 
+respectively).
+---------------------------------------------------------------------------
+
+    Proposed Sec.  1100.100(k)(2) also provides that when FDA 
+terminates the detention or when the detention period expires, 
+whichever occurs first, FDA would advise all persons required under 
+this paragraph to keep records concerning that detention, whether 
+further recordkeeping is required, for the remainder of the 4-year 
+period or if a shorter period is allowable. Proposed Sec.  
+1100.100(k)(2) also explains that FDA ordinarily would not require 
+further recordkeeping if the Agency determines
+
+[[Page 79558]]
+
+that the tobacco products are not adulterated or misbranded or that 
+recordkeeping is not necessary to protect the public health, unless the 
+records are required under other regulations in this chapter (e.g., a 
+tobacco product manufacturing practice regulation issued under section 
+906(e) of the FD&C Act (21 U.S.C. 387f(e)).
+
+B. Proposed Revisions to Part 16
+
+    FDA is proposing to revise Sec.  16.1 so that the scope of part 16 
+regulatory hearing procedures would also include the administrative 
+detention authority of tobacco products.
+
+VI. Proposed Effective Date
+
+    FDA proposes that any final rule become effective 30 days after the 
+date the final rule publishes in the Federal Register.
+
+VII. Preliminary Economic Analysis of Impacts
+
+    We have examined the impacts of the proposed rule under Executive 
+Order 12866, Executive Order 13563, Executive Order 14192, the 
+Regulatory Flexibility Act (5 U.S.C. 601-612), and the Unfunded 
+Mandates Reform Act of 1995 (Pub. L. 104-4).
+    Executive Orders 12866 and 13563 direct us to assess all benefits 
+and costs of available regulatory alternatives and, when regulation is 
+necessary, to select regulatory approaches that maximize net benefits. 
+Rules are economically significant under Executive Order 12866 if they 
+have an annual effect on the economy of $100 million or more; or 
+adversely affect in a material way the economy, a sector of the 
+economy, productivity, competition, jobs, the environment, public 
+health or safety, or State, local, or tribal governments or 
+communities. The Office of Information and Regulatory Affairs has 
+determined that this proposed rule is a significant regulatory action 
+under Executive Order 12866.
+    Executive Order 14192 requires that any new incremental costs 
+associated with certain significant regulatory actions ``shall, to the 
+extent permitted by law, be offset by the elimination of existing costs 
+associated with at least 10 prior regulations.'' This proposed rule, if 
+finalized as proposed, is expected to be an Executive Order 14192 
+regulatory action.
+    The Regulatory Flexibility Act requires us to consider the impact 
+of regulatory proposals on small entities. While we do not anticipate 
+that the proposed rule would have a significant economic impact on a 
+substantial number of small entities--because we estimate small 
+quantified costs of reading and understanding the rule compared to 
+average revenues--we are uncertain regarding how many small nonemployer 
+firms will read the rule and how much time they will spend doing so. 
+Therefore, we have prepared an Initial Regulatory Flexibility Analysis 
+to provide information and solicit comments.
+    The Unfunded Mandates Reform Act of 1995 (Section 202(a)) requires 
+us to prepare a written statement, which includes estimates of 
+anticipated impacts, before proposing ``any rule that includes any 
+Federal mandate that may result in the expenditure by State, local, and 
+tribal governments, in the aggregate, or by the private sector, of 
+$100,000,000 or more (adjusted annually for inflation) in any one 
+year.'' The current threshold after adjustment for inflation is $193 
+million, using the most current (2025) Implicit Price Deflator for the 
+Gross Domestic Product. This proposed rule would not result in an 
+expenditure in any year that meets or exceeds this amount.
+    The objective of this proposed rule is to implement FDA's authority 
+to order a tobacco product detained for a limited period of time if 
+during an inspection there is reason to believe the tobacco product is 
+adulterated or misbranded. The potential costs and benefits of this 
+proposed rule, if finalized, are dependent upon the number of 
+administrative detentions ordered each year and the amount of tobacco 
+products detained. Since the administrative detention of tobacco 
+products is a new regulatory and enforcement tool, we are not able to 
+directly estimate how often it would be used. Instead, we review the 
+Agency's use of its administrative detention authority for other FDA-
+regulated products relative to its estimated use in previous regulatory 
+impact analyses to approximate a range of the possible number of annual 
+detention orders FDA may issue for tobacco products. A summary of the 
+social costs and benefits of the proposed rule is presented in table 1.
+    The estimated costs of the proposed rule include the one-time costs 
+incurred by industry to read and understand the regulation, if 
+finalized, annual costs to FDA associated with marking or labeling the 
+detained product, and costs associated with appeals of detention 
+orders; however, other costs, such as loss in market value of a 
+detained tobacco product or additional costs associated with appeals of 
+detention orders to affected entities, could be incurred if FDA revokes 
+the detention order on appeal. Given the history of administrative 
+detention use with medical devices, foods, and human and animal drugs, 
+the most likely outcomes are the detained tobacco product would be 
+destroyed or that FDA would initiate a seizure of the product. Our 
+primary estimate of the total up-front cost is approximately $3.15 
+million and the primary estimate of the annually recurring costs is 
+approximately $0.14 million. The total annualized cost of the proposed 
+rule is $0.45 million at a 7 percent discount rate.
+    This proposed rule, if finalized, would establish procedures for 
+FDA to take administrative action on tobacco products that FDA believes 
+are adulterated or misbranded to prevent such products from being 
+distributed while FDA considers the appropriate action to take and, 
+where appropriate, to initiate legal action. The primary public health 
+benefits from adoption of the proposed rule would be the value of 
+health hazards associated with the illnesses or deaths prevented 
+because the Agency administratively detained a tobacco product it has 
+reason to believe is adulterated or misbranded. These benefits would 
+occur only if the adulterated or misbranded tobacco product would not 
+have been prevented from entering the market or reaching consumers as a 
+result of the Agency initiating use of other regulatory and enforcement 
+tools.
+    Additionally, should the detained tobacco products be destroyed or 
+a federal seizure action is otherwise avoided, potential cost savings 
+would be realized. There would also be benefits from deterrence if 
+administrative detention increases the likelihood that adulterated or 
+misbranded products would not enter commerce in the future. Public 
+health benefits of the proposed rule, such as potential illnesses or 
+deaths avoided, are discussed qualitatively as the additional health 
+harms associated with adulterated or misbranded tobacco products (i.e., 
+harms not typically associated with tobacco product consumption) are 
+difficult to assess but could potentially be significant. Public health 
+benefits would only occur if an adulterated or misbranded tobacco 
+product would not have been otherwise prevented from entering the 
+market using one of the Agency's current regulatory and enforcement 
+tools in the baseline. We anticipate administrative detention may 
+increase the frequency of adulterated or misbranded tobacco products 
+being prevented from entering the market. When FDA prevents an 
+adulterated or misbranded tobacco product from entering commerce, the 
+public health benefit could potentially be significant.
+
+[[Page 79559]]
+
+
+
+                                  Table 1--Summary of Benefits, Costs, and Distributional Effects of the Proposed Rule
+                                                            [In millions of 2025 dollars] 1 2
+--------------------------------------------------------------------------------------------------------------------------------------------------------
+                                                                                                                       Units
+                                                                                                     ----------------------------------------
+                            Category                                Primary       Low        High                             Period covered     Notes
+                                                                   estimate    estimate    estimate      Year      Discount   (years) (2027-
+                                                                                                        dollars    rate (%)        2036)
+--------------------------------------------------------------------------------------------------------------------------------------------------------
+Costs:
+    Annualized Monetized $/year.................................       $0.45       $0.03       $1.19        2025           7              10
+                                                                        0.37        0.02        0.98        2025           3              10
+    Annualized Quantified.......................................  ..........  ..........  ..........  ..........           7  ..............
+                                                                  ..........  ..........  ..........  ..........           3
+                                                                 ---------------------------------------------------------------------------------------
+    Qualitative.................................................
+ 
+--------------------------------------------------------------------------------------------------------------------------------------------------------
+Benefits:
+    Annualized Monetized $/year.................................  ..........  ..........  ..........  ..........           7  ..............
+                                                                  ..........  ..........  ..........  ..........           3  ..............
+    Annualized Quantified.......................................  ..........  ..........  ..........  ..........           7  ..............
+                                                                  ..........  ..........  ..........  ..........           3  ..............
+                                                                 ---------------------------------------------------------------------------------------
+    Qualitative.................................................  Benefits would occur if adulterated or misbranded tobacco products are
+                                                                  prevented from entering commerce either directly through administrative
+                                                                  detention or indirectly through deterrence.
+--------------------------------------------------------------------------------------------------------------------------------------------------------
+Transfers:
+    Federal Annualized Monetized $millions/year.................  ..........  ..........  ..........  ..........           7  ..............
+                                                                  ..........  ..........  ..........  ..........           3  ..............
+                                                                 ---------------------------------------------------------------------------------------
+    From/To.....................................................  From:
+                                                                  To:
+                                                                 ---------------------------------------------------------------------------------------
+    Other Annualized Monetized $millions/year...................  ..........  ..........  ..........  ..........           7  ..............
+                                                                  ..........  ..........  ..........  ..........           3  ..............
+                                                                 ---------------------------------------------------------------------------------------
+    From/To.....................................................  From:
+                                                                  To:
+--------------------------------------------------------------------------------------------------------------------------------------------------------
+Effects:
+    State, Local or Tribal Government: None.............................................................................................................
+    Small Business: Will not have a significant economic impact on a substantial number of small entities...............................................
+    Wages: None.........................................................................................................................................
+    Growth: None........................................................................................................................................
+--------------------------------------------------------------------------------------------------------------------------------------------------------
+\1\ We use a 10-year time horizon for this rule with impacts occurring at the end of each period.
+\2\ Values are rounded to the nearest $10,000.
+
+    In line with Executive Order 14192, in table 2, we estimate present 
+and annualized values of costs, cost savings, and net costs over a 
+perpetual time horizon. We estimate that this proposed rule would 
+generate $0.20 million in annualized net costs at a 7 percent discount 
+rate, discounted relative to year 2024, over a perpetual time horizon.
+
+                                  Table 2--Executive Order 14192 Summary Table
+    [Millions of 2024 dollars, discounted over a perpetual time horizon relative to year 2024 at a 7 percent
+                                                 discount rate]
+----------------------------------------------------------------------------------------------------------------
+                                                             Primary estimate    Low estimate     High estimate
+----------------------------------------------------------------------------------------------------------------
+Present Value of Costs....................................               $2.90           $0.16             $8.26
+Present Value of Cost Savings.............................                0.00            0.00              0.00
+Present Value of Net Costs................................                2.90            0.16              8.26
+Annualized Costs..........................................                0.20            0.01              0.58
+Annualized Cost Savings...................................                0.00            0.00              0.00
+Annualized Net Costs......................................                0.20            0.01              0.58
+----------------------------------------------------------------------------------------------------------------
+Note: Values in parentheses denote net negative costs (i.e., net cost savings).
+
+    We request comment on our described benefits and costs of the 
+proposed rule. We have developed a full Preliminary Economic Analysis 
+of Impacts that assesses the impacts of the proposed rule. The full 
+preliminary analysis of economic impacts is available in the docket for 
+this proposed rule and at https://www.fda.gov/about-fda/economics-staff/regulatory-impact-analyses-ria.
+
+VIII. Analysis of Environmental Impact
+
+    We have determined under 21 CFR 25.30(h) that this action is of a 
+type that does not individually or cumulatively have a significant 
+effect on the human environment. No extraordinary circumstances exist 
+to indicate that the specific proposed action may significantly affect 
+the quality of the human environment. Therefore, neither an 
+environmental assessment nor an environmental impact statement is 
+required.
+
+IX. Paperwork Reduction Act of 1995
+
+    Proposed Sec.  1100.100(k) sets out the recordkeeping requirements 
+for an administrative detention of tobacco products. Proposed Sec.  
+1100.100(k)(1) states that after issuance of a detention order under 
+proposed Sec.  1100.100(d), the owner, operator, or agent in charge of
+
+[[Page 79560]]
+
+any factory, warehouse, other establishment, consulting laboratory, or 
+vehicle or carrier where detained tobacco products are manufactured, 
+processed, packed, or held, must have, or establish, and maintain 
+adequate records relating to how the detained tobacco products may have 
+become adulterated or misbranded and records on any distribution of the 
+tobacco products before and after the detention period. See section 
+V.A.11 for further information. FDA invites comments on proposed Sec.  
+1100.100(k)(1) including whether the records required by this section 
+are ordinarily maintained by entities in the course of business.
+    FDA concludes that the requirements in this proposed rule are not 
+subject to review by the Office of Management and Budget under the 
+Paperwork Reduction Act of 1995 (44 U.S.C. 3518(c)(1)(B)(ii); 5 CFR 
+1320.4). The exemption applies to collections of information conducted 
+during conduct of a Federal criminal, civil, or administrative action.
+
+X. Federalism
+
+    We have analyzed this proposed rule in accordance with the 
+principles set forth in Executive Order 13132. We have determined that 
+this proposed rule does not contain policies that have substantial 
+direct effects on the States, on the relationship between the National 
+Government and the States, or on the distribution of power and 
+responsibilities among the various levels of government. Accordingly, 
+we conclude that the rule does not contain policies that have 
+federalism implications as defined in the Executive Order and, 
+consequently, a federalism summary impact statement is not required.
+
+XI. Severability
+
+    In accordance with section 5 of the Tobacco Control Act, which 
+provides for the severability of, inter alia, all ``regulations 
+promulgated under'' the authorities provided by that Act, FDA would 
+consider the various requirements and prohibitions established by this 
+rule, if finalized, to be severable. It is FDA's interpretation and 
+position that the invalidity of any provision of a final rule would not 
+affect the validity of any other part of the rule. In the event any 
+court or other lawful authority were to temporarily or permanently 
+invalidate, restrain, enjoin, or suspend any provision of a final rule, 
+FDA intends for the remaining parts to continue to be valid. 
+Additionally, as further stated in section 5 of the Tobacco Control 
+Act, if certain applications of a final rule to persons or 
+circumstances (discussed in the preamble or otherwise) are held to be 
+invalid, application of such provisions to any other person or 
+circumstance will not be affected and will continue to be enforced to 
+the fullest extent possible. Each provision of the rule is 
+independently supported as described in this preamble and, if issued 
+separately, would remain a proper exercise of FDA authority.
+
+XII. Consultation and Coordination With Indian Tribal Governments
+
+    We have analyzed this proposed rule in accordance with the 
+principles set forth in Executive Order 13175. We have tentatively 
+determined that the rule does not contain policies that would have a 
+substantial direct effect on one or more Indian Tribes, on the 
+relationship between the Federal Government and Indian Tribes, or on 
+the distribution of power and responsibilities between the Federal 
+Government and Indian Tribes. The Agency solicits comments from tribal 
+officials on any potential impact on Indian Tribes from this proposed 
+action.
+
+List of Subjects
+
+21 CFR Part 16
+
+    Administrative practice and procedure.
+
+21 CFR Part 1100
+
+    Administrative practice and procedure, Administrative detention, 
+Cigars and cigarettes, Smoking, Tobacco, Tobacco products.
+
+    Therefore, under the Federal Food, Drug, and Cosmetic Act and under 
+authority delegated to the Commissioner of Food and Drugs, we propose 
+that 21 CFR parts 16 and 1100 be amended as follows:
+
+PART 16--REGULATORY HEARING BEFORE THE FOOD AND DRUG ADMINISTRATION
+
+0
+1. The authority citation for part 16 continues to read as follows:
+
+    Authority:  15 U.S.C. 1451-1461; 21 U.S.C. 141-149, 321-394, 
+467f, 679, 821, 1034; 28 U.S.C. 2112; 42 U.S.C. 201-262, 263b, 364.
+
+0
+2. In Sec.  16.1:
+0
+a. Revise paragraph (b)(1); and
+0
+b. Redesignate table 1 to paragraph (b)(2) as table 2 to paragraph 
+(b)(2).
+    The revision reads as follows:
+
+
+Sec.  16.1   Scope.
+
+* * * * *
+    (b) * * *
+    (1) Statutory provisions:
+
+                       Table 1 to Paragraph (b)(1)
+------------------------------------------------------------------------
+ 
+-------------------------------------------------------------------------
+Section 304(g) of the Federal Food, Drug, and Cosmetic Act relating to
+ the administrative detention of devices, drugs, and tobacco products
+ (see Sec.  Sec.   1.980(g), 800.55(g), and 1100.100(g) of this
+ chapter).
+Section 304(h) of the act relating to the administrative detention of
+ food for human or animal consumption (see part 1, subpart k of this
+ chapter).
+Section 419(c)(2)(D) of the Federal Food, Drug, and Cosmetic Act
+ relating to the modification or revocation of a variance from the
+ requirements of section 419 (see part 112, subpart P of this chapter).
+Section 515(e)(1) of the act relating to the proposed withdrawal of
+ approval of a device premarket approval application.
+Section 515(e)(3) of the act relating to the temporary suspension of
+ approval of a premarket approval application.
+Section 515(f)(6) of the act relating to a proposed order revoking a
+ device product development protocol or declaring a protocol not
+ completed.
+Section 515(f)(7) of the act relating to revocation of a notice of
+ completion of a product development protocol.
+Section 516(b) of the act regarding a proposed regulation to ban a
+ medical device with a special effective date.
+Section 518(b) of the act relating to a determination that a device is
+ subject to a repair, replacement, or refund order or that a correction
+ plan, or revised correction plan, submitted by a manufacturer,
+ importer, or distributor is inadequate.
+Section 518(e) of the act relating to a cease distribution and
+ notification order or mandatory recall order concerning a medical
+ device for human use.
+Section 520(f)(2)(D) of the act relating to exemptions or variances from
+ device current good manufacturing practice requirements (see Sec.
+ 820.1(d)).
+Section 520(g)(4) and (g)(5) of the act relating to disapproval and
+ withdrawal of approval of an application from an investigational device
+ exemption (see Sec.  Sec.   812.19(c), 812.30(c), 813.30(d), and
+ 813.35(c) of this chapter).
+Section 903(a)(8)(B)(ii) of the Federal Food, Drug, and Cosmetic Act
+ relating to the misbranding of tobacco products.
+Section 906(e)(1)(B) of the Federal Food, Drug, and Cosmetic Act
+ relating to the establishment of good manufacturing practice
+ requirements for tobacco products.
+Section 910(d)(1) of the Federal Food, Drug, and Cosmetic Act relating
+ to the withdrawal of an order allowing a new tobacco product to be
+ introduced or delivered for introduction into interstate commerce.
+
+[[Page 79561]]
+
+ 
+Section 911(j) of the Federal Food, Drug, and Cosmetic Act relating to
+ the withdrawal of an order allowing a modified risk tobacco product to
+ be introduced or delivered for introduction into interstate commerce.
+------------------------------------------------------------------------
+
+* * * * *
+
+PART 1100--GENERAL
+
+0
+3. The authority citation for part 1100 is revised to read as follows:
+
+
+    Authority:  21 U.S.C. 334, 371, 374, 387a(b), 387e, and 387i; 
+Pub. L. 117-103, 136 Stat. 49.
+
+0
+4. Amend subpart B by revising the heading and adding Sec.  1100.100 to 
+read as follows:
+
+Subpart B--Administrative Practices and Procedures
+
+
+Sec.  1100.100   Administrative detention.
+
+    (a) General. This section sets forth the procedures for detention 
+of tobacco products believed to be adulterated or misbranded. 
+Administrative detention is intended to protect the public by 
+preventing distribution or use of tobacco products encountered during 
+inspections that may be adulterated or misbranded until the Food and 
+Drug Administration (FDA) has had time to consider what action it 
+should take concerning the tobacco products and to initiate legal 
+action, if appropriate. Tobacco products that FDA orders detained may 
+not be used, moved, altered, or tampered with in any manner by any 
+person during the detention period until FDA terminates the detention 
+order under paragraph (j) of this section, or the detention period 
+expires, whichever occurs first.
+    (b) Criteria for ordering detention. Administrative detention of 
+tobacco products may be ordered in accordance with this section when an 
+authorized FDA representative, during an inspection under section 704 
+of the Federal Food, Drug, and Cosmetic Act (21 U.S.C. 374), has reason 
+to believe that a tobacco product, as defined in section 201(rr) of the 
+Federal Food, Drug, and Cosmetic Act (21 U.S.C. 321(rr)), is 
+adulterated or misbranded.
+    (c) Detention period. The detention is to be for a reasonable 
+period that may not exceed 20 calendar days after the detention order 
+is issued, unless the FDA Office of Inspections and Investigations 
+(OII) Division Director or the FDA/OII official senior to such FDA/OII 
+Division Director who is approving or approved the detention determines 
+that a greater period is required to institute seizure or injunction 
+proceedings or to evaluate the need for legal action. In such a case, 
+the FDA/OII Division Director, or the FDA/OII official senior to such 
+FDA/OII Division Director, may authorize detention for 10 additional 
+calendar days. The additional 10-calendar-day detention period may be 
+ordered at the time the detention order is issued or at any time before 
+the original 20-day detention period has expired. The entire detention 
+period may not exceed 30 calendar days, except when the detention 
+period is extended under paragraph (g)(6) of this section. An 
+authorized FDA representative may, in accordance with paragraph (j) of 
+this section, terminate a detention before the expiration of the 
+detention period.
+    (d) Issuance of detention order. (1) The detention order must be 
+issued in writing in the form of a detention notice, signed by the 
+authorized FDA representative who has reason to believe that the 
+tobacco products are adulterated or misbranded and issued to the owner, 
+operator or agent in charge of the place where the tobacco products are 
+located. If the owner of the tobacco products is different from the 
+owner, operator, or agent in charge of the place where the tobacco 
+products are detained, a copy of the detention order must be provided 
+to the owner of the tobacco products or the owner's representative if 
+their identities can be readily determined.
+    (2) If detention of tobacco products in a vehicle or other carrier 
+is ordered, a copy of the detention order must be provided to the 
+shipper of record, the owner of the tobacco products, and the owner of 
+the vehicle or other carrier if their identities can be readily 
+determined. The detention order must be issued in writing in the form 
+of a detention notice, signed by the authorized FDA representative who 
+has reason to believe that the tobacco products are adulterated or 
+misbranded and issued to the owner, operator, or agent in charge of the 
+vehicle or other carrier where the tobacco products are located.
+    (3) The detention order must include the following information:
+    (i) A statement that the tobacco products identified in the order 
+are detained for the period specified;
+    (ii) A brief, general statement of the reasons for the detention;
+    (iii) The location of the tobacco products;
+    (iv) A statement that the tobacco products are not to be used, 
+moved, altered, or tampered with in any manner during that period, 
+except as permitted under paragraph (h) of this section;
+    (v) Identification of the detained tobacco products;
+    (vi) The detention order number;
+    (vii) The date and time of the detention order;
+    (viii) The period of the detention;
+    (ix) The text of section 304(g) of the Federal Food, Drug, and 
+Cosmetic Act (21 U.S.C. 334(g)) and paragraphs (g)(1) and (g)(2) of 
+this section;
+    (x) A statement that any informal hearing on an appeal of a 
+detention order will be conducted as a regulatory hearing under part 16 
+of this chapter, with certain exceptions described in paragraph (g)(3) 
+of this section; and
+    (xi) The location and telephone number of the FDA/OII Division, and 
+the name and contact number of the FDA/OII official approving the 
+detention order.
+    (e) Approval of detention order. A detention order may be issued 
+only after approval by an FDA/OII Division Director or by an FDA/OII 
+official senior to such FDA/OII Division Director. If prior written 
+approval is not feasible, prior oral approval must be obtained and 
+confirmed by written memorandum within FDA as soon as possible.
+    (f) Labeling or marking a detained tobacco product. An authorized 
+FDA representative issuing a detention order under paragraph (d) of 
+this section must label or mark the detained tobacco products with 
+official FDA tags that include the following information:
+    (1) A statement that the tobacco products are detained by the U.S. 
+Government in accordance with section 304(g) of the Federal Food, Drug, 
+and Cosmetic Act (21 U.S.C. 334(g)).
+    (2) A statement that the tobacco products must not be used, moved, 
+altered, or tampered with in any manner for the period specified, 
+except as permitted under paragraph (h) of this section.
+    (3) A statement that the violation of a detention order or the 
+removal or alteration of the tag is punishable by fine or imprisonment 
+or both (sections 301(r) and 303 of the Federal Food, Drug, and 
+Cosmetic Act (21 U.S.C. 331(r) and 333)).
+    (4) The detention order number, the date and time of the detention 
+order, the detention period, and the name of the FDA representative who 
+issued the detention order.
+
+[[Page 79562]]
+
+    (g) Appeal of a detention order. (1) A person who would be entitled 
+to claim the tobacco products, if seized under section 304(a) of the 
+Federal Food, Drug, and Cosmetic Act, may appeal a detention order. Any 
+appeal must be submitted in writing within 5 working days of receipt of 
+a detention order to the FDA/OII official that approved the detention 
+order. If the appeal includes a request for an informal hearing, as 
+defined in section 201(x) of the Federal Food, Drug, and Cosmetic Act 
+(21 U.S.C. 321(x)), the appellant must request either that a hearing be 
+held within 5 working days after the appeal is filed or that the 
+hearing be held at a later date, which must not be later than 20 
+calendar days after receipt of the detention order.
+    (2) The appellant of a detention order must state the ownership or 
+proprietary interest the appellant has in the detained tobacco 
+products. If the detained tobacco products are located at a place other 
+than an establishment owned or operated by the appellant, the appellant 
+must include documents showing that the appellant would have legitimate 
+authority to claim the tobacco product if seized.
+    (3) Any informal hearing on an appeal of a detention order must be 
+conducted as a regulatory hearing in accordance with part 16 of this 
+chapter, except that:
+    (i) The detention order under paragraph (d) of this section, rather 
+than the notice under Sec.  16.22(a) of this chapter, provides notice 
+of opportunity for a hearing under this section and is part of the 
+administrative record of the regulatory hearing under Sec.  16.80(a) of 
+this chapter;
+    (ii) A request for a hearing under this section should be addressed 
+to the FDA/OII official who approved the detention order rather than 
+the individual stated in Sec.  16.22(b) of this chapter;
+    (iii) Section 16.24(e) of this chapter, stating that a hearing may 
+not be required to be held at a time less than 2 working days after 
+receipt of the request for a hearing, does not apply to a hearing under 
+this section;
+    (iv) Paragraph (g)(4) of this section, rather than Sec.  16.42(a) 
+of this chapter, describes the FDA employees who preside at hearings 
+under this section.
+    (4) The presiding officer of a regulatory hearing on an appeal of a 
+detention order, who also must decide the appeal, must be an FDA 
+official who is senior or equivalent to the FDA/OII official who 
+approved the detention order.
+    (5) If the appellant requests that the regulatory hearing be held 
+within 5 working days after the appeal is received, the presiding 
+officer must, within 5 working days, hold the hearing and render a 
+decision affirming or revoking the detention.
+    (6) If the appellant requests that the regulatory hearing be held 
+at a date later than within 5 working days after the appeal is 
+received, but not later than 20 calendar days after receipt of a 
+detention order, the presiding officer must hold the hearing at a date 
+agreed on by FDA and the appellant. The presiding officer must decide 
+whether to affirm or revoke the detention within 5 working days after 
+the conclusion of the hearing. If the 5-working-day period for making 
+the decision does not end until after the otherwise applicable 20-
+calendar-day or 30-calendar-day detention period, the detention period 
+will be extended to the date of the decision.
+    (7) If the appellant appeals the detention order but does not 
+request a regulatory hearing, the presiding officer must render a 
+decision on the appeal affirming or revoking the detention within 5 
+working days after the receipt of the appeal.
+    (8) If the presiding officer affirms a detention order, the tobacco 
+products continue to be detained until FDA terminates the detention 
+under paragraph (j) of this section or the detention period expires, 
+whichever occurs first.
+    (9) If the presiding officer revokes a detention order, FDA must 
+terminate the detention under paragraph (j) of this section.
+    (h) Movement of detained tobacco products. A tobacco product must 
+not be moved from the place where it has been ordered detained until 
+released by FDA or the expiration of the detention period applicable to 
+such order, whichever occurs first.
+    (i) Actions involving adulterated or misbranded tobacco products. 
+If FDA determines that the detained tobacco products are adulterated or 
+misbranded, or both, it may initiate legal action against the tobacco 
+products or the responsible individuals, or both, or request that the 
+tobacco products be destroyed.
+    (j) Detention termination. An FDA/OII Division Director or FDA/OII 
+official senior to such FDA/OII Division Director must approve the 
+termination of the detention order. If FDA decides to terminate a 
+detention or when the detention period expires, whichever occurs first, 
+an authorized FDA representative will issue a detention termination 
+notice releasing the tobacco products to any person who received the 
+original detention order or that person's representative and will 
+remove, or authorize in writing the removal of, the required labels or 
+tags.
+    (k) Recordkeeping requirements. (1) After issuance of a detention 
+order under paragraph (d) of this section, the owner, operator, or 
+agent in charge of any factory, warehouse, other establishment, 
+consulting laboratory, or vehicle or carrier where detained tobacco 
+products are manufactured, processed, packed, or held, must have, or 
+establish, and maintain adequate records relating to how the detained 
+tobacco products may have become adulterated or misbranded and records 
+on any distribution of the tobacco products before and after the 
+detention period. Records required under this paragraph must be 
+provided to FDA on request for review and copying. Any FDA request for 
+access to records required under this paragraph must be made at a 
+reasonable time, must state the reason or purpose for the request, and 
+must identify to the fullest extent practicable the information or type 
+of information sought in the records to which access is requested.
+    (2) Records required under this paragraph must be maintained for a 
+period of 4 years after the issuance of the detention order or until 
+the facility receives its next biennial inspection, whichever occurs 
+first. When FDA terminates the detention or when the detention period 
+expires, whichever occurs first, FDA will advise all persons required 
+under this paragraph to keep records concerning that detention and 
+whether further recordkeeping is required for the remainder of the 4-
+year period or until the facility receives its next biennial 
+inspection, whichever occurs first. FDA ordinarily will not require 
+further recordkeeping if the Agency determines that the tobacco 
+products are not adulterated or misbranded or that recordkeeping is not 
+necessary to protect the public health, unless the records are required 
+under other regulations in this chapter.
+
+Robert F. Kennedy, Jr.,
+Secretary, Department of Health and Human Services.
+[FR Doc. 2026-24659 Filed 12-3-26; 8:45 am]
+BILLING CODE 4164-01-P

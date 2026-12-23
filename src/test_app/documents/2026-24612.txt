@@ -1,0 +1,118 @@
+[Federal Register Volume 91, Number 232 (Friday, December 4, 2026)]
+[Rules and Regulations]
+[Page 79470]
+From the Federal Register Online via the Government Publishing Office [www.gpo.gov]
+[FR Doc No: 2026-24612]
+
+
+=======================================================================
+-----------------------------------------------------------------------
+
+NUCLEAR REGULATORY COMMISSION
+
+10 CFR Parts 20, 30, 40, and 70
+
+[NRC-2025-1568]
+RIN 3150-AL61
+
+
+Exemptions From Materials Licensing
+
+AGENCY: Nuclear Regulatory Commission.
+
+ACTION: Direct final rule; confirmation of effective date; partial 
+withdrawal.
+
+-----------------------------------------------------------------------
+
+SUMMARY: The U.S. Nuclear Regulatory Commission (NRC) is withdrawing a 
+portion of the direct final rule that was published in the Federal 
+Register on October 5, 2026, that would have revised certain exempt 
+quantities of byproduct material in NRC's regulations and is confirming 
+the effective date for that portion of the rule concerning exemptions 
+for Department of Energy contractors.
+
+DATES: 
+    Partial withdrawal: As of December 4, 2026, amendatory instructions 
+1, 2, and 5 published on October 5, 2026, at 91 FR 63133, are 
+withdrawn.
+    Effective date confirmation: The effective date of December 21, 
+2026, for the direct final rule published October 5, 2026 (91 FR 
+63133), except for the amendments described in this document, is 
+confirmed.
+
+ADDRESSES: Please refer to Docket ID NRC-2025-1568 when contacting the 
+NRC about the availability of information for this action. You may 
+obtain publicly available information related to this action by any of 
+the following methods:
+     Federal Rulemaking Website: Electronically at https://www.regulations.gov. Search for Docket ID NRC-2025-1568. Address 
+questions about NRC dockets to Helen Chang; telephone: 301-415-3228; 
+email: [email protected]. For technical questions, contact the 
+individual listed in the FOR FURTHER INFORMATION CONTACT section of 
+this document.
+     NRC's Agencywide Documents Access and Management System 
+(ADAMS): You may obtain publicly available documents online in the 
+ADAMS Public Documents collection at https://www.nrc.gov/reading-rm/adams.html. To begin the search, select ``Begin ADAMS Public Search.'' 
+For problems with ADAMS, please contact the NRC's Public Document Room 
+(PDR) reference staff at 1-800-397-4209, at 301-415-4737, or by email 
+to [email protected]. The Federal Register notice for the direct 
+final rule is available in ADAMS under Accession No. ML26259A012.
+     NRC's PDR: The PDR, where you may examine and order copies 
+of publicly available documents, is open by appointment. To make an 
+appointment to visit the PDR, please send an email to 
+[email protected] or call 1-800-397-4209 or 301-4154737, between 8 
+a.m. and 4 p.m. eastern time, Monday through Friday, except Federal 
+holidays.
+
+FOR FURTHER INFORMATION CONTACT: Denise Edwards, Office of Nuclear 
+Material Safety and Safeguards, U.S. Nuclear Regulatory Commission, 
+Washington, DC 20555-0001; telephone: 301-415-7204, email: 
+[email protected].
+
+SUPPLEMENTARY INFORMATION: On October 5, 2026 (91 FR 63133), the NRC 
+published in the Federal Register a direct final rule for two distinct 
+purposes: (1) to amend the regulations pertaining to quantities of 
+byproduct material that are exempt from licensing in title 10 of the 
+Code of Federal Regulations (10 CFR) part 30, ``Rules of General 
+Applicability to Domestic Licensing of Byproduct Material,'' 
+specifically Sec.  30.71 (``Schedule B''), and to make an associated 
+conforming change to appendix C, ``Quantities of Licensed Material 
+Requiring Labeling,'' to 10 CFR part 20, ``Standards for Protection 
+Against Radiation''; and (2) to expand the exemptions from licensing 
+for Department of Energy (DOE) contractors. Exemptions for DOE 
+contractors are in 10 CFR part 30, and also in 10 CFR part 40, 
+``Domestic Licensing of Source Material,'' and 10 CFR part 70, 
+``Domestic Licensing of Special Nuclear Material,'' specifically 
+Sec. Sec.  30.12, 40.11, and 70.11. In the direct final rule, the NRC 
+stated that if no significant adverse comments were received, the 
+direct final rule would become effective on December 21, 2026. The NRC 
+received and docketed 860 comments on the companion proposed rule (91 
+FR 63168, October 5, 2026). An electronic copy of the comments can be 
+obtained from the Federal rulemaking website at https://www.regulations.gov under Docket ID NRC-2025-1568.
+    The NRC evaluated the comments against the criteria described in 
+the direct final rule and determined that some of the comments were 
+significant and adverse. Specifically, certain comments concerning the 
+revisions to Schedule B were significant and adverse. For this reason, 
+the NRC is withdrawing amendatory instructions 1, 2, and 5, which would 
+have added a footnote to appendix C to part 20 and revised Schedule B 
+in Sec.  30.71, from the direct final rule. The NRC is currently 
+evaluating the comments on these provisions. If the NRC decides to move 
+forward with the revisions to appendix C to part 20 and Schedule B in 
+Sec.  30.71, it will address the comments on these provisions in a 
+final rule to be issued at a later time. Removing the changes to 
+appendix C to part 20 and Sec.  30.71 would not have any impact on the 
+other changes in the direct final rule. Other comments on the rule 
+provisions regarding DOE contractors (Sec. Sec.  30.12, 40.11, and 
+70.11) were not significant and adverse. Therefore, the direct final 
+rule revisions to Sec. Sec.  30.12, 40.11, and 70.11 will become 
+effective as scheduled.
+
+    Dated: December 2, 2026.
+
+    For the Nuclear Regulatory Commission.
+Soly Soto Lugo,
+Acting Chief, Rulemaking Projects Branch 2, Division of Guidance, 
+Rulemaking, Economic Analysis, and Technical Editing, Office of Nuclear 
+Material Safety and Safeguards.
+[FR Doc. 2026-24612 Filed 12-3-26; 8:45 am]
+BILLING CODE 7590-01-P

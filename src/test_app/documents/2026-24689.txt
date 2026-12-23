@@ -1,0 +1,2257 @@
+[Federal Register Volume 91, Number 232 (Friday, December 4, 2026)]
+[Proposed Rules]
+[Pages 79608-79626]
+From the Federal Register Online via the Government Publishing Office [www.gpo.gov]
+[FR Doc No: 2026-24689]
+
+
+-----------------------------------------------------------------------
+
+ENVIRONMENTAL PROTECTION AGENCY
+
+40 CFR Parts 52 and 81
+
+[EPA-R07-OAR-2026-8054; FRL-13626-01-R7]
+
+
+Air Plan Approval; Missouri; Redesignation of the Missouri 
+portion of the St. Louis, MO-IL Area to Attainment of the 2015 Ozone 
+Standards
+
+AGENCY: Environmental Protection Agency (EPA).
+
+ACTION: Proposed rule.
+
+-----------------------------------------------------------------------
+
+SUMMARY: The U.S. Environmental Protection Agency (EPA) is proposing to 
+approve the Missouri Department of Natural Resources' (MoDNR's) 
+February 5, 2026, request to redesignate the Missouri portion of the 
+St. Louis, MO-IL bi-state nonattainment area to attainment for the 2015 
+ozone National Ambient Air Quality Standards (NAAQS). The St. Louis 
+area includes Boles Township of Franklin County, St. Charles County, 
+Jefferson County, St. Louis County, and St. Louis City in Missouri, and 
+Madison, Monroe, and St. Clair counties in Illinois. The EPA is also 
+proposing to approve, as a revision to the Missouri State 
+Implementation Plan (SIP), the State's plan for maintaining the 2015 
+ozone NAAQS through 2037 in the St. Louis area, including the 2023 and 
+2037 volatile organic compound (VOC) and oxides of nitrogen 
+(NOX) motor vehicle emissions budgets (budgets) for the 
+Missouri portion of the St. Louis area. The EPA is also initiating the 
+adequacy process for these budgets.
+
+DATES: Comments must be received on or before January 4, 2027.
+
+ADDRESSES: You may send comments, identified by Docket ID No. EPA-R07-
+OAR-2026-8054 to www.regulations.gov. Follow the online instructions 
+for submitting comments.
+    Instructions: All submissions received must include the Docket ID 
+No. for this rulemaking. Comments received will be posted without 
+change to www.regulations.gov, including any personal information 
+provided. For detailed instructions on sending comments and additional 
+information on the rulemaking process, see the ``Written Comments'' 
+heading of the SUPPLEMENTARY INFORMATION section of this document.
+
+FOR FURTHER INFORMATION CONTACT: Wendy Vit, Environmental Protection 
+Agency, Region 7 Office, Air and Radiation Division, 11201 Renner 
+Boulevard, Lenexa, Kansas 66219; telephone number: (913) 551-7697; 
+email address: [email protected].
+
+SUPPLEMENTARY INFORMATION: Throughout this document ``we,'' ``us,'' and 
+``our'' refer to the EPA. We use multiple abbreviations and terms in 
+this proposed rule. For ease of reading and for reference purposes, the 
+EPA defines the following terms and acronyms here:
+
+AQS Air Quality System
+CAA Clean Air Act
+CART Classification and Regression Tree
+CBI Confidential Business Information
+CBSA Core-Based Statistical Area
+CDD Clean Data Determination
+CERR Consolidated Emissions Reporting Rule
+CFR Code of Federal Regulations
+EPA Environmental Protection Agency
+EWGW East-West Gateway
+FR Federal Register
+GDP Gross Domestic Product
+GHG Greenhouse Gas
+I/M Inspection and Maintenance
+LADCO Lake Michigan Air Directors Consortium
+MoDNR Missouri Department of Natural Resources
+MoDOR Missouri Department of Revenus
+
+[[Page 79609]]
+
+MoDOT Missouri Department of Transportation
+MOVES Motor Vehicle Emission Simulator
+MSA Metropolitan Statistical Area
+NAAQS National Ambient Air Quality Standard or Standards
+NNSR Nonattainment New Source Review
+NOX Nitrogen Oxides
+NMOG Non-Methane Organic Gases
+NSR New Source Review
+OMB Office of Management and Budget
+PM Particulate Matter
+PSD Prevention of Significant Deterioration
+PTE Potential to Emit
+RACM Reasonably Available Control Measures
+RACT Reasonably Available Control Technology
+RFG Reformulated Gasoline
+RFP Reasonable Further Progress
+SIP State Implementation Plan
+SNCR Selective Non-Catalytic Reduction
+U.S.C. United States Code
+VMT Vehicle Miles Traveled
+VOC Volatile Organic Compounds
+
+    This SUPPLEMENTARY INFORMATION section is arranged as follows:
+
+Table of Contents
+
+I. Written Comments
+II. Executive Summary
+    A. What is the EPA proposing?
+    B. What is the legal authority and what are the requirements?
+III. Background
+IV. What are the criteria for redesignation?
+V. What is the EPA's analysis of Missouri's redesignation request?
+    A. Has the St. Louis area attained the 2015 ozone NAAQS?
+    B. Has Missouri Met All Applicable Requirements of CAA section 
+110 and part D for the St. Louis area, and does Missouri have a 
+fully approved SIP for the area under CAA section 110(k)?
+    C. Are the air quality improvements in the St. Louis area due to 
+permanent and enforceable emission reductions?
+    D. Does Missouri have a fully approvable ozone maintenance plan 
+for the St. Louis area?
+VI. Has the state adopted approvable motor vehicle emission budgets?
+    A. Motor Vehicle Emission Budgets
+    B. What is a safety margin?
+VII. Have the requirements for approval of a SIP revision been met?
+VIII. What action is the EPA proposing to take?
+IX. Statutory and Executive Order Reviews
+
+I. Written Comments
+
+    Submit your comments, identified by Docket ID No. EPA-R07-OAR-2026-
+8054, at www.regulations.gov. Once submitted, comments cannot be edited 
+or removed from Regulations.gov. The EPA may publish any comment 
+received to its public docket. Do not submit electronically any 
+information you consider to be Confidential Business Information (CBI) 
+or other information whose disclosure is restricted by statute. 
+Multimedia submissions (audio, video, etc.) must be accompanied by a 
+written comment. The written comment is considered the official comment 
+and should include discussion of all points you wish to make. The EPA 
+will generally not consider comments or comment contents located 
+outside of the primary submission (i.e., on the web, cloud, or other 
+file sharing system). For additional submission methods, the full EPA 
+public comment policy, information about CBI or multimedia submissions, 
+and general guidance on making effective comments, please visit 
+www.epa.gov/dockets/commenting-epa-dockets.
+
+II. Executive Summary
+
+A. What is the EPA proposing?
+
+    The EPA is proposing to determine that the Missouri portion of the 
+St. Louis area has met the requirements for redesignation under CAA 
+section 107(d)(3)(E), and the EPA is thus proposing to change the legal 
+designation of the Missouri portion of the St. Louis area from 
+nonattainment to attainment for the 2015 ozone NAAQS. The EPA is also 
+proposing to approve, as a revision to the Missouri SIP, the State's 
+maintenance plan for the area (such approval being one of the CAA 
+criteria for redesignation to attainment). The maintenance plan is 
+designed to keep the St. Louis area in attainment of the 2015 ozone 
+NAAQS through 2037. The EPA is also proposing to approve the revised 
+version of the 2017 base year emissions inventory for the Missouri 
+portion of the St. Louis ozone nonattainment area as meeting the 
+requirements of CAA section 172(c)(3). Finally, the EPA is initiating 
+the adequacy process and proposing to approve the 2023 and 2037 motor 
+vehicle emissions budgets for the Missouri portion of the St. Louis 
+area.
+
+B. What is the legal authority and what are the requirements?
+
+    The EPA is taking this action under CAA section 110. Pursuant to 
+CAA section 110(a), States are required to submit SIPs to the EPA that 
+provide for the implementation, maintenance, and enforcement of the 
+NAAQS. CAA section 110(k) requires SIPs to meet certain procedural 
+requirements and requires the EPA to approve or disapprove SIP 
+submissions. CAA section 110(l) requires States to provide public 
+notice and an opportunity for public hearing of SIP revisions prior to 
+their submittal and prohibits the EPA from approving any SIP revisions 
+that would interfere with attainment or maintenance of the NAAQS, 
+reasonable further progress, or other applicable requirements of the 
+CAA. If a SIP submittal meets all the applicable CAA requirements, then 
+the EPA must approve the submittal under CAA section 110(k)(3).
+    For the Missouri submittal to be approved, the EPA must consider 
+several requirements related to redesignation and maintenance of the 
+NAAQS. The legal authority for the EPA's proposed action is primarily 
+CAA section 107(d)(3)(E) for the proposed redesignation of the area to 
+attainment based on the EPA's finding that the State has satisfied the 
+relevant requirements for redesignation as explained throughout this 
+document. The EPA is also acting consistent with the authority of CAA 
+section 175A in proposing to approve the State's maintenance plan for 
+the St. Louis area for the 2015 8-hour ozone NAAQS.
+
+III. Background
+
+    CAA section 109 directs the EPA to establish NAAQS (or standards) 
+for certain ``criteria'' air pollutants known to be harmful to human 
+health and the environment, and to conduct periodic reviews of the 
+standards.\1\ Upon promulgation of a new or revised NAAQS, the CAA 
+requires the EPA to designate all areas of the U.S. that are causing or 
+contributing to a violation of the NAAQS as ``nonattainment''.\2\ All 
+areas designated as nonattainment are assigned a classification 
+level.\3\ The planning and emissions reduction requirements as well as 
+the attainment dates for each area are based on that area's 
+classification.
+---------------------------------------------------------------------------
+
+    \1\ 40 CFR part 50.19.
+    \2\ CAA section 107(d)(1)(B).
+    \3\ CAA section 181(a)(1). The five classification levels for 
+ozone are Marginal, Moderate, Serious, Severe, and Extreme.
+---------------------------------------------------------------------------
+
+    States and the EPA each play a unique role in implementing the 
+NAAQS. All States with nonattainment areas submit SIPs to the EPA. A 
+SIP is a collection of regulations and documents used by a State, 
+territory, or local air agency to implement, maintain, and enforce the 
+NAAQS, and to fulfill other requirements of the CAA. These requirements 
+include provisions for implementing emissions controls, tracking 
+progress toward attainment, and monitoring and reporting air quality 
+data, and ultimately attaining and maintaining the NAAQS as 
+expeditiously as practical, but no later than the CAA's attainment 
+dates.
+    One such criteria air pollutant is ground-level ozone. Ground-level 
+ozone is typically created by chemical reactions between NOX 
+and VOCs in the presence of heat and sunlight. Cars,
+
+[[Page 79610]]
+
+trucks, buses, engines, industries, power plants and products such as 
+solvents and paints are among the major manmade sources of ozone-
+forming emissions. Exposure to ozone can harm the respiratory system, 
+aggravate asthma and other lung diseases, and is linked to premature 
+death from respiratory causes.
+    In 2015, the EPA promulgated a revised 8-hour ozone NAAQS of 0.070 
+parts per million (ppm). The standard is met when the 3-year average of 
+the annual fourth-highest daily maximum 8-hour average ozone 
+concentration is equal to or less than 0.070 ppm, measured at the 
+area's EPA-approved air quality monitoring sites within a nonattainment 
+area.\4\ Effective August 3, 2018, the EPA initially designated 53 
+areas throughout the country as nonattainment for the 2015 ozone 
+NAAQS.\5\
+---------------------------------------------------------------------------
+
+    \4\ 80 FR 65292 (Oct. 26, 2015), codified at 40 CFR 50.19 and 
+appendix U of 40 CFR part 50.
+    \5\ 83 FR 25776 (June 4, 2018).
+---------------------------------------------------------------------------
+
+    Effective August 3, 2018, the EPA designated the St. Louis, MO-IL 
+bi-state area as a Marginal nonattainment area for the 2015 ozone 
+NAAQS. The area included Boles Township of Franklin County, St. Charles 
+County, St. Louis County, and St. Louis City in Missouri, and Madison 
+and St. Clair Counties in Illinois. As part of that same action, the 
+EPA designated Jefferson County and the remaining portion of Franklin 
+County, in Missouri, and Monroe County in Illinois, as attainment/
+unclassifiable. Several environmental and public health advocacy 
+groups, three local government agencies, and the State of Illinois 
+filed a total of six petitions for judicial review challenging the 
+EPA's 2015 ozone NAAQS designations, including the EPA's designation 
+for the St. Louis, MO-IL nonattainment area. The District of Columbia 
+Circuit Court consolidated the petitions into a single case, Clean 
+Wisconsin v. EPA, 964 F.3d 1145 (D.C. Cir. 2020).
+    On July 10, 2020, the U.S. Court of Appeals for the District of 
+Columbia granted the EPA's request for a voluntary remand of the 
+Jefferson County, Missouri, and Monroe County, Illinois, designations 
+(among other designations). The Court upheld the EPA's designation of 
+Boles Township as nonattainment and the remainder of Franklin County as 
+attainment/unclassifiable. In response to the Court's remand, the EPA 
+revised the Jefferson County, Missouri, and Monroe County, Illinois 
+designation to nonattainment.\6\ For the St. Louis, MO-IL area, the EPA 
+based its original final designations decisions on air quality data 
+from 2015-2017 and also based the revised final designation decisions 
+on air quality data from 2015-2017. The St. Louis, MO-IL bi-state 
+nonattainment area for the 2015 ozone NAAQS consists of Boles Township 
+in Franklin County, Jefferson County, St. Charles County, St. Louis 
+County, and St. Louis City in Missouri; and Madison County, Monroe 
+County, and St. Clair County in Illinois.
+---------------------------------------------------------------------------
+
+    \6\ 86 FR 31438 (June 14, 2021).
+---------------------------------------------------------------------------
+
+    On October 7, 2022, the EPA determined that the St. Louis area did 
+not attain the standard by the Marginal attainment date, and the area 
+was reclassified as Moderate by operation of law.\7\ More recently, on 
+November 25, 2024, and December 17, 2024, the EPA determined the 
+Missouri portion of the area and the Illinois portion of the area, 
+respectively, did not attain the standard by the Moderate attainment 
+date, and both portions of the area were reclassified as Serious by 
+operation of law. However, the EPA's final rule promulgating the 
+Serious classification for the Missouri portion of the area is subject 
+to a judicial stay.\8\ On August 14, 2026, the EPA proposed approval of 
+certain elements of MoDNR's Moderate attainment plan.\9\
+---------------------------------------------------------------------------
+
+    \7\ 87 FR 60897 (Oct. 7, 2022).
+    \8\ 89 FR 92816 and 89 FR 101901, respectively. The EPA's rules, 
+published Nov. 25, 2024, and Dec. 17, 2024, are the subject of 
+ongoing litigation in the U.S. Court of Appeals for the Eighth 
+Circuit and the U.S. Court of Appeals for the Seventh Circuit, 
+respectively. Both cases are currently held in abeyance. The U.S. 
+Court of Appeals for the Eighth Circuit granted Missouri's motion to 
+stay the effectiveness of the underlying action pending judicial 
+review on June 6, 2025.
+    \9\ 91 FR 52617 (Aug. 14, 2026).
+---------------------------------------------------------------------------
+
+    On February 26, 2026, the EPA proposed two separate actions to find 
+that both the Missouri portion and the Illinois portion of the St. 
+Louis nonattainment area have achieved clean data and thereby have 
+attained the 2015 ozone NAAQS, based on quality-assured and certified 
+monitoring data for 2023-2025.\10\ On August 13, 2026, the EPA 
+finalized the determinations that both the Missouri and Illinois 
+portions of the St. Louis nonattainment area have achieved clean data 
+and thereby have attained the 2015 ozone NAAQS.\11\
+---------------------------------------------------------------------------
+
+    \10\ The EPA's proposed clean data determination for the 
+Missouri portion is available at 91 FR 9519, and the Illinois 
+portion is available at 91 FR 9516. Both proposals were published on 
+Feb. 26, 2026.
+    \11\ The EPA's final clean data determination for the Missouri 
+portion is available at 91 FR 52243, and the Illinois portion is 
+available at 91 FR 52246. Both final rules were published on Aug. 
+13, 2026.
+---------------------------------------------------------------------------
+
+IV. What are the criteria for redesignation?
+
+    CAA section 107(d)(3)(E) allows redesignation of an area to 
+attainment of the NAAQS provided that: (1) the Administrator (EPA) 
+determines that the area has attained the NAAQS; (2) the Administrator 
+has fully approved the applicable implementation plan for the area 
+under CAA section 110(k); (3) the Administrator determines that the 
+improvement in air quality is due to permanent and enforceable 
+reductions in emissions resulting from implementation of the applicable 
+SIP, applicable Federal air pollutant control regulations, and other 
+permanent and enforceable emission reductions; (4) the Administrator 
+has fully approved a maintenance plan for the area as meeting the 
+requirements of CAA section 175A; and (5) the State containing the area 
+has met all requirements applicable to the area for the purposes of 
+redesignation under CAA section 110 and part D of the CAA.
+    On April 16, 1992, the EPA provided guidance on redesignations in 
+the General Preamble for the Implementation of title I of the CAA 
+Amendments of 1990 and supplemented this guidance on April 28, 
+1992.\12\ The EPA has provided further guidance on processing 
+redesignation requests in policy memoranda.\13\
+---------------------------------------------------------------------------
+
+    \12\ 57 FR 13498 (Apr. 16, 1992), and 57 FR 18070 (Apr. 28, 
+1992).
+    \13\ Memorandum dated September 4, 1992, from John Calcagni, Air 
+Quality Management Division, U.S. EPA, to Regional Air Directors, 
+Regions I-X, Subject: ``Procedures for Processing Requests to 
+Redesignate Areas to Attainment,'' available at https://www.epa.gov/sites/default/files/2016-03/documents/calcagni_memo_-_procedures_for_processing_requests_to_redesignate_areas_to_attainment_090492.pdf.
+---------------------------------------------------------------------------
+
+V. What is the EPA's analysis of missouri's redesignation request?
+
+A. Has the St. Louis area attained the 2015 ozone NAAQS?
+
+    For redesignation of a nonattainment area to attainment, the CAA 
+requires the EPA to determine that the area has attained the applicable 
+NAAQS (CAA section 107(d)(3)(E)(i)). An area is attaining the 2015 
+ozone NAAQS if it meets the standard, as determined in accordance with 
+40 CFR 50.19 and appendix U of part 50, based on three complete, 
+consecutive calendar years of quality-assured air quality data for all 
+monitoring sites in the area. To attain the 2015 ozone NAAQS, the 3-
+year average of the annual fourth-highest daily maximum 8-hour average 
+ozone concentrations (ozone design values) at each monitor must not 
+exceed 0.070 ppm. The air quality data must be collected and quality-
+assured in accordance with 40 CFR part 58 and recorded in the EPA's Air 
+Quality System (AQS). Ambient air quality
+
+[[Page 79611]]
+
+monitoring data for the 3-year period must also meet data completeness 
+requirements. An ozone design value is valid if daily maximum 8-hour 
+average concentrations are available for at least 90% of the days 
+within the ozone monitoring seasons, on average, for the 3-year period, 
+with a minimum data completeness of 75% during the ozone monitoring 
+season of any year during the 3-year period.\14\
+---------------------------------------------------------------------------
+
+    \14\ Section 4 of appendix U to 40 CFR part 50. The ozone season 
+is defined by State in 40 CFR part 58, appendix D. The ozone season 
+for Missouri is March through October. 80 FR 65292, 65466 and 65467 
+(Oct. 26, 2015).
+---------------------------------------------------------------------------
+
+    As defined in section 319(b) of the CAA, an exceptional event as an 
+event that (i) affects air quality; (ii) is not reasonably controllable 
+or preventable; (iii) is an event caused by human activity that is 
+unlikely to recur at a particular location or a natural event; and (iv) 
+is determined by EPA under the process established in regulations 
+promulgated by EPA in accordance with section 319(b)(2) to be an 
+exceptional event. Under the authority of CAA section 319(b), the EPA 
+established the Exceptional Events Rule, codified at 40 CFR parts 50 
+and 51 (Sec. Sec.  50.1, 50.14, and 51.930), to review and manage air 
+quality monitoring data influenced by exceptional events. The most 
+recent revisions to the Exceptional Events Rule issued in 2016 include 
+the requirement that, if a state demonstrates that emissions from a 
+wildfire smoke event caused a specific air pollution concentration in 
+excess of the NAAQS at a particular air quality monitoring location and 
+otherwise satisfies the requirements of 40 CFR 50.14, the EPA must 
+exclude that data from use in determinations of exceedances and 
+violations.\15\
+---------------------------------------------------------------------------
+
+    \15\ See 81 FR 68216, October 3, 2016.
+---------------------------------------------------------------------------
+
+    On November 3, 2025, MoDNR submitted an exceptional events 
+demonstration in accordance with the 2016 revisions to the Exceptional 
+Events Rule to show that ozone concentrations were influenced by 
+wildfires at various times including at the West Alton monitor with 
+Site ID 29-183-1002 on May 24, June 3, June 6, June 10, June 17, and 
+June 24, 2023, and the Maryland Heights monitor with Site ID 29-189-
+0014 on June 6, 2023. The EPA concurred on these regulatorily 
+significant dates in the State's exceptional events demonstration on 
+January 27, 2026. Further, on February 26, 2026, the EPA published a 
+proposed clean data determination finding that the Missouri portion of 
+the St. Louis area attained the 2015 8-hour ozone NAAQS based on the 
+2023-2025 design value period.\16\ In that action, the EPA relied on 
+the calculated values that exclude the exceptional event-influenced 
+data for the purpose of demonstrating attainment of the 2015 ozone 
+NAAQS. Further details on Missouri's analyses and the EPA's concurrence 
+can be found in the docket for the clean data determination. The 
+proposed clean data determination provided the public with an 
+opportunity to comment on the claimed exceptional events, all 
+supporting documents and the EPA's concurrence with Missouri's request. 
+On August 13, 2026, the EPA finalized the determinations that both the 
+Missouri and Illinois portions of the St. Louis nonattainment area have 
+achieved clean data and thereby have attained the 2015 ozone NAAQS. The 
+final clean data determination (CDD) and response to comments is 
+available in the docket for that action.\17\
+---------------------------------------------------------------------------
+
+    \16\ The EPA's proposed clean data determination for the 
+Missouri portion is available at 91 FR 9519, and the Illinois 
+portion is available at 91 FR 9516. Both proposals were published on 
+Feb. 26, 2026.
+    \17\ The EPA's final CDD for the Missouri portion is available 
+at 91 FR 52243, and the Illinois portion is available at 91 FR 
+52246. Both final rules were published on Aug. 13, 2026.
+---------------------------------------------------------------------------
+
+    The EPA has reviewed the available ozone monitoring data from 
+MoDNR's monitoring sites in the St. Louis area for the 2023-2025 
+period. These data have been quality assured, are recorded in the AQS, 
+and were certified in advance of the EPA's publication of this 
+proposal. These data demonstrate that the St. Louis area has attained 
+the 2015 ozone NAAQS. The annual fourth-highest 8-hour ozone 
+concentrations and the 3-year average of these concentrations 
+(monitoring site ozone design values) for all monitoring sites are 
+summarized in table 1.
+
+      Table 1--Annual Fourth-Highest Daily Maximum 8-Hour Ozone Concentrations and 3-Year Average of the Fourth-Highest Daily Maximum 8-Hour Ozone
+                                                          Concentrations for the St. Louis Area
+--------------------------------------------------------------------------------------------------------------------------------------------------------
+                                                                                                                                              2023-2025
+                State                         County               Monitor name        Monitor site     2023 4th     2024 4th     2025 4th     average
+                                                                                            ID         high (ppm)   high (ppm)   high (ppm)     (ppm)
+--------------------------------------------------------------------------------------------------------------------------------------------------------
+Missouri............................  Jefferson.............  Arnold West...........     29-099-0019        0.078        0.061        0.071        0.070
+                                      Saint Charles.........  West Alton............     29-183-1002        0.075        0.068        0.069        0.070
+                                                              Orchard Farm..........     29-183-1004        0.073        0.067        0.070        0.070
+                                      Saint Louis...........  Pacific...............     29-189-0005        0.077        0.064        0.069        0.070
+                                                              Maryland Heights......     29-189-0014        0.078        0.066        0.066        0.070
+                                      Saint Louis City......  Blair Street..........     29-510-0085        0.077        0.066        0.066        0.069
+Illinois............................  Madison...............  Alton Horace Mann          17-119-0120        0.076        0.069        0.066        0.070
+                                                               Elementary.
+                                                              Village of Maryville..     17-119-0122        0.078        0.066        0.067        0.070
+                                                              Water Plant...........     17-119-3007        0.074        0.068        0.068        0.070
+                                      St. Clair.............  IEPA RAPS Trailer.....     17-163-0010        0.077        0.064        0.061        0.067
+--------------------------------------------------------------------------------------------------------------------------------------------------------
+
+    The St. Louis area's 3-year ozone design value for 2023-2025 is 
+0.070 ppm,\18\ which meets the 2015 ozone NAAQS. Therefore, the EPA 
+determines that the St. Louis area has attained the 2015 ozone NAAQS.
+---------------------------------------------------------------------------
+
+    \18\ The monitor ozone design value for the monitor with the 
+highest 3-year average concentration.
+---------------------------------------------------------------------------
+
+    The EPA will not take final action to approve the redesignation of 
+this area if the design value of a monitoring site in the area violates 
+the NAAQS prior to final approval of the redesignation. As discussed in 
+section V.D.3 of this preamble below, MoDNR has committed to continue 
+monitoring ozone in this area to verify maintenance of the 2015 ozone 
+NAAQS.
+
+B. Has Missouri met all applicable requirements of CAA section 110 and 
+part D for the St. Louis area, and does Missouri have a fully approved 
+SIP for the area under CAA section 110(k)?
+
+    For redesignation of an area from nonattainment to attainment of a 
+NAAQS, the CAA requires the EPA to
+
+[[Page 79612]]
+
+determine that the State has met all applicable requirements under CAA 
+section 110 and part D of title I (see CAA section 107(d)(3)(E)(v)) and 
+that the State has a fully approved SIP under CAA section 110(k) (see 
+CAA section 107(d)(3)(E)(ii)). The EPA proposes to find that Missouri 
+has met all applicable SIP requirements for purposes of redesignation 
+under CAA section 110 and part D of title I (requirements specific to 
+nonattainment areas for the 2015 ozone NAAQS). In a separate action, 
+the EPA has proposed approval of Missouri's VOC and NOX RACT 
+determinations for sources at or above the Moderate major source 
+threshold and source categories covered by control technique guidelines 
+(CTG).\19\ Recognizing that these SIP elements must be approved on or 
+before the date the EPA completes a final rule redesignating the area, 
+the EPA proposes to determine that, providing this occurs, the EPA will 
+have fully approved Missouri's SIP under CAA section 110(k). In making 
+these proposed determinations, the EPA ascertained which requirements 
+are applicable for purposes of redesignation, and whether the required 
+Missouri SIP elements are fully approved under CAA section 110(k) and 
+part D. As discussed more fully below, SIPs must be fully approved only 
+with respect to these applicable requirements of the CAA.
+---------------------------------------------------------------------------
+
+    \19\ 91 FR 52617 (Aug. 14, 2026).
+---------------------------------------------------------------------------
+
+    As mentioned previously, the EPA separately proposed to determine 
+that the area has attained the 2015 standard through a proposed clean 
+data determination, under 40 CFR 51.1318. And the EPA has since 
+finalized that determination which also suspended the requirements to 
+submit certain planning SIPs related to attainment, including 
+attainment demonstration requirements (the reasonably available control 
+measures (RACM) requirement of CAA section 172(c)(1), the reasonable 
+further progress (RFP) and attainment demonstration requirements of CAA 
+sections 172(c)(2) and (6) and 182(b)(1), and the requirement for 
+contingency measures of CAA section 172(c)(9)). Therefore, these 
+requirements would not be applicable to the area as long as it 
+continues to attain the NAAQS and would cease to apply upon 
+redesignation. In addition, in the context of redesignations, the EPA 
+has interpreted requirements related to attainment as not applicable 
+for purposes of redesignation. For example, in the General Preamble, 
+the EPA stated that:
+    ``The section 172(c)(9) requirements are directed at ensuring RFP 
+and attainment by the applicable date. These requirements no longer 
+apply when an area has attained the standard and is eligible for 
+redesignation. Furthermore, section 175A for maintenance plans provides 
+specific requirements for contingency measures that effectively 
+supersede the requirements of section 172(c)(9) for these areas.'' \20\
+---------------------------------------------------------------------------
+
+    \20\ See General Preamble, 57 FR 13498 at 13564 (Apr. 16, 1992). 
+See also Calcagni memorandum at page 6, ``The requirements for 
+reasonable further progress . . . and other measures needed for 
+attainment will not apply for redesignations because they only have 
+meaning for areas not attaining the standard.''
+---------------------------------------------------------------------------
+
+    1. Missouri has met all applicable requirements of CAA section 110 
+and part D applicable to the Missouri portion of the St. Louis area for 
+purposes of redesignation
+a. CAA Section 110 General Requirements for Implementation Plans
+    CAA section 110(a)(2) delineates the general requirements for a 
+SIP. CAA section 110(a)(2) provides that the SIP must have been adopted 
+by the State after reasonable public notice and hearing, and that, 
+among other things, it must: (1) include enforceable emission 
+limitations and other control measures, means or techniques necessary 
+to meet the requirements of the CAA; (2) provide for establishment and 
+operation of appropriate devices, methods, systems and procedures 
+necessary to monitor ambient air quality; (3) provide for 
+implementation of a source permit program to regulate the modification 
+and construction of stationary sources within the areas covered by the 
+plan; (4) include provisions for the implementation of part C 
+prevention of significant deterioration (PSD) and part D new source 
+review (NSR) permit programs; (5) include provisions for stationary 
+source emission control measures, monitoring, and reporting; (6) 
+include provisions for air quality modeling; and (7) provide for public 
+and local agency participation in planning and emission control rule 
+development.
+    CAA section 110(a)(2)(D) requires SIPs to contain measures to 
+prevent sources in a State from significantly contributing to air 
+quality problems in another State. To implement this provision, the EPA 
+has required certain States to participate in programs to address 
+transport of certain air pollutants, e.g., NOX SIP call, the 
+Clean Air Interstate Rule (CAIR), and the Cross State Air Pollution 
+Rule (CSAPR). However, like many of the CAA section 110(a)(2) 
+requirements, the CAA section 110(a)(2)(D) SIP requirements are not 
+linked with a particular area's ozone designation and classification. 
+The EPA concludes that the SIP requirements linked with the area's 
+ozone designation and classification are the relevant measures to 
+evaluate when reviewing a redesignation request for the area. The CAA 
+section 110(a)(2)(D) requirements, where applicable, continue to apply 
+to a State regardless of the designation of any one particular area 
+within the State. Thus, we find that these requirements are not 
+applicable requirements for purposes of redesignation.\21\
+---------------------------------------------------------------------------
+
+    \21\ 65 FR 37890 (June 15, 2000), 66 FR 50399 (Oct. 19, 2001), 
+and 68 FR 25418, 25426 and 25427 (May 13, 2003).
+---------------------------------------------------------------------------
+
+    In addition, the EPA concludes that other CAA section 110 elements 
+that are neither connected with nonattainment area plan submissions nor 
+linked with an area's ozone attainment status are not applicable 
+requirements for purposes of redesignation. The area will still be 
+subject to these requirements after the area is redesignated to 
+attainment of the 2015 ozone NAAQS. The CAA section 110 and part D 
+requirements that are linked with a particular area's designation and 
+classification are the relevant measures to evaluate in reviewing a 
+redesignation request. This approach is consistent with CAA section 184 
+ozone transport requirements.\22\
+---------------------------------------------------------------------------
+
+    \22\ See Reading, Pennsylvania proposed and final rulemakings, 
+61 FR 53174-53176 (Oct. 10, 1996) and 62 FR 24826 (May 7, 1997); 
+Cleveland-Akron-Loraine, Ohio final rulemaking, 61 FR 20458 (May 7, 
+1996); and Tampa, Florida final rulemaking, 60 FR 62748 (Dec. 7, 
+1995). See also the discussion of this issue in the Cincinnati, Ohio 
+ozone redesignation (65 FR 37890, June 19, 2000), and the 
+Pittsburgh, Pennsylvania ozone redesignation (66 FR 50399, Oct. 19, 
+2001).
+---------------------------------------------------------------------------
+
+    We have reviewed Missouri's SIP and propose to find that it meets 
+the general SIP requirements under CAA section 110, to the extent those 
+requirements are applicable for purposes of redesignation. In any case, 
+on September 30, 2019, the EPA approved elements of the SIP submitted 
+by Missouri to meet the requirements of CAA section 110 for the 2015 
+ozone standard.\23\
+---------------------------------------------------------------------------
+
+    \23\ 84 FR 51413 (Sept. 30, 2019).
+---------------------------------------------------------------------------
+
+b. Part D Requirements
+    CAA section 172(c) sets forth the basic requirements of air quality 
+plans for States with nonattainment areas that are required to submit 
+them pursuant to CAA section 172(b). Subpart 2 of part D (``Subpart 
+2''), which includes CAA section 182, establishes specific requirements 
+for ozone nonattainment areas depending on the areas' nonattainment 
+classifications.
+
+[[Page 79613]]
+
+    The St. Louis area is classified as Serious under Subpart 2 for the 
+2015 ozone NAAQS. However, as mentioned previously, the EPA's final 
+rule promulgating the Serious classification for the Missouri portion 
+of the area is subject to a judicial stay.\24\ On March 5, 2025, the 
+EPA granted the petition for reconsideration of the final rule 
+reclassifying the area. On June 20, 2025, the EPA proposed a rulemaking 
+to accept comment on the determination that the St. Louis area had 
+failed to attain by the attainment date.\25\ Further, this judicial 
+stay occurred before any Serious area requirements were due. Therefore, 
+the area is not currently subject to Serious level requirements, and 
+they are not applicable requirements for purposes of redesignation. The 
+area is subject to the Subpart 1 requirements contained in CAA sections 
+172(c) and 176. Similarly, the area is subject to the Subpart 2 
+requirements contained in CAA section 182(a) (Marginal nonattainment 
+area requirements) and CAA section 182(b) (Moderate nonattainment area 
+requirements). A thorough discussion of the requirements contained in 
+CAA sections 172(c) and 182 can be found in the General Preamble for 
+Implementation of Title I.\26\
+---------------------------------------------------------------------------
+
+    \24\ Missouri v. EPA, No. 25-1141 (8th Cir.)
+    \25\ 90 FR 26240 (June 20, 2025).
+    \26\ 57 FR 13498 (Apr. 16, 1992).
+---------------------------------------------------------------------------
+
+i. CAA Section 172 Requirements
+    As provided in CAA subpart 2, for ozone nonattainment areas such as 
+the St. Louis area, the specific requirements of CAA section 182 apply 
+in lieu of the attainment planning requirements that would otherwise 
+apply under CAA section 172(c), including the attainment demonstration 
+and RACM under CAA section 172(c)(1), RFP under CAA section 172(c)(2), 
+and contingency measures under CAA section 172(c)(9).\27\
+---------------------------------------------------------------------------
+
+    \27\ 42 U.S.C. 7511a(a).
+---------------------------------------------------------------------------
+
+    CAA section 172(c)(3) requires submission and approval of a 
+comprehensive, accurate and current inventory of actual emissions. This 
+requirement is superseded by the inventory requirement in CAA section 
+182(a)(1) discussed below.
+    CAA section 172(c)(4) requires the identification and 
+quantification of allowable emissions for major new and modified 
+stationary sources in an area, and CAA section 172(c)(5) requires 
+source permits for the construction and operation of new and modified 
+major stationary sources anywhere in the nonattainment area. The EPA 
+most recently approved revisions to Missouri's NSR (and PSD) permitting 
+program on April 23, 2026.\28\ Nonetheless, the EPA has determined 
+that, since PSD requirements will apply after redesignation, areas 
+being redesignated need not comply with the requirement that a 
+Nonattainment NSR (NNSR) program be approved prior to redesignation, 
+provided that the area demonstrates maintenance of the NAAQS without 
+part D NSR. A more detailed rationale for this view is described in the 
+October 14, 1994, memorandum from Mary Nichols, Assistant Administrator 
+for Air and Radiation, entitled, ``Part D New Source Review 
+Requirements for Areas Requesting Redesignation to Attainment.'' \29\ 
+Missouri's PSD program will become effective in the St. Louis area upon 
+redesignation of the St. Louis area to attainment.
+---------------------------------------------------------------------------
+
+    \28\ 91 FR 21724 (Apr. 23, 2026).
+    \29\ See also rulemakings for St. Louis, Missouri (60 FR 12467-
+12468, Mar. 7, 1995); Cleveland-Akron-Lorain, Ohio (61 FR 20458, 
+20469-20470, May 7, 1996); Louisville, Kentucky (66 FR 53665, Oct. 
+23, 2001); and Grand Rapids, Michigan (61 FR 31834-31837, June 21, 
+1996).
+---------------------------------------------------------------------------
+
+    CAA section 172(c)(6) requires the SIP to contain control measures 
+necessary to provide for attainment of the NAAQS. Because attainment 
+has been reached, no additional measures are needed to provide for 
+attainment.
+    CAA section 172(c)(7) requires the SIP to meet the applicable 
+provisions of CAA section 110(a)(2). As noted above, the Missouri SIP 
+meets the requirements of CAA section 110(a)(2) for purposes of 
+redesignation.
+ii. CAA Section 176 Conformity Requirements
+    CAA section 176(c) requires that federally supported or funded 
+activities conform to the purpose of the SIP. The requirement to 
+determine conformity applies to transportation plans, programs, and 
+projects that are developed, funded, or approved under title 23 of the 
+United States Code (U.S.C.) and the Federal Transit Act (transportation 
+conformity) as well as to all other federally supported or funded 
+projects (general conformity).
+    In 2005, Congress passed the ``Safe, Flexible, Efficient 
+Transportation Equity Act: A Legacy for Users'' (SAFETEA-LU). Section 
+6011 of SAFETEA-LU amended CAA section 176(c) to remove the requirement 
+for States to adopt a General Conformity rule into the SIP. In turn, 
+the EPA amended the Federal General Conformity rule at 40 CFR part 51, 
+subpart W, to make State adoption of a General Conformity rule into the 
+SIP optional rather than mandatory.\30\ Consequently, the EPA approved 
+recission of Missouri's general conformity regulation effective on 
+September 15, 2022.\31\ Regardless, the EPA interprets conformity SIP 
+requirements as not applying for purposes of evaluating a redesignation 
+request under CAA section 107(d) because they are not dependent on a 
+State or area's attainment status.\32\
+---------------------------------------------------------------------------
+
+    \30\ 75 FR 17258 (Apr. 5, 2010).
+    \31\ 87 FR 50260 (Sept. 15, 2022).
+    \32\ See Wall v. EPA, 265 F.3d 426 (6th Cir. 2001) (upholding 
+this interpretation); see also 60 FR 62748 (Dec. 7, 1995) 
+(redesignation of Tampa, Florida).
+---------------------------------------------------------------------------
+
+iii. CAA Sections 182(a), 182(b), and 182(f) Requirements
+    CAA section 182(a)(1) requires States to submit a comprehensive, 
+accurate, and current inventory of actual emissions from sources of 
+NOX and VOC emitted within the boundaries of the ozone 
+nonattainment area within two years of designation. The EPA approved 
+Missouri's 2017 base year emissions inventory for the Missouri portion 
+of the St. Louis area on February 7, 2023, as part of the area's 
+Marginal plan approval.\33\ However, Missouri also requested the EPA to 
+approve an updated version of the 2017 base year emissions inventory as 
+part of this submittal, which is covered later in this document.
+---------------------------------------------------------------------------
+
+    \33\ 88 FR 7885 (Feb. 7, 2023).
+---------------------------------------------------------------------------
+
+    Under CAA section 182(a)(2)(A), States with ozone nonattainment 
+areas that were designated prior to the enactment of the 1990 CAA 
+amendments were required to submit, within six months of 
+classification, all rules and corrections to existing VOC reasonably 
+available control technology (RACT) rules that were required under CAA 
+section 172(b)(3) prior to the 1990 CAA amendments. The St. Louis area 
+is not subject to the CAA section 182(a)(2) RACT ``fix up'' requirement 
+for the 2015 ozone NAAQS because it was designated as nonattainment for 
+this standard after the enactment of the 1990 CAA amendments and, in 
+any case, Missouri complied with this requirement for the St. Louis 
+area under the prior 1-hour ozone NAAQS.\34\
+---------------------------------------------------------------------------
+
+    \34\ 65 FR 31482 (June 18, 2000) and 61 FR 10968 (Mar. 18, 
+1996).
+---------------------------------------------------------------------------
+
+    CAA section 182(a)(2)(B) requires each State with a Marginal ozone 
+nonattainment area that implemented or was required to implement a 
+motor vehicle emissions inspection and maintenance (I/M) program prior 
+to the 1990 CAA amendments to submit a SIP revision for an I/M program 
+no less stringent than that required prior to the 1990 CAA amendments 
+or already in the SIP at the time of the CAA
+
+[[Page 79614]]
+
+amendments, whichever is more stringent. For the purposes of the 2015 
+ozone NAAQS and the consideration of Missouri's redesignation request 
+for this standard, the St. Louis area is not subject to the CAA section 
+182(a)(2)(B) requirement because the St. Louis area was designated as 
+nonattainment for the 2015 ozone NAAQS after the enactment of the 1990 
+CAA amendments and because Missouri complied with this requirement for 
+the St. Louis area under the prior 1-hour ozone NAAQS.
+    Regarding the source permitting and offset requirements of CAA 
+sections 182(a)(2)(C), 182(a)(4), and 182(b)(5), Missouri currently has 
+a fully approved part D NSR program in place. The EPA most recently 
+approved revisions to Missouri's NSR and PSD permitting program on 
+April 23, 2026.\35\ Most recently, the EPA proposed to approve 
+Missouri's certification that its SIP satisfies the nonattainment NSR 
+requirements of the CAA for the 2015 ozone NAAQS on August 14, 
+2026.\36\ As stated above, the State's PSD program will become 
+effective in the St. Louis area upon redesignation to attainment.
+---------------------------------------------------------------------------
+
+    \35\ 91 FR 21724 (Apr. 23, 2026).
+    \36\ 91 FR 52617 (Aug. 14, 2026).
+---------------------------------------------------------------------------
+
+    CAA section 182(a)(3) requires States to submit periodic emission 
+inventories and a revision to the SIP to require the owners or 
+operators of stationary sources to annually submit emission statements 
+documenting actual VOC and NOX emissions. As discussed below 
+in section VI.D.4. of this preamble, Missouri will continue to update 
+its emissions inventory at least once every three years. The EPA 
+approved Missouri's emission statement SIP for the Missouri portion of 
+the St. Louis area for the 2015 ozone NAAQS on February 7, 2023.\37\
+---------------------------------------------------------------------------
+
+    \37\ 88 FR 7885 (Feb. 7, 2023).
+---------------------------------------------------------------------------
+
+    CAA section 182(b)(1) requires the submission of an attainment 
+demonstration and RFP plan. Missouri submitted an attainment 
+demonstration and RFP plan for the Missouri portion of the St. Louis 
+area on September 6, 2023. Because attainment has been reached, CAA 
+section 182(b)(1) requirements are no longer considered to be 
+applicable if the area continues to attain the standard. If the EPA 
+finalizes approval of the redesignation of the area, the EPA will take 
+no further action on the attainment demonstration submitted by 
+Missouri. Further, as previously mentioned, the EPA has proposed 
+approval of certain elements of the State's September 2023 submittal 
+which are not suspended by a final clean data determination. If we 
+finalize redesignation of the area, we will therefore take no further 
+action on the remaining elements of that submittal.
+    CAA section 182(b)(2) requires States with Moderate nonattainment 
+areas to implement VOC RACT with respect to each of the following: (1) 
+all sources covered by a Control Technology Guideline (CTG) document 
+issued between November 15, 1990, and the date of attainment; (2) all 
+sources covered by a CTG issued prior to November 15, 1990; and (3) all 
+other major non-CTG stationary sources. The EPA separately proposed 
+approval of Missouri's Moderate VOC RACT SIP for the Missouri portion 
+of the St. Louis area on August 14, 2026.\38\ The EPA will not finalize 
+this redesignation until we have fully approved Missouri's Moderate VOC 
+RACT SIP.
+---------------------------------------------------------------------------
+
+    \38\ 91 FR 52617 (Aug. 14, 2026).
+---------------------------------------------------------------------------
+
+    CAA section 182(b)(3) requires States to adopt Stage II gasoline 
+vapor recovery regulations. On May 16, 2012, the EPA determined that 
+the use of onboard vapor recovery technology for capturing gasoline 
+vapor when gasoline-powered vehicles are refueled is in widespread use 
+throughout the highway motor vehicle fleet and waived the requirement 
+that current and former ozone nonattainment areas implement Stage II 
+vapor recovery systems on gasoline pumps.\39\
+---------------------------------------------------------------------------
+
+    \39\ 77 FR 28772 (May 16, 2012).
+---------------------------------------------------------------------------
+
+    CAA section 182(b)(4) requires a Basic vehicle I/M program in each 
+State with a Moderate ozone nonattainment area. The EPA most recently 
+approved Missouri's I/M program (the 2019 I/M plan) and the I/M rule 
+for the St. Louis area (10 CSR 10-5.381, Onboard Diagnostics Motor 
+Vehicle Emissions Inspection) on September 13, 2022.\40\ The EPA has 
+proposed to approve a more recent revision to the State's I/M program 
+(the 2023 I/M plan) on August 14, 2026.\41\ In that same action, the 
+EPA proposed to approve Missouri's I/M program certification for the 
+Missouri portion of the St. Louis area as satisfying the Basic I/M 
+program requirements, including performance standard modeling, for the 
+Moderate classification for the 2015 ozone NAAQS. The EPA will not 
+finalize this redesignation until we have fully approved the area's 
+Basic I/M SIP for the 2015 ozone NAAQS.
+---------------------------------------------------------------------------
+
+    \40\ 87 FR 55918 (Sept. 13, 2022).
+    \41\ 91 FR 52617 (Aug. 14, 2026).
+---------------------------------------------------------------------------
+
+    CAA section 182(f) establishes NOX requirements for 
+ozone nonattainment areas. CAA section 182(f)(1) generally requires 
+major sources of NOX to be covered by the same levels of 
+emission controls as required for major sources of VOC. Since CAA 
+section 182(b)(2)(C) requires areas classified as Moderate (or above) 
+to implement RACT for major VOC sources, these ozone nonattainment 
+areas are also required to implement RACT for major sources of 
+NOX. Missouri submitted a SIP to address NOX RACT 
+requirements at the Moderate major source threshold on September 6, 
+2023. In a separate action, on August 14, 2026, the EPA proposed to 
+approve this submittal as meeting the Moderate RACT requirements of CAA 
+sections 182(b)(2)(C) and 182(f).\42\ The EPA will not finalize this 
+redesignation until the EPA has approved Missouri's Moderate 
+NOX RACT SIP.
+---------------------------------------------------------------------------
+
+    \42\ Id.
+---------------------------------------------------------------------------
+
+    Thus, once the EPA finalizes approval of the Moderate plan elements 
+which are not suspended by a final clean data determination, as 
+discussed above, the EPA finds that the Missouri portion of the St. 
+Louis area satisfies all requirements for purposes of redesignation 
+under CAA section 110 and part D.
+2. The St. Louis Area Has a Fully Approved SIP for Purposes of 
+Redesignation Under CAA Section 110(k)
+    At various times, Missouri has adopted and submitted, and the EPA 
+has approved, provisions addressing the various SIP elements applicable 
+for the ozone NAAQS. In separate actions, the EPA proposed to approve 
+Missouri's Moderate VOC and NOX RACT submission as well as 
+the I/M and NNSR elements. As discussed above, with the exception of 
+these Moderate elements being separately addressed, the EPA has fully 
+approved the Missouri SIP for the St. Louis area under CAA section 
+110(k) for all requirements applicable for purposes of redesignation 
+under the 2015 ozone NAAQS. If the EPA finalizes approval of Missouri's 
+Moderate plan elements including, but not limited to, VOC and NOx RACT, 
+the EPA will have fully approved the Missouri SIP for the St. Louis 
+area under CAA section 110(k) for all requirements applicable for 
+purposes of redesignation under the 2015 ozone NAAQS. The EPA will not 
+finalize this redesignation until we have fully approved all of 
+Missouri's applicable Moderate plan elements. The EPA may rely on prior 
+SIP approvals in approving a redesignation request.\43\ Additional 
+measures may also be approved in conjunction with a redesignation 
+action.\44\
+---------------------------------------------------------------------------
+
+    \43\ See the Calcagni memorandum at page 3; Southwestern 
+Pennsylvania Growth Alliance v. Browner, 144 F.3d 984, 989-990 (6th 
+Cir. 1998); Wall v. EPA, 265 F.3d 426.
+    \44\ 68 FR 25426, (May 12, 2003).
+
+---------------------------------------------------------------------------
+
+[[Page 79615]]
+
+C. Are the air quality improvements in the St. Louis area due to 
+permanent and enforceable emission reductions?
+
+    To redesignate an area from nonattainment to attainment, CAA 
+section 107(d)(3)(E)(iii) requires the EPA to determine that the air 
+quality improvement in the area is due to permanent and enforceable 
+reductions in emissions resulting from the implementation of the SIP 
+and applicable Federal air pollution control regulations and other 
+permanent and enforceable emission reductions. The EPA proposes to 
+determine that Missouri has demonstrated that the observed ozone air 
+quality improvement in the St. Louis area is due to permanent and 
+enforceable reductions in VOC and NOX emissions resulting 
+from State measures adopted into the SIP and Federal measures.
+    In making this demonstration, the State has calculated the change 
+in emissions between 2017 and 2023. The reduction in emissions and the 
+corresponding improvement in air quality over this time period can be 
+attributed to several regulatory control measures that the St. Louis 
+area and upwind areas have implemented in recent years. Based on the 
+information summarized below, the EPA proposes to find that Missouri 
+has adequately demonstrated that the improvement in air quality is due 
+to permanent and enforceable emissions reductions.
+1. Permanent and Enforceable Emission Controls Implemented
+a. Regional NOX Controls
+    CAIR/CSAPR. Under the ``good neighbor provision'' of CAA section 
+110(a)(2)(D)(i)(I), States are required to address interstate transport 
+of air pollution. Specifically, the good neighbor provision provides 
+that each State's SIP must contain provisions prohibiting emissions 
+from within that State which will contribute significantly to 
+nonattainment of the NAAQS, or interfere with maintenance of the NAAQS, 
+in any other State.
+    On May 12, 2005, the EPA published CAIR, which required eastern 
+States, including Missouri, to prohibit emissions consistent with 
+annual and ozone season NOX budgets and annual sulfur 
+dioxide (SO2) budgets.\45\ CAIR addressed the good neighbor 
+provision for the 1997 ozone NAAQS and 1997 fine particulate matter 
+(PM2.5) NAAQS and was designed to mitigate the impact of 
+transported NOX emissions, a precursor of both ozone and 
+PM2.5, as well as transported SO2 emissions, 
+another precursor of PM2.5. The United States Court of 
+Appeals for the District of Columbia Circuit (D.C. Circuit) remanded 
+CAIR to the EPA for replacement in 2008.\46\ While the EPA worked on 
+developing a replacement rule, implementation of the CAIR program 
+continued as planned with the NOX annual and ozone season 
+programs beginning in 2009 and the SO2 annual program 
+beginning in 2010.
+---------------------------------------------------------------------------
+
+    \45\ 70 FR 25152 (May 12, 2005).
+    \46\ North Carolina v. EPA, 531 F.3d 896, modified, 550 F.3d 
+1176 (2008).
+---------------------------------------------------------------------------
+
+    On August 8, 2011, acting on the D.C. Circuit's remand, the EPA 
+published CSAPR to replace CAIR and to address the good neighbor 
+provision for the 1997 ozone NAAQS, the 1997 PM2.5 NAAQS, 
+and the 2006 PM2.5 NAAQS.\47\ Through Federal Implementation 
+Plans, CSAPR required electric generating units (EGUs) in eastern 
+States, including Missouri, to meet annual and ozone season 
+NOX budgets and annual SO2 budgets implemented 
+through new trading programs. After delays caused by litigation, the 
+EPA started implementing the CSAPR trading programs in 2015, 
+simultaneously discontinuing administration of the CAIR trading 
+programs. On October 26, 2016, the EPA published the CSAPR Update, 
+which established, starting in 2017, a new ozone season NOX 
+trading program for EGUs in eastern States, including Missouri, to 
+address the good neighbor provision for the 2008 ozone NAAQS.\48\ On 
+April 30, 2021, the EPA published the Revised CSAPR Update, which fully 
+resolved the obligations of eastern States, including Missouri, under 
+the good neighbor provision for the 2008 ozone NAAQS.\49\ The reduction 
+in NOX emissions from the implementation of CAIR and then 
+CSAPR occurred by the attainment years.
+---------------------------------------------------------------------------
+
+    \47\ 76 FR 48208 (Aug. 28, 2011). In a December 27, 2011 (76 FR 
+80760) rulemaking, the EPA included Missouri in the ozone season 
+NOX program, addressing the 1997 ozone NAAQS.
+    \48\ 81 FR 74504 (Oct. 26, 2016).
+    \49\ 86 FR 23054 (Apr. 30, 2021).
+---------------------------------------------------------------------------
+
+b. Federal Emission Control Measures
+    Reductions in VOC and NOX emissions have occurred 
+statewide and in upwind areas as a result of Federal emission control 
+measures, with additional emission reductions expected to occur in the 
+future. Federal emission control measures include the following:
+    Tier 2 Emission Standards for Vehicles and Gasoline Sulfur 
+Standards. On February 10, 2000, the EPA promulgated Tier 2 motor 
+vehicle emission standards and gasoline sulfur control 
+requirements.\50\ These emission control requirements result in lower 
+VOC and NOX emissions from new cars and light duty trucks, 
+including sport utility vehicles. With respect to fuels, this rule 
+required refiners and importers of gasoline to meet lower standards for 
+sulfur, which were phased in between 2004 and 2006. By 2006, refiners 
+and importers were required to meet a 30 ppm average sulfur level, with 
+a maximum cap of 80 ppm. This reduction in fuel sulfur content ensures 
+the effectiveness of low NOX and VOC emission-control 
+technologies. The Tier 2 tailpipe standards established in this rule 
+were phased in for new vehicles between 2004 and 2009. At the time of 
+promulgation of Tier 2 standards, the EPA estimated that this rule 
+nationally would cut NOX and VOC emissions from light-duty 
+vehicles and light-duty trucks by approximately 76% and 28%, 
+respectively. NOX and VOC reductions from medium-duty 
+passenger vehicles included as part of the Tier 2 vehicle program were 
+estimated to be approximately 37,000 and 9,500 tons per year, 
+respectively, when fully implemented nationally. As projected by these 
+estimates and demonstrated in the on-road emission modeling for the St. 
+Louis area, a portion of these emission reductions occurred during the 
+period 2014 through 2016, i.e., after the area was designated 
+nonattainment for the 2015 ozone NAAQS. As discussed below, the Tier 2 
+vehicle and gasoline sulfur standards were replaced by the Tier 3 
+emission standards for vehicles and gasoline sulfur standards beginning 
+on January 1, 2017.
+---------------------------------------------------------------------------
+
+    \50\ 65 FR 6698 (Feb. 10, 2000).
+---------------------------------------------------------------------------
+
+    Tier 3 Emission Standards for Vehicles and Gasoline Sulfur 
+Standards. On April 28, 2014, the EPA promulgated Tier 3 motor vehicle 
+emission and fuel standards to reduce both tailpipe and evaporative 
+emissions and to further reduce the sulfur content in fuels.\51\ The 
+rule was phased in between 2017 and 2025. Tier 3 sets new tailpipe 
+standards for non-methane organic gases (NMOG) and NOX, 
+presented as NMOG+NOX, and for particulate matter. The VOC 
+and NOX tailpipe standards for light-duty vehicles represent 
+approximately an 80% reduction in fleet average NMOG+NOX and 
+a 70% reduction in per-vehicle particulate matter (PM) standards, 
+relative to the fleet average at the time of phase-in. Heavy-duty 
+tailpipe standards represent about a 60% reduction in both fleet 
+average NMOG+NOX and per-vehicle PM standards. The 
+evaporative emissions requirements in the rule will result in 
+approximately a 50% reduction from previous standards and apply to all
+
+[[Page 79616]]
+
+light-duty and on-road gasoline-powered heavy-duty vehicles. Finally, 
+the rule lowered the sulfur content of gasoline to an annual average of 
+10 ppm starting in January 2017. As projected by these estimates and 
+demonstrated in the on-road emission modeling for the St. Louis area, 
+some of these emission reductions occurred by the attainment years and 
+additional emission reductions will occur throughout the maintenance 
+period, as older vehicles are replaced with newer, compliant model 
+years.
+---------------------------------------------------------------------------
+
+    \51\ 79 FR 23414 (Apr. 28, 2014).
+---------------------------------------------------------------------------
+
+    Heavy-Duty Diesel Engine Rules. On January 18, 2001, the EPA issued 
+a rule for on-road heavy-duty diesel engines that includes standards 
+limiting the sulfur content of diesel fuel.\52\ Emissions standards for 
+NOX, VOC, and PM were phased in between model years 2007 and 
+2010. In addition, the rule reduced the highway diesel fuel sulfur 
+content to 15 parts per million by 2007, leading to additional 
+reductions in combustion NOX and VOC emissions. The EPA 
+estimated that by 2015 NOX and VOC emissions would decrease 
+nationally by 1,260,000 tons and 54,000 tons, respectively, and that by 
+2030 NOX and VOC emissions will decrease nationally by 
+2,570,000 tons and 115,000 tons, respectively. As projected by these 
+estimates and demonstrated in the on-road emission modeling for the St. 
+Louis area, some of these emission reductions occurred by the 
+attainment years and additional emission reductions will occur 
+throughout the maintenance period, as older vehicles are replaced with 
+newer, compliant model years.
+---------------------------------------------------------------------------
+
+    \52\ 66 FR 5002 (Jan. 18, 2001).
+---------------------------------------------------------------------------
+
+    Nonroad Diesel Rule. On June 29, 2004, the EPA issued a rule 
+adopting emissions standards for nonroad diesel engines and sulfur 
+reductions in nonroad diesel fuel.\53\ This rule applies to diesel 
+engines used primarily in construction, agricultural, and industrial 
+applications. Emission standards were phased in for the 2008 through 
+2015 model years based on engine size. The sulfur limits for nonroad 
+diesel fuels were phased in from 2007 through 2012. The EPA estimated 
+that when fully implemented, compliance with this rule will cut 
+NOX emissions from these nonroad diesel engines by 
+approximately 90%. As projected by these estimates and demonstrated in 
+the nonroad emission modeling for the St. Louis area, some of these 
+emission reductions occurred by the attainment years and additional 
+emission reductions will occur throughout the maintenance period.
+---------------------------------------------------------------------------
+
+    \53\ 69 FR 38958 (June 29, 2004).
+---------------------------------------------------------------------------
+
+    Nonroad Spark-Ignition Engines and Recreational Engine Standards. 
+On November 8, 2002, the EPA adopted emission standards for large 
+spark-ignition engines such as those used in forklifts and airport 
+ground-service equipment; recreational vehicles such as off-highway 
+motorcycles, all-terrain vehicles, and snowmobiles; and recreational 
+marine diesel engines.\54\ These emission standards were phased in from 
+model years 2004 through 2012. When fully implemented, the EPA 
+estimated an overall 72% reduction in national VOC emissions from these 
+engines and an 80% reduction in national NOX emissions. As 
+projected by these estimates and demonstrated in the nonroad emission 
+modeling for the St. Louis area, some of these emission reductions 
+occurred by the attainment years and additional emission reductions 
+will occur throughout the maintenance period as older engines are 
+replaced with newer, compliant model years.
+---------------------------------------------------------------------------
+
+    \54\ 67 FR 68242 (Nov. 8, 2002).
+---------------------------------------------------------------------------
+
+    Category 3 Marine Diesel Engine Standards. On April 30, 2010, the 
+EPA issued emission standards for marine compression-ignition engines 
+at or above 30 liters per cylinder.\55\ Tier 2 emission standards 
+applied beginning in 2011 and were expected to result in a 15 to 25% 
+reduction in NOX emissions from these engines. Final Tier 3 
+emission standards applied beginning in 2016 and were expected to 
+result in approximately an 80% reduction in NOX from these 
+engines. As projected by these estimates and demonstrated in the 
+nonroad emission modeling for the St. Louis area, some of these 
+emission reductions occurred by the attainment years and additional 
+emission reductions will occur throughout the maintenance period as 
+older engines are replaced with newer, compliant model years.
+---------------------------------------------------------------------------
+
+    \55\ 75 FR 22896, (Apr. 30, 2010).
+---------------------------------------------------------------------------
+
+    In its submittal, Missouri included additional permanent and 
+enforceable Federal and State emission control measures that 
+contributed to NOX and VOC emission reductions by the 
+attainment years, and which will contribute to additional emission 
+reductions throughout the maintenance period. Further information can 
+be found in section 2.3 of the State's redesignation request and 
+section 4.3.1.2 of the State's maintenance plan submittal.
+c. St. Louis Point Source VOC and NOX Reductions
+    As part of the EPA's proposed approval of Missouri's NOX 
+RACT submission, the EPA also proposed approval of five new source 
+consent agreements. These agreements require operation of existing 
+control devices through appropriate operational or emissions 
+limitations. Specifically, three EGU sources have new numeric 
+NOX emissions limits in these agreements that result in 
+NOX emissions reductions and ensure NOX emissions 
+at these facilities will not dramatically increase in the future. For 
+two additional sources, the consent agreements establish operational 
+requirements for major VOC sources to ensure VOC RACT is satisfied at 
+these facilities. The EPA's final approval of these agreements into the 
+State's SIP will ensure Federal enforceability of these requirements.
+2. Emission Reductions
+    The State's submittal includes emissions inventories for the base 
+year (or nonattainment year) and attainment year. Missouri is using a 
+2017 base year emissions inventory to represent nonattainment level 
+emissions, which is appropriate because it was one of the years used to 
+designate the area as nonattainment. Missouri is using a 2023 emissions 
+inventory to represent attainment level emissions (attainment year 
+inventory or attainment inventory), which is appropriate because it is 
+one of the years in the 2023-2025 period used to demonstrate monitored 
+attainment with the NAAQS.
+    For both 2017 and 2023, Missouri provided inventories for point, 
+nonpoint, on-road, and nonroad sources. The point source category 
+includes permitted facilities that report their emissions directly to 
+MoDNR. Nonpoint sources, sometimes called area sources, include 
+emissions from non-permitted sources that are more ubiquitous, such as 
+consumer products or architectural coatings. Onroad sources include 
+vehicles used on roads for transportation of passengers and freight. 
+These sources are also sometimes referred to as highway sources. 
+Nonroad sources include vehicles, engines, and equipment used for 
+construction, agriculture, nonroad transportation, recreation, and many 
+other purposes. These sources are also sometimes referred to as off-
+road sources. Within these broad categories, onroad and nonroad sources 
+are further distinguished by size, weight, use, and/or horsepower.
+
+[[Page 79617]]
+
+    As stated above, the EPA approved Missouri's 2017 base year 
+emissions inventory for the Missouri portion of the St. Louis area as 
+part of the area's Marginal plan approval. However, Missouri requested 
+the EPA to replace the approved 2017 base year emissions inventory with 
+an updated version that was included with this maintenance plan 
+submission. The main reason for the revisions to the 2017 base year 
+emissions inventory was to update the onroad and nonroad components 
+using the EPA's latest approved Motor Vehicle Emission Simulator 
+(MOVES5) model available to provide consistency between the base and 
+future emissions inventory years. The onroad and nonroad elements of 
+the 2017 base year emissions inventory approved with the marginal plan 
+were prepared based on an earlier version of MOVES. The updated 2017 
+base year emissions inventory also incorporates minor corrections to 
+the point and nonpoint source categories.
+    The updated 2017 base year emissions inventory is summarized in 
+section 7 of the maintenance plan and discussed in greater detail in 
+Appendix A of the maintenance plan. The 2023 attainment year emissions 
+inventory is summarized in section 4.2 with greater detail in appendix 
+B of the maintenance plan.
+    Missouri developed the 2017 and 2023 point source emissions 
+inventories using actual reported emissions data from permitted sources 
+located in the St. Louis ozone nonattainment area and the EPA's Clean 
+Air Markets Program Data. Point sources located in the St. Louis ozone 
+nonattainment area report typical ozone season day emissions for 
+NOX and VOC. For Franklin County, only facilities located in 
+Boles Township were included in the point source emissions inventory.
+    Missouri based the 2017 and 2023 nonpoint and commercial marine 
+vessel (CMV)/rail/aircraft emissions on 2017 National Emissions 
+Inventory (NEI) data.\56\ To derive the 2023 emissions for these 
+sources, the 2017 emissions were projected to 2023 levels using annual 
+growth and control factors based on the EPA 2016 v1 modeling 
+platform.\57\
+---------------------------------------------------------------------------
+
+    \56\ 2017 National Emissions Inventory documentation, data, and 
+summaries are available at https://www.epa.gov/air-emissions-inventories/2017-national-emissions-inventory-nei-data.
+    \57\ The EPA's 2016v1 Emissions Modeling Platform Technical 
+Support Document (TSD) and data files are available at https://www.epa.gov/air-emissions-modeling/2016v1-platform.
+---------------------------------------------------------------------------
+
+    The onroad emissions inventories for 2017 and 2023 were developed 
+using the EPA's MOVES5 model consistent with procedures in the EPA's 
+MOVES5 technical guidance for preparing SIP emissions inventories.\58\ 
+MoDNR updated the MOVES5 county database with county-specific values 
+for vehicle miles traveled (VMT) by vehicle type and road type from the 
+Missouri Department of Transportation (MoDOT), and vehicle population 
+by vehicle type from the Missouri Department of Revenue (MoDOR). 
+Reformulated gasoline (RFG) was included in the St. Louis nonattainment 
+area counties in 2017 and 2023. I/M was also included in all St. Louis 
+nonattainment area counties in both 2017 and 2023, with the exception 
+of Franklin County where it was included in 2017 but not in 2023.\59\ 
+The MOVES5-generated onroad mobile emissions for Franklin County were 
+proportioned to the Boles Township by multiplying the Franklin County 
+emissions totals by 20 percent, which is the approximate percentage of 
+the county's population living in Boles Township.\60\
+---------------------------------------------------------------------------
+
+    \58\ MOVES5 Technical Guidance: Using MOVES to Prepare Emission 
+Inventories for State Implementation Plans and Transportation 
+Conformity (Nov. 2024, EPA-420-B-24-043) available at https://nepis.epa.gov/Exe/ZyPDF.cgi?Dockey=P101CTM3.pdf.
+    \59\ On September 13, 2022, the EPA approved the State's request 
+to remove Franklin County from the geographic scope of the I/M 
+program through final approval of the State's revised I/M rule and 
+plan (87 FR 55918).
+    \60\ Based on US Census data, the 2020 population of Boles 
+Township and Franklin County was 18,406 and 104,682 residents, 
+respectively. See https://datacommons.org/place/geoId/2906958 and 
+https://www.census.gov/quickfacts/fact/table/franklincountymissouri/PST045224.
+---------------------------------------------------------------------------
+
+    Missouri used MOVES5 to estimate the 2017 and 2023 nonroad 
+emissions inventories based on MOVES5 defaults. Nonroad emissions were 
+generated for a typical weekday in July in 2017 and 2023. Nonroad 
+emissions for Boles Township were estimated by multiplying Franklin 
+County totals by 20 percent.
+    Using the inventories described above for all categories of 
+sources, Missouri's submittal documents changes in NOX and 
+VOC emissions from 2017 to 2023 for the Missouri portion of the St. 
+Louis MO-IL ozone nonattainment area. Illinois emissions were provided 
+by the Illinois EPA, and details on the development of these 
+inventories are available in the maintenance plan and redesignation 
+request that the Illinois EPA developed for the Metro-East side of the 
+nonattainment area.\61\ The 2017 and 2023 emissions inventories for the 
+bi-state nonattainment area are summarized in table 2. Data are 
+expressed in terms of tons per ozone season day. Table 2 demonstrates 
+that total NOX and VOC emissions for the bi-state St. Louis 
+nonattainment area decreased by 79.5 and 17.3 tons per ozone season 
+day, respectively, between 2017 and 2023. For the Missouri portion of 
+the nonattainment area, NOX and VOC emissions declined by 
+67.8 tons per ozone season day and 4.2 tons per ozone season day, 
+respectively, between 2017 and 2023.
+---------------------------------------------------------------------------
+
+    \61\ The Illinois EPA's maintenance plan submission is included 
+in the docket for this action for ease of reference.
+
+ Table 2--NOX and VOC Emissions in the Bi-State St. Louis Ozone Nonattainment Area for the 2017 Base Year (Nonattainment Year) and 2023 Attainment Year
+--------------------------------------------------------------------------------------------------------------------------------------------------------
+                                                                    NOX (tons/ozone season day)                     VOC (tons/ozone season day)
+                                                         -----------------------------------------------------------------------------------------------
+                                       Source category                                      Net change                                      Net change
+                                                               2017            2023      ----------------      2017            2023      ---------------
+                                                                                            (2017-2023)                                     (2017-2023)
+--------------------------------------------------------------------------------------------------------------------------------------------------------
+Missouri..........................  Point...............            71.9            47.4           -24.5            11.3             9.6            -1.7
+                                    Nonpoint............             5.3             5.2            -0.1            69.7            70.0             0.3
+                                    Onroad..............            68.9            31.2           -37.7            22.1            20.8            -1.3
+                                    Nonroad.............            26.7            21.3            -5.5            23.9            22.4            -1.6
+                                                         -----------------------------------------------------------------------------------------------
+                                       Total *..........           172.9           105.1           -67.8           126.9           122.7            -4.2
+Illinois..........................  Point...............            12.1             6.1            -6.0             9.8             5.6            -4.2
+                                    Nonpoint............             1.9             1.5            -0.5            25.0            18.4            -6.6
+                                    Onroad..............            23.9            19.0            -5.0            13.1            10.9            -2.2
+                                    Nonroad.............             8.2             7.8            -0.3             2.3             2.2            -0.1
+                                                         -----------------------------------------------------------------------------------------------
+                                       Total *..........            46.1            34.4           -11.7            50.2            37.1           -13.1
+
+[[Page 79618]]
+
+ 
+Entire Area.......................  Point...............            84.0            53.6           -30.5            21.0            15.1            -5.9
+                                    Nonpoint............             7.2             6.6            -0.6            94.7            88.3            -6.3
+                                    Onroad..............            92.8            50.2           -47.6            35.2            31.7            -3.5
+                                    Nonroad.............            34.9            29.1            -5.8            26.3            24.6            -1.7
+                                                         -----------------------------------------------------------------------------------------------
+                                       Total *..........           219.0           139.5           -79.5           177.1           159.8           -17.3
+--------------------------------------------------------------------------------------------------------------------------------------------------------
+* Totals may not add up exactly due to rounding.
+
+3. Meteorology and Temporary Adverse Economic Conditions
+    CAA section 107(d)(3)(E) requires that a redesignation of a 
+nonattainment area may only be approved if improvement in air quality 
+is due to permanent and enforceable reductions. To further support 
+MoDNR's demonstration that attainment of the 2015 8-hour ozone NAAQS in 
+the St. Louis area is not based on unusually favorable meteorology or 
+on temporary adverse economic conditions, we are including reference to 
+analyses performed by the Lake Michigan Air Directors Consortium 
+(LADCO) for the St. Louis bi-state area which the Illinois EPA also 
+included in its maintenance plan and is available in the docket for 
+this action. Specifically, LADCO conducted a classification and 
+regression tree (CART) analysis based on ozone monitoring data from 
+years 2001 to 2022. The analysis does not include 2015 because of data 
+quality issues identified. 2023 was not included due to high wildfire 
+smoke influence and 2024 was not included because the meteorological 
+data for this year was not yet complete at the time of LADCO's 
+analysis. The goal of the analysis was to determine the meteorological 
+conditions associated with high ozone episodes in the St. Louis air-
+shed and to construct trends for the days identified as sharing similar 
+meteorological characteristics.
+    Regression trees, where each branch describes the meteorological 
+conditions associated with different ozone concentrations, were 
+developed to classify each summer day (May-September). Although the 
+exact selection of predictive variables changes from site to site, the 
+universally common predictors are temperature, wind direction, and 
+relative humidity. These are included in the dataset as daily averages 
+and maximums as well as averages at 11 specific times throughout the 
+day (7 to 10 a.m., 1 to 4 p.m., etc.). Similar days were assigned to 
+nodes, which are equivalent to branches of the regression tree. By 
+grouping days with similar meteorology, the influence of meteorological 
+variability on the underlying trend over long periods in ozone 
+concentrations is partially removed; the remaining trend is presumed to 
+be due to trends in precursor emissions or other non-meteorological 
+influences. The CART analysis shows that the meteorological conditions 
+that are most commonly associated with high ozone days for the St. 
+Louis area are average afternoon temperature and maximum daily 
+temperature. The high-ozone nodes from the CART analysis for the St. 
+Louis monitors generally have hot temperatures and low relative 
+humidity. The highest ozone nodes also have stagnant conditions that 
+indicate low transport. The CART analysis showed that the mean ozone 
+concentrations in all the high-concentration nodes for St. Louis have 
+decreased from 2001 to 2022. Furthermore, under meteorological 
+conditions when monitored ozone has historically been at its highest, 
+ozone concentrations are lower under similar meteorological conditions. 
+This analysis demonstrates that lower ozone values are not caused by 
+favorable meteorological conditions and that progress in reducing ozone 
+precursor emissions is the primary reason for lower 8-hour ozone 
+concentrations in the St. Louis bi-state area.
+    Another analysis included in the Illinois EPA's maintenance plan 
+which is also relevant for the Missouri portion of the area examined 
+the relationship between the average temperature during the summer and 
+number of days with a high over 80 [deg]F for the St. Louis area and 
+the average ozone design value for the years 2001-2024.\62\ This 
+analysis showed that while the average summer temperature and number of 
+days above 80 [deg]F has generally trended upward from 2001 to 2024, 
+the average ozone design value for the St. Louis area has trended 
+downward during the same time period.
+---------------------------------------------------------------------------
+
+    \62\ This analysis used recorded temperature data from the 
+national weather service station at Lambert Field International 
+Airport in St. Louis, Missouri.
+---------------------------------------------------------------------------
+
+    A final evaluation included in the Illinois EPA's maintenance plan 
+which is also relevant to the Missouri portion of the bi-state area was 
+an analysis to assess whether the improvement in air quality was caused 
+by temporary adverse economic conditions, especially the economic 
+conditions associated with the COVID-19 pandemic which first impacted 
+the area in 2020. Temporary adverse economic conditions would generally 
+be indicated in employment statistics and gross domestic product (GDP). 
+Illinois conducted analysis of the employment for the St. Louis 
+Metropolitan Statistical Area (MSA) against the average ozone design 
+value of the St. Louis nonattainment area from 2001-2024 and the GDP 
+for all industries in St. Louis County, Missouri against the average 
+ozone design value of the St. Louis nonattainment area from 2001-2024. 
+The analysis indicated the total employment and GDP in the St. Louis 
+MSA and the ozone design value generally do not correlate. 
+Additionally, the loss in employment during 2020 did not correspond 
+with any improvement in ozone during the same year. An increase in 
+employment and GDP in 2021 also did not correspond with a deterioration 
+in ozone concentrations. Using the employment for the St. Louis MSA and 
+GDP for St. Louis County, the county with the highest population in the 
+St. Louis bi-state nonattainment area, as a measure of economic 
+conditions, Illinois demonstrated that the decrease in ozone 
+concentrations leading to attainment of the 2015 ozone standard in the 
+St. Louis area was not due to temporary adverse economic conditions.
+    As discussed above, Missouri identified numerous Federal rules or 
+State measures that resulted in the reduction of VOC and NOX 
+emissions from 2017 to 2023. In addition, these
+
+[[Page 79619]]
+
+supplemental analyses of meteorological variables associated with ozone 
+formation performed by LADCO demonstrate that the improvement in air 
+quality in the area between the year violations occurred and the year 
+attainment was achieved is not due to unusually favorable meteorology. 
+Additionally, the State of Illinois' analysis of employment, GDP and 
+monitored values also showed that the improvement in ozone 
+concentrations was not due to temporary adverse economic conditions but 
+rather was consistent with a longer-term trend. Therefore, the EPA 
+proposes to find that the air quality improvements in the St. Louis 
+area are due to permanent and enforceable emissions reductions and not 
+due to unusually favorable meteorology or temporary adverse economic 
+conditions.
+
+D. Does Missouri have a fully approvable ozone maintenance plan for the 
+St. Louis area?
+
+    To redesignate an area from nonattainment to attainment, CAA 
+section 107(d)(3)(E)(iv) requires the EPA to determine that the area 
+has a fully approved maintenance plan pursuant to CAA section 175A. CAA 
+section 175A sets forth the elements of a maintenance plan for areas 
+seeking redesignation from nonattainment to attainment. Under CAA 
+section 175A, the maintenance plan must demonstrate continued 
+attainment of the NAAQS for at least 10 years after the Administrator 
+approves a redesignation to attainment. Eight years after the 
+redesignation, the State must submit a revised maintenance plan which 
+demonstrates that attainment of the NAAQS will continue for an 
+additional 10 years beyond the initial 10-year maintenance period. To 
+address the possibility of future NAAQS violations, the maintenance 
+plan must contain contingency measures, as the EPA deems necessary, to 
+assure prompt correction of any future NAAQS violation.
+    The September 4, 1992, Memorandum titled, ``Procedures for 
+Processing Requests to Redesignate Areas to Attainment'' from John 
+Calcagni provides further guidance on the content of a maintenance 
+plan, explaining that a maintenance plan should address five elements: 
+(1) an attainment emission inventory; (2) a maintenance demonstration; 
+(3) a commitment for continued air quality monitoring; (4) a process 
+for verification of continued attainment; and (5) a contingency 
+plan.\63\ In conjunction with its request to redesignate the St. Louis 
+area to attainment for the 2015 ozone NAAQS, Missouri submitted a SIP 
+revision to provide for maintenance of the 2015 ozone NAAQS through 
+2037, more than 10 years after the expected effective date of the 
+redesignation to attainment. As discussed below, the EPA proposes to 
+find that Missouri's ozone maintenance plan includes the necessary 
+components and to approve the maintenance plan as a revision of the 
+Missouri SIP.
+---------------------------------------------------------------------------
+
+    \63\ https://www.epa.gov/sites/default/files/2016-03/documents/calcagni_memo_-_procedures_for_processing_requests_to_redesignate_areas_to_attainment_090492.pdf.
+---------------------------------------------------------------------------
+
+1. Attainment Inventory
+    In a separate action, the EPA proposed to determine that the 
+Missouri portion of the St. Louis area has attained the 2015 ozone 
+NAAQS based on monitoring data for the period of 2023-2025.\64\ 
+Missouri selected 2023 as the attainment emissions inventory year to 
+establish attainment emission levels for VOC and NOX. The 
+attainment emissions inventory identifies the levels of emissions in 
+the St. Louis area that are sufficient to attain the 2015 ozone NAAQS. 
+The derivation of the attainment year emissions is discussed above in 
+section IV.C.2. of this preamble. The emissions for the 2023 attainment 
+year, by source category, are summarized in table 2 above.
+---------------------------------------------------------------------------
+
+    \64\ 91 FR 9519 (Feb. 26, 2026).
+---------------------------------------------------------------------------
+
+2. Has the state demonstrated maintenance of the ozone standard in the 
+St. Louis area?
+    Missouri has demonstrated maintenance of the 2015 ozone NAAQS 
+through 2037 by projecting that current and future emissions of VOC and 
+NOX for the St. Louis area remain at or below 2023 
+attainment year emission levels.
+    Missouri is using emissions inventories for the years 2030 and 2037 
+to demonstrate maintenance. Missouri selected 2037 because it is more 
+than 10 years after the expected effective date of the redesignation to 
+attainment. Missouri selected 2030 to demonstrate that emissions are 
+not expected to increase in the interim between the 2023 attainment 
+year and the 2037 maintenance year.
+    The 2030 interim year emissions inventory is summarized in section 
+4.5 of the maintenance plan and discussed in greater detail in appendix 
+C. The 2037 future year emissions inventory is summarized in section 
+4.3 with greater detail in appendix D of the maintenance plan.
+    To derive interim and future year non-EGU point, nonpoint, and CMV/
+air/rail inventories for 2030 and 2037, MoDNR calculated annual growth 
+factors based on 2016 and 2028 data from the 2016v1 modeling platform. 
+The annual growth factors were applied to the 2023 non-EGU point, 
+nonpoint, and CMV/air/rail emissions to project to 2030 and 2037 
+levels.
+    The interim and future year emissions projections for electric 
+generating units (EGUs) within the St. Louis nonattainment area were 
+based on facility-specific information instead of linear growth 
+factors. There are four EGU sources in the nonattainment that are 
+owned/operated by Ameren Missouri: Labadie Energy Center (Labadie), 
+Rush Island Energy Center (Rush Island), Sioux Energy Center (Sioux), 
+and Meramec Energy Center (Meramec). No emissions were included in the 
+2030 and 2037 emissions inventories for Meramec and Rush Island, which 
+permanently retired at the end of 2022 and 2024, respectively. Labadie 
+and Sioux emissions for 2030 and 2037 were held constant from 2023 
+levels to reflect controlled NOX emission levels consistent 
+with consent agreements for these facilities included with the St. 
+Louis ozone Moderate plan.\65\ Specifically, the consent agreement for 
+Sioux requires consistent operation of existing over-fire air and 
+selective non-catalytic reduction (SNCR) NOX control 
+systems, and the consent agreement for Labadie requires continuous use 
+of existing over-fire air, low-NOX burners, and neural 
+network control systems. Finally, projected NOX and VOC 
+emissions from operation of four newly permitted, peaking simple-cycle 
+turbines at Meramec-Castle Bluff were included in 2030 and 2037 
+emissions inventories. The Meramec-Castle Bluff turbines are under 
+construction with completion targeted by the end of 2027 according to 
+Ameren's 2025 Integrated Resource Plan.\66\
+---------------------------------------------------------------------------
+
+    \65\ The EPA proposed approval of certain elements of Missouri's 
+Moderate plan submission including source specific consent 
+agreements for five sources of NOX or VOC emissions in 
+the area. 91 FR 52617 (Aug. 14, 2026).
+    \66\ See Ameren's 2025 IRP Annual Update available at https://www.ameren.com/-/media/files/our-company/irp/25-irp-annual-update.ashx.
+---------------------------------------------------------------------------
+
+    In addition to projected point source emissions from existing 
+facilities, MoDNR also included projected banked emission reduction 
+credits in the point source emissions for 2030 and 2037. According to 
+State rule 10 CSR 10-6.410, Emissions Banking and Trading, facilities 
+that retire or install emission controls voluntarily can receive
+
+[[Page 79620]]
+
+emission reduction credits that can be banked and used in the future. 
+The rule requires all banked credits to be reduced by three percent 
+annually and truncated to the next lowest full ton of emissions. Since 
+these banked emission credits were not emitted in the 2023 attainment 
+year, they are not included in the attainment year emissions inventory, 
+but because they could be used in the future, they are accounted for 
+and included in the interim and future years which still demonstrate 
+maintenance. Sections 5.4 in both appendix C and appendix D of the 
+maintenance plan provide further detail on banked emissions credits 
+assumed in the projected point source emissions inventories for 2030 
+and 2037, respectively.
+    The onroad and offroad emissions inventories for both 2030 and 2037 
+were developed using the EPA's MOVES5 model and relied on methods and 
+data generally consistent with the development of the 2017 and 2023 
+inventories but with a few changes for onroad emissions. VMT data was 
+projected from 2023 to 2030 and 2037 using an annual growth rate of 1.7 
+percent annual growth rate for all vehicle categories. Vehicle 
+population was projected using annual rates based on vehicle type. The 
+use of reformulated gasoline was not assumed in the 2030 and 2037 
+projections. Additionally, the State did not include the I/M program as 
+a control measure in 2030 or 2037. The State decided to exclude RFG and 
+I/M in the future years so that the demonstration of maintenance for 
+the Missouri portion of the St. Louis ozone nonattainment area does not 
+rely on emissions reduction benefits from these respective measures. 
+This allows the State to optionally pursue removal of the I/M program 
+from the Missouri SIP in the future after final redesignation to 
+attainment. This also ensures that any potential future changes to the 
+area's participation in the federal RFG program or implementation of 
+RFG nationally does not invalidate the State's maintenance 
+demonstration. The State has not yet requested to remove the I/M 
+program from the federally approved SIP; therefore, this action does 
+not evaluate nor approve removal of that program.
+    Emissions data for the 2023 attainment year, 2030 interim year, and 
+2037 maintenance year are shown in tables 3 and 4 of this preamble 
+below. Data are expressed in terms of tons per ozone season day. Tables 
+3 and 4 of this preamble demonstrate that NOX and VOC 
+emissions in the St. Louis bi-state ozone nonattainment area are 
+projected to decrease by 41.5 tons per ozone season day and 12.3 tons 
+per ozone season day, respectively, between the 2023 attainment year 
+and 2037 maintenance year. For the Missouri portion, NOX and 
+VOC emissions are projected to decrease by 24.4 tons per ozone season 
+day and 4.7 tons per ozone season day, respectively, between the 2023 
+attainment year and the 2037 maintenance year. The tables further show 
+a decline in NOX and VOC emissions from 2023 to the 2030 
+interim year, which provides evidence that emissions are expected to 
+remain below attainment year levels throughout the ten-year maintenance 
+period. Missouri's maintenance demonstration for the St. Louis area 
+shows maintenance of the 2015 ozone NAAQS by providing emissions 
+information to support the demonstration that future emissions of 
+NOX and VOC will remain at or below 2023 emission levels 
+when considering both future source growth and implementation of 
+controls.
+
+  Table 3--NOX Emissions in the Bi-State St. Louis Ozone Nonattainment Area for the 2023 Attainment Year, 2030
+                                     Interim Year, and 2037 Maintenance Year
+                                           [Tons per ozone season day]
+----------------------------------------------------------------------------------------------------------------
+                                                                                                    Net change
+              NOX                Source category       2023            2030            2037      ---------------
+                                                                                                    (2023-2037)
+----------------------------------------------------------------------------------------------------------------
+Missouri......................  Point *.........            47.4            47.1            47.0            -0.4
+                                Nonpoint........             5.2             5.0             4.8            -0.3
+                                On-road.........            31.2            18.3            10.1           -21.2
+                                Nonroad.........            21.3            18.9            18.8            -2.5
+                                                 ---------------------------------------------------------------
+                                   Total **.....           105.1            89.3            80.7           -24.4
+----------------------------------------------------------------------------------------------------------------
+Illinois......................  Point...........             6.1             6.1             6.1             0.0
+                                Nonpoint........             1.5             1.5             1.5             0.0
+                                On-road.........            19.0             5.0             2.7           -16.3
+                                Nonroad.........             7.8             7.2             7.0            -0.9
+                                                 ---------------------------------------------------------------
+                                   Total **.....            34.4            19.8            17.3           -17.1
+----------------------------------------------------------------------------------------------------------------
+Entire Area...................  Point...........            53.6            53.2            53.1            -0.4
+                                Nonpoint........             6.6             6.5             6.3            -0.3
+                                On-road.........            50.2            23.2            12.8           -37.5
+                                Nonroad.........            29.1            26.1            25.8            -3.3
+                                                 ---------------------------------------------------------------
+                                   Total **.....           139.5           109.1            98.0           -41.5
+----------------------------------------------------------------------------------------------------------------
+* Missouri point source NOX emissions totals include banked emission credits of 0.2 tons/day and 0.1 tons/day in
+  2030 and 2037, respectively. No banked emission credits are included in Missouri's 2023 point source NOX
+  emissions.
+** Totals may not add up exactly due to rounding.
+
+
+[[Page 79621]]
+
+
+ Table 4--VOC Emissions in the Bi-State St. Louis Area for the 2023 Attainment Year, 2030 Interim Year, and 2037
+                                                Maintenance Year
+                                           [Tons per ozone season day]
+----------------------------------------------------------------------------------------------------------------
+                                                                                                    Net change
+              VOC                Source category       2023            2030            2037      ---------------
+                                                                                                    (2023-2037)
+----------------------------------------------------------------------------------------------------------------
+Missouri......................  Point *.........             9.6            12.6            11.9             2.4
+                                Nonpoint........            70.0            70.3            70.8             0.8
+                                On-road.........            20.8            16.9            12.7            -8.0
+                                Nonroad.........            22.4            22.3            22.5             0.1
+                                                 ---------------------------------------------------------------
+                                   Total **.....           122.7           122.1           117.9            -4.7
+----------------------------------------------------------------------------------------------------------------
+Illinois......................  Point...........             5.6             5.6             5.6             0.0
+                                Nonpoint........            18.4            18.4            18.4             0.0
+                                On-road.........            10.9             4.5             3.5            -7.5
+                                Nonroad.........             2.2             2.1             2.1            -0.2
+                                                 ---------------------------------------------------------------
+                                   Total **.....            37.1            30.6            29.5            -7.6
+----------------------------------------------------------------------------------------------------------------
+Entire Area...................  Point...........            15.1            18.2            17.5             2.4
+                                Nonpoint........            88.3            88.7            89.2             0.8
+                                On-road.........            31.7            21.4            16.2           -15.5
+                                Nonroad.........            24.6            24.4            24.6            -0.1
+                                                 ---------------------------------------------------------------
+                                   Total **.....           159.8           152.6           147.5          -12.34
+----------------------------------------------------------------------------------------------------------------
+* Missouri point source VOC emissions totals include banked emission credits of 3.1 tons/day and 2.4 tons/day in
+  2030 and 2037, respectively. No banked emission credits are included in Missouri's 2023 point source VOC
+  emissions.
+** Totals may not add up exactly due to rounding.
+
+    On February 12, 2026, the EPA finalized the rescission of the 
+Greenhouse Gas Endangerment Finding and repealed all greenhouse gas 
+(GHG) emission standards for light-duty, medium-duty, and heavy-duty 
+vehicles and engines (``Endangerment Finding Rescission Rule'').\67\ 
+Due to this action, aspects of the State's planning assumptions from 
+the EPA's Motor Vehicle Emission Simulator model version 5 (MOVES5) are 
+no longer entirely consistent with the latest information. The EPA 
+recognizes that States have relied on MOVES4 and MOVES5, including the 
+national default electric vehicle (EV) projections tied in part to the 
+implementation of these now-repealed standards, in developing some SIP 
+actions that have been submitted to the EPA.
+---------------------------------------------------------------------------
+
+    \67\ Rescission of the Greenhouse Gas Endangerment Finding and 
+Motor Vehicle Greenhouse Gas Emission Standards Under the Clean Air 
+Act, 91 FR 7686.
+---------------------------------------------------------------------------
+
+    Missouri's St. Louis Ozone Maintenance plan was developed using 
+MOVES5 and the latest EPA guidance on the use of MOVES in SIP 
+development that was available at the time. Per the EPA's MOVES Policy 
+Guidance, States ``should use the latest version of MOVES that is 
+available at the time that a SIP is developed.'' \68\ In this guidance, 
+the EPA also stated that an earlier version of MOVES can be used in SIP 
+development if significant work has already been completed on a SIP 
+using that earlier version.\69\ Therefore, the State developed this SIP 
+based on an emissions model that the EPA expected States to use. In 
+addition, the EPA indicated that for fuel type distributions for onroad 
+vehicles that include estimates of EVs, States should use local data if 
+available and could rely on the default information within the model as 
+planning assumptions.\70\ Therefore, based on the EPA's statements in 
+the EPA's MOVES Policy and Technical Guidance, the State reasonably 
+relied on the assumptions in MOVES5.
+---------------------------------------------------------------------------
+
+    \68\ See Section 2.1 (page 10) of ``MOVES5 Policy Guidance: Use 
+of MOVES for State Implementation Plan Development, Transportation 
+Conformity, General Conformity, and Other Purposes'' (EPA-420-B-24-
+038, Nov. 2024).
+    \69\ Id.
+    \70\ See Section 4.8.3 (page 56) of ``MOVES5 Technical Guidance: 
+Using MOVES to Prepare Emission Inventories for State Implementation 
+Plans and Transportation Conformity'' (EPA-420-B-24-043, Nov. 2024).
+---------------------------------------------------------------------------
+
+    As a general principle, the SIP is an iterative document, subject 
+to various revisions over time. This is because the SIP revision 
+process is cyclical by nature per the different obligations of the CAA. 
+The EPA acknowledges the significant amount of time and resources 
+required by States to develop a SIP revision. In the evaluation of this 
+SIP submittal, the EPA is considering the modeling and information 
+provided by Missouri and affirming that the State relied on the latest 
+EPA model and guidance information available at the time it developed 
+the SIP. To acknowledge and accommodate reliance interests States may 
+have had in MOVES5 based on the EPA's statements in the EPA's MOVES 
+Policy and Technical Guidance, and to treat all States consistently 
+that submitted SIPs prior to or shortly after the Endangerment Finding 
+Rescission Rule where significant work had been completed, the EPA is 
+proposing to find that Missouri appropriately estimated onroad mobile 
+source emissions for this SIP based on MOVES5.
+3. Continued Air Quality Monitoring
+    Missouri has committed to continue to operate its ozone monitors in 
+the St. Louis area for the duration of the maintenance period. Missouri 
+remains obligated to meet monitoring requirements, to continue to 
+quality assure monitoring data in accordance with 40 CFR part 58, and 
+to enter all data into the AQS in accordance with Federal guidelines. 
+There are currently eleven ozone monitors in the St. Louis core-based 
+statistical area (CBSA), seven in Missouri and four in Illinois. The 
+ozone monitoring network in the St. Louis area exceeds the minimum 
+regulatory requirement.
+4. Verification of Continued Attainment
+    Missouri has confirmed that it has the legal authority to enforce 
+and implement the requirements of its SIP.
+
+[[Page 79622]]
+
+Missouri has further committed that it has the authority to implement 
+the requested SIP revision, which would include the maintenance plan 
+for the St. Louis area. This includes the authority to adopt, 
+implement, and enforce any subsequent emission control measures 
+determined to be necessary to correct future ozone attainment problems.
+    Verification of continued attainment is accomplished through 
+operation of the ambient ozone monitoring network and the periodic 
+update of the area's emissions inventory. Missouri will continue to 
+operate the ozone monitors located in the St. Louis area. There are no 
+plans to discontinue operation, relocate, or otherwise change the 
+existing ozone monitoring network other than through revisions in the 
+network approved by the EPA.
+    In addition, to track future levels of emissions, Missouri will 
+continue to develop and submit to the EPA updated emission inventories 
+for all source categories at least once every three years, consistent 
+with the requirements of 40 CFR part 51, subpart A, and in 40 CFR 
+51.122. The Consolidated Emissions Reporting Rule (CERR) was 
+promulgated by the EPA on June 10, 2002.\71\ The CERR was replaced by 
+the Annual Emissions Reporting Requirements on December 17, 2008.\72\ 
+The most recent triennial inventory for Missouri was compiled for 2020, 
+and 2023 is in progress. Point source facilities covered by Missouri's 
+emission statement program will continue to submit VOC and 
+NOX emissions on an annual basis.
+---------------------------------------------------------------------------
+
+    \71\ 67 FR 39602 (June 10, 2002).
+    \72\ 73 FR 76539 (Dec. 17, 2008).
+---------------------------------------------------------------------------
+
+5. What is the contingency plan for the St. Louis area?
+    CAA section 175A requires that the State adopt a maintenance plan 
+as a SIP revision that includes such contingency measures as the EPA 
+deems necessary to assure that the State will promptly correct a 
+violation of the NAAQS that occurs after redesignation of the area to 
+attainment of the NAAQS. The maintenance plan must identify: the 
+contingency measures to be considered and, if needed for maintenance, 
+adopted and implemented; a schedule and procedure for adoption and 
+implementation; and a time limit for action by the State. The State 
+should also identify specific indicators to be used to determine when 
+the contingency measures need to be considered, adopted, and 
+implemented. The maintenance plan must include a commitment that the 
+State will implement all measures with respect to the control of the 
+pollutant that were contained in the SIP before redesignation of the 
+area to attainment in accordance with CAA section 175A(d). To qualify 
+as a contingency measure, emissions reductions from that measure must 
+not be factored into the emissions projections used in the maintenance 
+plan.
+    As required by CAA section 175A, Missouri has adopted a contingency 
+plan for the Missouri portion of the St. Louis area to address possible 
+future ozone air quality problems. The contingency plan adopted for St. 
+Louis has two levels of response, a level I trigger (warning level 
+response) and a level II trigger (action level response).
+    In Missouri's plan, a level I trigger would occur in the event that 
+the two-year average of the fourth highest monitored 8-hour average 
+ozone concentrations at any monitoring site in the St. Louis area 
+exceeds 73 ppb in any year based on the State's submission of certified 
+ambient monitoring data to the EPA showing such an exceedance. A level 
+I trigger will require Missouri to evaluate the air quality to 
+determine what caused the exceedance and whether the trend will 
+continue. The evaluation shall be completed as expeditiously as 
+possible, but no later than 12 months after MoDNR submits certified 
+ambient monitoring data to the EPA indicating that this trigger has 
+occurred. In Missouri's plan, a level II trigger occurs when a 
+violation of the 2015 ozone standard occurs at any monitoring site in 
+the St. Louis area based on the State's submission of certified ambient 
+monitoring data to the EPA showing such a violation. A level II trigger 
+will require the State to conduct a thorough analysis to determine what 
+caused the violation and what measures could be taken to mitigate the 
+violation and return the area to compliance with the standard.\73\ 
+Analysis shall be completed within 6 months after the trigger occurs. 
+The MoDNR will implement a contingency measure as expeditiously as 
+practicable, but no later than 24 months after MoDNR submits certified 
+ambient monitoring data to the EPA indicating that this trigger has 
+occurred.\74\
+---------------------------------------------------------------------------
+
+    \73\ Table 17 in Missouri's maintenance plan included an 
+erroneous reference that the State later corrected via a 
+clarification email dated July 10, 2026. This correspondence is 
+included in the docket for this action.
+    \74\ MoDNR includes a non-exhaustive list of potential measures 
+in table 18 of the State's maintenance plan.
+---------------------------------------------------------------------------
+
+    In its maintenance plan, the State also commits to compiling 
+NOX and VOC emissions inventories for the St. Louis Ozone 
+Nonattainment Area every three years for the duration of the 
+maintenance period to facilitate the emissions trends analysis included 
+in the contingency plan under Levels I and II. Since the St. Louis 
+Ozone Nonattainment Area is a bi-state nonattainment area under the 
+2015 ozone standard, MoDNR commits to working with the Illinois EPA to 
+evaluate emissions trends and the causes of Level I and Level II 
+triggers to determine appropriate control measures needed to assure 
+continued attainment of the 2015 ozone standard going forward.
+    Certain exceedances which are caused by exceptional events that are 
+not typical nor reasonably controllable or preventable are excluded 
+from the calculation performed to determine if a Level I or Level II 
+triggering event has occurred. The process for exclusion of exceedance 
+data from calculation of the contingency plan trigger will be in 
+conjunction with the process for Initial Notification of Potential 
+Exceptional Events set forth in 40 CFR 50.14(c)(2). Following the end 
+of every annual ozone season, on October 31, the State may submit to 
+the EPA within 120 days a list of exceedances that occurred during the 
+previous year and propose any potential exceptional event exceedances, 
+flagging the data, and providing an initial event description in AQS.
+    In the event the State submits to the EPA a list of proposed 
+exceptional event exceedances as described in the preceding paragraph, 
+the State will include information and analysis in the appendix of the 
+report to support the cause of an exceedance to be due to an 
+exceptional event and request the subsequent exclusion of the data for 
+the purpose of determining whether a Level I or Level II trigger has 
+occurred. Data excluded will not be used in determining if the 
+contingency plan is triggered. The State will work with the EPA in 
+determining the type of information required to determine the cause of 
+the exceedance prior to submission of the report. The type of 
+information may include, but is not limited to, ozone concentrations 
+from nearby monitors in the area; HYSPLIT back-trajectory analysis; 
+satellite imagery or remote sensing analysis; evaluation of upwind 
+source area; source apportionment or speciation analysis; 
+meteorological adjusted trends data; and/or other event specific 
+analysis required to determine the cause of exceedance.
+    Following the submission of the report, consistent with the EPA's 
+exceptional events rule, the EPA will have 60 days to review the report 
+and
+
+[[Page 79623]]
+
+notify the State if the information submitted in the report is 
+insufficient to support exclusion from the contingency plan trigger 
+calculation. Potential exceptional event exceedances will be included 
+in contingency plan trigger calculations until their exclusion is 
+approved by the EPA. If the contingency plan is triggered, the State 
+will begin implementation as described previously. If the State 
+subsequently provides additional information to the EPA that satisfy 
+the criteria for exclusion from the contingency plan trigger 
+calculation, the EPA will notify the State that the calculation for the 
+contingency plan trigger will be adjusted. If the adjusted calculation 
+is below the Level I and Level II Trigger levels, the contingency plan 
+will not be triggered, unless a triggering event occurs in the future.
+    The EPA proposes to find that Missouri's included contingency plan 
+as described satisfies the CAA section 175A requirement for the 
+maintenance plan to include a contingency plan for the area. For the 
+reasons just described, the EPA proposes to find that Missouri's 
+maintenance plan adequately addresses the five basic components of a 
+maintenance plan: attainment inventory, maintenance demonstration, 
+monitoring network, verification of continued attainment, and a 
+contingency plan. In addition, as required by CAA section 175A(b), 
+Missouri has committed to submit to the EPA an updated ozone 
+maintenance plan eight years after redesignation of the St. Louis area 
+to cover an additional ten years beyond the initial 10-year maintenance 
+period. Thus, the EPA finds that the maintenance plan SIP revision 
+submitted by Missouri for the St. Louis area meets the requirements of 
+CAA section 175A, and the EPA proposes to approve it as a revision to 
+the Missouri SIP.
+
+VI. Has the State adopted approvable motor vehicle emission budgets?
+
+A. Motor Vehicle Emission Budgets
+
+    Under CAA section 176(c), new transportation plans, transportation 
+improvement programs, or projects that receive Federal funding or 
+support, such as the construction of new highways, must ``conform'' to 
+(i.e., be consistent with) the purpose of the SIP. Conformity to the 
+purpose of the SIP means that transportation activities will not cause 
+or contribute to any new air quality violations, increase the frequency 
+or severity of any existing air quality problems, or delay timely 
+attainment or any required interim emissions reductions or any other 
+milestones. Regulations at 40 CFR part 93 set forth the EPA's policy, 
+criteria, and procedures for demonstrating and ensuring conformity of 
+transportation activities to a SIP. Transportation conformity is a 
+requirement for nonattainment and maintenance areas for transportation-
+related criteria pollutants, including ozone.
+    Under the CAA, States are required to submit, at various times, 
+control strategy SIPs for nonattainment areas and maintenance plans for 
+areas seeking redesignations to attainment of the ozone standard and 
+maintenance areas.\75\ These control strategy SIPs (including 
+reasonable further progress plans and attainment plans) and maintenance 
+plans must include motor vehicle emissions budgets for criteria 
+pollutants, including ozone, and their precursor pollutants (VOC and 
+NOX) to address pollution from on-road transportation 
+sources. The budgets are the portion of the total allowable emissions 
+that are allocated to highway and transit vehicle use that, together 
+with emissions from other sources in the area, will provide for 
+attainment or maintenance.\76\
+---------------------------------------------------------------------------
+
+    \75\ See the SIP requirements for the 2015 ozone standard in the 
+EPA's December 6, 2018, implementation rule (83 FR 62998).
+    \76\ 40 CFR 93.101.
+---------------------------------------------------------------------------
+
+    Under 40 CFR part 93, a budget for an area seeking a redesignation 
+to attainment must be established, at minimum, for the last year of the 
+maintenance plan. A State may establish budgets for other years as 
+well.\77\ The budget serves as a ceiling on emissions from an area's 
+planned transportation system, because as part of a transportation 
+conformity determination, estimated pollutants from the planned 
+transportation system must be less than or equal to the budgets 
+established by the SIP.\78\
+---------------------------------------------------------------------------
+
+    \77\ 40 CFR 93.118(b)(2).
+    \78\ 40 CFR 93.118(a).
+---------------------------------------------------------------------------
+
+    As discussed earlier, Missouri's maintenance plan includes 
+NOX and VOC budgets for the St. Louis area for 2023, the 
+attainment year, as well as 2037, which is the last year of the 
+maintenance period. The EPA has reviewed Missouri's NOX and 
+VOC budgets for the area and is proposing to approve them in this 
+rulemaking. We are also starting the adequacy review process for these 
+budgets to determine if they meet the adequacy criteria in the 
+transportation conformity regulations.\79\ Missouri's February 5, 2026, 
+maintenance plan submission, including the budgets for this area, is 
+included in this proposed rulemaking docket. During the comment period 
+for this notice, the public can comment on the adequacy of the budgets 
+in addition to other aspects of this proposed rule.
+---------------------------------------------------------------------------
+
+    \79\ 40 CFR 93.118(e)(4) for the adequacy criteria and 40 CFR 
+93.118(f)(2) for requirements associated with making adequacy 
+findings through rulemaking on a submitted SIP.
+---------------------------------------------------------------------------
+
+    The EPA also uses the adequacy criteria to assess whether budgets 
+are approvable. While we have not yet made an adequacy finding because 
+this notice starts the adequacy process, the EPA is proposing to 
+approve the budgets based on these criteria. Specifically, the State's 
+submission was endorsed by the Governor's designee and Missouri 
+provided opportunity for a public hearing. The budgets were developed 
+as part of an interagency consultation process which includes Federal, 
+State, and local agencies including but not limited to MoDOT and the 
+East-West Gateway (EWGW) Council of Governments, the metropolitan 
+planning organization for the greater St. Louis area. The budgets were 
+clearly identified and precisely quantified. These budgets, when 
+considered together with all other emissions sources, are consistent 
+with maintenance of the 2015 ozone NAAQS.
+
+[[Page 79624]]
+
+
+
+     Table 5--Motor Vehicle Emissions Budgets for the Missouri Portion of the St. Louis Area for the 2023 Attainment Year and 2037 Maintenance Year
+                                                             [In tons per ozone season day]
+--------------------------------------------------------------------------------------------------------------------------------------------------------
+                                                                                               2023 attainment year
+                                                        ------------------------------------------------------------------------------------------------
+                                                          Estimated on-   Safety margin                    Projected on-   Safety margin
+                                                         road emissions    allocation      Total budget   road emissions    allocation     Total budget
+--------------------------------------------------------------------------------------------------------------------------------------------------------
+NOX....................................................           31.24               0           31.24            10.07           11.93              22
+VOC....................................................           20.76               0           20.76            12.74            3.26              16
+--------------------------------------------------------------------------------------------------------------------------------------------------------
+
+    As shown in table 5 of this preamble, the 2023 budget is identical 
+to the estimated 2023 on-road sector emissions, and the 2037 budget are 
+larger than the estimated 2037 on-road sector emissions. To accommodate 
+future variations in VMT in the area, MoDNR allocated to the onroad 
+mobile sector a portion of the safety margin, as described further 
+below.\80\ Missouri has demonstrated that the St. Louis area can 
+maintain the 2015 ozone NAAQS in the 2037 maintenance year with onroad 
+mobile source emissions of 10.07 tons per ozone season day of 
+NOX and 12.74 tons per ozone season day of VOCs. Despite 
+partial allocation of the safety margin, onroad emissions will remain 
+under onroad emission levels in the 2023 attainment year. The EPA is 
+initiating the adequacy process and proposing to approve the budgets 
+for use to determine transportation conformity in the Missouri portion 
+of the St. Louis area, because the EPA has determined that the area can 
+maintain attainment of the 2015 ozone NAAQS for the relevant 
+maintenance period with onroad mobile source emissions at the levels of 
+the budgets.
+---------------------------------------------------------------------------
+
+    \80\ Allocation of a safety margin to an area's motor vehicle 
+emissions budgets is provided for by the transportation conformity 
+rule. See 40 CFR 93.124(a).
+---------------------------------------------------------------------------
+
+B. What is a safety margin?
+
+    A ``safety margin'' is the amount by which the total projected 
+emissions from all sources of a given pollutant are less than the total 
+emissions that would satisfy the applicable requirement for 
+maintenance.\81\ As noted in tables 3 and 4 of this preamble, the 
+emissions in the St. Louis area are projected to have safety margins of 
+24.38 tons per ozone season day for NOX and 4.72 tons per 
+ozone season day for VOC in 2037 (the difference between emissions in 
+the 2023 attainment year, and projected emissions in the 2037 
+maintenance year, for all sources in the Missouri portion of the St. 
+Louis area).
+---------------------------------------------------------------------------
+
+    \81\ 40 CFR 93.101.
+---------------------------------------------------------------------------
+
+    As shown in table 5 of this preamble above, Missouri is allocating 
+a portion of that safety margin to the onroad mobile source sector. 
+Specifically, in 2037, Missouri is allocating 11.93 tons per ozone 
+season day of the NOX safety margin and 3.26 tons per ozone 
+season day of the VOC safety margins to the NOX and VOC 
+budgets, respectively. Missouri is not requesting that the entire 
+available safety margins reflected in the demonstration of maintenance 
+be allocated to budgets. In fact, the safety margin allocated to the 
+budgets represents only a portion of the emissions projected to 
+maintain the NAAQS. Therefore, the increase in on-road mobile source 
+emissions that can be considered for transportation conformity purposes 
+is within the allowable emissions required of the ozone maintenance 
+demonstration. Further, once allocated to onroad mobile sources, these 
+safety margins will not be available for use by other sources.
+
+VII. Have the requirements for approval of a SIP revision been met?
+
+    The State submission has met the public notice requirements for SIP 
+submissions in accordance with 40 CFR 51.102. The State provided public 
+notice on this SIP revision from November 3, 2025, through December 11, 
+2025, and held a public hearing on December 4, 2025. The State received 
+separate comment submissions from four separate external entities. The 
+State provides the comments received and responses to those comments in 
+appendix F to its maintenance plan submission and appendix D to its 
+redesignation request submission. The submission satisfies the 
+completeness criteria of 40 CFR part 51, appendix V. As discussed 
+previously, the elements addressed in this action meet the relevant 
+substantive SIP requirements of the CAA, specifically CAA section 110, 
+and the EPA's implementing regulations.
+
+VIII. What action is the EPA proposing to take?
+
+    The EPA is proposing to approve, as a revision to the Missouri SIP, 
+the State's maintenance plan for the Missouri portion of the St. Louis 
+area. The maintenance plan is designed to keep the Missouri portion of 
+the St. Louis area in attainment of the 2015 ozone NAAQS through 2037. 
+The EPA is proposing to determine that upon final approval of 
+Missouri's maintenance plan, the area will have met the requirements 
+for redesignation under CAA section 107(d)(3)(E). The EPA is thus 
+proposing to change the legal designation of the Missouri portion of 
+the St. Louis area from nonattainment to attainment for the 2015 ozone 
+NAAQS. The EPA is proposing to approve Missouri's 2023 and 2037 VOC and 
+NOX budgets for the Missouri portion of the St. Louis area 
+that are part of the maintenance plan. The EPA is also initiating the 
+adequacy process for these budgets.
+
+IX. Statutory and Executive Order Reviews
+
+    Under the CAA, redesignation of an area to attainment and the 
+accompanying approval of a maintenance plan under CAA section 
+107(d)(3)(E) are actions that affect the status of a geographical area 
+and do not impose any additional regulatory requirements on sources 
+beyond those imposed by State law. A redesignation to attainment does 
+not in and of itself create any new requirements, but rather results in 
+the applicability of requirements contained in the CAA for areas that 
+have been redesignated to attainment. Moreover, the Administrator is 
+required to approve a SIP submission that complies with the provisions 
+of the CAA and applicable Federal regulations. 42 U.S.C. 7410(k); 40 
+CFR 52.02(a). Thus, in reviewing SIP submissions, the EPA's role is to 
+approve State choices, provided that they meet the criteria of the CAA. 
+Accordingly, the proposed action to approve Missouri's SIP submission 
+merely approves State law as meeting Federal requirements and does not 
+impose additional requirements beyond those imposed by State law. For 
+these reasons, this action:
+
+[[Page 79625]]
+
+     Is not a significant regulatory action subject to review 
+by the Office of Management and Budget under Executive Order 12866 (58 
+FR 51735, October 4, 1993);
+     Is not an Executive Order 14192 (90 FR 9065, February 6, 
+2025) regulatory action because this action is not significant under 
+Executive Order 12866;
+     Does not impose an information collection burden under the 
+provisions of the Paperwork Reduction Act (44 U.S.C. 3501 et seq.);
+     Is certified as not having a significant economic impact 
+on a substantial number of small entities under the Regulatory 
+Flexibility Act (5 U.S.C. 601 et seq.);
+     Does not contain any unfunded mandate or significantly or 
+uniquely affect small governments, as described in the Unfunded 
+Mandates Reform Act of 1995 (Pub. L. 104-4);
+     Does not have federalism implications as specified in 
+Executive Order 13132 (64 FR 43255, August 10, 1999);
+     Is not subject to Executive Order 13045 (62 FR 19885, 
+April 23, 1997) because it approves a State program;
+     Is not a significant regulatory action subject to 
+Executive Order 13211 (66 FR 28355, May 22, 2001); and
+     Is not subject to requirements of section 12(d) of the 
+National Technology Transfer and Advancement Act of 1995 (15 U.S.C. 272 
+note) because application of those requirements would be inconsistent 
+with the CAA.
+    In addition, the SIP is not approved to apply on any Indian 
+reservation land or in any other area where the EPA or an Indian Tribe 
+has demonstrated that a Tribe has jurisdiction. In those areas of 
+Indian country, the rulemaking does not have Tribal implications and 
+will not impose substantial direct costs on Tribal governments or 
+preempt Tribal law as specified by Executive Order 13175 (65 FR 67249, 
+November 9, 2000).
+
+List of Subjects
+
+40 CFR Part 52
+
+    Environmental protection, Air pollution control, Incorporation by 
+reference, Intergovernmental relations, Nitrogen dioxide, Ozone, 
+Reporting and recordkeeping requirements, Volatile organic compounds.
+
+40 CFR Part 81
+
+    Environmental protection, Air pollution control.
+
+    Dated: November 23, 2026.
+James Macy,
+Regional Administrator, Region 7.
+
+    For the reasons stated in the preamble, the EPA proposes to amend 
+40 CFR parts 52 and 81 as set forth below:
+
+PART 52--APPROVAL AND PROMULGATION OF IMPLEMENTATION PLANS
+
+0
+1. The authority citation for part 52 continues to read as follows:
+
+    Authority:  42 U.S.C. 7401 et seq.
+
+Subpart AA--Missouri
+
+0
+2. In Sec.  52.1320, the table in paragraph (e) is amended by adding 
+the entry ``(86)'' in numerical order to read as follows:
+
+
+Sec.  52.1320  Identification of plan.
+
+* * * * *
+    (e) * * *
+
+                               EPA-Approved Missouri Nonregulatory SIP Provisions
+----------------------------------------------------------------------------------------------------------------
+                                        Applicable
+    Name of nonregulatory SIP         geographic or          State       EPA approval date       Explanation
+             revision               nonattainment area  submittal date
+----------------------------------------------------------------------------------------------------------------
+ 
+                                                  * * * * * * *
+(86) Missouri Maintenance Plan     St. Louis Area:              2/5/26  [Date of             EPA-R07-OAR-2026-80
+ for the 2015 8-hour Ozone          Missouri counties                    publication of the   54; FRL-13626-01-
+ National Ambient Air Quality       of Jefferson, St.                    final rule in the    R7.
+ Standards.                         Charles, and St.                     Federal Register]
+                                    Louis along with                     91 FR [Federal
+                                    the City of St.                      Register page
+                                    Louis and Boles                      where the final
+                                    Township in                          rule document
+                                    Franklin County.                     begins].
+----------------------------------------------------------------------------------------------------------------
+
+PART 81--DESIGNATION OF AREAS FOR AIR QUALITY PLANNING PURPOSES
+
+0
+3. The authority citation for part 81 continues to read as follows:
+
+    Authority:  42 U.S.C. 7401 et seq.
+
+0
+4. In Sec.  81.326, the table titled, ``Missouri-2015 8-Hour Ozone 
+NAAQS'' is amended by revising the entry titled, ``St. Louis, MO-IL:'', 
+``Franklin County (part):'' to read as follows:
+
+
+Sec.  81.326  Missouri.
+
+* * * * *
+
+                                        Missouri--2015 8-Hour Ozone NAAQS
+                                             [Primary and Secondary]
+----------------------------------------------------------------------------------------------------------------
+                                                     Designation                          Classification
+        Designated area \1\        -----------------------------------------------------------------------------
+                                           Date \2\                 Type             Date \2\          Type
+----------------------------------------------------------------------------------------------------------------
+ 
+                                                  * * * * * * *
+St. Louis, MO-IL: Franklin County   [Date of publication   Attainment...........
+ (part): Boles Township. Jefferson   of the final rule in
+ County. St. Charles County. St.     the Federal
+ Louis County. City of St. Louis.    Register].
+ 
+                                                  * * * * * * *
+----------------------------------------------------------------------------------------------------------------
+\1\ Includes any Indian country in each county or area, unless otherwise specified. EPA is not determining the
+  boundaries of any area of Indian country in this table, including any area of Indian country located in the
+  larger designation area. The inclusion of any Indian country in the designation area is not a determination
+  that the State has regulatory authority under the Clean Air Act for such Indian country.
+\2\ This date is August 3, 2018, unless otherwise noted.
+
+
+[[Page 79626]]
+
+* * * * *
+[FR Doc. 2026-24689 Filed 12-3-26; 8:45 am]
+BILLING CODE 6560-50-P

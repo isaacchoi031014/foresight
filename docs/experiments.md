@@ -1,0 +1,141 @@
+# Experiments
+
+This document defines how Foresight is tested and records the results. The pass criteria are set before any results are available and must not be changed afterward.
+
+**Status:** The live check is complete. The pilot and the full experiment have not been run. Total API spending: $0.0471.
+
+## Test application
+
+| Type | Task | Input source |
+|---|---|---|
+| **Single-turn** | Answer a question about a document | Public documents |
+| **Pipeline** | Analyze a document, extract facts and write a short report | The same public documents |
+| **Chatbot** | Handle customer support conversations | Customers played by AI |
+| **Agent** | Complete tasks using simulated tools | Tasks written for the available tools |
+
+The target is about 100 jobs, or about 25 per type. The pilot will determine the final number. Each type will include many small jobs and a few very large ones. This mix is an assumption about real traffic. The documents are 25 US Federal Register publications from November and December 2026: 15 small, 6 medium and 4 large. They were selected at random, except that two politically contested documents were replaced. US government works are generally in the public domain. Sources are listed in [sources.json](../src/test_app/documents/sources.json).
+
+The AI-played customers are used only while recording the original conversations. Their messages are then reused in every replay.
+
+## Changes tested
+
+The original application uses Claude Sonnet 5.5. Five versions each contain one change, which shows how well Foresight handles each kind of change. The last version combines several changes, as a typical pull request does. Every version covers all four application types.
+
+| Version | Change | What it tests |
+|---|---|---|
+| **original** | None | The starting point |
+| **sonnet-5-6** | Model changed to Claude Sonnet 5.6 | A newer model at the same price |
+| **opus-5-6** | Model changed to Claude Opus 5.6 | A model at twice the price |
+| **long-instructions** | A long set of instructions added to the prompt | More input |
+| **detailed-answers** | The prompt asks for more detailed answers | More output |
+| **answer-check** | The code adds a step in which the model checks its answer | An additional request |
+| **combined-change** | Claude Sonnet 5.6, the long instructions and the checking step together | A realistic pull request with model, prompt and code changes |
+
+The cost of **combined-change** is predicted by running that complete version. It is not calculated by adding the results of the individual changes, because changes can affect one another. For example, longer instructions are paid for twice when a checking step is added.
+
+| Model | Input price | Output price |
+|---|---|---|
+| Claude Sonnet 5.5 and 5.6 | $2 | $10 |
+| Claude Opus 5.6 | $4 | $20 |
+
+Prices are per million tokens. They were confirmed against [Anthropic's price list](https://platform.claude.com/docs/en/about-claude/pricing) on 2026-12-23 and must be confirmed again before any later paid run.
+
+A **no-change control** is also included. Foresight must predict a change of $0 without making any paid calls.
+
+When a changed version sends exactly the same request as the original, the saved answer is reused. For example, **answer-check** reuses the original first answer and pays only for the additional step. The reused answer still counts toward the job's cost.
+
+Reuse saves money but makes **answer-check** easier to predict than the other changes, because the cost of its first answer is already known. In real use, that answer would be generated again and could vary. The error on the cost change must therefore be shown next to its result.
+
+## Simple estimate
+
+Foresight is compared with a method that needs no paid calls:
+
+1. Build the changed version's requests using the recorded answers.
+2. Count their input tokens with Anthropic's free counting service.
+3. Assume that each answer keeps its recorded length, measured in billed output tokens. This includes any reasoning. An added step is assumed to produce an answer as long as the recorded final answer.
+4. Apply the prices of the model used.
+
+This is a stronger comparison than the price ratio, which would always predict no change when only the prompt or code is edited.
+
+## Pass criteria
+
+Foresight must meet **both** criteria for **each** changed version, including **combined-change**:
+
+1. **Accuracy:** the predicted total cost is within 10% of the actual total in at least 80% of random samples.
+2. **Improvement:** Foresight's average error is smaller than the simple estimate's average error.
+
+The 80% threshold was proposed during planning and has not been separately confirmed by the owner. Any change must be made before results are seen.
+
+The criteria were extended from model switches to all changes on 2026-12-23, before any paid run. See [decision 21](decisions.md#21-predicting-any-change).
+
+## Grading method
+
+1. Divide jobs into small, medium and large groups.
+2. Select up to 10 jobs per application type at random across these groups.
+3. Weight each group by its actual share of jobs.
+4. Predict the total cost of the jobs that were **not** selected.
+5. Compare Foresight and the simple estimate with the actual cost of those same jobs.
+6. Repeat with about 1,000 random samples, using saved results at no additional cost.
+
+Results for samples of 3, 5 and 15 jobs per type will also be reported, but only the 10-job result determines whether Foresight passes.
+
+**Reported but not used as pass criteria**
+- Error in the predicted cost change
+- How often the actual cost falls within the predicted range
+- Results for each application type
+- Number of jobs flagged for drift
+
+## Pilot
+
+**Purpose:** measure actual costs and normal variation before the full experiment.
+**Expected cost:** about $1.
+
+| Check | Method | Action |
+|---|---|---|
+| **Variation** | Run 10 jobs three times each on Sonnet 5.5, with saved responses disabled | Below 15%: run each job once. Above 15%: run jobs two or three times and average the results |
+| **Recording accuracy** | Compare these runs with the original recordings | If they clearly differ, rerun the sampled jobs on Sonnet 5.5 |
+| **Cost per job** | Run a few jobs on each version | Choose the number of jobs that fits the budget |
+
+**Variation** is the typical difference between a job's cost and its own average, shown as a percentage (standard deviation divided by the mean).
+
+With 10 jobs, the pilot includes only two or three of each type, so its result is a guide. Agents are examined separately, and only agent jobs are repeated if they alone exceed the threshold. If the result is close to 15%, the owner decides how to proceed.
+
+## Common settings
+
+These settings were chosen for consistency and can be changed before the pilot:
+
+- All versions use the same effort level, starting with low. Effort controls how much a model reasons before answering, and this reasoning is charged as output.
+- Prompt caching is disabled because its discount depends on timing.
+- AI-played customers use Claude Sonnet 5.5.
+- Failed, refused and incomplete jobs keep their actual cost and are flagged.
+- If an attempt fails without a known cost and is then repeated, the job is flagged. Only the successful attempt counts toward the job's cost, while the full amount held for the failed attempt counts toward the spending limit.
+- Each answer is limited to 4,000 output tokens, including reasoning. Longer answers are cut off and flagged. If this happens often in the pilot, the limit will be raised for every version.
+- **answer-check** skips its second step if the first answer is cut off or refused.
+
+## Results
+
+### Live check
+Completed on 2026-12-23. One job, **single-01**, was run on three versions at low effort. Its purpose was to confirm that the system works with the real API, not to measure accuracy.
+
+| Version | Requests used | Input tokens | Output tokens | Job cost | New spending |
+|---|---|---|---|---|---|
+| original | 1 | 3,908 | 191 | $0.0097 | $0.0097 |
+| answer-check | 2 | 8,035 | 394 | $0.0200 | $0.0103 |
+| combined-change | 2 | 9,954 | 722 | $0.0271 | $0.0271 |
+
+- All four requests were completed, and none were flagged.
+- The free token counts matched the billed input for all four requests.
+- The saved first answer was reused by **answer-check**, and a repeated run cost $0.
+- These results come from one short document and must not be used to judge accuracy.
+
+### Pilot
+Not run.
+
+### Full experiment
+Not run.
+
+### Run log
+
+| Date | Purpose | Models | Jobs | Cost | Outcome |
+|---|---|---|---|---|---|
+| 2026-12-23 | Live check | Sonnet 5.5, Sonnet 5.6 | 1 job on 3 versions | $0.0471 | Completed; no flags |

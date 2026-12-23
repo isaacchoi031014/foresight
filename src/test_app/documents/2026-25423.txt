@@ -1,0 +1,347 @@
+[Federal Register Volume 91, Number 239 (Tuesday, December 15, 2026)]
+[Notices]
+[Pages 82855-82857]
+From the Federal Register Online via the Government Publishing Office [www.gpo.gov]
+[FR Doc No: 2026-25423]
+
+
+-----------------------------------------------------------------------
+
+SECURITIES AND EXCHANGE COMMISSION
+
+[Release No. 34-107124; File No. SR-Phlx-2026-78]
+
+
+Self-Regulatory Organizations; Nasdaq PHLX LLC; Notice of Filing 
+and Immediate Effectiveness of Proposed Rule Change To Amend Equity 7, 
+Section 3(a)(1) To Conform the List of Dates Excluded From the 
+Calculation of Consolidated Volume
+
+December 10, 2026.
+    Pursuant to Section 19(b)(1) of the Securities Exchange Act of 1934 
+(``Act''),\1\ and Rule 19b-4 thereunder,\2\ notice is hereby given that 
+on December 1, 2026, Nasdaq PHLX LLC (the ``Exchange'' or ``Phlx'') 
+filed with the Securities and Exchange Commission (``SEC'' or 
+``Commission'') the proposed rule change as described in Items I, II, 
+and III below, which Items have been prepared by the Exchange. The 
+Commission is publishing this notice to solicit comments on the 
+proposed rule change from interested persons.
+---------------------------------------------------------------------------
+
+    \1\ 15 U.S.C. 78s(b)(1).
+    \2\ 17 CFR 240.19b-4.
+---------------------------------------------------------------------------
+
+I. Self-Regulatory Organization's Statement of the Terms of Substance 
+of the Proposed Rule Change
+
+    The Exchange proposes to amend Equity 7, Section 3(a)(1) to conform 
+the list of dates that are excluded from the calculation of 
+Consolidated Volume and a member's trading activity to accommodate 
+changes that have occurred, or may occur, to the dates on which certain 
+indexes are rebalanced or reconstituted.
+    The text of the proposed rule change is available on the Exchange's 
+website at https://listingcenter.nasdaq.com/rulebook/phlx/rulefilings, 
+and at the principal office of the Exchange.
+
+II. Self-Regulatory Organization's Statement of the Purpose of, and 
+Statutory Basis for, the Proposed Rule Change
+
+    In its filing with the Commission, the Exchange included statements 
+concerning the purpose of and basis for the proposed rule change and 
+discussed any comments it received on the proposed rule change. The 
+text of these statements may be examined at the places specified in 
+Item IV below. The Exchange has prepared summaries, set forth in 
+sections A, B, and C below, of the most significant aspects of such 
+statements.
+
+A. Self-Regulatory Organization's Statement of the Purpose of, and 
+Statutory Basis for, the Proposed Rule Change
+
+1. Purpose
+    The purpose of the proposed rule change is to amend Equity 7, 
+Section 3(a)(1) to conform the list of dates that are excluded from the 
+calculation of Consolidated Volume and a member's trading activity to 
+accommodate changes that have occurred, or may occur, to the dates on 
+which certain indexes are rebalanced or reconstituted.
+    Currently, Equity 7, Section 3(a)(1), which sets forth the fees for 
+execution of quotes and orders on the Nasdaq PSX System, provides that, 
+for purposes of calculating Consolidated Volume and the extent of a 
+member's trading activity, the following shall be excluded from both 
+total Consolidated Volume and the member's trading activity:
+
+    (1) the date of the annual reconstitution of the Russell 
+Investments Indexes; (2) the dates on which stock options, stock 
+index options, and stock index futures expire (i.e., the third 
+Friday of March, June, September, and December); (3) the dates of 
+the rebalance of the MSCI Equities Indexes (i.e., on a quarterly 
+basis); (4) the dates of the rebalance of the S&P 400, S&P 500, and 
+S&P 600 Indexes (i.e., on a quarterly basis); and (5) the date of 
+the annual reconstitution of the Nasdaq-100 and Nasdaq Biotechnology 
+Indexes.
+
+    The Exchange adopted the exclusions in items (2) through (5) in 
+2023, in addition to its existing exclusion of the date of the annual 
+reconstitution of the Russell Investments Indexes.\3\ These rebalancing 
+and reconstitution dates are significant liquidity events. They are 
+excluded from the definition of Consolidated Volume because their 
+inclusion would distort the calculation based upon factors that are 
+associated with activities outside of the control of market 
+participants. As the Exchange explained when it adopted these 
+exclusions, trading volumes on such days are generally far in excess of 
+volumes on other days during the month, and market participants that 
+are not otherwise active on the Exchange to a great extent often 
+participate on the Exchange on such dates to rebalance holdings or, in 
+the case of the dates on which stock options, stock index options, and 
+stock index futures expire, to close out or roll over positions prior 
+to expiration.
+---------------------------------------------------------------------------
+
+    \3\ See Securities Exchange Act Release No. 97465 (May 9, 2023), 
+88 FR 31081 (May 15, 2023) (SR-Phlx-2023-16) (``2023 Notice'').
+---------------------------------------------------------------------------
+
+    The Exchange now proposes to align the language of the rule with 
+changes to the dates of the reconstitution of the Russell Investments 
+Indexes and the rebalance of the Nasdaq-100 Index.\4\ Specifically, the 
+Exchange proposes to:
+---------------------------------------------------------------------------
+
+    \4\ The current recurring schedules for these index and 
+expiration events are as follows: (1) the Russell Investments (FTSE 
+Russell) US Indexes reconstitute semi-annually, after the market 
+close on the fourth Friday in June and the second Friday in 
+December, having returned to a semi-annual schedule in 2026, with 
+the first December reconstitution taking effect after the market 
+close on December 11, 2026; (2) stock options, stock index options, 
+and stock index futures expire together on a quarterly basis; (3) 
+the MSCI Equities Indexes rebalance quarterly following index 
+reviews in February, May, August, and November, with changes taking 
+effect on the dates MSCI announces for each review, reflecting 
+MSCI's transition, beginning with the February 2023 Index Review, to 
+four comprehensive quarterly index reviews; (4) the S&P 400, S&P 
+500, and S&P 600 Indexes rebalance on a quarterly basis; (5) the 
+Nasdaq-100 and Nasdaq Biotechnology Indexes undergo quarterly 
+rebalances in March, June, September, and December alongside an 
+annual reconstitution in December, with the Nasdaq Biotechnology 
+Index having previously shifted from semi-annual (May and November) 
+to annual reconstitution; and (6) the PHLX Semiconductor (SOX) Index 
+reconstitutes annually, effective at the market open on the first 
+trading day after the third Friday in September based on a July 
+reference date, in addition to quarterly rebalances effective at the 
+market open on the first trading day following the third Friday of 
+March, June, September, and December. See FTSE Russell, Russell US 
+Equity Indices Ground Rules, https://www.lseg.com/content/dam/ftse-russell/en_us/documents/ground-rules/russell-us-indexes-construction-and-methodology.pdf; FTSE Russell, FTSE Russell 
+announces December 2026 Russell US Indexes Reconstitution schedule 
+(Sept. 1, 2026), https://www.lseg.com/en/media-centre/press-releases/ftse-russell/2026/ftse-russell-announces-december-2026-russell-us-indexes-reconstitution-schedule; MSCI, MSCI Global 
+Investable Market Indexes Methodology, https://www.msci.com/documents/10199/ab796822-b8bf-9122-5e67-cfb93af723c9; Nasdaq, 
+Nasdaq-100 Index Methodology, https://indexes.nasdaq.com/docs/Methodology_NDX.pdf; Nasdaq, Nasdaq Biotechnology Index Methodology, 
+https://indexes.nasdaq.com/docs/Methodology_NBI.pdf; Nasdaq, PHLX 
+Semiconductor Sector Index Methodology, https://indexes.nasdaq.com/docs/Methodology_SOX.pdf.
+
+
+[[Page 82856]]
+
+
+---------------------------------------------------------------------------
+
+    a. in item (1), refer to the ``dates'' of the reconstitution of 
+the Russell Investments Indexes, and delete the word ``annual'';
+    b. in item (2), refer to the dates on which stock options, stock 
+index options, and stock index futures expire ``together,'' and 
+delete the parenthetical ``(i.e., the third Friday of March, June, 
+September, and December)'';
+    c. in items (3) and (4), delete the parenthetical ``(i.e., on a 
+quarterly basis)'';
+    d. in item (5), refer to the ``dates'' of the ``reconstitution 
+and rebalance'' of the Nasdaq-100 and Nasdaq Biotechnology Indexes, 
+and delete the word ``annual''; and
+    e. add a new item (6), the date of the reconstitution of the 
+PHLX Semiconductor (SOX) Index.
+
+    As amended, the list of excluded dates would read as follows:
+
+    (1) the dates of the reconstitution of the Russell Investments 
+Indexes; (2) the dates on which stock options, stock index options, 
+and stock index futures expire together; (3) the dates of the 
+rebalance of the MSCI Equities Indexes; (4) the dates of the 
+rebalance of the S&P 400, S&P 500, and S&P 600 Indexes; (5) the 
+dates of the reconstitution and rebalance of the Nasdaq-100 and 
+Nasdaq Biotechnology Indexes; and (6) the date of the reconstitution 
+of the PHLX Semiconductor (SOX) Index.
+
+    By removing references to the specific timing and frequency of 
+these events, the proposed changes would make the rule more flexible in 
+the event that these indexes change the dates of their reconstitutions 
+or rebalancings in the future. In item (2), the phrase ``expire 
+together'' refers to the dates on which stock options, stock index 
+options, and stock index futures all expire on the same day. Removing 
+the parenthetical reference to the third Friday of March, June, 
+September, and December is not intended to change which dates are 
+excluded under item (2).
+    The change to item (1) will also exclude from these calculations 
+the December reconstitution date of the Russell Investments Indexes, 
+which FTSE Russell has scheduled to take effect for the first time 
+after the market close on December 11, 2026. The addition of the word 
+``rebalance'' to item (5) is not expected to add any excluded day, 
+because the quarterly rebalances of the Nasdaq-100 and Nasdaq 
+Biotechnology Indexes take effect in connection with the third Friday 
+of March, June, September, and December, which is already excluded 
+under item (2).
+    The Exchange proposes to add the date of the reconstitution of the 
+PHLX Semiconductor (SOX) Index for completeness only. The 
+reconstitution of that index becomes effective at the market open on 
+the first trading day after the third Friday in September, so the 
+related trading occurs on the third Friday in September, a day already 
+excluded under item (2). Accordingly, the addition of item (6) does not 
+change which days the Exchange includes in or excludes from its 
+calculations for billing purposes. Item (6) refers to the ``date'' in 
+the singular because the reconstitution of the PHLX Semiconductor (SOX) 
+Index is a single annual event that falls on a day already excluded 
+under item (2).
+    The proposed changes do not amend any fee, credit, or rebate, or 
+the volume thresholds of any pricing tier. These rebalancings and 
+reconstitutions already are excluded from the definition of 
+Consolidated Volume, and the Exchange will continue to apply the 
+exclusions uniformly to all members. The Exchange's affiliates, The 
+Nasdaq Stock Market LLC and Nasdaq Texas LLC, are filing substantially 
+similar proposed rule changes.
+2. Statutory Basis
+    The Exchange believes that its proposal is consistent with Section 
+6(b) of the Act,\5\ in general, and furthers the objectives of Sections 
+6(b)(4) and 6(b)(5) of the Act,\6\ in particular, in that it provides 
+for the equitable allocation of reasonable dues, fees and other charges 
+among members and issuers and other persons using any facility, and is 
+not designed to permit unfair discrimination between customers, 
+issuers, brokers, or dealers.
+---------------------------------------------------------------------------
+
+    \5\ 15 U.S.C. 78f(b).
+    \6\ 15 U.S.C. 78f(b)(4) and (5).
+---------------------------------------------------------------------------
+
+    The Exchange believes that the proposed changes are reasonable. As 
+the Exchange explained when it adopted the current exclusions, trading 
+volumes on index rebalancing, index reconstitution, and options and 
+futures expiration dates are generally far in excess of volumes on 
+other days during the month, for reasons associated with activities 
+outside of the control of market participants.\7\ Excluding those dates 
+prevents their volume from distorting the calculation of Consolidated 
+Volume and the extent of a member's trading activity for purposes of 
+the Exchange's equity pricing tiers. The proposed changes do not alter 
+that rationale. They update the description of the excluded dates so 
+that the rule continues to capture these events if the relevant index 
+providers change the timing or frequency of their rebalancings or 
+reconstitutions, and they add item (6) for completeness. As noted 
+above, the change to item (1) will also exclude the December 
+reconstitution date of the Russell Investments Indexes (as well as any 
+additional reconstitution dates that may be introduced in the future), 
+which the Exchange believes is reasonable for the same reasons that it 
+currently excludes the June reconstitution date. The proposal does not 
+amend any fee, credit, rebate, or volume threshold of any pricing tier.
+---------------------------------------------------------------------------
+
+    \7\ See 2023 Notice, supra note 3.
+---------------------------------------------------------------------------
+
+    The Exchange believes that the proposed changes are an equitable 
+allocation and are not unfairly discriminatory. The exclusions apply 
+identically to every member's trading activity and to total 
+Consolidated Volume, and the Exchange will continue to apply them 
+uniformly to all members. In addition, the addition of item (6) does 
+not change which days the Exchange includes in or excludes from its 
+calculations for billing purposes, because the trading related to the 
+reconstitution of the PHLX Semiconductor (SOX) Index occurs on a day 
+that is already excluded under item (2). Accordingly, the addition of 
+item (6) will not change any member's tier qualification.
+
+B. Self-Regulatory Organization's Statement on Burden on Competition
+
+    The Exchange does not believe that the proposed rule change will 
+impose any burden on competition not necessary or appropriate in 
+furtherance of the purposes of the Act.
+    In terms of intra-market competition, the exclusions will continue 
+to apply uniformly to all members of the Exchange, and the proposed 
+changes do not amend any fee, credit, rebate, or tier threshold. The 
+proposed changes
+
+[[Page 82857]]
+
+therefore do not favor any category of member over another.
+    In terms of inter-market competition, the proposed changes are 
+clarifying in nature and do not alter the Exchange's competitive 
+position. The Exchange operates in a competitive market in which market 
+participants can readily direct their order flow to competing venues if 
+they deem fee levels or incentives at a particular venue to be less 
+favorable. Because the proposal does not change the level of any fee, 
+credit, or rebate, the Exchange does not believe that it will impair 
+the ability of members or competing venues to maintain their 
+competitive standing in the financial markets.
+
+C. Self-Regulatory Organization's Statement on Comments on the Proposed 
+Rule Change Received From Members, Participants, or Others
+
+    No written comments were either solicited or received.
+
+III. Date of Effectiveness of the Proposed Rule Change and Timing for 
+Commission Action
+
+    The foregoing rule change has become effective pursuant to Section 
+19(b)(3)(A)(ii) of the Act \8\ and subparagraph (f)(2) of Rule 19b-4 
+\9\ thereunder.
+---------------------------------------------------------------------------
+
+    \8\ 15 U.S.C. 78s(b)(3)(A)(ii).
+    \9\ 17 CFR 240.19b-4(f)(2).
+---------------------------------------------------------------------------
+
+    At any time within 60 days of the filing of the proposed rule 
+change, the Commission summarily may temporarily suspend such rule 
+change if it appears to the Commission that such action is necessary or 
+appropriate in the public interest, for the protection of investors, or 
+otherwise in furtherance of the purposes of the Act. If the Commission 
+takes such action, the Commission shall institute proceedings to 
+determine whether the proposed rule should be approved or disapproved.
+
+IV. Solicitation of Comments
+
+    Interested persons are invited to submit written data, views and 
+arguments concerning the foregoing, including whether the proposed rule 
+change is consistent with the Act. Comments may be submitted by any of 
+the following methods:
+
+Electronic Comments
+
+     Use the Commission's internet comment form (https://www.sec.gov/rules/sro.shtml); or
+     Send an email to [email protected]. Please include 
+file number SR-Phlx-2026-78 on the subject line.
+
+Paper Comments
+
+     Send paper comments in triplicate to Secretary, Securities 
+and Exchange Commission, 100 F Street NE, Washington, DC 20549-1090.
+
+All submissions should refer to file number SR-Phlx-2026-78. This file 
+number should be included on the subject line if email is used. To help 
+the Commission process and review your comments more efficiently, 
+please use only one method. The Commission will post all comments on 
+the Commission's internet website (https://www.sec.gov/rules/sro.shtml). Copies of the filing will be available for inspection and 
+copying at the principal office of the Exchange. Do not include 
+personal identifiable information in submissions; you should submit 
+only information that you wish to make available publicly. We may 
+redact in part or withhold entirely from publication submitted material 
+that is obscene or subject to copyright protection.
+    All submissions should refer to file number SR-Phlx-2026-78 and 
+should be submitted on or before January 5, 2027.
+
+    For the Commission, by the Division of Trading and Markets, 
+pursuant to delegated authority.\10\
+---------------------------------------------------------------------------
+
+    \10\ 17 CFR 200.30-3(a)(12).
+---------------------------------------------------------------------------
+
+Sherry R. Haywood,
+Assistant Secretary.
+[FR Doc. 2026-25423 Filed 12-14-26; 8:45 am]
+BILLING CODE 8011-01-P

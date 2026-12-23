@@ -1,0 +1,172 @@
+"""Runs single-turn jobs and shows what each one cost.
+
+Example:
+    uv run python -m test_app --version original --jobs single-01 --experiment live-check
+
+Without --paid, only saved answers are used and nothing is charged.
+"""
+
+import argparse
+import sys
+
+import anthropic
+
+from foresight.ledger import DEFAULT_PATH, BudgetExceeded, Ledger
+from foresight.prices import format_dollars, from_dollars
+from foresight.recorder import CostAboveReservation, PaidCallsDisabled, Recorder, UncertainCost
+from test_app import single_turn
+from test_app.versions import VERSIONS
+
+# Errors that stop the run. Anything already saved stays saved.
+STOPPING_ERRORS = (
+    PaidCallsDisabled,
+    BudgetExceeded,
+    UncertainCost,
+    CostAboveReservation,
+    anthropic.AnthropicError,
+)
+
+# Labels for common reasons that an answer is not complete.
+FLAGS = {
+    "max_tokens": "CUT OFF",
+    "model_context_window_exceeded": "CUT OFF",
+    "refusal": "REFUSED",
+}
+
+
+def main(
+    argv: list[str] | None = None,
+    *,
+    ledger: Ledger | None = None,
+    client: anthropic.Anthropic | None = None,
+) -> int:
+    """Run the chosen jobs. Return 0 on success and 1 if the run stopped early.
+
+    The ledger and client settings are for tests only.
+    """
+    args = _parse_arguments(argv)
+
+    jobs = single_turn.load_jobs()
+    if args.jobs:
+        by_id = {job.job_id: job for job in jobs}
+        unknown = [job_id for job_id in args.jobs if job_id not in by_id]
+        if unknown:
+            print(f"Unknown job id: {', '.join(unknown)}", file=sys.stderr)
+            return 1
+        # dict.fromkeys removes repeated ids but keeps their order.
+        jobs = [by_id[job_id] for job_id in dict.fromkeys(args.jobs)]
+
+    own_ledger = ledger is None
+    if own_ledger:
+        if not args.paid and not DEFAULT_PATH.exists():
+            print(
+                "There are no saved answers yet. Add --paid and --approved-dollars "
+                "to make paid calls.",
+                file=sys.stderr,
+            )
+            return 1
+        ledger = Ledger(DEFAULT_PATH)
+
+    try:
+        return _run_jobs(jobs, args, ledger, client)
+    finally:
+        if own_ledger:
+            ledger.close()
+
+
+def _parse_arguments(argv: list[str] | None) -> argparse.Namespace:
+    parser = argparse.ArgumentParser(prog="python -m test_app", description=__doc__.split("\n")[0])
+    parser.add_argument("--version", required=True, choices=VERSIONS)
+    parser.add_argument("--jobs", nargs="+", help="job ids to run (default: all)")
+    parser.add_argument("--experiment", required=True, help="name the spending is recorded under")
+    parser.add_argument("--paid", action="store_true", help="allow calls that cost money")
+    parser.add_argument(
+        "--approved-dollars", help="most the whole experiment may spend (needed with --paid)"
+    )
+    parser.add_argument("--run-number", type=int, default=1, help="use a new number to repeat")
+    args = parser.parse_args(argv)
+    if args.paid:
+        if args.approved_dollars is None:
+            parser.error("--paid needs --approved-dollars.")
+        try:
+            valid = from_dollars(args.approved_dollars) > 0
+        except (ArithmeticError, ValueError):
+            valid = False
+        if not valid:
+            parser.error("--approved-dollars must be a positive number, such as 0.10.")
+    return args
+
+
+def _run_jobs(
+    jobs: list[single_turn.Job],
+    args: argparse.Namespace,
+    ledger: Ledger,
+    client: anthropic.Anthropic | None,
+) -> int:
+    total = finished = flagged = 0
+    stopped_by = current_job = None
+    used_before = ledger.amount_used(args.experiment)
+    print(f"Already used by {args.experiment!r}: {format_dollars(used_before)}")
+    try:
+        recorder = Recorder(
+            ledger,
+            experiment=args.experiment,
+            allow_paid_calls=args.paid,
+            approved_dollars=args.approved_dollars,
+            client=client,
+        )
+        for job in jobs:
+            current_job = job.job_id
+            answer, job_run = single_turn.run(
+                job, version=VERSIONS[args.version], recorder=recorder, run_number=args.run_number
+            )
+            flags = [
+                FLAGS.get(reason, f"ENDED EARLY ({reason})")
+                for reason in job_run.finish_reasons
+                if reason != "end_turn"
+            ]
+            if job_run.unresolved_attempts:
+                flags.append(
+                    f"{job_run.unresolved_attempts} earlier attempt(s) may also have been charged"
+                )
+            line = (
+                f"{job.job_id}  input {job_run.input_tokens}  output {job_run.output_tokens}"
+                f"  cost {format_dollars(job_run.cost)}"
+            )
+            print("  ".join([line, *flags]))
+            if len(jobs) == 1:
+                print(f"\nQuestion: {job.question}\nAnswer: {answer}\n")
+            total += job_run.cost
+            finished += 1
+            flagged += bool(flags)
+    except STOPPING_ERRORS as error:
+        stopped_by = error
+    except TypeError as error:
+        # The Anthropic library reports a missing API key as a TypeError.
+        if "authentication method" not in str(error):
+            raise
+        stopped_by = anthropic.AnthropicError("No API key found. Set ANTHROPIC_API_KEY.")
+
+    print(f"Total for {finished} of {len(jobs)} jobs: {format_dollars(total)}")
+    print(f"Flagged jobs: {flagged}")
+    used_now = ledger.amount_used(args.experiment) - used_before
+    print(f"Spent or held by this command: {format_dollars(used_now)}")
+    if stopped_by is None:
+        return 0
+
+    where = f" at job {current_job}" if current_job else ""
+    print(f"Run stopped{where}: {type(stopped_by).__name__}: {stopped_by}", file=sys.stderr)
+    if isinstance(stopped_by, (UncertainCost, CostAboveReservation)):
+        print("Find the cause before running this again; it could cost more.", file=sys.stderr)
+    else:
+        print(
+            "Finished jobs are saved. Running the same command again continues from there.",
+            file=sys.stderr,
+        )
+    if isinstance(stopped_by, PaidCallsDisabled):
+        print("New answers also need --paid and --approved-dollars.", file=sys.stderr)
+    return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

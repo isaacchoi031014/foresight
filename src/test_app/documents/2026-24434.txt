@@ -1,0 +1,698 @@
+[Federal Register Volume 91, Number 230 (Wednesday, December 2, 2026)]
+[Proposed Rules]
+[Pages 77538-77543]
+From the Federal Register Online via the Government Publishing Office [www.gpo.gov]
+[FR Doc No: 2026-24434]
+
+
+=======================================================================
+-----------------------------------------------------------------------
+
+PENSION BENEFIT GUARANTY CORPORATION
+
+29 CFR Part 4010
+
+RIN 1212-AB66
+
+
+Annual Financial and Actuarial Information Reporting
+
+AGENCY: Pension Benefit Guaranty Corporation.
+
+ACTION: Proposed rule.
+
+-----------------------------------------------------------------------
+
+SUMMARY: The Pension Benefit Guaranty Corporation (PBGC) is proposing 
+to amend its regulation on Annual Financial and Actuarial Information 
+Reporting to add a new reporting waiver for companies that present a 
+low risk to the pension insurance system because they have adequate 
+capacity to meet their financial obligations. The proposal mirrors 
+elements of the low-default-risk waiver under PBGC's regulation on 
+Reportable Events and Certain Other Notification Requirements (29 CFR 
+part 4043).
+
+DATES: Comments must be submitted on or before February 1, 2027, to be 
+assured of consideration.
+
+ADDRESSES: Comments may be submitted by any of the following methods:
+     Federal eRulemaking Portal: https://www.regulations.gov. 
+Follow the online instructions for submitting comments. If you are 
+reading this document on federalregister.gov, you may use the green 
+``SUBMIT A PUBLIC COMMENT'' button beneath this rulemaking's title to 
+submit a comment to the regulations.gov docket.
+     Email: [email protected]. Refer to 1212-AB66 in the 
+subject line.
+
+[[Page 77539]]
+
+     Mail or Hand Delivery: Legislative and Regulatory 
+Division, Office of the General Counsel, Pension Benefit Guaranty 
+Corporation, 445 12th Street SW, Washington, DC 20024-2101.
+    Commenters are strongly encouraged to submit comments 
+electronically. Commenters who submit comments by mail should allow 
+sufficient time for mailed comments to be received before the close of 
+the comment period.
+    All submissions must include the agency's name (Pension Benefit 
+Guaranty Corporation, or PBGC) and the Regulation Identifier Number 
+(RIN) for this rulemaking (RIN 1212-AB66). Comments received will be 
+posted without change to PBGC's website, www.pbgc.gov, including any 
+personal information provided. Do not submit comments that include any 
+personally identifiable information (such as name, address, or other 
+contact information) or confidential business information that you do 
+not want publicly disclosed. Comments may be submitted anonymously.
+    Copies of comments may also be obtained by writing to Disclosure 
+Division ([email protected]), Office of the General Counsel, Pension 
+Benefit Guaranty Corporation, 445 12th Street SW, Washington, DC 20024-
+2101 or calling 202-326-4040 during normal business hours. If you are 
+deaf or hard of hearing, or have a speech disability, please dial 7-1-1 
+to access telecommunications relay services. You may also follow the 
+search instructions on https://www.regulations.gov to view public 
+comments.
+
+FOR FURTHER INFORMATION CONTACT: Abigail Davidow 
+([email protected]), Deputy Assistant General Counsel, 
+Legislative and Regulatory Division, Office of the General Counsel, 
+Pension Benefit Guaranty Corporation, 445 12th Street SW, Washington, 
+DC 20024-2101; 202-229-6418. If you are deaf or hard of hearing, or 
+have a speech disability, please dial 7-1-1 to access 
+telecommunications relay services.
+
+SUPPLEMENTARY INFORMATION:
+
+I. Executive Summary
+
+A. Purpose and Authority
+
+    This proposed rule would amend PBGC's regulation on Annual 
+Financial and Actuarial Information Reporting to add a new reporting 
+waiver for companies that present a low risk to the pension insurance 
+system because they have adequate capacity to meet their financial 
+obligations. Risk of plan termination is in large part tied to the risk 
+of a plan sponsor not being able to meet its financial obligations, so 
+waiving reporting obligations for such companies is appropriate. 
+Additionally, fewer unnecessary filings mean a more efficient reporting 
+system, leading to better protection for the pension insurance system 
+specifically and retirement security more broadly. Such improved 
+efficiency will be reflected in the reduced administrative burden on 
+plan sponsors and other controlled group members that meet the 
+requirements of the waiver.
+    PBGC's legal authority for this rulemaking is derived from (a) 
+section 4002(b)(3) of the Employee Retirement Income Security Act of 
+1974 (ERISA), which authorizes PBGC to issue regulations to carry out 
+the purposes of title IV of ERISA, and (b) section 4010 of ERISA, which 
+requires PBGC to specify in regulations the information that must be 
+reported to the agency so it can determine the liabilities and assets 
+of plans at risk for termination.
+
+B. Major Provision
+
+    The major provision of this proposed rulemaking would amend PBGC's 
+regulation on Annual Financial and Actuarial Information Reporting to 
+add a new reporting waiver for a would-be filer \1\ for an information 
+year \2\ if, as of the last day of the information year, the would-be 
+filer satisfies one of two combinations of the following seven 
+criteria: (1) low probability of default; (2) low secured debt; (3) 
+high earnings-to-assets ratio; (4) low debt-to-EBITDA \3\ ratio; (5) 
+positive net income; (6) no loan defaults of a certain amount; and (7) 
+no missed contributions of a certain amount. To qualify for the waiver, 
+the would-be filer must satisfy either (a) both the ``low probability 
+of default'' and the ``low secured debt'' criteria, or (b) a 
+combination of any four of the seven criteria. The criteria are 
+described in detail in section III.
+---------------------------------------------------------------------------
+
+    \1\ A contributing sponsor of a plan and each member of the 
+contributing sponsor's controlled group is a ``filer'' if (1) for 
+any plan maintained by the members of the contributing sponsor's 
+controlled group, the 4010 funding target attainment percentage is 
+less than 80 percent; (2) any member of the controlled group fails 
+to make a required payment to a plan and, as a result, the 
+conditions for imposition of a lien described in ERISA section 
+303(k) or 306(g) and Internal Revenue Code (Code) section 430(k) or 
+433(g) have been met; or (3) any plan maintained by a member of the 
+controlled group has been granted one or more minimum funding 
+waivers under ERISA section 302(c) and Code section 412(c) totaling 
+in excess of $1 million, and any portion thereof is still 
+outstanding. See 29 CFR 4010.4(a).
+    \2\ In general, a person's ``information year'' is the fiscal 
+year of the person (as ``person'' is defined in ERISA section 3(9)). 
+A filer is not required to change its fiscal year or the plan year 
+of a plan, to report financial information for any accounting period 
+other than an existing fiscal year, or to report actuarial 
+information for any plan year other than an existing plan year. If 
+members of a controlled group (disregarding any exempt entity) 
+report financial information on the basis of different fiscal years, 
+the information year is the calendar year. (If any two members of 
+the controlled group report financial information on the basis of 
+different fiscal years, the determination of whether an entity is an 
+exempt entity is based on a calendar year information year). See 29 
+CFR 4010.2.
+    \3\ Earnings before interest, taxes, depreciation, and 
+amortization.
+---------------------------------------------------------------------------
+
+    Like other waivers under Sec.  4010.11,\4\ a filer is ineligible 
+for this waiver if (a) any member of its controlled group meets the 
+conditions for imposition of a lien due to a missed contribution 
+payment that exceeds $1 million when added to the aggregate unpaid 
+balance of all preceding missed contribution payments (including 
+interest), or (b) any plan maintained by a member of its controlled 
+group has outstanding payments on one or more minimum funding waivers 
+where the aggregate original waived amount was over $1 million.
+---------------------------------------------------------------------------
+
+    \4\ The waivers under Sec.  4010.11(a) and (b) provide, among 
+other things, that a filer is ineligible for such waivers if (1) any 
+member of the filer's controlled group fails to make a required 
+installment or other required payment to a plan and, as a result, 
+the conditions for imposition of a lien described in ERISA section 
+303(k) or 306(g) and Code section 430(k) or 433(g) have been met 
+during the information year, and the required installment or other 
+required payment is not made within ten days after its due date; or 
+(2) any plan maintained by a member of the controlled group has been 
+granted one or more minimum funding waivers under ERISA section 
+302(c) and Code section 412(c) totaling in excess of $1 million, and 
+as of the end of the plan year ending within the information year, 
+any portion thereof is still outstanding.
+---------------------------------------------------------------------------
+
+II. Background
+
+    PBGC administers two insurance programs for private-sector defined 
+benefit pension plans under title IV of ERISA: a single-employer plan 
+termination insurance program and a multiemployer plan insolvency 
+insurance program. The proposed amendments in this rulemaking would 
+apply only to the single-employer plan termination insurance program.
+    ERISA section 4010 requires a controlled group that has at least 
+one member that sponsors a single-employer pension plan to report 
+actuarial and financial information to PBGC if the controlled group 
+includes a member that (a) maintains a plan that is less than 80 
+percent funded; (b) meets the criteria for imposition of a lien due to 
+a missed contribution payment in excess of $1 million; or (c) maintains 
+a plan that has outstanding payments on one or more minimum funding 
+waivers where the aggregate original waived amount was over $1 million. 
+PBGC's regulation on Annual Financial and Actuarial Information 
+Reporting (29 CFR part 4010) implements ERISA section 4010. The 
+regulation specifies the identifying,
+
+[[Page 77540]]
+
+financial, and actuarial information that filers must report. Filings 
+under 29 CFR part 4010 provide valuable information to PBGC, helping it 
+to understand its exposure to plans at higher risk of plan termination. 
+The filings also play a significant role in PBGC's ability to protect 
+participant and plan interests because 4010 information \5\ is 
+typically more current than other sources of information available to 
+PBGC. Protection for participants may be lost if, before PBGC can act, 
+a transaction is completed that creates significant risk to a plan and 
+participants. In other words, PBGC can use 4010 information to quickly 
+evaluate a fast-moving transaction to protect participants.
+---------------------------------------------------------------------------
+
+    \5\ ``4010 information'' refers to information reported to PBGC 
+pursuant to ERISA section 4010 and 29 CFR part 4010. 4010 
+information includes plan sponsor financial statements, controlled 
+group information, and actuarial information. The information 
+enables PBGC to understand the risk each filer poses to the pension 
+insurance system.
+---------------------------------------------------------------------------
+
+    To evaluate the termination risk of an underfunded plan, PBGC needs 
+the plan's total benefit liabilities, as calculated using the 
+assumptions and otherwise following the directions prescribed by PBGC 
+regulations under 29 CFR part 4044. If PBGC has a recent 4010 filing 
+for a controlled group where a member of the controlled group sponsors 
+a plan of interest to PBGC, assuming the plan is non-exempt,\6\ one 
+piece of information that must be reported to PBGC through the 4010 
+filing is the plan's total benefit liabilities, calculated directly 
+using seriatim data and certified by an enrolled actuary. With reliable 
+information readily available, PBGC can conduct a timely and accurate 
+analysis. But if PBGC does not have a 4010 filing for a plan, PBGC must 
+estimate the plan's total benefit liabilities based on outdated, 
+publicly available Form 5500 Schedule SB data. This analysis takes time 
+and, because it is based on estimates and older data, it is less 
+accurate, which may negatively impact asset recoveries and participant 
+benefits if PBGC ultimately trustees the plan.
+---------------------------------------------------------------------------
+
+    \6\ 29 CFR 4010.8(c) provides that a plan is exempt from 
+requirements to file actuarial information if (1) the plan either 
+(i) has fewer than 500 participants as of the end of the plan year 
+ending within the information year or as of the valuation date for 
+that plan year and has a 4010 funding shortfall for the plan year 
+ending within the information year that is not in excess of $15 
+million, or (ii) has benefit liabilities as of the end of the plan 
+year ending within the filer's information year, equal to or less 
+than the fair market value of the plan's assets; (2) has received, 
+by or within ten days after the due dates, all required installments 
+or other payments required to be made during the information year 
+under ERISA sections 302 and 303 and Code sections 412 and 430; and 
+(3) has no outstanding minimum funding waivers (as described in 
+Sec.  4010.4(a)(3)) as of the end of the plan year ending within the 
+information year.
+---------------------------------------------------------------------------
+
+    PBGC also uses information from 4010 filings to value its 
+contingent liabilities, as reported in its annual financial statements.
+    Under Sec.  4010.11 of PBGC's regulation on Annual Financial and 
+Actuarial Information Reporting, reporting is currently waived for a 
+would-be filer in four instances: (a) the aggregate underfunding of all 
+plans maintained by the person's controlled group does not exceed $15 
+million; (b) the aggregate number of participants in all plans 
+maintained by the person's controlled group is fewer than 500; (c) (i) 
+reporting is required solely because a member of the person's 
+controlled group meets the conditions for imposition of a lien due to a 
+missed contribution payment that exceeds $1 million when added to the 
+aggregate unpaid balance of all preceding missed contribution payments 
+(including interest), or any plan maintained by a member of the 
+person's controlled group has an outstanding payment on one or more 
+minimum funding waivers where the aggregate original waived amount was 
+over $1 million, and (ii) the missed contribution payment or minimum 
+funding waiver was already reported to PBGC under its regulation on 
+Reportable Events and Certain Other Notification Requirements (29 CFR 
+part 4043); or (d) a person's individualized request for a waiver is 
+approved by PBGC.
+
+III. Proposed New Waiver
+
+    PBGC is proposing a waiver under part 4010 modeled on, and 
+structured like, the low-default risk waiver framework under its 
+regulation on Reportable Events and Certain Other Notification 
+Requirements (29 CFR part 4043). PBGC's experience with this waiver 
+framework under part 4043 has been that the low-default-risk waiver has 
+resulted in reduced administrative burden on plans while preserving 
+PBGC's ability to receive critical information. PBGC concluded that 
+incorporating the low-default risk waiver into part 4010 would increase 
+the efficiency of the 4010 reporting system, provide relief for 
+companies, and do so without compromising the pension insurance system. 
+Additionally, because of practitioners' familiarity with the low-
+default-risk waiver under part 4043, PBGC believes applying this new 
+waiver would be straightforward.
+    The new waiver could be used by a would-be filer for an information 
+year if, as of the last day of the information year, either (a) the 
+criteria described in (1) and (2) (i.e., the ``low probability of 
+default'' and ``low secured debt'' criteria) are both satisfied, or (b) 
+any four of the seven criteria are satisfied. A would-be filer is not 
+eligible for this waiver if (a) any member of its controlled group 
+meets the conditions for imposition of a lien due to a missed 
+contribution payment that exceeds $1 million when added to the 
+aggregate unpaid balance of all preceding missed contribution payments 
+(including interest), or (b) any plan maintained by a member of its 
+controlled group has an outstanding payment on one or more minimum 
+funding waivers where the aggregate original waived amount was over $1 
+million.\7\
+---------------------------------------------------------------------------
+
+    \7\ See infra note 4.
+---------------------------------------------------------------------------
+
+    The seven criteria apply as follows:
+    (1) Low probability of default. The probability that each 
+contributing sponsor of a plan in the person's controlled group and the 
+highest level U.S. parent of the would-be filer will default on its 
+financial obligations is not more than four percent over the next five 
+years or not more than 0.4 percent over the next year, in either case 
+determined on the basis of widely available third-party financial 
+information on each sponsor and U.S. parent's credit quality.
+    (2) Low secured debt. The secured debt of each contributing sponsor 
+of a plan in the person's controlled group and of the highest level 
+U.S. parent of the would-be filer (disregarding leases and debt 
+incurred to acquire or improve property and secured only by that 
+property) does not exceed 10 percent of each sponsor and U.S. parent's 
+respective total assets.
+    (3) High earnings-to-assets ratio. Each contributing sponsor of a 
+plan in the person's controlled group and the highest level U.S. parent 
+of the would-be filer have a ratio of retained-earnings-to-total-assets 
+of 0.25 or more.
+    (4) Low debt-to-EBITDA ratio. Each contributing sponsor of a plan 
+in the person's controlled group and the highest level U.S. parent of 
+the would-be filer have a ratio of total-debt-to-EBITDA (earnings 
+before interest, taxes, depreciation, and amortization) of 3.0 or less.
+    (5) Positive net income. Each contributing sponsor of a plan in the 
+person's controlled group and the highest level U.S. parent of the 
+would-be filer have positive net income for the two most recently 
+completed fiscal years comprised of each sponsor and U.S. parent's (i) 
+fiscal year coincident with or ending within the information year, and 
+(ii) the fiscal year preceding that fiscal year.
+    (6) No loan defaults of a certain amount. For each contributing 
+sponsor
+
+[[Page 77541]]
+
+of a plan in the person's controlled group and the highest level U.S. 
+parent of the person, during the two most recently completed fiscal 
+years comprised of each sponsor and U.S. parent's (i) fiscal year 
+coincident with or ending within the information year, and (ii) the 
+fiscal year preceding that fiscal year, the sponsor and U.S. parent 
+have not experienced an event described in Sec.  4043.34(a)(1) or (2) 
+(dealing with a default on a loan with an outstanding balance of $10 
+million or more) with respect to any loan with an outstanding balance 
+of $10 million or more, regardless of whether reporting was waived 
+under Sec.  4043.34(b).
+    (7) No missed contributions of a certain amount. For each 
+contributing sponsor of a plan in the person's controlled group and the 
+highest level U.S. parent of the person, during the two most recently 
+completed fiscal years comprised of each sponsor and U.S. parent's (i) 
+fiscal year coincident with or ending within the information year, and 
+(ii) the fiscal year preceding that fiscal year, there has not been any 
+failure to make when due any contribution described in Sec.  
+4043.25(a)(1) or (2) (dealing with failure to make required minimum 
+funding payments), unless reporting was waived under Sec.  4043.25(c).
+    The financial information used to evaluate the qualifying criteria 
+for the waiver is similar to that used in Sec.  4010.9. PBGC is using 
+these criteria to maintain consistency across the regulation, and 
+because the pension plan community is familiar with them. The financial 
+information consists of Form 10-K audited annual financial statements 
+(including balance sheets, income statements, cash flow statements, and 
+notes to the financial statements) for each contributing sponsor of a 
+plan and the highest level U.S. parent of the would-be filer; audited 
+annual financial statements for each contributing sponsor of a plan and 
+the highest level U.S. parent of the would-be filer (if audited annual 
+financial statements are not required to be filed with the SEC); or, if 
+there are no annual financial statements, the annual federal income tax 
+return or IRS Form 990 of each contributing sponsor of a plan and the 
+highest level U.S. parent of the person.
+    This waiver reflects that the risk of underfunded termination of a 
+plan within the near future depends most significantly on a company's 
+adequate capacity to meet its financial obligations. One major 
+component of the risk of underfunded termination is the likelihood that 
+a plan sponsor or controlled group member will, within the near future, 
+fall into one of the ``distress'' categories in section 4041(c)(2)(B) 
+of ERISA (liquidation, reorganization, or inability to pay debts when 
+due and to continue in business). Another is that the plan sponsor will 
+go out of business, abandoning the plan and forcing PBGC to terminate 
+it under section 4042 of ERISA. For these reasons, PBGC proposes to 
+amend Sec.  4010.11 to add a reporting waiver for a would-be filer if 
+each contributing plan sponsor in its controlled group and the highest 
+level U.S. parent of the would-be filer has adequate capacity to meet 
+its financial obligations.
+
+IV. Compliance With Rulemaking Guidelines
+
+A. Executive Orders 12866, 13563, and 14192
+
+    The Office of Management and Budget (OMB) has determined that this 
+proposed rule is not a ``significant regulatory action'' under 
+Executive Order 12866. Accordingly, OMB has not reviewed the proposed 
+rule under Executive Order 12866.
+    Executive Order 12866 directs agencies to assess all costs and 
+benefits of available regulatory alternatives and, if regulation is 
+necessary, to select regulatory approaches that maximize net benefits 
+(including potential economic, environmental, public health and safety 
+effects, distributive impacts, and equity). Although this proposed rule 
+is not a significant regulatory action, PBGC has examined the economic 
+and policy implications of the rulemaking and has concluded that there 
+would be no significant economic or policy impact because of the 
+proposed rulemaking. The cost and burden savings that PBGC expects the 
+proposed changes to achieve are described below.
+    PBGC estimates that the proposed amendments will reduce the number 
+of total filings from 342 to 148, a 57-percent reduction. By producing 
+fewer filings with a focus on plan sponsors and controlled group 
+members that present serious risk, PBGC can create a more efficient 
+reporting system, leading to better protection for the pension 
+insurance system and retirement security in general. Such improved 
+efficiency will be reflected in the reduced administrative burden on 
+companies that meet the low-default-risk standard.
+    Section 6 of Executive Order 13563 requires agencies to rethink 
+existing regulations by periodically reviewing their regulatory program 
+for rules that ``may be outmoded, ineffective, insufficient, or 
+excessively burdensome.'' These rules should be modified, streamlined, 
+expanded, or repealed as appropriate. This proposed rulemaking is 
+consistent with the principles for review under Executive Order 13563 
+because it would improve PBGC's decades-old regulation on annual 
+financial and actuarial reporting by decreasing unnecessary reporting, 
+thereby increasing the overall efficiency of the reporting, and 
+reducing administrative burden.
+    Executive Order 14192 requires agencies to identify at least ten 
+existing regulations to be repealed when the agency issues a new 
+regulation and that new incremental costs associated with new 
+regulations shall, to the extent permitted by law, be offset by the 
+elimination of existing costs associated with prior regulations. As OMB 
+explains in its memorandum, ``Guidance Implementing Section 3 of 
+Executive Order 14192, Titled `Unleashing Prosperity Through 
+Deregulation,''' an ``Executive Order 14192 regulatory action'' is a 
+significant regulatory action (as defined in section 3(f) of Executive 
+Order 12866) that would impose total costs greater than zero. Because 
+this proposed rule is not a significant regulatory action under 
+Executive Order 12866, it is not an Executive Order 14192 regulatory 
+action. However, PBGC believes this rule, if finalized, qualifies as an 
+``Executive Order 14192 deregulatory action'' (as defined in M-25-20) 
+because of expected cost savings associated with waiving reporting 
+requirements for certain companies.
+    PBGC estimates that waiving reporting requirements for companies 
+that meet the requirements of the low-default-risk waiver would result 
+in annualized cost savings of approximately $5.37 million. The total 
+cost savings is based on an estimate of the number of filers that may 
+meet the new low-default-risk waiver based on filing experience over 
+the past five years and using the current burden estimate cost of 
+$27,700 per filing. The burden estimate, listed in the current 
+Paperwork Reduction Act Notice for filing under ERISA section 4010, was 
+developed in the past by conducting a survey of filers as to the cost 
+preparing and making a filing.
+
+B. Regulatory Flexibility Act
+
+    The Regulatory Flexibility Act \8\ (RFA) imposes certain 
+requirements respecting rules that are subject to the notice-and-
+comment requirements of section 553(b) of the Administrative Procedure 
+Act, or
+
+[[Page 77542]]
+
+any other law,\9\ and that are likely to have a significant economic 
+impact on a substantial number of small entities. Unless an agency 
+certifies that a proposed rule will not, if promulgated, have a 
+significant economic impact on a substantial number of small entities, 
+section 603 of the RFA requires that the agency present an initial 
+regulatory flexibility analysis at the time of the publication of the 
+proposed rule describing the impact of the rule on small entities and 
+seek public comment on such impact. Small entities include small 
+businesses, organizations, and governmental jurisdictions.\10\
+---------------------------------------------------------------------------
+
+    \8\ 5 U.S.C. 601 et seq.
+    \9\ The applicable definition of ``rule'' is found in section 
+601 of the RFA. See 5 U.S.C. 601(2).
+    \10\ The applicable definitions of ``small business,'' ``small 
+organization,'' and ``small governmental jurisdiction'' are found in 
+section 601 of the RFA. See 5 U.S.C. 601.
+---------------------------------------------------------------------------
+
+    For purposes of the RFA requirements with respect to this proposed 
+rule, PBGC considers a small entity to be a plan with fewer than 100 
+participants.\11\ This is substantially the same criterion PBGC uses in 
+other regulations \12\ and is consistent with certain requirements in 
+title I of ERISA \13\ and the Code,\14\ as well as the definition of a 
+small entity that PBGC and the Department of Labor (DOL) have used for 
+purposes of the RFA.\15\
+---------------------------------------------------------------------------
+
+    \11\ The Pension Benefit Guaranty Corporation (PBGC) consulted 
+with the Small Business Administration's Office of Advocacy before 
+making this determination. Memorandum received from the U.S. Small 
+Business Administration, Office of Advocacy on March 9, 2021.
+    \12\ See, e.g., special rules for small plans under part 4007 
+(Payment of Premiums).
+    \13\ See, e.g., section 104(a)(2) of ERISA, which permits the 
+Secretary of Labor to prescribe simplified annual reports for 
+pension plans that cover fewer than 100 participants.
+    \14\ See, e.g., section 430(g)(2)(B) of the Code, which permits 
+plans with 100 or fewer participants to use valuation dates other 
+than the first day of the plan year.
+    \15\ See, e.g., PBGC's proposed rule on Reportable Events and 
+Certain Other Notification Requirements, 78 FR 20039, 20057 (Apr. 3, 
+2013) and DOL's final rule on Procedures Governing the Filing and 
+Processing of Prohibited Transaction Exemption Applications, 89 FR 
+4662, 4690 (Jan. 24, 2024).
+---------------------------------------------------------------------------
+
+    PBGC believes that assessing the impact of the final rule on small 
+plans is an appropriate substitute for evaluating the effect on small 
+entities. The definition of small entity considered appropriate for 
+this purpose differs, however, from a definition of small business 
+based on size standards promulgated by the Small Business 
+Administration (13 CFR 121.201) pursuant to the Small Business Act. 
+PBGC therefore requests comments on the appropriateness of the size 
+standard used in evaluating the impact on small entities of this 
+proposed rule.
+    Based on its proposed definition of small entity, PBGC certifies 
+under section 605(b) of the RFA that the amendments in this proposed 
+rule would not have a significant economic impact on a substantial 
+number of small entities. 29 CFR 4010.11(b) provides that reporting is 
+waived for a would-be filer for an information year if, for the plan 
+year ending within the information year, the aggregate number of 
+participants in all plans maintained by the person's controlled group 
+is fewer than 500. Most small entities are already eligible to waive 
+reporting requirements under Sec.  4010.11(b) and therefore would not 
+be impacted by the addition of a new waiver. Accordingly, as provided 
+in section 605 of the RFA, sections 603 and 604 do not apply.
+
+C. Paperwork Reduction Act
+
+    This proposed rule contains collection of information that PBGC has 
+submitted to OMB for review and approval under the Paperwork Reduction 
+Act (PRA). OMB's decision regarding these information collection 
+requests will be available at www.reginfo.gov. An agency may not 
+conduct or sponsor, and a person \16\ is not required to respond to, a 
+collection of information unless it displays a currently valid OMB 
+control number.
+---------------------------------------------------------------------------
+
+    \16\ The Paperwork Reduction Act defines the term ``person'' as 
+an individual, partnership, association, corporation, business 
+trust, or legal representative, an organized group of individuals, a 
+state, territorial, tribal, or local government or branch thereof, 
+or a political subdivision of a state, territory, tribal, or local 
+government or a branch of a political subdivision. See 44 U.S.C. 
+3502(10).
+---------------------------------------------------------------------------
+
+    The collection of information under part 4010 is approved under OMB 
+control number 1212-0049 (expires September 30, 2028). The current 
+information collection requirements have an estimated annual hour 
+burden of 684 hours and a cost burden of $9.47 million.
+    PBGC estimates that once the final rule takes effect it will 
+receive 4010 filings from about 148 contributing sponsors or controlled 
+group members annually and that the total annual burden of the 
+collection of information will be about 296 hours and $4.1 million.
+    PBGC expects to revise the 4010 Filing Instructions and e-Filing 
+Portal to reflect the changes made by this proposed rule. Specifically, 
+they will be amended to allow companies to choose a new option for the 
+reason no filing is required when submitting an abbreviated filing.\17\ 
+The changes to the instructions would replace or augment existing 
+language but would not create additional filing burden.
+---------------------------------------------------------------------------
+
+    \17\ When a 4010 filing is required one year but not the next, 
+the filer must demonstrate that a filing is not required for the 
+current information year. This demonstration is commonly referred to 
+as an ``abbreviated filing'' because only one of the four schedules 
+that are included in a typical 4010 filing must be submitted. See 29 
+CFR 4010.6(a)(2); PBGC, ERISA 4010 Filing Instructions 15 (Mar. 
+2026).
+---------------------------------------------------------------------------
+
+List of Subjects in 29 CFR Part 4010
+
+    Employee benefit plans, Pension insurance, Pensions, Reporting and 
+recordkeeping requirements.
+
+    For the reasons stated in the preamble, PBGC proposes to amend 29 
+CFR part 4010 as follows:
+
+PART 4010--ANNUAL FINANCIAL AND ACTUARIAL INFORMATION REPORTING
+
+0
+1. The authority citation for part 4010 continues to read as follows:
+
+    Authority:  29 U.S.C. 1302(b)(3), 1310.
+
+0
+2. Amend Sec.  4010.11 of PBGC's regulation on Annual Financial and 
+Actuarial Information Reporting by:
+0
+a. Redesignating paragraph (d) as paragraph (e); and
+0
+b. Adding new paragraph (d).
+    The redesignation and addition read as follows:
+
+
+Sec.  4010.11   Waivers.
+
+* * * * *
+    (d) Low-default-risk waiver--
+    (1) General. Unless reporting is required by Sec.  4010.4(a)(2) or 
+(3), reporting is waived for a person (that would be a filer if not for 
+the waiver) for an information year if the person has adequate capacity 
+to meet its obligations on the last day of the information year as 
+evidenced by satisfying either:
+    (i) Both of the criteria described in paragraphs (d)(2)(i) and (ii) 
+of this section, or
+    (ii) Any four of the seven criteria described in paragraphs 
+(d)(2)(i) through (vii) of this section.
+    (2) Criteria evidencing adequate capacity. The criteria referred to 
+in paragraph (d)(1) of this section are:
+    (i) The probability that each contributing sponsor of a plan in the 
+person's controlled group and the highest level U.S. parent of the 
+person will default on its financial obligations is not more than four 
+percent over the next five years or not more than 0.4 percent over the 
+next year, in either case determined on the basis of widely available 
+third-party financial information on each sponsor and U.S. parent's 
+credit quality.
+    (ii) The secured debt of each contributing sponsor of a plan in the 
+person's controlled group and of the highest level U.S. parent of the 
+person
+
+[[Page 77543]]
+
+(disregarding leases and debt incurred to acquire or improve property 
+and secured only by that property) does not exceed 10 percent of each 
+sponsor and U.S. parent's respective total assets.
+    (iii) Each contributing sponsor of a plan in the person's 
+controlled group and the highest level U.S. parent of the person have a 
+ratio of retained-earnings-to-total-assets of 0.25 or more.
+    (iv) Each contributing sponsor of a plan in the person's controlled 
+group and the highest level U.S. parent of the person have a ratio of 
+total-debt-to-EBITDA (earnings before interest, taxes, depreciation, 
+and amortization) of 3.0 or less.
+    (v) Each contributing sponsor of a plan in the person's controlled 
+group and the highest level U.S. parent of the person have positive net 
+income for the two most recently completed fiscal years comprised of 
+each sponsor and U.S. parent's (i) fiscal year coincident with or 
+ending within the information year, and (ii) the fiscal year preceding 
+that fiscal year.
+    (vi) For each contributing sponsor of a plan in the person's 
+controlled group and the highest level U.S. parent of the person, 
+during the two most recently completed fiscal years comprised of each 
+sponsor and U.S. parent's (i) fiscal year coincident with or ending 
+within the information year, and (ii) the fiscal year preceding that 
+fiscal year, each sponsor and U.S. parent has not experienced an event 
+described in Sec.  4043.34(a)(1) or (2) (dealing with a default on a 
+loan with an outstanding balance of $10 million or more) with respect 
+to any loan with an outstanding balance of $10 million or more, 
+regardless of whether reporting was waived under Sec.  4043.34(b).
+    (vii) For each contributing sponsor of a plan in the person's 
+controlled group and the highest level U.S. parent of the person, 
+during the two most recently completed fiscal years comprised of each 
+sponsor and U.S. parent's (i) fiscal year coincident with or ending 
+within the information year, and (ii) the fiscal year preceding that 
+fiscal year, there has not been any failure to make when due any 
+contribution described in Sec.  4043.25(a)(1) or (2) (dealing with 
+failure to make required minimum funding payments), unless reporting 
+was waived under Sec.  4043.25(c).
+    (3) Using financial information to evaluate criteria. To evaluate 
+whether criteria described in paragraph (d)(1) of this section are met, 
+a person must use the most recent version (as of the last day of the 
+information year) of at least one of the following:
+    (i) Form 10-K audited annual financial statements (including 
+balance sheets, income statements, cash flow statements, and notes to 
+the financial statements) for each contributing sponsor of a plan and 
+the highest level U.S. parent of the person;
+    (ii) Audited annual financial statements for each contributing 
+sponsor of a plan and the highest level U.S. parent of the person, if 
+audited annual financial statements are not required to be filed with 
+the SEC; or
+    (iii) An annual federal income tax return or IRS Form 990 for each 
+contributing sponsor of a plan and the highest level U.S. parent of the 
+person.
+    (4) Exception. If a person receives an audit or review report for 
+financial information described in paragraphs (d)(2) or (3) of this 
+section that expresses a material adverse view or qualification, 
+reporting is not waived for the person.
+    (e) Other waiver authority. PBGC may waive the requirement to 
+submit information with respect to one or more filers or plans or may 
+extend the applicable due date or dates specified in Sec.  4010.10. 
+PBGC will exercise this discretion in appropriate cases where it finds 
+convincing evidence supporting a waiver or extension; any waiver or 
+extension may be subject to conditions. A request for a waiver or 
+extension must be filed in writing with PBGC at the address provided in 
+Sec.  4010.10(c) no later than 15 days before the applicable due date 
+specified in Sec.  4010.10, and must state the facts and circumstances 
+on which the request is based.
+* * * * *
+
+Janet Dhillon,
+Director, Pension Benefit Guaranty Corporation.
+[FR Doc. 2026-24434 Filed 12-1-26; 8:45 am]
+BILLING CODE 7709-04-P

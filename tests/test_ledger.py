@@ -1,0 +1,104 @@
+import pytest
+
+from foresight.ledger import HARD_LIMIT, BudgetExceeded, Ledger
+from foresight.prices import from_dollars
+
+
+def reserve(ledger, amount, experiment="pilot", experiment_limit=HARD_LIMIT):
+    return ledger.reserve(
+        amount=amount,
+        experiment=experiment,
+        experiment_limit=experiment_limit,
+        app_type="single_turn",
+        job_id="job-1",
+        app_version="original",
+        run_number=1,
+        step=1,
+        request_key="key",
+        request_model="claude-sonnet-5-5",
+        request_json="{}",
+    )
+
+
+def complete(ledger, row_id, cost):
+    ledger.mark_completed(row_id, cost=cost, input_tokens=1, output_tokens=1, response_json="{}")
+
+
+def test_hard_limit_is_twenty_dollars():
+    assert HARD_LIMIT == from_dollars(20)
+
+
+def test_spending_may_reach_but_not_pass_the_hard_limit(ledger):
+    reserve(ledger, HARD_LIMIT)
+    with pytest.raises(BudgetExceeded):
+        reserve(ledger, 1)
+    assert ledger.amount_used() == HARD_LIMIT
+
+
+def test_hard_limit_covers_all_experiments_together(ledger):
+    reserve(ledger, from_dollars(15), experiment="pilot")
+    with pytest.raises(BudgetExceeded, match="total"):
+        reserve(ledger, from_dollars(6), experiment="full")
+
+
+def test_experiment_limit_applies_only_to_that_experiment(ledger):
+    reserve(ledger, from_dollars(1), experiment="pilot")
+    with pytest.raises(BudgetExceeded, match="pilot"):
+        reserve(ledger, 1, experiment="pilot", experiment_limit=from_dollars(1))
+    reserve(ledger, 1, experiment="full", experiment_limit=from_dollars(1))
+
+
+def test_actual_cost_replaces_the_reservation(ledger):
+    complete(ledger, reserve(ledger, 1_000), cost=300)
+    assert ledger.amount_used() == 300
+
+
+def test_uncertain_requests_count_in_full_and_rejected_ones_do_not(ledger):
+    ledger.mark_uncertain(reserve(ledger, 1_000), "Connection lost")
+    ledger.mark_rejected(reserve(ledger, 5_000), "Bad request")
+    assert ledger.amount_used() == 1_000
+
+
+def test_unfinished_requests_still_count_after_a_restart(tmp_path):
+    first = Ledger(tmp_path / "test.db")
+    reserve(first, 1_000)
+    first.close()
+    second = Ledger(tmp_path / "test.db")
+    assert second.amount_used() == 1_000
+    second.close()
+
+
+def test_two_open_ledgers_share_one_budget(tmp_path):
+    first, second = Ledger(tmp_path / "test.db"), Ledger(tmp_path / "test.db")
+    reserve(first, from_dollars(15))
+    with pytest.raises(BudgetExceeded):
+        reserve(second, from_dollars(6))
+    first.close()
+    second.close()
+
+
+def test_a_request_can_only_be_finished_once(ledger):
+    row_id = reserve(ledger, 1_000)
+    complete(ledger, row_id, cost=300)
+    with pytest.raises(RuntimeError):
+        ledger.mark_rejected(row_id, "Too late")
+    assert ledger.amount_used() == 300
+
+
+def test_reservation_must_be_positive(ledger):
+    with pytest.raises(ValueError):
+        reserve(ledger, 0)
+
+
+def test_saved_request_returns_its_response_cost_and_tokens(ledger):
+    assert ledger.find_saved("key") is None
+    row_id = reserve(ledger, 1_000)
+    assert ledger.find_saved("key") is None
+    complete(ledger, row_id, cost=300)
+    assert dict(ledger.find_saved("key")) == {
+        "response_json": "{}",
+        "cost_nanodollars": 300,
+        "usage_input_tokens": 1,
+        "usage_output_tokens": 1,
+        "unresolved_attempts": 0,
+    }
