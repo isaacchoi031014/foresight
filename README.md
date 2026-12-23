@@ -27,7 +27,7 @@ uv run pytest              # Run the tests (no API cost)
 uv run python -m foresight # Show API spending so far
 ```
 
-To run a test application again and get new answers from Claude, add `--fresh` to the `test_app` command. This costs money, so it also needs `--paid` and an approved amount. Without `--fresh`, saved answers are used where they exist.
+To run a test application again and get new answers from Claude, add `--fresh` to the `test_app` command. This costs money, so it also needs `--paid` and an approved amount. Without `--fresh`, saved answers are used where they exist. Each fresh run prints its run number. To read that run again, or to continue it if it stopped, replace `--fresh` with `--run-number` and that number.
 
 API spending is recorded in `data/foresight.db`. **Do not delete this file.** The spending limit depends on it.
 

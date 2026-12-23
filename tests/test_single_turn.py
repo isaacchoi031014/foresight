@@ -418,3 +418,41 @@ def test_fresh_needs_paid_calls(ledger, claude):
     with pytest.raises(SystemExit):
         run_command(ledger, claude, "--fresh", paid=False)
     assert claude.requests_sent == 0
+
+
+@pytest.mark.parametrize(
+    "versions",
+    [("answer-check", "original", "original"), ("original", "answer-check", "answer-check")],
+)
+def test_fresh_never_reuses_another_versions_answers(ledger, claude, versions):
+    # These two versions send the same first request, so they can share saved answers.
+    run_command(ledger, claude, "--jobs", "test-01")
+    for version in versions:
+        sent_before = claude.requests_sent
+        run_command(ledger, claude, "--jobs", "test-01", "--fresh", version=version)
+        expected = 2 if version == "answer-check" else 1
+        assert claude.requests_sent - sent_before == expected
+
+
+def test_fresh_uses_a_new_number_for_every_job(ledger, claude, capsys):
+    run_command(ledger, claude)
+    run_command(ledger, claude, "--jobs", "test-02", "--fresh")
+    capsys.readouterr()
+    run_command(ledger, claude, "--fresh")
+    assert "Run number: 3" in capsys.readouterr().out
+    assert claude.requests_sent == 5
+
+
+def test_stopped_fresh_run_can_be_continued(ledger, claude):
+    run_command(ledger, claude)
+    # Only the first job is finished in run 2, as if the run had stopped there.
+    run_command(ledger, claude, "--jobs", "test-01", "--fresh")
+    assert claude.requests_sent == 3
+    run_command(ledger, claude, "--run-number", "2")
+    assert claude.requests_sent == 4
+
+
+def test_run_number_and_fresh_cannot_be_combined(ledger, claude):
+    with pytest.raises(SystemExit):
+        run_command(ledger, claude, "--run-number", "1", "--fresh")
+    assert claude.requests_sent == 0

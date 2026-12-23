@@ -335,3 +335,12 @@ def test_real_job_file():
         assert job.opening.strip()
         assert type(job.turns) is int and 1 <= job.turns <= 12
     assert chatbot.POLICY_FILE.read_text(encoding="utf-8").strip()
+
+
+def test_fresh_gets_new_replies_to_the_same_customer_messages(ledger, claude):
+    record_original(ledger, claude)
+    assert run_command(ledger, claude, "--app", "chatbot", "--fresh") == 0
+    # Three bot replies, and no new customer messages.
+    assert len(claude.requests) == 3
+    assert claude.requests[-1] == bot_request("My lamp broke.", "Reply", "In May.", "Reply", "What now?")
+    assert rows(ledger, "app_type, run_number")[-3:] == [("chatbot", 2)] * 3

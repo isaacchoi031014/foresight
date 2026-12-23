@@ -95,12 +95,15 @@ class Ledger:
             (request_key, request_key),
         ).fetchone()
 
-    def last_run_number(self, *, app_type: str, app_version: str, job_id: str) -> int:
-        """Return the highest run number an app version has used for a job, or 0."""
+    def last_run_number(self, *, app_type: str, job_id: str) -> int:
+        """Return the highest run number used for a job by any version, or 0.
+
+        All versions count because they share saved answers to identical requests.
+        """
         return self._db.execute(
             "SELECT COALESCE(MAX(run_number), 0) FROM requests"
-            " WHERE app_type = ? AND app_version = ? AND job_id = ?",
-            (app_type, app_version, job_id),
+            " WHERE app_type = ? AND job_id = ?",
+            (app_type, job_id),
         ).fetchone()[0]
 
     def reserve(

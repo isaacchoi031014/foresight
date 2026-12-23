@@ -90,7 +90,7 @@ def _parse_arguments(argv: list[str] | None) -> argparse.Namespace:
         "--approved-dollars", help="most the whole experiment may spend (needed with --paid)"
     )
     repeat = parser.add_mutually_exclusive_group()
-    repeat.add_argument("--run-number", type=int, default=1, help="use a new number to repeat")
+    repeat.add_argument("--run-number", type=int, help="use a new number to repeat (default: 1)")
     repeat.add_argument(
         "--fresh",
         action="store_true",
@@ -118,12 +118,10 @@ def _run_jobs(
     client: anthropic.Anthropic | None,
 ) -> int:
     app = APPS[args.app]
-    run_number = args.run_number
+    run_number = 1 if args.run_number is None else args.run_number
     if args.fresh:
         run_number = 1 + max(
-            ledger.last_run_number(
-                app_type=app.APP_TYPE, app_version=args.version, job_id=job.job_id
-            )
+            ledger.last_run_number(app_type=app.APP_TYPE, job_id=job.job_id)
             for job in jobs
         )
     print(f"Run number: {run_number}")
