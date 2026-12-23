@@ -2,7 +2,7 @@
 
 This document defines how Foresight is tested and records the results. The pass criteria are set before any results are available and must not be changed afterward.
 
-**Status:** The live check is complete. The pilot and the full experiment have not been run. Total API spending: $0.0471.
+**Status:** The single-turn and pipeline live checks are complete. The pilot and the full experiment have not been run. Total API spending: $0.1559.
 
 ## Test application
 
@@ -117,7 +117,7 @@ These settings were chosen for consistency and can be changed before the pilot:
 
 ## Results
 
-### Live check
+### Single-turn live check
 Completed on 2026-12-23. One job, **single-01**, was run on three versions at low effort. Its purpose was to confirm that the system works with the real API, not to measure accuracy.
 
 | Version | Requests used | Input tokens | Output tokens | Job cost | New spending |
@@ -131,6 +131,19 @@ Completed on 2026-12-23. One job, **single-01**, was run on three versions at lo
 - The saved first answer was reused by **answer-check**, and a repeated run cost $0.
 - These results come from one short document and must not be used to judge accuracy.
 
+### Pipeline live check
+Completed on 2026-12-23. One job, **pipeline-01**, was run on two versions at low effort. It uses the same document as **single-01**.
+
+| Version | Requests | Input tokens | Output tokens | Job cost |
+|---|---|---|---|---|
+| original | 3 | 6,153 | 3,084 | $0.0431 |
+| combined-change | 4 | 11,366 | 4,290 | $0.0656 |
+
+- All seven requests were completed, and none were flagged.
+- Output accounted for most of the cost, so document length alone is a poor guide to the cost of a pipeline.
+- The check cost $0.1087, compared with an estimate of $0.06 to $0.07, because the notes and facts were longer than expected.
+- These results come from one short document and must not be used to judge accuracy.
+
 ### Pilot
 Not run.
 
@@ -141,4 +154,5 @@ Not run.
 
 | Date | Purpose | Models | Jobs | Cost | Outcome |
 |---|---|---|---|---|---|
-| 2026-12-23 | Live check | Sonnet 5.5, Sonnet 5.6 | 1 job on 3 versions | $0.0471 | Completed; no flags |
+| 2026-12-23 | Single-turn live check | Sonnet 5.5, Sonnet 5.6 | 1 job on 3 versions | $0.0471 | Completed; no flags |
+| 2026-12-23 | Pipeline live check | Sonnet 5.5, Sonnet 5.6 | 1 job on 2 versions | $0.1087 | Completed; no flags |
