@@ -32,6 +32,7 @@ All entries were recorded on **2026-12-23**. If a decision changes, a new entry 
 | [22](#22-combined-change) | Realistic pull request | Add a version with several changes |
 | [23](#23-prediction-method) | Prediction method | Correct the simple estimate using a sample |
 | [24](#24-improvement-criterion) | Improvement criterion | Better on average, and never much worse |
+| [25](#25-size-and-method-of-the-full-experiment) | Full experiment | All 100 jobs, using batch processing |
 
 ---
 
@@ -219,6 +220,18 @@ All entries were recorded on **2026-12-23**. If a decision changes, a new entry 
   - This rule is easier to pass than the original one, and the final report must say so. The report will also show which versions would have passed the original rule.
   - The 2-point allowance was proposed by Claude.
   - **Timing:** the decision was made after five jobs had been run in the live checks. In those jobs, the simple estimate for combined-change was 3% to 14% below the actual cost. No prediction had been graded.
+
+### 25. Size and method of the full experiment
+- **Context:** The pilot showed that running all 100 jobs on all seven versions would cost about $32 at standard prices, above the $20 limit.
+- **Options:** (A) Reduce the experiment to 60 jobs. (B) Keep all 100 jobs and use Anthropic's batch processing, which costs half as much but takes longer. (C) Raise the limit to about $35.
+- **Decision:** B, chosen by the owner. The $20 limit is unchanged.
+- **Reason:** In simulations, results from 60 jobs depended much more on chance than results from 100 jobs. Batch processing uses the same models.
+- **Consequences:**
+  - The cost of a job is always calculated at standard prices, so the discount does not affect the comparison. The spending record uses the amount actually paid.
+  - The spending guard must support batch prices and be reviewed again before any batch is sent.
+  - Most batches finish within an hour, but they can take up to 24 hours. Because some applications must wait for one answer before the next request, the experiment may take more than a day.
+  - Answers saved during the live checks and the pilot are reused. They came from the standard service.
+  - Following the pilot, each job is run once.
 
 ---
 

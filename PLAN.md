@@ -4,7 +4,7 @@
 |---|---|
 | **Status** | Approved on 2026-12-23. Steps 1 to 5 complete: the pilot is finished. Accuracy has not been measured |
 | **Last updated** | 2026-12-23 |
-| **Next step** | The owner chooses the size and method of the full experiment |
+| **Next step** | Build and verify batch processing, then run the full experiment after the owner approves the cost |
 
 ## Objective
 
@@ -89,7 +89,7 @@ uv and Python 3.12 are installed. Access to the Anthropic API was confirmed on 2
 ## Budget
 
 - **Hard limit:** $20
-- **Expected cost:** the original design of 100 jobs could cost about $34, which is above the limit. The experiment will therefore be reduced after the pilot
+- **Expected cost:** the original design of 100 jobs could cost about $34, which is above the limit. The experiment will therefore use batch processing
 
 The 25 single-turn jobs contain 282,551 input tokens, measured with free requests. Running them on all seven versions is estimated to cost about $6, assuming typical answer lengths. The first live check suggests that the pipeline costs more, perhaps $12 for 25 jobs on all versions, because it writes more text. The four largest documents account for about half of the single-turn input.
 
@@ -97,7 +97,7 @@ The 25 agent jobs would send about 376,000 input tokens on the original version,
 
 Running all 100 jobs once on the original version is estimated to cost $3.60, and on all seven versions about $34. These are rough estimates made before the pilot. Using the pilot results, the estimate for all seven versions is about $32 at standard prices.
 
-After the pilot, the owner will choose how to stay within the limit, for example by using shorter documents or fewer jobs.
+To stay within the limit, the full experiment will use batch processing at half the standard price. The remaining cost is estimated at about $15. See [decision 25](docs/decisions.md#25-size-and-method-of-the-full-experiment).
 
 Before each call, the spending guard reserves the highest possible cost of that call. If the call could exceed the limit, the guard blocks it, saves progress and reports the remaining work. Paid calls are disabled by default.
 
