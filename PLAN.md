@@ -4,7 +4,7 @@
 |---|---|
 | **Status** | Approved on 2026-12-23. The first experiment passed. The independent validation is complete and did **not** pass: 3 of 14 comparisons met the first criterion, and 12 were required. See [docs/validation-results.md](docs/validation-results.md) |
 | **Last updated** | 2026-12-24 |
-| **Next step** | The owner decides on the direction of the next version, based on the validation results |
+| **Next step** | The owner decides whether to build predictor v2, as proposed in [docs/predictor-v2.md](docs/predictor-v2.md) |
 
 ## Objective
 
