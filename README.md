@@ -4,7 +4,7 @@
 
 Foresight predicts how a change to an application that uses large language models (LLMs) will affect its API cost. It runs the changed application on a small sample of real jobs, measures what they cost, and uses the result to predict the cost of the rest.
 
-> **Project status: working research prototype.** The prediction method passed its first experiment, on applications made for that purpose, but **did not pass** a stricter test on independent data. With 30 sampled jobs it was accurate enough in 3 of 14 comparisons, all in one application. See the [validation results](docs/validation-results.md). The GitHub App and the learning system described below are **planned, not built**.
+> **Project status: working research prototype.** The prediction method passed its first experiment, on applications made for that purpose, but **did not pass** a stricter test on independent data. With 30 sampled jobs it was accurate enough in 3 of 14 comparisons, all in one application. See the [validation results](docs/validation-results.md). The GitHub App and the learning system described below are **planned, not built**. Version 2 of the predictor, which decides how many jobs to run, **passed** a separate [holdout test](docs/holdout-results.md) on lists of about 100 jobs. Its average error was 3.9% for the whole list, two thirds of which was measured, and 13.1% for the jobs that were not run. A plain average of the jobs run was equally accurate.
 
 **Contents:** [The problem](#the-problem) · [How it works](#how-it-works) · [Results](#results-so-far) · [Architecture](#architecture) · [Improving with use](#improving-with-use) · [Limitations](#limitations) · [Roadmap](#roadmap) · [Getting started](#getting-started)
 
@@ -90,6 +90,7 @@ flowchart LR
 | **Spending guard and ledger** | Reserves the highest possible cost before each request, and blocks any request that could pass the limit | [ledger.py](src/foresight/ledger.py) |
 | **Simple estimate** | Calculates the expected cost without running the change | [estimate.py](src/test_app/estimate.py) |
 | **Predictor** | Chooses the sample, corrects the estimate and calculates the range | [predictor.py](src/foresight/predictor.py) |
+| **Predictor v2** | Also decides how many jobs to run. Not yet connected to the replayer | [predictor_v2.py](src/foresight/predictor_v2.py) |
 | **Grader** | Compares predictions with actual costs over 1,000 random samples | [grader.py](src/foresight/grader.py) |
 | **Test applications** | Four small applications and their jobs | [src/test_app/](src/test_app/) |
 
@@ -175,7 +176,7 @@ A separate planned feature would use a customer's cost records to predict the **
 |---|---|---|
 | **1. Prove the method** | Predict cost changes on four purpose-built applications | Complete |
 | **2. Test independently** | Keep the predictor fixed and test it on public records of outside applications | Complete: did not pass |
-| **3. Handle uneven changes** | Find unusual jobs and warn when a prediction is uncertain | Proposed next step |
+| **3. Handle uneven changes** | Run more jobs when costs are uneven, and warn when a prediction is uncertain | Version 2 passed a holdout test on short lists. Not yet tested on long lists |
 | **4. GitHub App** | Detect affected AI calls, import records and comment on pull requests | Planned |
 | **5. Learn from use** | Improve sampling, corrections and ranges from past predictions | Planned |
 | **6. Cost per user** | Predict average cost per end user from cost records | Planned |

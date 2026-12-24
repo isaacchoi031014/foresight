@@ -1,6 +1,6 @@
 # Holdout test of predictor v2
 
-**Status:** Plan and pass criteria approved by the owner on 2026-12-24, before any cost or error of the holdout data was calculated. The criteria must not be changed after grading.
+**Status:** Graded once on 2026-12-24. Version 2 **passed**: see [holdout-results.md](holdout-results.md). The plan and pass criteria were approved by the owner before any cost or error of the holdout data was calculated, and must not be changed.
 
 ## Purpose
 

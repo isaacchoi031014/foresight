@@ -140,4 +140,4 @@ Averaging several past runs of each job gave a small gain where it could be test
 
 ## Final test
 
-The locked data (SWE-bench and telecom) is used once, as described in [holdout.md](holdout.md). It can test accuracy, the range and success reports on lists of about 100 jobs. It cannot test lists of 1,000 jobs, or jobs rarer than about 1%. That needs data with at least 500 jobs per application, which has not been found yet.
+The locked data (SWE-bench and telecom) was graded once, as described in [holdout.md](holdout.md). Version 2 passed, but the test did not support its stopping rule, and a plain average was equally accurate. See [holdout-results.md](holdout-results.md). It can test accuracy, the range and success reports on lists of about 100 jobs. It cannot test lists of 1,000 jobs, or jobs rarer than about 1%. That needs data with at least 500 jobs per application, which has not been found yet.
