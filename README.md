@@ -4,7 +4,7 @@
 
 Foresight predicts how a change to an application that uses large language models (LLMs) will affect its API cost. It runs the changed application on a small sample of real jobs, measures what they cost, and uses the result to predict the cost of the rest.
 
-> **Project status: working research prototype.** The prediction method is built and passed its first experiment, on applications made for that purpose. The GitHub App and the learning system described below are **planned, not built**.
+> **Project status: working research prototype.** The prediction method passed its first experiment, on applications made for that purpose, but **did not pass** a stricter test on independent data. With 30 sampled jobs it was accurate enough in 3 of 14 comparisons, all in one application. See the [validation results](docs/validation-results.md). The GitHub App and the learning system described below are **planned, not built**.
 
 **Contents:** [The problem](#the-problem) · [How it works](#how-it-works) · [Results](#results-so-far) · [Architecture](#architecture) · [Improving with use](#improving-with-use) · [Limitations](#limitations) · [Roadmap](#roadmap) · [Getting started](#getting-started)
 
@@ -174,8 +174,8 @@ A separate planned feature would use a customer's cost records to predict the **
 | Stage | Goal | Status |
 |---|---|---|
 | **1. Prove the method** | Predict cost changes on four purpose-built applications | Complete |
-| **2. Test independently** | Keep the predictor fixed and test it on outside applications, real pull requests and smaller samples | Proposed next step |
-| **3. Handle uneven changes** | Find unusual jobs and warn when a prediction is uncertain | Planned |
+| **2. Test independently** | Keep the predictor fixed and test it on public records of outside applications | Complete: did not pass |
+| **3. Handle uneven changes** | Find unusual jobs and warn when a prediction is uncertain | Proposed next step |
 | **4. GitHub App** | Detect affected AI calls, import records and comment on pull requests | Planned |
 | **5. Learn from use** | Improve sampling, corrections and ranges from past predictions | Planned |
 | **6. Cost per user** | Predict average cost per end user from cost records | Planned |

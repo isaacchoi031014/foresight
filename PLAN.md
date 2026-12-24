@@ -2,9 +2,9 @@
 
 | | |
 |---|---|
-| **Status** | Approved on 2026-12-23. Steps 1 to 7 complete: the full experiment passed both criteria |
-| **Last updated** | 2026-12-23 |
-| **Next step** | Test the unchanged predictor on independent data, as described in [docs/phase2.md](docs/phase2.md) |
+| **Status** | Approved on 2026-12-23. The first experiment passed. The independent validation is complete and did **not** pass: 3 of 14 comparisons met the first criterion, and 12 were required. See [docs/validation-results.md](docs/validation-results.md) |
+| **Last updated** | 2026-12-24 |
+| **Next step** | The owner decides on the direction of the next version, based on the validation results |
 
 ## Objective
 

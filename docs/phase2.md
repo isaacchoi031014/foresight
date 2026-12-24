@@ -4,6 +4,8 @@ This document defines the second test of Foresight. The method and pass criteria
 
 **Status:** The design was reviewed twice by the `statistics-reviewer`, and its corrections are included. The owner approved the pass criteria on 2026-12-24, before any prediction was graded. They must not be changed. On the same day, also before grading, the owner approved a [correction to the list of comparisons](#correction-before-grading).
 
+**Result:** Foresight did not pass. See [validation-results.md](validation-results.md).
+
 ## Purpose
 
 In the first experiment, the applications, the jobs, the changes and the prediction method were all designed for this project. This test asks whether the same method works on records that other people made for another purpose.
