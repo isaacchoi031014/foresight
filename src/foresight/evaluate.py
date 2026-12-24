@@ -202,14 +202,14 @@ def stream(seed: int, app: str, purpose: int, *more: int) -> np.random.Generator
     return np.random.default_rng(sequence)
 
 
-def prepare(comparison: Comparison, prices: Prices) -> Jobs:
+def prepare(comparison: Comparison, prices: Prices, *, allow_locked: bool = False) -> Jobs:
     """Check that the records are complete, and price every run.
 
     Raises Ungradable with the reason, as listed in step 7 of docs/phase2.md.
     """
-    check_unlocked(comparison.app, False)
+    check_unlocked(comparison.app, allow_locked)
     for trace in (*comparison.original, *comparison.changed):
-        check_unlocked(trace.app, False)
+        check_unlocked(trace.app, allow_locked)
         if trace.app != comparison.app:
             raise ValueError(f"{comparison.name}: a trace of another application, {trace.app!r}.")
     if comparison.problem:

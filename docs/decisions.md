@@ -267,6 +267,31 @@ All entries were recorded on **2026-12-23**. If a decision changes, a new entry 
 - **Reason:** It keeps 14 comparisons and the same pass criteria.
 - **Consequences:** This changes the list of comparisons in decision 27. There are now 10 model changes and 4 agent changes, and all 4 agent changes must meet the first criterion before any claim about them. All 100 BrowseCompPlus jobs are still matched. See [phase2.md](phase2.md#correction-before-grading).
 
+### 30. Predictor v2 with a target of 10%
+> **Partly replaced by [decision 31](#31-target-for-the-whole-list-and-holdout-test).** The target of 10% still applies.
+
+- **Context:** The unchanged predictor failed the independent validation. Tests on the open data showed that running more jobs reduces the error, while a different formula hardly does.
+- **Options:** (A) A target of 20%, using about 93 jobs on average. (B) A target of 10%, using about 271 jobs on average with the final rules.
+- **Decision:** B, chosen by the owner on 2026-12-24. Version 2 is built as a new module, and version 1 stays unchanged.
+- **Reason:** An error below 10% is what the product should promise, as in the earlier pass criteria.
+- **Consequences:**
+  - The sample needs almost three times as many jobs as with a target of 20%.
+  - Short job lists and very uneven applications will often be reported as "not reliable yet".
+  - Following the statistics review, version 2 never runs more than half of a list of more than 60 jobs, and never reports success before 100 jobs. Lists of 31 to 199 jobs therefore cannot reach the target, unless nothing changed.
+  - These two rules and the default limit of 500 jobs were proposed by Claude and can be changed.
+  - See [predictor-v2.md](predictor-v2.md) for the method and evidence.
+
+### 31. Target for the whole list, and holdout test
+- **Context:** The target first concerned only the jobs that were not run. This group shrinks as more jobs are run, so running more could make the target harder to reach. For the total cost of the list, more jobs always helped.
+- **Options:** (A) Apply the 10% to the total cost of the whole list. (B) Keep it for the jobs not run, with the rule of never running more than half of the list.
+- **Decision:** A, approved by the owner on 2026-12-24, together with the [holdout test](holdout.md) and its pass criteria. No cost or error of the holdout data had been calculated.
+- **Reason:** Users want to know the total cost.
+- **Consequences:**
+  - This target is easier, because the total includes costs that were measured. The error for the jobs not run is always reported as well.
+  - The half-list rule is removed. Success needs at least 100 jobs, or half of the list if it has fewer than 200 jobs.
+  - SWE-bench and telecom are unlocked for one grading.
+  - The result of the independent validation does not change.
+
 ---
 
 ## Confirmed items

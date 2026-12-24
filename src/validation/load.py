@@ -4,34 +4,45 @@ Only counts are collected here, never tokens or costs.
 """
 
 from collections import Counter
-from collections.abc import Iterable
+from collections.abc import Iterable, Mapping
+from dataclasses import replace
 from pathlib import Path
 
 from foresight.evaluate import Comparison
 from foresight.importers.exgentic import read_exgentic, unpaired_jobs
 from foresight.importers.tau2 import read_tau2
-from foresight.locked import LockedApplication, check_unlocked
+from foresight.locked import LOCKED_APPS, LockedApplication, check_unlocked
 from foresight.trace import Trace
 from validation.comparisons import Listed
 
-# The open set of docs/phase2.md. The command reads nothing else.
+# The open set of docs/phase2.md. The validation command reads nothing else.
 OPEN_APPS = ("appworld", "browsecompplus", "airline", "retail")
 
 
 def load(
-    folder: Path, listed: Iterable[Listed]
+    folder: Path,
+    listed: Iterable[Listed],
+    *,
+    allow_locked: bool = False,
+    domains: Mapping[str, str] | None = None,
 ) -> tuple[list[Comparison], dict[str, dict]]:
     """Return the comparisons with their traces, and a record of counts for each.
 
     folder holds "exgentic-v2" and "tau2". Records that cannot be read make their
-    comparison ungradable, with the reason. A locked application is refused.
+    comparison ungradable, with the reason. A locked application is refused,
+    unless allow_locked is True (only the holdout test, docs/holdout.md).
+    domains names tau2 files that call their application something else than the
+    comparison does. Their traces are given the comparison's application.
     """
     listed = list(listed)
     for item in listed:
-        check_unlocked(item.app, False)  # Before anything is read.
-        if item.app not in OPEN_APPS:
+        check_unlocked(item.app, allow_locked)  # Before anything is read.
+        unlocked = allow_locked is True and item.app in LOCKED_APPS
+        if item.app not in OPEN_APPS and not unlocked:
             raise ValueError(f"{item.app!r} is not one of the open applications {OPEN_APPS}.")
 
+    domains = domains or {}
+    unlock = {"allow_locked": True} if allow_locked is True else {}
     exgentic, tau2 = {}, {}
     comparisons, records = [], {}
     for item in listed:
@@ -39,13 +50,14 @@ def load(
         record = {}
         try:
             if item.source == "exgentic":
-                data = _read_once(exgentic, folder / "exgentic-v2", item.app)
+                data = _read_once(exgentic, folder / "exgentic-v2", item.app, unlock)
                 original, changed, record, problem = _from_exgentic(data, item)
             else:
                 # The original first, so that it is known even if the changed file is bad.
-                original = _read_tau2(tau2, folder / "tau2", item.original, item.app)
+                read = (folder / "tau2", item.app, domains, unlock)
+                original = _read_tau2(tau2, item.original, *read)
                 record["original"] = _count(original)
-                changed = _read_tau2(tau2, folder / "tau2", item.changed, item.app)
+                changed = _read_tau2(tau2, item.changed, *read)
                 record["changed"] = _count(changed)
                 problem = None
         except LockedApplication:
@@ -71,11 +83,11 @@ def load(
     return comparisons, records
 
 
-def _read_once(read: dict, folder: Path, app: str):
+def _read_once(read: dict, folder: Path, app: str, unlock: dict):
     """Read an Exgentic benchmark once. A failure is remembered and raised again."""
     if app not in read:
         try:
-            read[app] = read_exgentic(folder, app)
+            read[app] = read_exgentic(folder, app, **unlock)
         except LockedApplication:
             raise
         except (ValueError, OSError) as error:
@@ -85,12 +97,17 @@ def _read_once(read: dict, folder: Path, app: str):
     return read[app]
 
 
-def _read_tau2(read: dict, folder: Path, name: str, app: str) -> list[Trace]:
+def _read_tau2(
+    read: dict, name: str, folder: Path, app: str, domains: Mapping[str, str], unlock: dict
+) -> list[Trace]:
     if name not in read:
-        read[name] = read_tau2(folder / name, version=name)
-    if {t.app for t in read[name]} != {app}:
+        read[name] = read_tau2(folder / name, version=name, **unlock)
+    domain = domains.get(name, app)
+    if {t.app for t in read[name]} != {domain}:
         raise ValueError(f"{name} is of another domain.")
-    return read[name]
+    if domain == app:
+        return read[name]
+    return [replace(t, app=app) for t in read[name]]
 
 
 def _from_exgentic(data, item: Listed):
