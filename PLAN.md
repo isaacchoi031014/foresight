@@ -4,7 +4,7 @@
 |---|---|
 | **Status** | Approved on 2026-12-23. Steps 1 to 7 complete: the full experiment passed both criteria |
 | **Last updated** | 2026-12-23 |
-| **Next step** | The owner decides whether to continue developing Foresight |
+| **Next step** | Test the unchanged predictor on independent data, as described in [docs/phase2.md](docs/phase2.md) |
 
 ## Objective
 
@@ -41,7 +41,7 @@ The **simple estimate** counts the new input for free, applies the current price
 
 **Postponed until the experiment succeeds**
 - Detecting which AI calls are affected by a code change
-- Importing records from other systems, including OpenAI and OpenTelemetry (a common standard for application records)
+- Importing records from customers' systems. Importers for public datasets and OpenTelemetry, a common standard for application records, are built for the independent validation
 - The GitHub App
 - Predicting the average cost per end user from cost records supplied by a customer. The records would need a user ID, date, model and token counts. Any machine learning method must first be shown to be more accurate than a simple average
 

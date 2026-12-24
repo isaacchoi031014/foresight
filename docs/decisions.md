@@ -34,6 +34,8 @@ All entries were recorded on **2026-12-23**. If a decision changes, a new entry 
 | [24](#24-improvement-criterion) | Improvement criterion | Better on average, and never much worse |
 | [25](#25-size-and-method-of-the-full-experiment) | Full experiment | All 100 jobs, using batch processing (method replaced by 26) |
 | [26](#26-higher-limit-and-standard-service) | Limit and service | $35 hard limit; standard service |
+| [27](#27-validation-on-independent-data) | Independent validation | Test the unchanged predictor on two public datasets |
+| [28](#28-direction-of-the-prediction-engine) | Prediction engine | Measurement first; machine learning only as a component |
 
 ---
 
@@ -243,6 +245,20 @@ All entries were recorded on **2026-12-23**. If a decision changes, a new entry 
   - This replaces the budget in decision 4 and the use of batches in decision 25. All 100 jobs are still run once on all seven versions.
   - The total is estimated at about $33, which leaves little room. If the guard stops the experiment, the owner decides how to continue.
   - The unfinished batch code is kept on the Git branch `batch-unfinished`. It has not been reviewed and is not used.
+
+### 27. Validation on independent data
+- **Context:** The first experiment used applications, jobs and changes designed for this project, and sampled 40% of the jobs.
+- **Options:** (A) Build the GitHub App. (B) First test the unchanged predictor on records made by others. (C) Use tau2-bench alone, or together with another dataset.
+- **Decision:** B, using Exgentic Agent LLM Traces v2 and tau2-bench. The predictor is fixed at the Git tag `predictor-v1`. SWE-bench and telecom records are locked for a later test.
+- **Pass criteria:** Approved by the owner on 2026-12-24, before grading. At least 12 of 14 comparisons must meet both the accuracy and range conditions, and Foresight's average error must be smaller than that of the simple estimate and of plain random sampling. This is easier than the first experiment, in which every version had to be accurate. See [phase2.md](phase2.md#pass-criteria).
+- **Reason:** Exgentic adds different applications and changes to the agent's structure. tau2-bench ran every job four times, which shows how much of an error is due to chance. Both are free to use.
+- **Consequences:** Retrieval systems, document pipelines and applications that combine models are not covered, because no suitable public data was found.
+
+### 28. Direction of the prediction engine
+- **Options:** (A) Measure a sample of real runs and correct an estimate. (B) Predict each part of the cost separately and add them up. (C) Train a model to predict the cost from the code change alone.
+- **Decision:** A. Parts of B may be used to explain a change, and C only as a competitor.
+- **Reason:** On the first experiment's data, a simple regression was only slightly better than the current method (2.48% against 2.63% average error for one application, with 10 sampled jobs), and mixing in the results of earlier changes made predictions worse. These figures come from data already seen, so they are only a guide.
+- **Consequences:** Machine learning may improve the starting estimate, but the final figure is always corrected by measured runs. A learned method is adopted only if it is more accurate on new data.
 
 ---
 
