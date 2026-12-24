@@ -83,6 +83,7 @@ The agent uses simulated tools and a fictional order database that resets before
 | SQLite | Stores requests, responses and costs in a local file |
 | NumPy | Performs the statistical calculations |
 | pytest | Runs automated tests using simulated AI replies |
+| pyarrow (optional) | Reads the Exgentic files, which use the Parquet format. Needed only for the independent validation |
 
 uv and Python 3.12 are installed. Access to the Anthropic API was confirmed on 2026-12-23 using free requests.
 

@@ -2,7 +2,7 @@
 
 This document defines the second test of Foresight. The method and pass criteria were approved before any prediction was graded, and must not be changed.
 
-**Status:** The design was reviewed twice by the `statistics-reviewer`, and its corrections are included. The owner approved the pass criteria on 2026-12-24, before any prediction was graded. They must not be changed.
+**Status:** The design was reviewed twice by the `statistics-reviewer`, and its corrections are included. The owner approved the pass criteria on 2026-12-24, before any prediction was graded. They must not be changed. On the same day, also before grading, the owner approved a [correction to the list of comparisons](#correction-before-grading).
 
 ## Purpose
 
@@ -27,9 +27,9 @@ Two public datasets are used. Their records were made by other people for anothe
 
 Exgentic also contains the tau2-bench domains. They are not used from there, because its records do not identify the task.
 
-**Matching jobs.** Exgentic gives every run a new number, so jobs are matched by the beginning of the task text (up to 300 characters), ignoring punctuation, spacing and capital letters. For AppWorld, the email address of the person making the request is also used. If a text matches more than one run in either version, that job counts as unmatched, is left out and is reported.
+**Matching jobs.** Exgentic gives every run a new number, so jobs are matched by the beginning of the task text (300 characters for AppWorld and 200 for BrowseCompPlus), ignoring punctuation, spacing and capital letters. For AppWorld, the email address of the person making the request is also used. If a text matches more than one run in either version, that job counts as unmatched, is left out and is reported.
 
-This was checked before approval, without looking at costs. In all eight open Exgentic comparisons, all 100 jobs were matched, with no duplicates and no missing runs.
+This was checked before approval, without looking at costs. In all eight open Exgentic comparisons, all 100 jobs were matched, with no duplicates and no missing runs. This is also true after the correction below.
 
 | Set | Applications | Use |
 |---|---|---|
@@ -47,13 +47,31 @@ The comparisons follow one rule, set before any result was seen. Each applicatio
 | Application | Jobs | Original | Model changed to | Agent changed to |
 |---|---|---|---|---|
 | **AppWorld** | 100 | `tool_calling`, Claude Opus 4.5 | DeepSeek V3.2, Kimi K2.5, Gemini 3 Pro | `openai_solo` |
-| **BrowseCompPlus** | 100 | `tool_calling`, Claude Opus 4.5 | Gemini 3 Pro, GPT-5.2 | `openai_solo`, `smolagents_code` |
+| **BrowseCompPlus** | 100 | `tool_calling`, DeepSeek V3.2 | Kimi K2.5 | `openai_solo`, `smolagents_code`, `claude_code` |
 | **Airline** | 50 | GPT-4.1 | Claude 3.7 Sonnet, GPT-4.1 mini, o4-mini | None recorded |
 | **Retail** | 114 | GPT-4.1 | Claude 3.7 Sonnet, GPT-4.1 mini, o4-mini | None recorded |
 
-This gives **14 comparisons**: 11 changes of model and 3 changes of agent.
+This gives **14 comparisons**: 10 changes of model and 4 changes of agent.
 
-Claude Opus 4.5 with `tool_calling` is the original for Exgentic because the first experiment also used Claude, and `tool_calling` is the plainest of the recorded agents. The choice was made without looking at costs. Three BrowseCompPlus versions differ in one way but are excluded because they share too few jobs with the original: DeepSeek V3.2 (13), Kimi K2.5 (13) and `claude_code` (51).
+Claude Opus 4.5 with `tool_calling` is the original for AppWorld because the first experiment also used Claude, and `tool_calling` is the plainest of the recorded agents. The choice was made without looking at costs. The original for BrowseCompPlus is explained below.
+
+### Correction before grading
+
+**Date:** 2026-12-24, before any prediction was graded and before any cost was calculated or compared. Approved by the owner.
+
+BrowseCompPlus was first planned with Claude Opus 4.5 as the original, compared with Gemini 3 Pro, GPT-5.2, `openai_solo` and `smolagents_code`. The check of token fields required by step 1 showed that these records contain estimated tokens, not the usage reported by the model provider:
+- For the same first request, Claude and Gemini have identical input counts in all 100 jobs. Different providers count tokens differently, and in AppWorld the counts differ in all 100 jobs.
+- None of these requests has a response number from the provider, and each has the same start and end time.
+- The first counts are smaller than the message text alone, although a real request also includes the descriptions of the tools.
+- The records of `smolagents_code` with these three models give running totals instead of the tokens of each request.
+
+BrowseCompPlus therefore uses the versions with measured usage. One condition was added to the rule for choosing comparisons: both versions must have measured usage. The rest of the rule is unchanged. The original is `tool_calling` with DeepSeek V3.2. Kimi K2.5 was the only other possible original with measured usage, but two successful requests in its `claude_code` version have no token count, so that comparison could not be graded. The first plan excluded DeepSeek V3.2 and Kimi K2.5 because they share only 13 jobs with the Claude original. They were run on a largely different set of 100 jobs. All the versions now used share that set, so all 100 jobs are matched.
+
+The new records were checked in the same way, without calculating costs. No session shows running totals: in none of the four agents with DeepSeek does the output count rise throughout a session. The number of characters per input token stays stable from the start to the end of a session, so the counts belong to single requests and include cached text. The recorded session totals equal the sum of the requests.
+
+The pass criteria are unchanged. Because there are now four agent changes, all four must meet the first criterion before the report may claim that Foresight works for agent changes.
+
+The program refuses to grade any Exgentic version in which a successful request has token counts but no response number. A successful request with zero input tokens is treated as having no token count, because a real request always has input.
 
 ## Method
 
@@ -72,6 +90,30 @@ Claude Opus 4.5 with `tool_calling` is the original for Exgentic because the fir
 
    The average cost of running each method's sample is also reported, because samples of the same size can differ in cost.
 
+## List prices
+
+These are the prices used in step 1, in US dollars per million tokens, checked on 2026-12-24. Several of these models have been withdrawn, so some prices come from saved copies of the official page.
+
+| Model | Input | Output | Source |
+|---|---|---|---|
+| GPT-4.1 | $2.00 | $8.00 | [OpenAI](https://developers.openai.com/api/docs/models/gpt-4.1) |
+| GPT-4.1 mini | $0.40 | $1.60 | [OpenAI](https://developers.openai.com/api/docs/models/gpt-4.1-mini) |
+| o4-mini | $1.10 | $4.40 | [OpenAI](https://developers.openai.com/api/docs/models/o4-mini) |
+| Claude 3.7 Sonnet | $3.00 | $15.00 | [Anthropic, launch announcement](https://www.anthropic.com/news/claude-3-7-sonnet) |
+| Claude Opus 4.5 | $5.00 | $25.00 | [Anthropic](https://platform.claude.com/docs/en/about-claude/pricing) |
+| Gemini 3 Pro (preview), requests up to 200,000 input tokens | $2.00 | $12.00 | [Google, saved 2026-01-15](https://web.archive.org/web/20260115221434/https://ai.google.dev/gemini-api/docs/pricing) |
+| Gemini 3 Pro (preview), larger requests | $4.00 | $18.00 | Same page |
+| DeepSeek V3.2 | $0.28 | $0.42 | [DeepSeek, saved 2026-01-14](https://web.archive.org/web/20260114133550/https://api-docs.deepseek.com/quick_start/pricing) |
+| Kimi K2.5 | $0.60 | $3.00 | [Moonshot, saved 2026-05-15](https://web.archive.org/web/20260515072717/https://platform.kimi.ai/docs/pricing/chat-k25.md) |
+
+### Details settled before grading
+
+- "Sampled jobs needed" uses only the condition of being within 10%. It uses 200 repetitions, each with a new list of 1,000 simulated jobs, so it is approximate.
+- In a stress test of an unchanged application, the changed cost of a job is the cost of its drawn original run.
+- Stress tests use 30 sampled jobs. They can be run only after the official result is saved, because they reveal it. The official command calculates seeds 1 and 2 and the leave-one-out check itself, and shows them together with the official result.
+- Leave-one-out also draws new random samples, so a "fragile" result can partly be due to chance.
+- If any comparison cannot be graded, the program stops without showing costs or errors.
+
 ## Pass criteria
 
 The result is decided with 30 sampled jobs and seed 0. Foresight passes if both statements are true:
@@ -85,7 +127,7 @@ If any comparison cannot be graded, there is no overall result.
 
 "12 of 14" is a decision rule, not a statistical test, because the comparisons share jobs and originals. It is easier than the first experiment, in which every version had to be accurate. The simple estimate is weak here, so meeting the second criterion alone is little evidence.
 
-**Limits on what a pass may claim.** Results are also shown separately for model changes and agent changes. If fewer than all 3 agent changes meet the first criterion, the report must not claim that Foresight works for agent changes, even if the overall result is a pass. If the average errors of Foresight and plain random sampling differ by less than 0.5 percentage points, the report says that there is no clear difference, whatever the official result.
+**Limits on what a pass may claim.** Results are also shown separately for model changes and agent changes. If fewer than all 4 agent changes meet the first criterion, the report must not claim that Foresight works for agent changes, even if the overall result is a pass. If the average errors of Foresight and plain random sampling differ by less than 0.5 percentage points, the report says that there is no clear difference, whatever the official result.
 
 **This test may be impossible to pass.** If identical runs differ widely in cost, even a perfect method cannot be within 10% often enough, especially for airline, where only 20 jobs remain. The threshold is kept because 10% is what the product should promise.
 
@@ -121,6 +163,10 @@ Each situation is applied in two ways: to an unchanged application, where the ch
 
 - All the applications are agents. No public data was found with costs before and after a change for a retrieval (RAG) system, a document pipeline or an application that combines models. These require new paid runs.
 - There are no small prompt changes in the open set. Changing the whole agent is a much larger change than most pull requests.
+- Some versions break often. The numbers of sessions, out of 100, that stopped early are listed here, and were recorded before grading. Stopped sessions are kept at their recorded cost and failed requests count as free, so these comparisons partly measure how often an agent breaks, and costs may be understated.
+  - AppWorld: 17 for the original, 12 for DeepSeek V3.2, 10 for Kimi K2.5, 1 for Gemini 3 Pro and 23 for `openai_solo`, which also had 272 failed requests
+  - BrowseCompPlus: 2 for the original, 26 for Kimi K2.5, 38 for `openai_solo` (which also had 229 failed requests), 0 for `smolagents_code` and 2 for `claude_code`
+- The customer-service files differ in small ways other than the model. GPT-4.1 mini was run with another version of the test program, and o4-mini used high reasoning effort and no temperature setting.
 - The same jobs and original appear in several comparisons, so the 14 results are not independent.
 - The tasks come from benchmarks, not from real users, and the customers in tau2-bench are played by AI.
 - With one run of each job, Exgentic cannot show how much of an error is caused by chance.

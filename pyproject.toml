@@ -9,6 +9,11 @@ dependencies = [
     "numpy>=2",
 ]
 
+[project.optional-dependencies]
+data = [
+    "pyarrow>=27.0.0",
+]
+
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"

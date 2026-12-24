@@ -260,6 +260,13 @@ All entries were recorded on **2026-12-23**. If a decision changes, a new entry 
 - **Reason:** On the first experiment's data, a simple regression was only slightly better than the current method (2.48% against 2.63% average error for one application, with 10 sampled jobs), and mixing in the results of earlier changes made predictions worse. These figures come from data already seen, so they are only a guide.
 - **Consequences:** Machine learning may improve the starting estimate, but the final figure is always corrected by measured runs. A learned method is adopted only if it is more accurate on new data.
 
+### 29. Measured token counts for BrowseCompPlus
+- **Context:** A check before grading showed that the BrowseCompPlus records of Claude, Gemini and GPT-5.2 contain estimated tokens instead of measured usage. Four of the 14 comparisons depended on them.
+- **Options:** (A) Use DeepSeek V3.2 as the original, with the versions that have measured usage. (B) Grade only the other 10 comparisons under new criteria. (C) Keep the plan, which would give no overall result.
+- **Decision:** A, approved by the owner on 2026-12-24, before any cost or prediction error was seen.
+- **Reason:** It keeps 14 comparisons and the same pass criteria.
+- **Consequences:** This changes the list of comparisons in decision 27. There are now 10 model changes and 4 agent changes, and all 4 agent changes must meet the first criterion before any claim about them. All 100 BrowseCompPlus jobs are still matched. See [phase2.md](phase2.md#correction-before-grading).
+
 ---
 
 ## Confirmed items
