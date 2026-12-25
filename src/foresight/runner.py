@@ -48,7 +48,7 @@ INTERRUPTED = "interrupted"
 _ADDED_COLUMNS = (("result", "TEXT"), ("provider_seconds", "REAL NOT NULL DEFAULT 0"),
                   ("held_seconds", "REAL NOT NULL DEFAULT 0"))
 _CACHE_COUNTS = ("cache_read_tokens", "cache_write_5m_tokens", "cache_write_1h_tokens")
-MAX_RESULT_BYTES = 10_000
+MAX_RESULT_BYTES = 1_000_000  # An execution path is long (path_trace/).
 RETRY_WAIT = 30  # Seconds before a job is repeated after a temporary failure.
 # The reasons a response ends that do not mean something went wrong.
 NORMAL_ENDINGS = ("end_turn", "tool_use")
