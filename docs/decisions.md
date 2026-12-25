@@ -142,10 +142,10 @@ This document records the main design decisions of Foresight, the alternatives c
 ### 14. Enforce a fixed spending limit
 **2026-12-23**
 
-- **Decision:** The initial evaluation may not spend more than **$35**. The spending guard reserves the highest possible cost of each request and blocks any request that could exceed the limit.
-- **Context:** The first limit was $20. The pilot showed that the full experiment would cost about $32, so the limit was raised instead of reducing the number of jobs.
+- **Decision:** The project may not spend more than **$50** in total. The spending guard reserves the highest possible cost of each request and blocks any request that could exceed the limit.
+- **Context:** The first limit was $20. The pilot showed that the full experiment would cost about $32, so the limit was raised to $35 instead of reducing the number of jobs. It was raised to $50 on 2026-12-25 for the test on a real application.
 - **Alternative:** Batch processing, at half the price. It was not used because the experiment could have taken more than a day. The unfinished code is not part of the main branch.
-- **Consequence:** The evaluation cost $33.41 in total.
+- **Consequence:** The first four evaluations cost $33.41, which leaves $16.59.
 
 ### 15. Keep the technology small
 **2026-12-23**
@@ -174,5 +174,6 @@ This document records the main design decisions of Foresight, the alternatives c
 | Test only changes of model, with the price ratio as the baseline | [2](#2-measure-the-changed-application), [7](#7-correct-a-simple-estimate-with-a-sample) | Success with model changes would not show that prompt and code changes can be predicted |
 | Require a smaller error than the simple estimate in every version | [11](#11-judge-improvement-on-average) | One version could decide the result by chance |
 | Spending limit of $20, with batch processing | [14](#14-enforce-a-fixed-spending-limit) | The full experiment needed about $32 at standard prices |
+| Spending limit of $35 | [14](#14-enforce-a-fixed-spending-limit) | A test on a real application needs paid runs |
 | Always run a fixed number of jobs | [8](#8-choose-the-sample-size-by-measuring) | No fixed number suited every application |
 | Apply the 10% target to the jobs not run, and never run more than half of a list | [9](#9-apply-the-target-to-the-whole-list) | More jobs could make the target harder to reach, and the half-list rule increased the error for the whole list |

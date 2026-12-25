@@ -21,7 +21,7 @@ from pathlib import Path
 from foresight.prices import format_dollars, from_dollars
 
 # Approved by the project owner. Do not raise this without their agreement.
-HARD_LIMIT = from_dollars(35)
+HARD_LIMIT = from_dollars(50)
 
 # The spending history lives in this file. Deleting it would reset the total to
 # $0, so never delete it. Paid calls are only allowed with this file.

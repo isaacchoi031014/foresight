@@ -2,9 +2,9 @@
 
 | | |
 |---|---|
-| **Status** | Approved. The prediction engine and four evaluations are complete. The product has not been built |
+| **Status** | Approved. The prediction engine and four evaluations are complete. Integration with a real application is being designed |
 | **Last updated** | 2026-12-25 |
-| **Next step** | Decide between testing on a real application and interviewing potential users. Work on the prediction formula is paused |
+| **Next step** | Review the [integration design](docs/integration.md), then build it with a simulated provider at no cost. Work on the prediction formula is paused |
 
 ## Objective
 
@@ -19,7 +19,7 @@ The change may affect the model, the prompt, the code or all three. Foresight ru
 | **1. Prove the method** | Predict cost changes on four purpose-built applications | Complete: [passed](docs/experiments.md#full-experiment) |
 | **2. Validate independently** | Test the unchanged predictor on public records | Complete: [not passed](docs/validation-results.md) |
 | **3. Improve the predictor** | Choose the number of jobs by measuring | Complete: [passed](docs/holdout-results.md) on lists of about 100 jobs, and [narrowly](docs/long-list-results.md) on about 500 |
-| **4. Test real applications** | Predict actual prompt and code changes, without code specific to the application | Not started. Needs a new budget |
+| **4. Test real applications** | Predict actual prompt and code changes, without code specific to the application | In design: see [Integration](docs/integration.md) |
 | **5. Build the GitHub App** | Detect affected calls, replay safely and comment on pull requests | Not started |
 | **6. Learn from use** | Improve samples and ranges from past predictions | Not started |
 | **7. Predict cost per user** | Estimate average cost per end user from cost records | Not started |
@@ -57,11 +57,11 @@ Each stage depends on the results of the earlier ones.
 
 | | Amount |
 |---|---|
-| **Hard limit** | **$35.00** |
+| **Hard limit** | **$50.00** |
 | Spent | $33.41 |
-| Remaining | $1.59 |
+| Remaining | $16.59 |
 
-Every paid step needs the project owner's approval, and every paid request passes through the [spending guard](docs/architecture.md#spending-control). A test on real applications needs a new limit.
+Every paid step needs the project owner's approval, and every paid request passes through the [spending guard](docs/architecture.md#spending-control). The remaining amount is reserved for stage 4.
 
 ## Tools
 

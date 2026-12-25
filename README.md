@@ -114,6 +114,7 @@ docs/              Design, method and evaluation
 |---|---|
 | [Architecture](docs/architecture.md) | Components, data flow and the planned product |
 | [Prediction method](docs/predictor-v2.md) | Algorithm, formulas and supporting evidence |
+| [Integration](docs/integration.md) | Design for connecting an external application (proposed) |
 | [Evaluation](docs/evaluation.md) | Summary of all tests, with protocols and results |
 | [Design decisions](docs/decisions.md) | Main decisions, alternatives and consequences |
 | [Project plan](PLAN.md) | Status, scope, budget and roadmap |

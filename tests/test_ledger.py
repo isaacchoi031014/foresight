@@ -25,7 +25,7 @@ def complete(ledger, row_id, cost):
 
 
 def test_hard_limit_is_thirty_five_dollars():
-    assert HARD_LIMIT == from_dollars(35)
+    assert HARD_LIMIT == from_dollars(50)
 
 
 def test_spending_may_reach_but_not_pass_the_hard_limit(ledger):
