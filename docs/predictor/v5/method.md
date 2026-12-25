@@ -7,6 +7,7 @@ A language model reads a code change and judges which jobs it is likely to affec
 | **Status** | **Not adopted.** [Experiment 6](../../experiments/06-ai-guided-sampling/results.md) was not passed. The design and its corrections after two reviews were written on 2026-12-26, before any label existed |
 | **Current predictor** | [Version 2](../v2/method.md), unchanged |
 | **Test** | [Experiment 6](../../experiments/06-ai-guided-sampling/protocol.md) |
+| **Continued in** | [Version 6](../v6/method.md), which asks which parts of the application a change affects |
 
 ## Idea
 

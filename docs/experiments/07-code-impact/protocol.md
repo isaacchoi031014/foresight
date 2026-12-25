@@ -4,7 +4,7 @@ Can Foresight tell which jobs a pull request affects, and does this make its pre
 
 | | |
 |---|---|
-| **Status** | Fixed on 2026-12-26, before any AI answer and any paid run of this experiment, and corrected after a statistical review |
+| **Status** | Fixed on 2026-12-26, before any AI answer and any paid run of this experiment, and corrected after a statistical review. Completed on the same day: [results](results.md) |
 | **Budget** | At most $1.20 for the AI analysis and $5.60 for the application, and in no case more than the remaining project budget ($7.31) |
 | **Application** | PR-Agent with Claude Sonnet 5.5 and three commands: `review`, `describe` and `improve` |
 

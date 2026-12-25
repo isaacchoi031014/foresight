@@ -142,6 +142,15 @@ This document records the main design decisions of Foresight, the alternatives c
 - **Alternative:** Measure likely affected jobs more often. This helps with a correct AI and large effects, but does harm if the AI is wrong.
 - **Consequence:** $1.50 of planned runs was not spent. An AI may still be useful for *explaining* a prediction, which has not been tested.
 
+### 22. Use AI code analysis for explanations, not for predictions
+**2026-12-26**
+
+- **Decision:** Version 2 keeps predicting all jobs. [Version 6](../predictor/v6/method.md), which leaves the jobs that a change does not affect at their recorded cost, is not adopted. Its AI analysis may be shown to the user as an explanation.
+- **Context:** In [experiment 7](../experiments/07-code-impact/results.md), the AI identified the affected commands almost perfectly for about $0.02 per pull request, and the error fell by about 40%. The 90% range was right in only 69% of the repetitions in one comparison, below the required 85%.
+- **Reason:** The rule was fixed before the results. A prediction that looks more certain than it is would mislead the user.
+- **Alternative:** Adopt version 6 because its average error is lower. This would have changed a criterion after seeing the result.
+- **Consequence:** A better estimate of the variation between two identical runs could make version 6 usable. It needs new data and a new test.
+
 ---
 
 ## Evaluation
@@ -192,7 +201,7 @@ This document records the main design decisions of Foresight, the alternatives c
 - **Decision:** The project may not spend more than **$75** in total. The spending guard reserves the highest possible cost of each request and blocks any request that could exceed the limit.
 - **Context:** The first limit was $20. The pilot showed that the full experiment would cost about $32, so the limit was raised to $35 instead of reducing the number of jobs. It was raised to $50, and then to $75, on 2026-12-25 for the tests on real applications.
 - **Alternative:** Batch processing, at half the price. It was not used because the experiment could have taken more than a day. The unfinished code is not part of the main branch.
-- **Consequence:** The first four evaluations cost $33.41, the three-application experiment $34.22 and experiment 6 $0.06. $7.31 remains.
+- **Consequence:** The first four evaluations cost $33.41, the three-application experiment $34.22, experiment 6 $0.06 and experiment 7 $5.15. $2.17 remains.
 - **Raised on 2026-12-25:** For the joint test of [three external applications](#17-test-three-external-applications-together), the owner raised the limit from $50 to $75 and approved the paid runs of this experiment in advance, on condition that money is not wasted.
 
 ### 15. Keep the technology small

@@ -2,9 +2,9 @@
 
 | | |
 |---|---|
-| **Status** | Approved. The prediction engine, the integration with external applications and six evaluations are complete |
+| **Status** | Approved. The prediction engine, the integration with external applications and seven evaluations are complete |
 | **Last updated** | 2026-12-26 |
-| **Next step** | Decide with the project owner whether to improve the simple estimate, test more applications or examine demand. A new formula ([version 3](../predictor/v3/comparison.md)), [numerical job features](../predictor/v4/feature-check.md) and [AI-guided sampling](../experiments/06-ai-guided-sampling/results.md) gave no clear improvement |
+| **Next step** | Decide with the project owner whether to correct the range of [version 6](../experiments/07-code-impact/results.md), build a first pull request comment or examine demand. Version 6 halved the error in one comparison but its range was too narrow in another. A new formula ([version 3](../predictor/v3/comparison.md)), [numerical job features](../predictor/v4/feature-check.md) and [AI-guided sampling](../experiments/06-ai-guided-sampling/results.md) gave no clear improvement |
 
 ## Objective
 
@@ -18,7 +18,7 @@ The change may affect the model, the prompt, the code or all three. Foresight ru
 |---|---|---|
 | **1. Prove the method** | Predict cost changes on four purpose-built applications | Complete: [passed](../experiments/01-internal-apps/results.md) |
 | **2. Validate independently** | Test the unchanged predictor on public records | Complete: [not passed](../experiments/02-exgentic-tau2/results.md) |
-| **3. Improve the predictor** | Choose the number of jobs by measuring | Complete: [passed](../experiments/03-holdout/results.md) on lists of about 100 jobs, and [narrowly](../experiments/04-swe-bench/results.md) on about 500. Three further ideas were tested and not adopted: [shrinkage](../predictor/v3/comparison.md), [job features](../predictor/v4/feature-check.md) and [AI-guided sampling](../experiments/06-ai-guided-sampling/results.md) |
+| **3. Improve the predictor** | Choose the number of jobs by measuring | Complete: [passed](../experiments/03-holdout/results.md) on lists of about 100 jobs, and [narrowly](../experiments/04-swe-bench/results.md) on about 500. Four further ideas were tested and not adopted: [shrinkage](../predictor/v3/comparison.md), [job features](../predictor/v4/feature-check.md), [AI-guided sampling](../experiments/06-ai-guided-sampling/results.md) and [code impact analysis](../experiments/07-code-impact/results.md) |
 | **4. Test real applications** | Predict actual prompt and code changes, without code specific to the application | Tested on three applications: [not passed](../experiments/05-pr-agent-paperqa-gptme/results.md). Connection worked for all three; PaperQA met every criterion, PR-Agent and gptme each missed one |
 | **5. Build the GitHub App** | Detect affected calls, replay safely and comment on pull requests | Not started |
 | **6. Learn from use** | Improve samples and ranges from past predictions | Not started |
@@ -42,7 +42,7 @@ Each stage depends on the results of the earlier ones.
 - Analysis of recorded data from any provider
 
 **Postponed**
-- Automatic detection of the AI calls affected by a code change
+- Automatic detection of the AI calls affected by a code change. A prototype was accurate on PR-Agent in [experiment 7](../experiments/07-code-impact/results.md), but is not part of the product
 - Importing customers' records. An importer for OpenTelemetry, a common standard for application records, exists
 - The GitHub App
 - Average cost per end user. A machine learning method must first be more accurate than a simple average
@@ -58,8 +58,8 @@ Each stage depends on the results of the earlier ones.
 | | Amount |
 |---|---|
 | **Hard limit** | **$75.00** |
-| Spent | $67.69 |
-| Remaining | $7.31 |
+| Spent | $72.83 |
+| Remaining | $2.17 |
 
 Every paid step needs the project owner's approval, and every paid request passes through the [spending guard](../architecture/overview.md#spending-control).
 

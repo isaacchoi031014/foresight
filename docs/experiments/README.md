@@ -1,6 +1,6 @@
 # Experiments
 
-Foresight has been tested in six experiments. In each one, the method and pass criteria were fixed in writing before any prediction was graded.
+Foresight has been tested in seven experiments. In each one, the method and pass criteria were fixed in writing before any prediction was graded.
 
 ## Results
 
@@ -25,6 +25,8 @@ Foresight has been tested in six experiments. In each one, the method and pass c
 - The experiments differ in data, sample size and criteria. Their figures are not directly comparable.
 
 **[6. AI-guided sampling](06-ai-guided-sampling/results.md)** (2026-12-26, $0.06) tested an addition to version 2 and is therefore not part of the table. An AI judged which jobs a change affects, and the sample was balanced accordingly. **Not passed:** the error fell from 3.6% to 3.4% on one new comparison, and a pass was out of reach. The planned paid runs were not needed.
+
+**[7. Code impact analysis](07-code-impact/results.md)** (2026-12-26, $5.15) tested whether an AI can tell which commands of PR-Agent a pull request affects, and whether this improves predictions. The AI found all 13 affected commands and released 43 of 44 unaffected ones. The error fell from 4.7% to 2.0% and from 6.1% to 4.2%. **Not passed:** in the second comparison, the 90% range was right in only 69% of the repetitions instead of the required 85%. A free comparison of rehearsed requests was as accurate as the AI.
 
 ## Conclusions
 
@@ -75,4 +77,6 @@ Experiments 2 to 4 used recorded data and cost nothing. Experiment 6 used record
 | 2026-12-25 | Experiment 5: PR-Agent and gptme | Sonnet 5.5, Opus 5.5 | 60 jobs on 3 versions of each | $11.2941 | Completed; 360 of 360 count; 1 application error. Some jobs came from the cost check |
 | 2026-12-25 | Experiment 5: PaperQA | Sonnet 5.5, Opus 5.5 | 60 jobs on 3 versions | $22.1540 | Completed; 180 of 180 count. Some jobs came from the cost check. Overall result of the three: [NOT PASSED](05-pr-agent-paperqa-gptme/results.md) |
 | 2026-12-26 | Experiment 6: AI judgment of 114 jobs | Sonnet 5.6 | 1 request | $0.0567 | Completed; usable. Overall result: [NOT PASSED](06-ai-guided-sampling/results.md). The 40 planned jobs of PR-Agent ($1.50) were not run |
-| | **Total** | | | **$67.6873** | |
+| 2026-12-26 | Experiment 7: AI analysis of 20 pull requests | Sonnet 5.6 | 20 requests | $0.4535 | Completed; all usable. Criteria 1 and 2 met |
+| 2026-12-26 | Experiment 7: PR-Agent with three commands | Sonnet 5.5 | 30 diffs, 180 runs, 204 requests | $4.6925 | Completed; 180 of 180 count. Overall result: [NOT PASSED](07-code-impact/results.md) |
+| | **Total** | | | **$72.8333** | |

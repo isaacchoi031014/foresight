@@ -148,7 +148,7 @@ def more_candidates(paths: Paths) -> list[dict]:
 def extend(paths: Paths) -> dict:
     """Add the older pull requests that change a request to the plan, before any answer."""
     plan = json.loads(paths.plan.read_text(encoding="utf-8"))
-    if "more" in plan or paths.answers.exists():
+    if "more" in plan or paths.answers.exists() or paths.answers.with_suffix(".partial").exists():
         raise SystemExit("The plan was extended already, or answers exist.")
     rehearsals, unusable, found = read_rehearsals(paths), [], []
     listed = json.loads((paths.data / "more-candidates.json").read_text(encoding="utf-8"))
@@ -399,7 +399,7 @@ def wilson(right: int, count: int) -> tuple[float, float]:
     z, share = 1.96, right / count
     middle = (share + z**2 / (2 * count)) / (1 + z**2 / count)
     reach = z / (1 + z**2 / count) * math.sqrt(share * (1 - share) / count + z**2 / (4 * count**2))
-    return middle - reach, middle + reach
+    return max(0.0, middle - reach), min(1.0, middle + reach)
 
 
 def count(listed: list[dict], answers: dict, method: str) -> dict:
@@ -441,13 +441,24 @@ def grade(paths: Paths) -> tuple[dict, str]:
             sum(a["cut"] for a in own),
         ), "",
     ]  # fmt: skip
-    for method, name in (("ai", "AI analysis"), ("static", "Static only"), ("every", "Every command")):
-        r = results[method]
-        parts = []
-        for a, b in (("found", "affected"), ("released", "unaffected")):
-            low, high = wilson(r[a], r[b])
-            parts.append(f"{b} {a} {r[a]}/{r[b]} = {share(r, a, b):.0%} ({low:.0%}-{high:.0%})")
-        lines.append(f"{name}: " + "; ".join(parts))
+    methods = (("ai", "AI analysis"), ("static", "Static only"), ("every", "Every command"))
+
+    def show(counts: dict) -> None:
+        for method, name in methods:
+            r, parts = counts[method], []
+            for a, b in (("found", "affected"), ("released", "unaffected")):
+                low, high = wilson(r[a], r[b])
+                parts.append(f"{b} {a} {r[a]}/{r[b]} = {share(r, a, b):.0%} ({low:.0%}-{high:.0%})")
+            lines.append(f"{name}: " + "; ".join(parts))
+
+    show(results)
+    if "more" in plan:
+        older = json.loads((paths.data / "more-candidates.json").read_text(encoding="utf-8"))
+        older = {one["commit"] for one in older}
+        first = [one for one in listed if one["commit"] not in older]
+        results["without_older"] = {method: count(first, answers, method) for method, _ in methods}
+        lines += ["", f"Without the {len(listed) - len(first)} added older pull requests:"]
+        show(results["without_older"])
     lines += ["", f"Criterion 1, safe: {'met' if results['safe'] else 'NOT met'}",
               f"Criterion 2, useful: {'met' if results['useful'] else 'NOT met'}", ""]  # fmt: skip
     for one in listed + plan["part_2"]:

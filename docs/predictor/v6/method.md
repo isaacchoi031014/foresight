@@ -1,10 +1,10 @@
 # Version 6: code impact analysis
 
-Before any paid run, Foresight determines which jobs a code change can affect. Only those jobs need to be run in number. The others keep their recorded cost, and a few of them are run as a check.
+Before any paid run, Foresight determines which jobs a code change can affect. Most of the sample is spent on those jobs. The others keep their recorded cost, and a few of them are run as a check.
 
 | | |
 |---|---|
-| **Status** | Design, written on 2026-12-26 and corrected after a statistical review, before any result existed |
+| **Status** | **Not adopted for predictions.** [Experiment 7](../../experiments/07-code-impact/results.md) was not passed: the labels were right and the error was lower, but the range was too narrow in one of two comparisons. The AI analysis is kept to explain a change. The design was written on 2026-12-26, before any result existed |
 | **Current predictor** | [Version 2](../v2/method.md), unchanged |
 | **Test** | [Experiment 7](../../experiments/07-code-impact/protocol.md) |
 | **Relation to version 5** | [Version 5](../v5/method.md) asked an AI how strongly each *job* reacts, and only balanced the sample. It is graded and closed, so this extension has its own number |
@@ -86,8 +86,9 @@ These are averages over both agents and four effects (x0.6, x1.0, x1.3 and x2.0)
 
 ## Limits
 
+- **A few check jobs cannot measure rare, large variation.** In experiment 7, three of 90 jobs caused most of the variation between two identical runs, and the range was too narrow when the checks missed them.
 - **The range assumes that the classification is right.** The check jobs only find effects that most of them share. See the simulation below.
-- **For applications that send all requests in a rehearsal, step 4 alone may be sufficient.** Then the AI adds explanations and a second opinion, but no accuracy. The experiment measures this.
+- **For applications that send all requests in a rehearsal, step 4 alone may be sufficient.** Then the AI adds explanations and a second opinion, but no accuracy. In experiment 7, this was the case.
 - Static analysis understands functions in Python only. Calls through computed names are missed by it.
 - Execution paths come from simulated answers. Code that runs only after certain real answers does not appear.
 - Changes outside the code, such as a provider's model update, are not visible.

@@ -300,3 +300,20 @@ def test_older_prompt_changes_are_added_once_and_before_any_answer(paths):
     assert plan["part_1"][-1]["commit"] == "b" * 40 and len(plan["part_1"]) == 19
     with pytest.raises(SystemExit, match="extended already"):
         impact_benchmark.extend(paths)
+    answers = {
+        one["commit"]: {"ai": one["affected"], "static": list(COMMANDS), "asked": True, "cut": False,
+                        "kept_lines": 1, "impact": {"cost": 0, "groups": []}}
+        for one in plan["part_1"] + plan["part_2"]
+    }  # fmt: skip
+    paths.answers.write_text(json.dumps(answers))
+    results, text = impact_benchmark.grade(paths)
+    added = len(plan["part_1"][-1]["affected"])
+    assert results["ai"]["found"] - results["without_older"]["ai"]["found"] == added > 0
+    assert "Without the 1 added older pull requests:" in text
+
+
+def test_the_list_is_not_extended_after_some_answers_exist(paths):
+    select(paths)
+    paths.answers.with_suffix(".partial").write_text("{}")
+    with pytest.raises(SystemExit, match="answers exist"):
+        impact_benchmark.extend(paths)

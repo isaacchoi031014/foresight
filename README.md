@@ -64,6 +64,8 @@ The first two experiments used version 1 of the predictor, and the others used v
 
 A third version, which trusts the simple estimate more when the evidence is weak, was [not more accurate](docs/predictor/v3/comparison.md) and was not adopted. Learning from the number of requests and the input size of each job [did not help either](docs/predictor/v4/feature-check.md). Letting an AI judge which jobs a change affects was better than chance, but [reduced the error only from 3.6% to 3.4%](docs/experiments/06-ai-guided-sampling/results.md).
 
+**Code impact analysis** is the most promising extension. An AI reads a pull request, reduced from about 60,000 lines to a few dozen, and decides which commands it affects. It found 13 of 13 affected commands and cleared 43 of 44 others for about $0.02 per pull request. The prediction error fell from 4.7% to 2.0% and from 6.1% to 4.2%, but the 90% range was too narrow in the second case, so the extension [did not pass](docs/experiments/07-code-impact/results.md) and is not used for predictions.
+
 See [Experiments](docs/experiments/README.md) for the full summary, with links to each protocol and result.
 
 ## Limitations
@@ -107,7 +109,7 @@ Spending and paid answers are stored in `data/foresight.db`. The spending limit 
 ```
 src/foresight/     Prediction engine, spending guard, graders and record importers
 src/test_app/      Four sample applications used in the first experiment
-src/validation/    Commands for experiments 2 to 6
+src/validation/    Commands for experiments 2 to 7
 apps/              Configuration and job lists of the external applications
 tests/             Automated tests
 docs/              Design, method and evaluation
@@ -118,8 +120,8 @@ docs/              Design, method and evaluation
 ```
 docs/
 ├── architecture/    How the system is built, and how external applications are connected
-├── predictor/       The prediction method: v1, v2 (current), v3 to v5 (not adopted)
-├── experiments/     Protocol and results of each of the six experiments
+├── predictor/       The prediction method: v1, v2 (current), v3 to v6 (not adopted)
+├── experiments/     Protocol and results of each of the seven experiments
 ├── decisions/       Main decisions, alternatives and consequences
 └── planning/        Status, scope, budget and next steps
 ```
