@@ -30,6 +30,38 @@ def test_version_2_gives_the_figures_of_the_earlier_grader():
     assert found["v2: inside"] == pytest.approx(old["inside"].mean())
 
 
+def test_several_runs_and_steps_as_in_the_holdout_test():
+    rng = np.random.default_rng(9)
+    simple = rng.integers(1000, 9000, (110, 4))
+    changed = (simple * rng.lognormal(0.3, 0.5, (110, 4))).astype(np.int64)
+    rows = tuple(
+        tuple(JobEstimate("telecom", f"{i:03}", int(v), int(v), False) for v in row)
+        for i, row in enumerate(simple)
+    )
+    one = Case("t", "holdout", "telecom", rows, changed, (30,), 75)
+    found = play((one, 40))
+    jobs = compare_v3.evaluate.Jobs(
+        one.app, tuple(r[0].job_id for r in rows), rows, simple, simple, changed, changed
+    )
+    old = holdout.play((jobs, 0, 40), max_jobs=75, fixed=(30,))
+    assert found["largest"]["jobs"] > 50
+    for size, method in (("largest", "v2"), ("30", "fixed 30")):
+        for name in ("error", "unseen_error", "inside"):
+            mine = found[size][f"v2: {name.replace('_', ' ')}"]
+            assert mine == pytest.approx(old[method][name].mean())
+    assert found["largest"]["v2: reached"] == pytest.approx(old["v2"]["success"].mean())
+
+
+def test_a_difference_from_the_published_errors_stops_the_comparison():
+    cases = [case("a")]
+    results = [play((cases[0], 5))]
+    error = results[0]["largest"]["v2: error"]
+    compare_v3.check_earlier(cases, results, {"a": error})
+    for wrong in ({"a": error + 1e-4}, {"b": error}, {}):
+        with pytest.raises(compare_v3.evaluate.Ungradable):
+            compare_v3.check_earlier(cases, results, wrong)
+
+
 def test_version_3_gains_if_the_simple_estimate_is_right_and_follows_a_clear_change():
     right, wrong = play((case(), 200))["30"], play((case(factor=2.0), 200))["30"]
     assert right["simple: error"] < right["v3: error"] < right["v2: error"]
@@ -39,9 +71,9 @@ def test_version_3_gains_if_the_simple_estimate_is_right_and_follows_a_clear_cha
 
 def test_ppi_by_hand():
     jobs = [JobEstimate("a", str(i), 1, s, False) for i, s in enumerate((1, 2, 3, 4, 8))]
-    # cov = 2, var = 1, so the weight is 2 / (1 + 3 / 2) = 0.8.
+    # Every job costs twice its estimate, so the others (4 and 8) cost 24.
     sample = {("a", "0"): 2, ("a", "1"): 4, ("a", "2"): 6}
-    assert ppi(jobs, sample) == pytest.approx(2 * (4 + 0.8 * (6 - 2)))
+    assert ppi(jobs, sample) == pytest.approx(24)
 
 
 def test_the_figures_by_hand():
@@ -85,7 +117,22 @@ def test_the_decision_rule():
 def test_the_whole_comparison_on_artificial_cases():
     cases = [case("a"), case("b", app="other", source="three applications", factor=1.5)]
     results, verdict, stressed, text = compare(cases, 30, 5, 1)
-    assert len(results) == 2 and set(stressed) == {"1", "10", "30"}
+    assert len(results) == 2 and len(stressed) == 6
     assert "GOES FORWARD" in text and "20 jobs, whole list" in text
-    assert stressed["30"]["simple"] < stressed["1"]["simple"]  # Expensive jobs are not foreseen.
+    # Expensive jobs are not foreseen by the simple estimate. Version 3 keeps part of its error.
+    alone = stressed["30 times, nothing else changed"]
+    assert alone["simple"] < alone["v3"] < alone["v2"]
+    assert stressed["1 times, nothing else changed"]["v3"] == pytest.approx(0)
+    many = compare_v3.stress((cases[0], 30, True, 200))
+    assert abs(many["v2"]) < 0.04 and many["v3"] < many["v2"] - 0.03
     assert verdict["applications"] == 2
+
+
+def test_the_theory():
+    # At 0 the two errors can be written down: (1 + k) * D against 2 * D for half of a list.
+    rng = np.random.default_rng(1)
+    z2 = 0.5 * rng.normal(size=400_000) ** 2
+    k = z2 / (1 + z2)
+    expected = np.sqrt(np.mean((1 + k) ** 2 * z2) / np.mean(4 * z2))
+    assert compare_v3.theory(60, 30, 0, 8000)["v3"] == pytest.approx(expected, abs=0.02)
+    assert compare_v3.theory(60, 30, 20, 500)["v3"] == pytest.approx(1, abs=0.01)

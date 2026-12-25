@@ -1,6 +1,6 @@
 """Version 3 of the predictor: it corrects the simple estimate only as far as the evidence goes.
 
-The design is in docs/predictor-v3.md. Version 2 chooses and measures the jobs
+The design is in docs/predictor/v3/method.md. Version 2 chooses and measures the jobs
 and makes its prediction. Version 3 then moves from the simple estimate towards
 that prediction, further if the difference is large compared with its
 uncertainty ("shrinkage"). Both versions run the same jobs. This file only
@@ -120,7 +120,8 @@ def fit(jobs: Iterable[JobEstimate], measured: dict[Key, int]) -> dict:
         influence = influence + w * (s - s_mean) ** 2 / spread
     residuals = residuals / (1 - np.minimum(influence, 0.9))
 
-    correction = variation = 0.0
+    correction = 0.0
+    parts = []  # (variance, degrees of freedom) of each group, as in version 2.
     start = 0
     for ran, left in groups:
         errors = residuals[start : start + len(ran)]
@@ -128,11 +129,11 @@ def fit(jobs: Iterable[JobEstimate], measured: dict[Key, int]) -> dict:
         if left:
             own = float(errors.var(ddof=1))
             correction += left**2 / len(ran) * own
-            variation += left * own
+            parts.append(((left**2 / len(ran) + left) * own, len(ran) - 1))
     return {
         "prediction": float(prediction),
         "correction": scale * correction,
-        "variance": correction + variation,  # Version 2's variance, without the scale.
+        "parts": parts,  # Without the scale.
         "line": bool(line),  # False: version 2 used its single ratio.
     }
 

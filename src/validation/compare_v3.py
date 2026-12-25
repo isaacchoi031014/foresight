@@ -1,6 +1,6 @@
 """Compares version 3 of the predictor with version 2 on records that were already graded.
 
-A check during development, as fixed in docs/predictor-v3.md, not a test: the
+A check during development, as fixed in docs/predictor/v3/method.md, not a test: the
 results of version 2 on these records led to version 3. No paid requests.
 
     uv run python -m validation.compare_v3 --run
@@ -63,12 +63,17 @@ class Case:
 
 
 def ppi(jobs: list[JobEstimate], sample: dict) -> float:
-    """PPI++ for the jobs not run, with one weight for all jobs."""
+    """PPI++ for the jobs not run, with one weight for all jobs.
+
+    The published weight has a further factor 1 / (1 + n / m), because its target
+    is the average of an unlimited population. For the m jobs not run, the error
+    is smallest without it.
+    """
     s = np.array([job.simple_estimate for job in jobs if job.key in sample], dtype=float)
     y = np.array([sample[job.key] for job in jobs if job.key in sample], dtype=float)
     unseen = np.array([job.simple_estimate for job in jobs if job.key not in sample], dtype=float)
     spread = s.var(ddof=1)
-    weight = np.cov(y, s)[0, 1] / ((1 + len(s) / len(unseen)) * spread) if spread else 0.0
+    weight = np.cov(y, s)[0, 1] / spread if spread else 0.0
     return float(len(unseen) * (y.mean() + weight * (unseen.mean() - s.mean())))
 
 
@@ -146,8 +151,11 @@ def play(task: tuple) -> dict:
 
 
 def stress(task: tuple) -> dict:
-    """Average signed error with 1% of the jobs of a long list made more expensive."""
-    case, factor, lists = task
+    """Average signed error with 1% of the jobs of a long list made more expensive.
+
+    unchanged: every job costs its simple estimate, except the expensive ones.
+    """
+    case, factor, unchanged, lists = task
     out = {method: [] for method in METHODS}
     for r in range(lists):
         rng = evaluate.stream(SEED, case.name, STRESS_STREAM, r)
@@ -159,7 +167,7 @@ def stress(task: tuple) -> dict:
             old = case.estimates[row][columns[0, i]]
             job = JobEstimate(case.app, f"{i:04}", old.original_cost, old.simple_estimate, False)
             jobs.append(job)
-            cost = int(case.changed[row, columns[1, i]])
+            cost = old.simple_estimate if unchanged else int(case.changed[row, columns[1, i]])
             costs[job.key] = cost * factor if i in rare else cost
         sample = {k: costs[k] for k in sample_at(sampling_order(jobs, rng), STRESS_RUN)}
         found = figures(jobs, costs, sample)
@@ -168,11 +176,52 @@ def stress(task: tuple) -> dict:
     return {method: float(np.mean(values)) for method, values in out.items()}
 
 
+# --- What theory predicts ---
+
+
+def theory(jobs: int, ran: int, true_error: float, repetitions: int = 20_000) -> dict:
+    """The error of version 3 divided by that of version 2, for one artificial list.
+
+    Every job costs its simple estimate plus an error. The errors of the list have
+    a normal shape, a standard deviation of 1 and an average of true_error /
+    sqrt(ran). true_error is therefore the average error of the simple estimate for
+    the jobs not run, in units of sqrt(Vc). The same list is sampled again and
+    again, without size groups.
+    """
+    rng = np.random.default_rng(SEED)
+    errors = rng.normal(size=jobs)
+    errors = (errors - errors.mean()) / errors.std(ddof=1) + true_error / np.sqrt(ran)
+    left, squares = jobs - ran, {"v2": 0.0, "v3": 0.0, "first draft": 0.0}
+    for _ in range(repetitions):
+        mixed = rng.permutation(errors)
+        measured, actual = mixed[:ran], mixed[ran:].sum()
+        difference = left * measured.mean()
+        variance = left**2 / ran * measured.var(ddof=1)
+        kept = {
+            "v2": 1.0, "v3": predictor_v3.shrink(difference, variance),
+            "first draft": max(0.0, 1 - variance / difference**2),
+        }  # fmt: skip
+        for name, weight in kept.items():
+            squares[name] += (weight * difference - actual) ** 2
+    return {name: float(np.sqrt(squares[name] / squares["v2"])) for name in ("v3", "first draft")}
+
+
+def theory_text() -> str:
+    sizes = ((60, 30), (500, 100), (500, 30))
+    lines = ["Error divided by that of version 2: version 3 (first draft)",
+             f"{'True error':<12}" + "".join(f"{f'{n} of {N} jobs':>20}" for N, n in sizes)]  # fmt: skip
+    for true_error in (0, 0.5, 1, 1.25, 1.5, 2, 2.5, 3, 4, 6):
+        found = [theory(jobs, ran, true_error) for jobs, ran in sizes]
+        lines.append(f"{true_error:<12}" + "".join(
+            f"{f['v3']:>12.2f} ({f['first draft']:.2f})" for f in found))  # fmt: skip
+    return "\n".join(lines)
+
+
 # --- The decision rule ---
 
 
 def judge(cases: list[Case], results: list[dict]) -> dict:
-    """Apply the rule of docs/predictor-v3.md."""
+    """Apply the rule of docs/predictor/v3/method.md."""
     sizes = (str(SMALL), "largest")
 
     def mean(size, name, chosen=None):
@@ -249,6 +298,8 @@ def load_cases(data: Path) -> list[Case]:
                 name, records.config, records.runs[real_apps.ORIGINAL], records.runs[name],
                 records.rehearsals, rules.job_limit,
             )  # fmt: skip
+            if one.left_out:
+                problems[f"{app.name}: {name}"] = f"jobs left out: {one.left_out}"
             changed = np.array([[one.costs[job.key]] for job in one.estimates], dtype=np.int64)
             cases.append(
                 Case(f"{app.name}: {name}", "three applications", app.name,
@@ -257,6 +308,39 @@ def load_cases(data: Path) -> list[Case]:
     if problems or len(cases) != COUNT:
         raise evaluate.Ungradable(f"{len(cases)} of {COUNT} comparisons can be read. {problems}")
     return cases
+
+
+def earlier_errors(results: Path) -> dict[str, float]:
+    """The whole-list error of version 2 that the earlier tests saved, for each comparison."""
+    found = {}
+    for pattern, method in (
+        ("open-holdout-code-*.json", "fixed 30"), ("holdout-*.json", "v2"), ("long-list-*.json", "v2"),
+    ):  # fmt: skip
+        files = sorted(results.glob(pattern))
+        if not files:
+            raise evaluate.Ungradable(f"there is no earlier result {pattern}")
+        saved = json.loads(files[-1].read_text(encoding="utf-8"))
+        listed = saved["comparisons"]
+        names = listed if isinstance(listed, dict) else [one["name"] for one in listed]
+        for name, summary in zip(names, saved["seeds"][str(SEED)]["summaries"], strict=True):
+            found[name] = summary[method]["error"]
+    saved = json.loads((results / "three-apps-result.json").read_text(encoding="utf-8"))
+    for app, one in saved["apps"].items():
+        for change, result in one["seeds"][str(SEED)]["results"].items():
+            found[f"{app}: {change}"] = result["methods"]["v2"]["error"]
+    return found
+
+
+def check_earlier(cases: list[Case], results: list[dict], earlier: dict[str, float]) -> None:
+    """Stop if version 2 does not give the errors that were published."""
+    if set(earlier) != {case.name for case in cases}:
+        raise evaluate.Ungradable("the comparisons are not those of the earlier tests.")
+    wrong = [
+        case.name for case, result in zip(cases, results)
+        if abs(result["largest"]["v2: error"] - earlier[case.name]) > 1e-9
+    ]  # fmt: skip
+    if wrong:
+        raise evaluate.Ungradable(f"version 2 does not repeat its earlier errors: {wrong}")
 
 
 # --- Report ---
@@ -277,6 +361,8 @@ def report(cases: list[Case], results: list[dict], verdict: dict, stressed: dict
                            ("each application equally", verdict["by_application"][size])):
             lines.append(f"  {label:<44}{'':>6}" + "".join(f"{percent(row[m]):>13}" for m in METHODS))
         lines.append(f"  Clear difference: {'yes' if verdict['clear'][size] else 'no'}")
+        if size == "largest":
+            lines.append("  For the open data and the three applications, this is also 30 jobs.")
         for source in dict.fromkeys(case.source for case in cases):
             lines.append(f"  -- {source}")
             for case, result in zip(cases, results):
@@ -286,18 +372,25 @@ def report(cases: list[Case], results: list[dict], verdict: dict, stressed: dict
                         f"  {case.name[:43]:<44}{one['jobs']:>6.0f}"
                         + "".join(f"{percent(one[f'{m}: error']):>13}" for m in METHODS)
                     )
-    lines += ["", "Jobs not run, range and special cases (largest size)",
-              f"  {'':<44}{'v2':>7}{'v3':>7}{'v2 in':>8}{'v3 in':>8}{'weight':>8}{'ext.':>7}"
-              f"{'ratio':>7}{'v2 ok':>7}{'v3 ok':>7}"]  # fmt: skip
-    for case, result in zip(cases, results):
-        one = result["largest"]
-        lines.append(
-            f"  {case.name[:43]:<44}{percent(one['v2: unseen error']):>7}"
-            f"{percent(one['v3: unseen error']):>7}{percent(one['v2: inside']):>8}"
-            f"{percent(one['v3: inside']):>8}{one['weight']:>8.2f}{percent(one['extended']):>7}"
-            f"{percent(one['single ratio']):>7}{percent(one['v2: reached']):>7}"
-            f"{percent(one['v3: reached']):>7}"
-        )
+    columns = (
+        ("v2 unseen", "v2: unseen error"), ("v3 unseen", "v3: unseen error"),
+        ("v2 signed", "v2: signed"), ("v3 signed", "v3: signed"),
+        ("v2 in", "v2: inside"), ("v3 in", "v3: inside"), ("extended", "extended"),
+        ("1 ratio", "single ratio"), ("no range", "no range"),
+        ("v2 ok", "v2: reached"), ("v3 ok", "v3: reached"),
+    )  # fmt: skip
+    for size in (str(SMALL), "largest"):
+        used = [c for c in columns if c[1] in results[0][size]]
+        lines += [
+            "", f"Error of the jobs not run, signed error of the list, range and special cases, {size} jobs",
+            f"  {'':<44}{'list':>6}{'weight':>8}" + "".join(f"{label:>11}" for label, _ in used),
+        ]  # fmt: skip
+        for case, result in zip(cases, results):
+            one = result[size]
+            lines.append(
+                f"  {case.name[:43]:<44}{case.count:>6}{one['weight']:>8.2f}"
+                + "".join(f"{percent(one[name]):>11}" for _, name in used)
+            )
     small = [(c, r["20"]) for c, r in zip(cases, results) if "20" in r]
     if small:
         lines += ["", "20 jobs, whole list", header]
@@ -305,7 +398,7 @@ def report(cases: list[Case], results: list[dict], verdict: dict, stressed: dict
                   for m in METHODS) for c, r in small]  # fmt: skip
     lines += ["", f"1% of {STRESS_JOBS} jobs made more expensive, {STRESS_RUN} run: average signed error"]
     for factor, row in stressed.items():
-        lines.append(f"  {factor + ' times':<50}" + "".join(f"{percent(row[m]):>13}" for m in METHODS))
+        lines.append(f"  {factor:<50}" + "".join(f"{percent(row[m]):>13}" for m in METHODS))
     lines += ["", "Too much worse than version 2:"]
     lines += [f"  {w['case']} ({w['size']} jobs): {100 * w['whole']:+.1f} points for the list, "
               f"{100 * w['unseen']:+.0f}% for the jobs not run"
@@ -313,41 +406,53 @@ def report(cases: list[Case], results: list[dict], verdict: dict, stressed: dict
     return "\n".join(lines)
 
 
-def compare(cases: Iterable[Case], repetitions: int, lists: int, workers: int) -> tuple:
+def compare(
+    cases: Iterable[Case], repetitions: int, lists: int, workers: int, earlier: dict | None = None
+) -> tuple:
     cases = list(cases)
     say = validation._progress
     results = evaluate.run_tasks(play, [(c, repetitions) for c in cases], workers, say("Comparing"))
     results = list(results)
     open_cases = [case for case in cases if case.source == "open"]
-    tasks = [(case, factor, lists) for factor in STRESS_FACTORS for case in open_cases]
+    kinds = [(factor, unchanged) for unchanged in (True, False) for factor in STRESS_FACTORS]
+    tasks = [(case, *kind, lists) for kind in kinds for case in open_cases]
     found = list(evaluate.run_tasks(stress, tasks, workers, say("Rare jobs"))) if tasks else []
     stressed = {}
-    for i, factor in enumerate(STRESS_FACTORS if tasks else ()):
+    for i, (factor, unchanged) in enumerate(kinds if tasks else ()):
         rows = found[i * len(open_cases) : (i + 1) * len(open_cases)]
-        stressed[str(factor)] = {m: float(np.mean([row[m] for row in rows])) for m in METHODS}
+        name = "nothing else changed" if unchanged else "in the 14 comparisons"
+        stressed[f"{factor} times, {name}"] = {m: float(np.mean([row[m] for row in rows])) for m in METHODS}
+    if earlier is not None:
+        check_earlier(cases, results, earlier)
     verdict = judge(cases, results)
     return results, verdict, stressed, report(cases, results, verdict, stressed)
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="validation.compare_v3", description=__doc__)
-    parser.add_argument("--run", action="store_true", required=True, help="compare the versions")
+    group = parser.add_mutually_exclusive_group(required=True)
+    group.add_argument("--run", action="store_true", help="compare the versions")
+    group.add_argument("--theory", action="store_true", help="show what theory predicts")
     parser.add_argument("--workers", type=int, default=4, help="at most 4")
     args = parser.parse_args(argv)
+    if args.theory:
+        print(theory_text())
+        return 0
     data = validation.PROJECT / "data"
     if holdout.code_sha256(predictor_v2.__file__) != {
         "predictor_v2.py": long_list.PREDICTOR_V2_SHA256
     }:
         print("Stopped: predictor_v2.py is not the version tagged predictor-v2.", file=sys.stderr)
         return 1
+    workers = max(1, min(args.workers, 4))
     try:
-        cases = load_cases(data)
+        cases, earlier = load_cases(data), earlier_errors(data / "results")
+        results, verdict, stressed, text = compare(
+            cases, REPETITIONS, STRESS_LISTS, workers, earlier
+        )
     except evaluate.Ungradable as error:
         print(f"Stopped: {error}", file=sys.stderr)
         return 1
-    workers = max(1, min(args.workers, 4))
-    results, verdict, stressed, text = compare(cases, REPETITIONS, STRESS_LISTS, workers)
-    print(text)
     saved = {
         "date": datetime.now().isoformat(timespec="seconds"),
         "seed": SEED, "repetitions": REPETITIONS, "verdict": verdict, "stress": stressed,
@@ -362,6 +467,7 @@ def main(argv: list[str] | None = None) -> int:
     name = f"compare-v3-{datetime.now():%Y%m%d-%H%M%S}"
     (data / "results" / f"{name}.json").write_text(json.dumps(saved, indent=1), encoding="utf-8")
     (data / "results" / f"{name}.txt").write_text(text + "\n", encoding="utf-8")
+    print(text)
     return 0
 
 

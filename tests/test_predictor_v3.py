@@ -34,6 +34,14 @@ def random_case(rng):
     return jobs, {job.key: int(cost) for job, cost in zip(jobs, costs)}
 
 
+def falling_case(rng):
+    """Costs fall steeply as estimates rise, and a few jobs are huge: the line is often extreme."""
+    simple = np.maximum(1, rng.lognormal(8, 2.0, 60))
+    jobs = jobs_of(60, simple)
+    costs = 1e6 / simple**0.5 * rng.lognormal(0, 0.3, 60)
+    return jobs, {job.key: int(cost) for job, cost in zip(jobs, costs)}
+
+
 def test_the_repeated_calculation_is_that_of_version_2():
     rng = np.random.default_rng(1)
     lines = set()
@@ -45,11 +53,13 @@ def test_the_repeated_calculation_is_that_of_version_2():
         assert again["prediction"] == pytest.approx(second.remaining, rel=1e-9)
         if second.low is None:
             continue
-        # The range shows version 2's variance, apart from the factor of Student's t.
-        parts, start = [], 0
-        spread = math.sqrt(math.log1p(again["variance"] / again["prediction"] ** 2))
-        t = math.log(second.high / second.remaining) / spread
-        assert 1.64 < t < 3.2
+        # The whole range is rebuilt, so every part of the variance must be right.
+        variance = sum(part for part, _ in again["parts"])
+        freedom = variance**2 / sum(part**2 / own for part, own in again["parts"])
+        spread = math.sqrt(math.log1p(variance / again["prediction"] ** 2))
+        factor = math.exp(predictor_v2._t_95(max(freedom, 2.5)) * spread)
+        assert second.high == pytest.approx(second.remaining * factor, rel=1e-9)
+        assert second.low == pytest.approx(second.remaining / factor, rel=1e-9)
     assert lines == {True, False}  # Both ways of version 2 were tried.
 
 
@@ -75,6 +85,50 @@ def test_the_variance_of_one_simple_case_by_hand():
     assert one.weight == pytest.approx(difference**2 / (difference**2 + expected))
     assert one.remaining == pytest.approx(3000 + one.weight * difference)
     assert one.by_sample == pytest.approx(30 * mean)
+
+
+def correction_by_hand(jobs, measured):
+    """The formulas of docs/predictor/v2/method.md, written again job by job."""
+    rows = []  # (group, estimate, cost, weight)
+    sizes = {}
+    for name, group in size_groups(jobs).items():
+        ran = [job for job in group if job.key in measured]
+        sizes[name] = (len(ran), len(group) - len(ran))
+        for job in ran:
+            weight = (len(group) - len(ran)) / len(ran)
+            rows.append((name, job.simple_estimate, measured[job.key], weight))
+    left = [job.simple_estimate for job in jobs if job.key not in measured]
+    all_w = sum(w for *_, w in rows)
+    s_mean = sum(w * s for _, s, _, w in rows) / all_w
+    y_mean = sum(w * y for _, _, y, w in rows) / all_w
+    sxx = sum(w * (s - s_mean) ** 2 for _, s, _, w in rows)
+    slope = sum(w * (s - s_mean) * (y - y_mean) for _, s, y, w in rows) / sxx
+    sample_total = sum(w * s for _, s, _, w in rows)
+    ratio = sum(w * y for _, _, y, w in rows) / sample_total
+    line = len(left) * y_mean + slope * (sum(left) - len(left) * s_mean)
+    two = (ratio * sum(left), len(left) * y_mean)
+    use_line = 0.5 * min(two) <= line <= 2 * max(two)
+    errors = {name: [] for name in sizes}
+    for name, s, y, w in rows:
+        error = y - y_mean - slope * (s - s_mean) if use_line else y - ratio * s
+        influence = min(0.9, w / all_w + w * (s - s_mean) ** 2 / sxx)
+        errors[name].append(error / (1 - influence))
+    total = sum(m * m / n * np.var(errors[name], ddof=1) for name, (n, m) in sizes.items())
+    return use_line, total if use_line else total * (sum(left) / sample_total) ** 2
+
+
+def test_the_uncertainty_with_unequal_estimates_and_with_the_single_ratio():
+    rng = np.random.default_rng(8)
+    seen = {True: 0, False: 0}
+    for i in range(300):
+        jobs, costs = random_case(rng) if i % 2 else falling_case(rng)
+        measured = sample(jobs, costs, 30, int(rng.integers(1000)))
+        line, expected = correction_by_hand(jobs, measured)
+        found = fit(jobs, measured)
+        assert found["line"] == line
+        assert found["correction"] == pytest.approx(expected, rel=1e-6)
+        seen[line] += 1
+    assert min(seen.values()) >= 10
 
 
 def test_the_weight():
@@ -124,16 +178,6 @@ def test_one_expensive_job_is_not_ignored():
         assert 0.4 < one.weight < 0.5
 
 
-def test_the_range_is_extended_if_the_prediction_is_outside():
-    jobs, measured = one_expensive_job(10_000_000)
-    # A single expensive job among few makes the range as wide as it gets.
-    second = predictor_v2.estimate(jobs, measured)
-    one = estimate(jobs, measured)
-    assert one.low == min(second.low, one.remaining)
-    assert one.extended == (one.remaining < second.low * (1 - 1e-9))
-    assert one.low <= one.remaining <= one.high
-
-
 def test_the_extension_itself(monkeypatch):
     jobs, measured = one_expensive_job(500)
     second = predictor_v2.estimate(jobs, measured)
@@ -168,11 +212,17 @@ def test_nothing_left_to_predict_and_nothing_changed():
     assert estimate(still, {}).remaining == 4000
 
 
-@pytest.mark.parametrize("settings", [{}, {"max_jobs": 100}, {"max_cost": 20_000_000}])
-def test_the_same_jobs_are_run_as_in_version_2(settings):
+@pytest.mark.parametrize("limit", ["none", "jobs", "money", "little money"])
+def test_the_same_jobs_are_run_as_in_version_2(limit):
     rng = np.random.default_rng(6)
+    reasons = set()
     for seed in range(20):
         jobs, costs = random_case(rng)
+        total = sum(job.simple_estimate for job in jobs)
+        settings = {
+            "none": {}, "jobs": {"max_jobs": 50}, "money": {"max_cost": int(total * 0.5)},
+            "little money": {"max_cost": 1},
+        }[limit]  # fmt: skip
         asked = {2: [], 3: []}
 
         def runner(version):
@@ -193,6 +243,9 @@ def test_the_same_jobs_are_run_as_in_version_2(settings):
         else:
             assert third.estimate.by_sample == second.remaining
             assert not third.reached or second.reached
+        reasons.add(second.stop_reason)
+    if "money" in limit:
+        assert "money limit" in reasons
 
 
 def test_an_incomplete_step_is_not_used():

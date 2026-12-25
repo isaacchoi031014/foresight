@@ -1,15 +1,15 @@
 # Prediction method: version 3
 
-Version 3 changes one thing in [version 2](predictor-v2.md): the simple estimate is corrected only as far as the sample gives evidence for it. This technique is called *shrinkage*.
+Version 3 changes one thing in [version 2](../v2/method.md): the simple estimate is corrected only as far as the sample gives evidence for it. This technique is called *shrinkage*.
 
 | | |
 |---|---|
-| **Status** | Design. Written on 2026-12-26 and revised after a statistical review, before version 3 was calculated on any recorded data |
+| **Status** | Design. Written on 2026-12-26 and revised after two statistical reviews, before version 3 was calculated on any recorded data |
 | **Current predictor** | Version 2 stays the default until version 3 has passed a test on new data |
 
 ## Why
 
-Version 2 always moves its prediction all the way to what the sample suggests. If the simple estimate was already right, this replaces a good number with one that contains the luck of the sample. In the [three-application test](three-apps-results.md), this happened with PR-Agent: the average error was 3.3%, against 1.7% for the simple estimate.
+Version 2 always moves its prediction all the way to what the sample suggests. If the simple estimate was already right, this replaces a good number with one that contains the luck of the sample. In [experiment 5](../../experiments/05-pr-agent-paperqa-gptme/results.md), this happened with PR-Agent: the average error was 3.3%, against 1.7% for the simple estimate.
 
 ## Method
 
@@ -29,7 +29,7 @@ Sampling, the number of jobs and the fitted line are those of version 2. After v
 
 **Origin of the formula.** If the average error of the simple estimate were known to be `B`, the weight with the smallest expected squared error would be `B^2 / (B^2 + Vc)`. `B` is unknown, so the observed `D` takes its place. The formula contains no number chosen from Foresight's results.
 
-**Choice between two weights.** The first draft used `max(0, 1 - Vc / D^2)`. The review showed that this weight is 0 whenever a single measured job is far more expensive than expected and the others match, *however* expensive it is. A missed increase is the most harmful error for this product. The weight above keeps about half of such a correction, and loses about half as much as the first draft when the simple estimate is moderately wrong. It was chosen before any result was seen. The first draft is reported for comparison only.
+**Choice between two weights.** The first draft used `max(0, 1 - Vc / D^2)`. The review showed that this weight is 0 whenever a single measured job is far more expensive than expected and the others match, *however* expensive it is. A missed increase is the most harmful error for this product. The weight above keeps about half of such a correction, and less if the job already had a large estimate. It also loses about half as much as the first draft at a true error of about 2 (defined [below](#what-theory-predicts)). It was chosen before any result was seen. The first draft is reported for comparison only.
 
 ### The range
 
@@ -51,17 +51,26 @@ The decision to run more jobs is version 2's, so both versions run exactly the s
 
 ## What theory predicts
 
-Artificial jobs only. The table shows the error of version 3 divided by that of version 2, when one fixed list is sampled repeatedly, as in the comparison below. "True error" is the average error of the simple estimate, in units of `sqrt(Vc)`.
+Artificial jobs only. The table shows the average error of version 3 divided by that of version 2, when one fixed list is sampled repeatedly, as in the comparison below. A value below 1 means that version 3 is better. The first draft's weight is in brackets.
 
-| True error of the simple estimate | 30 of 60 jobs | 100 of 500 jobs |
-|---|---|---|
-| 0 | 0.77 | 0.71 |
-| 1 | 0.96 | 0.91 |
-| 2 | 1.08 | 1.08 |
-| 3 | 1.07 | 1.09 |
-| 6 | 1.02 | 1.03 |
+The **true error** is the average error of the simple estimate, divided by the uncertainty of the correction, `sqrt(Vc)`. At 0 the simple estimate is right on average. At 6 it is wrong by far more than chance can explain.
 
-**This is a trade, not a free improvement.** Version 3 is better when the simple estimate is right or nearly right, up to about 10% worse when it is moderately wrong, and nearly equal when it is very wrong. No formula of this kind can be better everywhere. The break-even point is a true error of about 1.3 to 1.5.
+| True error | 30 of 60 jobs | 100 of 500 jobs | 30 of 500 jobs |
+|---|---|---|---|
+| 0 | 0.77 (0.65) | 0.71 (0.59) | 0.70 (0.59) |
+| 0.5 | 0.83 (0.77) | 0.77 (0.72) | 0.76 (0.71) |
+| 1 | 0.96 (0.99) | 0.91 (0.95) | 0.89 (0.93) |
+| 1.25 | 1.01 (1.07) | 0.98 (1.05) | 0.96 (1.03) |
+| 1.5 | 1.04 (1.13) | 1.03 (1.13) | 1.02 (1.12) |
+| 2 | 1.08 (1.17) | 1.09 (1.21) | 1.09 (1.21) |
+| 2.5 | 1.08 (1.14) | 1.11 (1.20) | 1.12 (1.22) |
+| 3 | 1.06 (1.10) | 1.11 (1.17) | 1.12 (1.19) |
+| 4 | 1.04 (1.05) | 1.07 (1.10) | 1.09 (1.12) |
+| 6 | 1.02 (1.02) | 1.04 (1.04) | 1.05 (1.05) |
+
+To reproduce it: `uv run python -m validation.compare_v3 --theory`.
+
+**This is a trade, not a free improvement.** Version 3 is better when the simple estimate is right or nearly right, up to about 12% worse when it is moderately wrong, and nearly equal when it is very wrong. No formula of this kind can be better everywhere. The break-even point is a true error of about 1.25 to 1.4.
 
 ## Comparison on recorded data
 
@@ -69,18 +78,20 @@ This comparison costs nothing. **It is a check during development, not evidence 
 
 | Source | Comparisons | Jobs run |
 |---|---|---|
-| Open data of the [independent validation](phase2.md) | 14 | 30 |
-| [Holdout test](holdout.md) | 8 | 30, and as version 2 decides with a limit of 75 |
-| [Long-list test](long-list.md) | 11 | 30, and as version 2 decides with a limit of 100 |
-| [Three applications](three-apps-results.md) | 6 | 20 and 30 |
+| Open data of the [experiment 2](../../experiments/02-exgentic-tau2/protocol.md) | 14 | 30 |
+| [Experiment 3](../../experiments/03-holdout/protocol.md), holdout | 8 | 30, and as version 2 decides with a limit of 75 |
+| [Experiment 4](../../experiments/04-swe-bench/protocol.md), long lists | 11 | 30, and as version 2 decides with a limit of 100 |
+| [Experiment 5](../../experiments/05-pr-agent-paperqa-gptme/results.md) | 6 | 20 and 30 |
 
-The [first experiment](experiments.md) is left out: its lists have 25 jobs for each application, and version 2 runs all jobs of a list that short.
+For the open data and experiment 5, the largest number of jobs is also 30. These 20 of the 39 comparisons are therefore the same at both sizes in the decision rule.
 
-**Methods,** all with the same samples: version 2, version 3, the simple estimate, the first draft's weight, and PPI++. PPI++ (*prediction-powered inference*) is a published method that also combines cheap predictions with a few measurements. Here its weight is fitted on all measured jobs together: `cov(y, s) / ((1 + n / m) * var(s))`, and it predicts the `m` jobs not run. It is included to check the expectation that it is nearly the same as version 2.
+[Experiment 1](../../experiments/01-internal-apps/protocol.md) is left out: its lists have 25 jobs for each application, and version 2 runs all jobs of a list that short.
+
+**Methods,** all with the same samples: version 2, version 3, the simple estimate, the first draft's weight, and PPI++. PPI++ (*prediction-powered inference*) is a published method that also combines cheap predictions with a few measurements. Here its weight is fitted on all measured jobs together: `cov(y, s) / var(s)`, the best value for predicting the jobs not run. The published formula has a further factor, because it estimates a different quantity. It is included to check the expectation that it is nearly the same as version 2.
 
 **Settings.** 1,000 repetitions with seed 0, and the sampling order of the earlier tests. The error concerns the whole list, unless stated otherwise. The error for the jobs not run, the average signed error, the average with each application counted equally, and the frequency of special cases are also reported.
 
-**Rare, expensive jobs.** In lists of 1,000 jobs drawn from the open data, 1% of jobs are made 10 or 30 times as expensive, and 100 jobs are run. The average signed error is reported.
+**Rare, expensive jobs.** In lists of 1,000 jobs drawn from the open data, 1% of jobs are made 10 or 30 times as expensive, and 100 jobs are run. The average signed error is reported separately for two situations: the changes of the 14 comparisons, and an application in which nothing else changed.
 
 **Decision rule, fixed before the results.** Version 3 goes forward to a test on new data if:
 
