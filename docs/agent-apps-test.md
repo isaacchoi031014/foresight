@@ -79,6 +79,8 @@ By rule 4, `repeat` is left out, the factor is 1.25, and PaperQA is left out as 
 
 When this rule was added, only costs of `original` in the cost check had been seen. No changed version had been run, and no prediction had been made. The pass criteria are unchanged. The smaller factor means a higher risk that the limit ends the PaperQA run early. It then has no result.
 
+**Interim report.** During the run, the owner asked to see the results of PR-Agent and gptme before those of PaperQA. They are graded with the unchanged grader after the PaperQA run has started. Its versions, jobs, settings and limit are then already fixed, so the interim results cannot influence it. If the PaperQA run is interrupted, it may only be resumed with the same plan. The official result remains the joint grading of all applications. This was written before any prediction was graded.
+
 Without `repeat`, normal variation is not measured. The report can therefore not say whether the effect of a code change is larger than chance.
 
 ## Result of the experiment
