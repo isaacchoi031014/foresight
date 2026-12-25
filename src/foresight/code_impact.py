@@ -19,7 +19,8 @@ from foresight.versions import _git
 
 Function = tuple[str, str]
 
-MAX_CHARACTERS = 40_000  # Of changed code and references together.
+MAX_CHARACTERS = 40_000  # Of changed code. If there is more, something is missing.
+MAX_REFERENCES = 12_000  # Characters of code that refers to it, which is only a help.
 MIN_NAME, MAX_MENTIONS = 4, 15  # Shorter or more common names say too little.
 SHOWN_MENTIONS = 3  # Further functions that mention a name are only listed.
 AROUND = 4  # Lines shown before and after a mention.
@@ -46,7 +47,7 @@ class Change:
     readers: frozenset[Function]  # Executed functions that mention a changed setting or text.
     unclear: bool  # A changed setting or text has only names that say too little.
     empty: bool  # No changed code can be reached, so nothing is left to judge.
-    cut: bool  # The text was too long, so something is missing from it.
+    cut: bool  # The changed code was too long, so something is missing from it.
     all_lines: int  # Lines of code in the application, and in the text.
     kept_lines: int
 
@@ -140,10 +141,6 @@ def changed_code(repository: Path, old: str, new: str, executed: Set[Function]) 
             last = hunk.file
             parts.append(f"--- {last.old or 'new file'}\n+++ {last.new or 'deleted'}")
         parts[-1] += "\n" + hunk.text
-    references = _references(names, bodies)
-    if references:
-        parts.append("Functions that the jobs execute and that mention a changed name, "
-                     "as they were before the change:\n" + "\n".join(references))  # fmt: skip
     unused = dict.fromkeys(
         f"{hunk.file.new or hunk.file.old}: {name}"
         for hunk in waiting
@@ -158,8 +155,15 @@ def changed_code(repository: Path, old: str, new: str, executed: Set[Function]) 
         parts.append("Changed dependency files: " + ", ".join(dependencies))
     text = "\n\n".join(parts)
     cut = len(text) > MAX_CHARACTERS
+    text = text[:MAX_CHARACTERS]
+    references = _references(names, bodies)
+    if references:
+        text += (
+            "\n\nFunctions that the jobs execute and that mention a changed name, "
+            "as they were before the change:\n" + "\n".join(references)
+        )
     return Change(
-        text=text[:MAX_CHARACTERS],
+        text=text,
         functions=frozenset(functions),
         module_files=frozenset(modules),
         readers=frozenset(readers),
@@ -167,7 +171,7 @@ def changed_code(repository: Path, old: str, new: str, executed: Set[Function]) 
         empty=not hunks and not dependencies,
         cut=cut,
         all_lines=_code_lines(repository, old),
-        kept_lines=text[:MAX_CHARACTERS].count("\n") + 1,
+        kept_lines=text.count("\n") + 1,
     )
 
 
@@ -363,7 +367,7 @@ def _mentioning(name: str, bodies: dict, *, setting: bool = False) -> list[Funct
 
 def _references(names: Mapping[str, bool], bodies: dict) -> list[str]:
     """Show where executed functions mention the names, given with whether each is a setting."""
-    parts, shown = [], set()
+    parts, shown, size = [], set(), 0
     for name, setting in names.items():
         found = [
             f for f in _mentioning(name, bodies, setting=setting) or []
@@ -372,6 +376,7 @@ def _references(names: Mapping[str, bool], bodies: dict) -> list[str]:
         for function in found[:SHOWN_MENTIONS]:
             shown.add(function)
             first, lines = bodies[function]
+            start = len(parts)
             keep = {
                 near
                 for number, line in enumerate(lines)
@@ -386,6 +391,9 @@ def _references(names: Mapping[str, bool], bodies: dict) -> list[str]:
                     parts.append("    ...")
                 parts.append(lines[number])
                 previous = number
+            size += sum(len(part) + 1 for part in parts[start:])
+            if size > MAX_REFERENCES:
+                return [*parts[:start], "# Further places are left out."]
         if found[SHOWN_MENTIONS:]:
             parts.append(f"# {name} is also mentioned by: "
                          + ", ".join(f[1] for f in found[SHOWN_MENTIONS:]))  # fmt: skip

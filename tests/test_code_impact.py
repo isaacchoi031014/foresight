@@ -211,8 +211,14 @@ def test_a_changed_dependency_is_named(commit):
 def test_too_much_code_counts_as_affecting_everything(commit, monkeypatch):
     monkeypatch.setattr(code_impact, "MAX_CHARACTERS", 50)
     change = commit(edit("app/review.py", "ask(prompt(text))", "ask(prompt(text), 2)"))
-    assert change.cut and len(change.text) == 50
+    assert change.cut and change.text.index("Functions that the jobs") == 52
     assert statically_affected(change, PATHS) == set(PATHS)
+
+
+def test_too_many_references_are_only_left_out(commit, monkeypatch):
+    monkeypatch.setattr(code_impact, "MAX_REFERENCES", 50)
+    change = commit(edit("app/review.py", "return settings", "return  settings"))
+    assert not change.cut and "# Further places are left out." in change.text
 
 
 def test_the_lines_of_the_application_are_counted(commit):

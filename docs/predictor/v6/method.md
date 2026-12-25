@@ -30,7 +30,7 @@ Most pull requests change only a part of an application. If a change concerns on
 - In other files, such as prompts and settings, changed lines are assigned to their section and key.
 - Functions executed by the jobs that mention a changed function, section or key by name are added as *references*. Names shorter than 4 characters or mentioned by more than 15 functions are ignored.
 - A changed function that no job executes is only listed by name, unless it can still be reached: an added line of the kept code names it, or it is in an executed file and its name is known to the executed code. The second case covers a new method that replaces an inherited one.
-- The result is limited to 40,000 characters. If something is cut, every group counts as affected.
+- The changed code is limited to 40,000 characters. If something is cut, every group counts as affected. The references are limited to 12,000 further characters, because they only help to understand the change.
 - Without the AI, static analysis already gives an answer: a job is affected if it executes a changed function, a file with a module-level change, or a function that mentions a changed section or key. The experiment uses this as a baseline.
 
 ## Step 2: execution paths
