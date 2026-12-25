@@ -1,6 +1,13 @@
-# Long-list test of predictor v2
+# Long-list test: protocol
 
-**Status:** Plan and pass criteria approved by the owner on 2026-12-24, before any costs of the versions were compared. The records were graded once on 2026-12-25: a narrow pass. See [long-list-results.md](long-list-results.md). The criteria must not be changed.
+This document defines the fourth test of Foresight, on lists of about 500 jobs.
+
+| | |
+|---|---|
+| **Status** | Graded once, 2026-12-25 |
+| **Outcome** | Passed narrowly. See the [results](long-list-results.md) |
+| **Predictor** | Version 2, Git tag `predictor-v2` |
+| **Criteria** | Approved on 2026-12-24, before any costs of the versions were compared. They must not be changed |
 
 ## Purpose
 
@@ -28,9 +35,9 @@ The repository states no license. The records are used only for this analysis, a
 4. The definitions and fixed details of [holdout.md](holdout.md#method) apply, except for the job limit. Exactly 10%, 80% and 85% count as met. "Smaller" means strictly smaller. Errors are absolute values, averaged over all repetitions. The range is the one for the jobs not run, and a missing range counts as not containing their actual cost.
 5. **Missing jobs.** A job without any recorded request in either version is left out of that comparison and reported. A comparison needs at least 475 shared jobs.
 6. **Incomplete records** are checked before any cost is calculated. Jobs that ended early are kept at their recorded cost.
-7. **Answers in the wrong format.** When a model's answer contained no valid command, the agent asked again, and the token counts of the rejected answer were not stored. These requests were paid for, so recorded costs are slightly too low. The owner decided on 2026-12-24, before any cost was seen, to leave these requests out and use only the recorded ones, for the jobs run and the actual cost alike. All 11 comparisons are kept. The number of rejected answers and their share of all requests are reported for each version.
+7. **Answers in the wrong format.** When a model's answer contained no valid command, the agent asked again, and the token counts of the rejected answer were not stored. These requests were paid for, so recorded costs are slightly too low. It was decided on 2026-12-24, before any cost was seen, to leave these requests out and use only the recorded ones, for the jobs run and the actual cost alike. All 11 comparisons are kept. The number of rejected answers and their share of all requests are reported for each version.
 8. **Settings** are checked for all jobs before grading. Differences are reported and do not remove a comparison.
-9. **One grading.** The import program and the grader are tested on artificial or open data, reviewed, committed and tagged. The result is saved before it is shown. If a program error is found afterward, only that error is corrected and both results are published. If a comparison cannot be graded, a new list needs the owner's approval while costs are still unseen.
+9. **One grading.** The import program and the grader are tested on artificial or open data, reviewed, committed and tagged. The result is saved before it is shown. If a program error is found afterward, only that error is corrected and both results are published. If a comparison cannot be graded, a new list must be approved while costs are still unseen.
 
 ### List prices
 

@@ -1,6 +1,8 @@
-# Design: predictor v2
+# Prediction method: version 2
 
-**Status:** The owner approved building version 2 on 2026-12-24, with a target of 10% instead of the 20% first proposed ([decision 30](decisions.md#30-predictor-v2-with-a-target-of-10)). On the same day, the target was applied to the whole list instead of the jobs not run ([decision 31](decisions.md#31-target-for-the-whole-list-and-holdout-test)). The tables under Evidence were made with the earlier rules, unless stated otherwise. The current predictor (`predictor-v1`) is unchanged.
+This document describes the current predictor, its formulas and the evidence used to design it. The implementation is [predictor_v2.py](../src/foresight/predictor_v2.py).
+
+**Reading the evidence.** The design first applied the 10% target to the jobs not run, and never ran more than half of a list. The target now concerns the whole list, and the half-list rule has been removed ([decision 9](decisions.md#9-apply-the-target-to-the-whole-list)). Unless stated otherwise, the tables under [Evidence](#evidence) were made with the earlier rules. The final tests are described in the [evaluation summary](evaluation.md).
 
 ## Summary
 
@@ -100,7 +102,7 @@ With 1,000 different artificial jobs whose costs change unevenly, version 2 reac
 
 | Rule | Effect |
 |---|---|
-| **Never more than half of the list** (removed by decision 31) | On the real lists, 46 jobs instead of 67, and an average error of 13.8% instead of 16.3% for the jobs not run. For the whole list, however, the error is larger with this rule (see the next section) |
+| **Never more than half of the list** (since removed) | On the real lists, 46 jobs instead of 67, and an average error of 13.8% instead of 16.3% for the jobs not run. For the whole list, however, the error is larger with this rule (see the next section) |
 | **No success before 100 jobs** | About 5% more jobs on lists of 1,000. When nothing else changed and 1% of jobs cost 30 times as much, wrong reports fell from 75% to 44% |
 
 ### Error for the same whole job list
@@ -140,4 +142,4 @@ Averaging several past runs of each job gave a small gain where it could be test
 
 ## Final test
 
-The locked data (SWE-bench and telecom) was graded once, as described in [holdout.md](holdout.md). Version 2 passed, but the test did not support its stopping rule, and a plain average was equally accurate. See [holdout-results.md](holdout-results.md). It can test accuracy, the range and success reports on lists of about 100 jobs. It cannot test lists of 1,000 jobs, or jobs rarer than about 1%. That needs data with at least 500 jobs per application, which has not been found yet.
+The locked data (SWE-bench and telecom) was graded once, as described in [holdout.md](holdout.md). Version 2 passed, but the test did not support its stopping rule, and a plain average was equally accurate. See [holdout-results.md](holdout-results.md). It can test accuracy, the range and success reports on lists of about 100 jobs. It cannot test lists of 1,000 jobs, or jobs rarer than about 1%. Version 2 was later tested on lists of about 500 jobs and passed narrowly. See [long-list-results.md](long-list-results.md).

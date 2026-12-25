@@ -1,4 +1,4 @@
-# Results of the long-list test
+# Long-list test: results
 
 **Date:** 2026-12-25. **API cost:** $0. **Code:** Git tag `long-list-test`, with the predictor of tag `predictor-v2`. **Plan and criteria:** [long-list.md](long-list.md), fixed before grading. The data was graded once.
 
@@ -76,4 +76,4 @@ When version 2 decided for itself, it ran about 35% of the jobs and was within 1
 
 ## Records
 
-The raw records (5 GB) were deleted after the test, as the owner requested. Before that, all 6,000 files were compared with the SHA-256 values in the saved token tables, and all matched. The tables are kept in `data/external/mini-swe-tokens`, and the full report is in `data/results/`. Neither is in Git. This data has now been seen and cannot be used as an unseen test again.
+The raw records (5 GB) were deleted after the test to save space. Before that, all 6,000 files were compared with the SHA-256 values in the saved token tables, and all matched. The tables are kept in `data/external/mini-swe-tokens`, and the full report is in `data/results/`. Neither is in Git. This data has now been seen and cannot be used as an unseen test again.

@@ -1,10 +1,14 @@
-# Validation on independent data
+# Independent validation: protocol
 
-This document defines the second test of Foresight. The method and pass criteria were approved before any prediction was graded, and must not be changed.
+This document defines the second test of Foresight, on public records made by others.
 
-**Status:** The design was reviewed twice by the `statistics-reviewer`, and its corrections are included. The owner approved the pass criteria on 2026-12-24, before any prediction was graded. They must not be changed. On the same day, also before grading, the owner approved a [correction to the list of comparisons](#correction-before-grading).
-
-**Result:** Foresight did not pass. See [validation-results.md](validation-results.md).
+| | |
+|---|---|
+| **Status** | Complete, 2026-12-24 |
+| **Outcome** | Not passed. See the [results](validation-results.md) |
+| **Predictor** | Version 1, Git tag `predictor-v1` |
+| **Criteria** | Approved on 2026-12-24, before any prediction was graded, after two statistical reviews. They must not be changed |
+| **Amendment** | One [correction to the list of comparisons](#correction-before-grading), before grading |
 
 ## Purpose
 
@@ -59,7 +63,7 @@ Claude Opus 4.5 with `tool_calling` is the original for AppWorld because the fir
 
 ### Correction before grading
 
-**Date:** 2026-12-24, before any prediction was graded and before any cost was calculated or compared. Approved by the owner.
+**Date:** 2026-12-24, before any prediction was graded and before any cost was calculated or compared.
 
 BrowseCompPlus was first planned with Claude Opus 4.5 as the original, compared with Gemini 3 Pro, GPT-5.2, `openai_solo` and `smolagents_code`. The check of token fields required by step 1 showed that these records contain estimated tokens, not the usage reported by the model provider:
 - For the same first request, Claude and Gemini have identical input counts in all 100 jobs. Different providers count tokens differently, and in AppWorld the counts differ in all 100 jobs.

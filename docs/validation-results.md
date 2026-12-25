@@ -1,4 +1,4 @@
-# Results of the validation on independent data
+# Independent validation: results
 
 This report gives the results of the test defined in [phase2.md](phase2.md). The method, the comparisons and the pass criteria were committed before grading (commit `5da2db9`) and have not been changed. The grading used recorded data, so it cost nothing.
 

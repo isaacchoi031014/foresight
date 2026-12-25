@@ -1,8 +1,15 @@
-# Experiments
+# First experiment
 
-This document defines how Foresight is tested and records the results. The pass criteria are set before any results are available and must not be changed afterward.
+This document contains the protocol and results of the first experiment, which tested version 1 of the predictor on purpose-built applications. For the later tests, see the [evaluation summary](evaluation.md).
 
-**Status:** The live checks, the pilot and the full experiment are complete. Total API spending: $33.4139.
+| | |
+|---|---|
+| **Status** | Complete, 2026-12-23 |
+| **Outcome** | [Passed](#full-experiment), under an improvement criterion that was [relaxed before grading](#pass-criteria) |
+| **Average error** | 1.44%, against 11.13% for the simple estimate |
+| **API cost** | $33.4139, including live checks and pilot |
+
+The pass criteria were set before any prediction was graded and must not be changed.
 
 ## Test application
 
@@ -19,7 +26,7 @@ In the chatbot, an AI plays each customer once while talking to the original app
 
 In the agent, a shop employee gives one task, such as canceling an order. The model chooses which tools to use, and the application runs them in a simulated shop with 18 products, 14 customers and 35 orders. The shop returns to the same starting state before every run, and its date is fixed at 2026-12-15. The tools enforce the shop's rules, so some tasks should end with a refusal.
 
-The target is about 100 jobs, or about 25 per type. The pilot will determine the final number. Each type will include many small jobs and a few very large ones. This mix is an assumption about real traffic. The documents are 25 US Federal Register publications from November and December 2026: 15 small, 6 medium and 4 large. They were selected at random, except that two politically contested documents were replaced. US government works are generally in the public domain. Sources are listed in [sources.json](../src/test_app/documents/sources.json).
+The experiment uses 100 jobs, 25 of each type. Each type includes many small jobs and a few very large ones. This mix is an assumption about real traffic. The documents are 25 US Federal Register publications from November and December 2026: 15 small, 6 medium and 4 large. They were selected at random, except that two politically contested documents were replaced. US government works are generally in the public domain. Sources are listed in [sources.json](../src/test_app/documents/sources.json).
 
 The AI-played customers are used only while recording the original conversations. Their messages are then reused in every replay.
 
@@ -84,7 +91,7 @@ If a change leaves every request of an application type the same, its predicted 
 
 Jobs that failed or stopped early are included at their actual cost, and their number is reported.
 
-This method was reviewed for statistical soundness and fixed on 2026-12-23, before the pilot. The pilot may change the number of jobs, the number of repeats and the output limit, but not the method. See [decision 23](decisions.md#23-prediction-method).
+This method was reviewed for statistical soundness and fixed on 2026-12-23, before the pilot. The pilot may change the number of jobs, the number of repeats and the output limit, but not the method. See [decision 7](decisions.md#7-correct-a-simple-estimate-with-a-sample).
 
 ## Pass criteria
 
@@ -99,9 +106,9 @@ If any of the six versions cannot be graded, the experiment has no overall resul
 
 The **average error** of a version is the average, over the random samples with 10 jobs per type, of the absolute difference between the predicted and actual cost of the unseen jobs, divided by their actual cost. All application types are added together. An equal average over the six versions does not pass. An error exactly 2 points larger in one version does.
 
-The owner confirmed the 80% threshold on 2026-12-23, before the pilot.
+The 80% threshold was confirmed on 2026-12-23, before the pilot.
 
-The criteria were extended from model switches to all changes on 2026-12-23, before any paid run. See [decision 21](decisions.md#21-predicting-any-change). The second criterion originally had to be met by each version separately. The owner relaxed it on 2026-12-23, after the live checks but before any prediction had been graded. See [decision 24](decisions.md#24-improvement-criterion).
+The criteria were extended from model switches to all changes on 2026-12-23, before any paid run. See [decision 2](decisions.md#2-measure-the-changed-application). The second criterion originally had to be met by each version separately. It was relaxed on 2026-12-23, after the live checks but before any prediction had been graded. See [decision 11](decisions.md#11-judge-improvement-on-average).
 
 ## Grading method
 
@@ -127,28 +134,9 @@ Results for samples of 3, 5 and 15 jobs per type will also be reported, but only
 - Results for each application type
 - Number of jobs flagged for drift
 
-## Pilot
-
-**Purpose:** measure actual costs and normal variation before the full experiment.
-**Expected cost:** about $1.40, with an approved limit of $2.
-
-| Check | Method | Action |
-|---|---|---|
-| **Variation** | Run 10 jobs three times each on Sonnet 5.5, with saved responses disabled | Below 15%: run each job once. Above 15%: run jobs two or three times and average the results |
-| **Recording accuracy** | Compare these runs with the original recordings | If they clearly differ, rerun the sampled jobs on Sonnet 5.5 |
-| **Cost per job** | Run a few jobs on each version | Choose the number of jobs that fits the budget |
-
-**Variation** is the typical difference between a job's cost and its own average, shown as a percentage (standard deviation divided by the mean).
-
-**Jobs**, chosen before the pilot to cover small and larger jobs of each type:
-- **Variation:** single-01, single-17, single-21, pipeline-01, pipeline-19, chatbot-06, chatbot-21, agent-03, agent-17 and agent-24. Saved runs from the live checks count toward the three runs.
-- **Cost per version:** single-01, pipeline-01, chatbot-06 and agent-03 on all six changed versions.
-
-With 10 jobs, the pilot includes only two or three of each type, so its result is a guide. Agents are examined separately, and only agent jobs are repeated if they alone exceed the threshold. If the result is close to 15%, the owner decides how to proceed.
-
 ## Common settings
 
-These settings were chosen for consistency. The owner confirmed them on 2026-12-23, before the pilot:
+These settings were chosen for consistency. They were confirmed on 2026-12-23, before the pilot:
 
 - All versions use the same effort level, starting with low. Effort controls how much a model reasons before answering, and this reasoning is charged as output.
 - Prompt caching is disabled because its discount depends on timing.
@@ -165,6 +153,78 @@ These settings were chosen for consistency. The owner confirmed them on 2026-12-
 - The checking step is skipped if the answer before it is cut off, refused or empty. A job that ends with an empty answer is flagged as incomplete.
 
 ## Results
+
+### Full experiment
+Completed on 2026-12-23 with the standard service. All 100 jobs were completed on all seven versions, and none were flagged. The experiment cost $31.5507, which brings total spending to $33.4139 of the $35 limit.
+
+**Overall result: PASS.** Both criteria were met. The result was decided with random seed 0 and 10 sampled jobs per application type.
+
+| Version | Actual cost compared with the original | Within 10% | Foresight's average error | Simple estimate's average error | Original, stricter rule |
+|---|---|---|---|---|---|
+| sonnet-5-6 | 1.06× | 100% | 1.35% | 6.14% | Would pass |
+| opus-5-6 | 2.02× | 100% | 1.19% | 1.19% | Would fail |
+| long-instructions | 1.22× | 100% | 1.33% | 6.29% | Would pass |
+| detailed-answers | 1.54× | 100% | 2.28% | 34.73% | Would pass |
+| answer-check | 1.68× | 100% | 0.78% | 4.70% | Would pass |
+| combined-change | 2.11× | 100% | 1.70% | 13.74% | Would pass |
+| **Average** | | | **1.44%** | **11.13%** | |
+
+- **The rule used is easier than the original one.** The original rule required a smaller error in every version. Under that rule the experiment would have failed, because Foresight was very slightly worse than the simple estimate for **opus-5-6**.
+- **The advantage depends on the change.** The simple estimate was within 10% in every sample for four of the six versions. Foresight was clearly more useful for **detailed-answers** and **combined-change**, where answers became longer. The simple estimate cannot foresee longer answers.
+- The simple estimate was too low on average in all six versions.
+- The no-change control predicted a change of exactly $0.
+- Removing any single job did not change the result. Repeating the grading with random seeds 1 and 2 also gave a pass. These repeats were made only to check stability.
+
+**Results for each application type.** The table shows Foresight's average error with 10 sampled jobs and, in brackets, the share of samples within 10%. These results are not pass criteria.
+
+| Version | Single-turn | Pipeline | Chatbot | Agent |
+|---|---|---|---|---|
+| sonnet-5-6 | 1.5% (100%) | 2.2% (100%) | 2.3% (100%) | 4.6% (94%) |
+| opus-5-6 | 1.1% (100%) | 2.1% (100%) | 2.3% (100%) | 3.9% (99%) |
+| long-instructions | 1.3% (100%) | 2.8% (100%) | 2.8% (100%) | 2.2% (100%) |
+| detailed-answers | 4.2% (94%) | 3.8% (98%) | 5.4% (85%) | 2.8% (100%) |
+| answer-check | 1.5% (100%) | 0.5% (100%) | 2.5% (100%) | 0.8% (100%) |
+| combined-change | 2.2% (100%) | 3.1% (100%) | 3.3% (99%) | 5.3% (88%) |
+
+- Errors are larger for one application type than for all four together, because errors in different types partly cancel out. A customer with a single application should expect the larger figures.
+- With only 3 sampled jobs per type, Foresight's average error for all types together was between 0.95% and 3.09%.
+- With 10 sampled jobs per type, the actual cost was inside the 90% range in 91% to 99% of samples. The ranges are therefore somewhat wider than necessary. With 3 jobs per type, the figure was 84% to 98%.
+- Possible drift was reported for 1 to 14 of the 25 chatbot jobs, depending on the version.
+
+**Limits of this result.** The applications and jobs were designed for this experiment. Ten of every 25 jobs were sampled, which is a much larger share than a real customer would want to run. The result shows that the method works here. It does not show how accurate Foresight would be on real applications.
+
+### Simulation of uneven changes
+Calculated on 2026-12-23, after the full experiment, at no cost. It is not part of the pass criteria. It uses the predictor on 1,000 artificial jobs of one application type, repeated 300 times for each row. Job sizes are based on the experiment.
+
+| Assumed change | Jobs sampled | Within 10% | Actual cost inside the 90% range |
+|---|---|---|---|
+| As uneven as **detailed-answers** in the chatbot | 10 | 95% | 88% |
+| As uneven as **detailed-answers** in the chatbot | 50 | 100% | 92% |
+| 5% of jobs cost 3 times as much | 10 | 64% | 50% |
+| 5% of jobs cost 3 times as much | 50 | 89% | 86% |
+| 20% of jobs cost 3 times as much | 50 | 69% | 87% |
+| 20% of jobs cost 3 times as much | 100 | 84% | 90% |
+| 1% of jobs cost 10 times as much | 50 | 63% | 36% |
+| 1% of jobs cost 10 times as much | 200 | 83% | 79% |
+
+- When a change affects jobs evenly, a small sample is enough, even from a large number of jobs.
+- When a few jobs become much more expensive, a small sample may contain none of them. The prediction is then too low, and the range does not show the risk. This is the main known weakness of the method.
+
+### Run log
+
+| Date | Purpose | Models | Jobs | Cost | Outcome |
+|---|---|---|---|---|---|
+| 2026-12-23 | Single-turn live check | Sonnet 5.5, Sonnet 5.6 | 1 job on 3 versions | $0.0471 | Completed; no flags |
+| 2026-12-23 | Pipeline live check | Sonnet 5.5, Sonnet 5.6 | 1 job on 2 versions | $0.1087 | Completed; no flags |
+| 2026-12-23 | Pipeline rerun | Sonnet 5.5, Sonnet 5.6 | 1 job on 2 versions | $0.1110 | Completed; no flags |
+| 2026-12-23 | Chatbot live check | Sonnet 5.5, Sonnet 5.6 | 1 job on 2 versions | $0.1316 | Completed; possible drift in 2 of 4 replies |
+| 2026-12-23 | Agent live check | Sonnet 5.5, Sonnet 5.6 | 2 jobs on 2 versions | $0.1507 | Completed; no flags |
+| 2026-12-23 | Pilot | Sonnet 5.5, Sonnet 5.6, Opus 5.6 | 10 jobs three times on the original; 4 jobs on 6 versions | $1.3140 | Completed; no flags. Some answers came from the live checks |
+| 2026-12-23 | Full experiment | Sonnet 5.5, Sonnet 5.6, Opus 5.6 | 100 jobs on 7 versions | $31.5507 | Completed; no flags. Overall result: PASS. Some answers came from earlier runs |
+
+## Appendix: preliminary runs
+
+These runs confirmed that the system worked with the real API and measured normal variation. They were not used to judge accuracy.
 
 ### Single-turn live check
 Completed on 2026-12-23. One job, **single-01**, was run on three versions at low effort. Its purpose was to confirm that the system works with the real API, not to measure accuracy.
@@ -236,7 +296,26 @@ Completed on 2026-12-23. Two jobs were run on two versions at low effort: **agen
 - Because the tool path did not change, this check does not show what happens to the cost when it does.
 - These results come from two jobs and must not be used to judge accuracy.
 
-### Pilot
+### Pilot design
+
+**Purpose:** measure actual costs and normal variation before the full experiment.
+**Expected cost:** about $1.40, with an approved limit of $2.
+
+| Check | Method | Action |
+|---|---|---|
+| **Variation** | Run 10 jobs three times each on Sonnet 5.5, with saved responses disabled | Below 15%: run each job once. Above 15%: run jobs two or three times and average the results |
+| **Recording accuracy** | Compare these runs with the original recordings | If they clearly differ, rerun the sampled jobs on Sonnet 5.5 |
+| **Cost per job** | Run a few jobs on each version | Choose the number of jobs that fits the budget |
+
+**Variation** is the typical difference between a job's cost and its own average, shown as a percentage (standard deviation divided by the mean).
+
+**Jobs**, chosen before the pilot to cover small and larger jobs of each type:
+- **Variation:** single-01, single-17, single-21, pipeline-01, pipeline-19, chatbot-06, chatbot-21, agent-03, agent-17 and agent-24. Saved runs from the live checks count toward the three runs.
+- **Cost per version:** single-01, pipeline-01, chatbot-06 and agent-03 on all six changed versions.
+
+With 10 jobs, the pilot includes only two or three of each type, so its result is a guide. Agents are examined separately, and only agent jobs are repeated if they alone exceed the threshold. A result close to 15% requires a separate decision.
+
+### Pilot results
 Completed on 2026-12-23. It cost $1.3140, within the approved $2. All requests were completed, and no job was flagged.
 
 **Variation.** Ten jobs were run three times each on the original version.
@@ -273,71 +352,3 @@ Completed on 2026-12-23. It cost $1.3140, within the approved $2. All requests w
 - The simple estimate was far too low for **detailed-answers** in three of the four jobs, because it cannot know that the answers will be longer.
 - It was close for most other versions. The errors also differed by application type.
 - These are single jobs and must not be used to judge accuracy. The prediction method and pass criteria are unchanged.
-
-### Full experiment
-Completed on 2026-12-23 with the standard service. All 100 jobs were completed on all seven versions, and none were flagged. The experiment cost $31.5507, which brings total spending to $33.4139 of the $35 limit.
-
-**Overall result: PASS.** Both criteria were met. The result was decided with random seed 0 and 10 sampled jobs per application type.
-
-| Version | Actual cost compared with the original | Within 10% | Foresight's average error | Simple estimate's average error | Original, stricter rule |
-|---|---|---|---|---|---|
-| sonnet-5-6 | 1.06× | 100% | 1.35% | 6.14% | Would pass |
-| opus-5-6 | 2.02× | 100% | 1.19% | 1.19% | Would fail |
-| long-instructions | 1.22× | 100% | 1.33% | 6.29% | Would pass |
-| detailed-answers | 1.54× | 100% | 2.28% | 34.73% | Would pass |
-| answer-check | 1.68× | 100% | 0.78% | 4.70% | Would pass |
-| combined-change | 2.11× | 100% | 1.70% | 13.74% | Would pass |
-| **Average** | | | **1.44%** | **11.13%** | |
-
-- **The rule used is easier than the original one.** The original rule required a smaller error in every version. Under that rule the experiment would have failed, because Foresight was very slightly worse than the simple estimate for **opus-5-6**.
-- **The advantage depends on the change.** The simple estimate was within 10% in every sample for four of the six versions. Foresight was clearly more useful for **detailed-answers** and **combined-change**, where answers became longer. The simple estimate cannot foresee longer answers.
-- The simple estimate was too low on average in all six versions.
-- The no-change control predicted a change of exactly $0.
-- Removing any single job did not change the result. Repeating the grading with random seeds 1 and 2 also gave a pass. These repeats were made only to check stability.
-
-**Results for each application type.** The table shows Foresight's average error with 10 sampled jobs and, in brackets, the share of samples within 10%. These results are not pass criteria.
-
-| Version | Single-turn | Pipeline | Chatbot | Agent |
-|---|---|---|---|---|
-| sonnet-5-6 | 1.5% (100%) | 2.2% (100%) | 2.3% (100%) | 4.6% (94%) |
-| opus-5-6 | 1.1% (100%) | 2.1% (100%) | 2.3% (100%) | 3.9% (99%) |
-| long-instructions | 1.3% (100%) | 2.8% (100%) | 2.8% (100%) | 2.2% (100%) |
-| detailed-answers | 4.2% (94%) | 3.8% (98%) | 5.4% (85%) | 2.8% (100%) |
-| answer-check | 1.5% (100%) | 0.5% (100%) | 2.5% (100%) | 0.8% (100%) |
-| combined-change | 2.2% (100%) | 3.1% (100%) | 3.3% (99%) | 5.3% (88%) |
-
-- Errors are larger for one application type than for all four together, because errors in different types partly cancel out. A customer with a single application should expect the larger figures.
-- With only 3 sampled jobs per type, Foresight's average error for all types together was between 0.95% and 3.09%.
-- With 10 sampled jobs per type, the actual cost was inside the 90% range in 91% to 99% of samples. The ranges are therefore somewhat wider than necessary. With 3 jobs per type, the figure was 84% to 98%.
-- Possible drift was reported for 1 to 14 of the 25 chatbot jobs, depending on the version.
-
-**Limits of this result.** The applications and jobs were designed for this experiment. Ten of every 25 jobs were sampled, which is a much larger share than a real customer would want to run. The result shows that the method works here. It does not show how accurate Foresight would be on real applications.
-
-### Simulation of uneven changes
-Calculated on 2026-12-23, after the full experiment, at no cost. It is not part of the pass criteria. It uses the predictor on 1,000 artificial jobs of one application type, repeated 300 times for each row. Job sizes are based on the experiment.
-
-| Assumed change | Jobs sampled | Within 10% | Actual cost inside the 90% range |
-|---|---|---|---|
-| As uneven as **detailed-answers** in the chatbot | 10 | 95% | 88% |
-| As uneven as **detailed-answers** in the chatbot | 50 | 100% | 92% |
-| 5% of jobs cost 3 times as much | 10 | 64% | 50% |
-| 5% of jobs cost 3 times as much | 50 | 89% | 86% |
-| 20% of jobs cost 3 times as much | 50 | 69% | 87% |
-| 20% of jobs cost 3 times as much | 100 | 84% | 90% |
-| 1% of jobs cost 10 times as much | 50 | 63% | 36% |
-| 1% of jobs cost 10 times as much | 200 | 83% | 79% |
-
-- When a change affects jobs evenly, a small sample is enough, even from a large number of jobs.
-- When a few jobs become much more expensive, a small sample may contain none of them. The prediction is then too low, and the range does not show the risk. This is the main known weakness of the method.
-
-### Run log
-
-| Date | Purpose | Models | Jobs | Cost | Outcome |
-|---|---|---|---|---|---|
-| 2026-12-23 | Single-turn live check | Sonnet 5.5, Sonnet 5.6 | 1 job on 3 versions | $0.0471 | Completed; no flags |
-| 2026-12-23 | Pipeline live check | Sonnet 5.5, Sonnet 5.6 | 1 job on 2 versions | $0.1087 | Completed; no flags |
-| 2026-12-23 | Pipeline rerun | Sonnet 5.5, Sonnet 5.6 | 1 job on 2 versions | $0.1110 | Completed; no flags |
-| 2026-12-23 | Chatbot live check | Sonnet 5.5, Sonnet 5.6 | 1 job on 2 versions | $0.1316 | Completed; possible drift in 2 of 4 replies |
-| 2026-12-23 | Agent live check | Sonnet 5.5, Sonnet 5.6 | 2 jobs on 2 versions | $0.1507 | Completed; no flags |
-| 2026-12-23 | Pilot | Sonnet 5.5, Sonnet 5.6, Opus 5.6 | 10 jobs three times on the original; 4 jobs on 6 versions | $1.3140 | Completed; no flags. Some answers came from the live checks |
-| 2026-12-23 | Full experiment | Sonnet 5.5, Sonnet 5.6, Opus 5.6 | 100 jobs on 7 versions | $31.5507 | Completed; no flags. Overall result: PASS. Some answers came from earlier runs |

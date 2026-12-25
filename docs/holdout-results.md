@@ -1,4 +1,4 @@
-# Results of the holdout test
+# Holdout test: results
 
 **Date:** 2026-12-24. **API cost:** $0. **Code:** Git tag `predictor-v2`. **Plan and criteria:** [holdout.md](holdout.md), fixed before grading. The data was graded once.
 

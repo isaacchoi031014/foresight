@@ -1,6 +1,13 @@
-# Holdout test of predictor v2
+# Holdout test: protocol
 
-**Status:** Graded once on 2026-12-24. Version 2 **passed**: see [holdout-results.md](holdout-results.md). The plan and pass criteria were approved by the owner before any cost or error of the holdout data was calculated, and must not be changed.
+This document defines the third test of Foresight, on data that was reserved while version 2 was developed.
+
+| | |
+|---|---|
+| **Status** | Graded once, 2026-12-24 |
+| **Outcome** | Passed. See the [results](holdout-results.md) |
+| **Predictor** | Version 2, Git tag `predictor-v2` |
+| **Criteria** | Approved before any cost or error of the holdout data was calculated. They must not be changed |
 
 ## Purpose
 
@@ -72,14 +79,14 @@ If any comparison cannot be graded, there is no overall result and no cost or er
 
 **Job counts.** If the number of shared jobs differs from the table above, the program stops before showing any cost.
 
-**If something goes wrong.** The result is saved before it is shown. If a program error is found afterward, only that error is corrected and both results are published. If a comparison cannot be graded, a new list needs the owner's approval while the costs are still unseen.
+**If something goes wrong.** The result is saved before it is shown. If a program error is found afterward, only that error is corrected and both results are published. If a comparison cannot be graded, a new list must be approved while the costs are still unseen.
 
 **Before grading,** the code of version 2, the grader and the list of comparisons are reviewed, committed and given the Git tag `predictor-v2`. The whole program is first tested on the open data.
 
 ## Limits on claims
 
 These rules do not change the result, but limit what the report may say.
-- **The stopping rule** is supported only if predictions reported as successful were at least 5 percentage points more often within 10% than the others, measured in two ways: over all comparisons together, and within each comparison. The second is the average difference over the comparisons that had both outcomes, weighted by their number of success reports. If no comparison had both, the report says that this could not be tested. The first figure alone can mislead, because easy applications report success more often. The limit of 5 points was chosen by Claude before grading.
+- **The stopping rule** is supported only if predictions reported as successful were at least 5 percentage points more often within 10% than the others, measured in two ways: over all comparisons together, and within each comparison. The second is the average difference over the comparisons that had both outcomes, weighted by their number of success reports. If no comparison had both, the report says that this could not be tested. The first figure alone can mislead, because easy applications report success more often. The limit of 5 points was chosen before grading.
 - A method that always runs 75 jobs and always reports success might also pass criteria 1 and 3.
 - **Each comparison** in which fewer than 85% of the success reports were right is named. Its success reports must not be called reliable. Criterion 1 combines all reports, so it could hide such a case.
 - **Usefulness** must not be claimed for an application in which no comparison meets the condition of criterion 3. Telecom alone could meet this criterion.

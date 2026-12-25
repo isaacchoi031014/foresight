@@ -30,6 +30,6 @@
 
 ## Keeping documents current
 - **PLAN.md:** update when the status, scope or design changes.
-- **docs/decisions.md:** add an entry for each major decision. If a decision changes, add a new entry and mark the old one as replaced.
+- **docs/decisions.md:** add an entry for each major decision. If a decision changes, add a new entry and move the old one to "Superseded decisions".
 - **docs/experiments.md:** record every paid run, including its date, settings, cost and result.
 - Write in clear, formal English, and avoid unnecessary jargon.
