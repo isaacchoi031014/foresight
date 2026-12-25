@@ -30,6 +30,7 @@ from foresight.app_config import AppConfig, fill
 from foresight.gateway import (
     BLOCKED,
     INVALID,
+    REFUSED,
     SPENDING,
     STOPPED,
     TEMPORARY,
@@ -421,8 +422,11 @@ def _outcome(
     # or with a refused one, trying again is free too.
     # A job ended by a time or request limit counts and is not run again.
     ended_by_limit = timed_out or report.over_limit
+    # A request refused by Foresight would be refused again, and running a job
+    # that already got answers again may pay again.
+    refused = kinds == {REFUSED} and bool(report.keys)
     finished = (counted and (not report.late or ended_by_limit)) or (
-        not counted and not cut_short and (temporary or INVALID in kinds)
+        not counted and not cut_short and (temporary or refused or INVALID in kinds)
     )
     outcome = {
         "counted": counted,
@@ -454,8 +458,11 @@ def find_run(
 
 
 def reopen_invalid(database: Path, run: Run) -> bool:
-    """Let a job that was refused as invalid be run again, after a correction."""
-    refused = run.problem in ("the provider answered HTTP 400", "the provider answered HTTP 413")
+    """Let a job with a request refused as invalid be run again, after a correction."""
+    problem = run.problem or ""
+    refused = problem.startswith("Foresight refused the request") or problem in (
+        "the provider answered HTTP 400", "the provider answered HTTP 413"
+    )
     if not (refused and run.finished and not run.counted):
         return False
     _save(database, replace(run, finished=False, cut_short=True))

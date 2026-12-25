@@ -63,6 +63,24 @@ These rules replace the sizing and budget rules of pr-agent-test.md.
 7. **If the limit is reached,** an application whose 60 jobs are not complete on all versions has no result.
 8. **Fixed in advance.** Commits, settings, job lists, time limits and the grader are committed to Git before the cost check.
 
+### Outcome of the cost check and one addition
+
+The cost check ran on 2026-12-25. All 15 jobs counted, without application errors, and cost $0.77.
+
+| | Mean cost of a job on `original` |
+|---|---|
+| PR-Agent | $0.034 |
+| PaperQA | $0.091 |
+| gptme | $0.029 |
+
+By rule 4, `repeat` is left out, the factor is 1.25, and PaperQA is left out as the costlier agent. The estimate for PR-Agent and gptme is $16.41.
+
+**Addition made after the cost check.** The owner wants all three applications tested. PR-Agent and gptme are therefore run first. When both are complete, PaperQA is run on the same terms as planned if the remaining money is at least 1.1 times its estimate of $21.88 (240 times the mean cost of its check jobs). All applications that are complete are graded together, once. If PaperQA is completed, the experiment is complete and its overall rule applies.
+
+When this rule was added, only costs of `original` in the cost check had been seen. No changed version had been run, and no prediction had been made. The pass criteria are unchanged. The smaller factor means a higher risk that the limit ends the PaperQA run early. It then has no result.
+
+Without `repeat`, normal variation is not measured. The report can therefore not say whether the effect of a code change is larger than chance.
+
 ## Result of the experiment
 
 - Each application passes or fails on its own four criteria.

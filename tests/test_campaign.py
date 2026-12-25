@@ -414,3 +414,18 @@ def test_jobs_refused_as_invalid_are_run_again_only_with_the_option(project):
         c["counted"] == c["of"] for app in project.progress()["counts"].values()
         for c in app.values()
     )
+
+
+def test_the_cost_check_can_run_refused_jobs_again(project):
+    working = project.client.create
+
+    def refused(**request):
+        raise http_error(anthropic.BadRequestError, 400)
+
+    project.client.create = refused
+    campaign.check(project.setup(), "3", project.said.append)
+    project.client.create = working
+    campaign.check(project.setup(), "3", project.said.append)
+    assert not project.client.requests  # No automatic repeat.
+    campaign.check(project.setup(), "3", project.said.append, retry_invalid=True)
+    assert "pr-agent: 2 of 2 jobs count; application errors: 0" in project.said

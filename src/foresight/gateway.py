@@ -27,6 +27,9 @@ from foresight.recorder import (
 
 MAX_BODY_BYTES = 32_000_000
 FURTHER_ATTEMPTS = 2  # Of one request after a 5xx or an overload (529).
+# Seconds after a request arrives within which it may still be sent. The
+# applications stop waiting after 300.
+MAX_HELD = 240
 BLOCKED = "blocked by the spending limit"
 
 # Why a request was left without a complete answer from the provider.
@@ -72,7 +75,11 @@ class _Run:
 
 
 class _Abandoned(Exception):
-    """The application ended while its request was held, so it was not sent."""
+    """A held request was given up and not sent. The text says why."""
+
+
+_ENDED = "the provider was unavailable until the application ended"
+_TOO_LONG = "the provider was unavailable for longer than a request may be held"
 
 
 class Gateway:
@@ -80,7 +87,7 @@ class Gateway:
 
     def __init__(
         self, recorder: Recorder, *, pauses: tuple = (), stop_after: int | None = None,
-        hold: float | None = None, trials: int = 5,
+        hold: float | None = None, trials: int = 5, max_held: float = MAX_HELD,
     ):
         """pauses are the waits, in seconds, before a rate limit (429) is tried
         again. With hold, a 5xx or an overload (529) holds back all requests for
@@ -93,6 +100,7 @@ class Gateway:
         self._pauses = pauses
         self._stop_after = stop_after
         self._hold, self._trials = hold, trials
+        self._max_held = max_held
         self._streak: set = set()  # Jobs failed by the account or the connection.
         self._invalid: set = set()  # Jobs refused as invalid. Both since the last answer.
         self._outage = False
@@ -216,11 +224,15 @@ class Gateway:
         )
         key = hashlib.sha256(identity.encode()).hexdigest()
 
-        answered = False
+        answered = sent = False
         try:
             ledger = Ledger(self._recorder.ledger_path)
             try:
-                saved = self._ask(state, lambda: self._recorder.using(
+                # A saved answer needs no provider, so it is never held and says
+                # nothing about whether the provider works again.
+                saved = ledger.find_saved(key)
+                sent = saved is None
+                saved = saved or self._ask(state, lambda: self._recorder.using(
                     ledger, saved_only=self._stop_paying or state.saved_only
                 ).answer(
                     request,
@@ -239,8 +251,8 @@ class Gateway:
             finally:
                 ledger.close()
             answered = True
-        except _Abandoned:
-            reason = "the provider was unavailable until the application ended"
+        except _Abandoned as error:
+            reason = str(error)
             self._fail(state, request_id, TEMPORARY, reason)
             return _error(502, "api_error", f"Foresight: {reason}")
         except BudgetExceeded as error:
@@ -288,8 +300,9 @@ class Gateway:
                     state.taken[request_id].discard(occurrence)
 
         with self._lock:
-            self._streak.clear()
-            self._invalid.clear()
+            if sent:  # A real reply from the provider.
+                self._streak.clear()
+                self._invalid.clear()
             state.keys.append(key)
             state.failures.pop(request_id, None)
         return 200, saved["response_json"].encode(), {}
@@ -299,8 +312,9 @@ class Gateway:
         started = time.monotonic()
         pauses, further = iter(self._pauses), FURTHER_ATTEMPTS
         try:
+            deadline = started + self._max_held
             while True:
-                trial = self._admit(state)
+                trial = self._admit(state, deadline)
                 try:
                     saved = answer()
                 except anthropic.APIStatusError as error:
@@ -311,7 +325,9 @@ class Gateway:
                             continue
                         raise
                     self._trial_over(trial, recovered=error.status_code != 429)
-                    if error.status_code == 429 and self._pause(state, error, next(pauses, None)):
+                    if error.status_code == 429 and self._pause(
+                        state, error, next(pauses, None), deadline
+                    ):
                         continue
                     raise
                 except anthropic.APIConnectionError:
@@ -330,19 +346,24 @@ class Gateway:
     def _is_outage(self, error: anthropic.APIStatusError) -> bool:
         return self._hold is not None and error.status_code >= 500
 
-    def _admit(self, state: _Run) -> bool:
+    def _admit(self, state: _Run, deadline: float) -> bool:
         """Wait while requests are held back. Say whether this one is the trial."""
         started = time.monotonic()
         with self._lock:
             try:
                 while self._outage and not self._stop_paying:
                     if state.closed:
-                        raise _Abandoned
+                        raise _Abandoned(_ENDED)
+                    if time.monotonic() >= deadline:
+                        raise _Abandoned(_TOO_LONG)
                     left = self._held_until - time.monotonic()
                     if not self._trial_running and left <= 0:
                         self._trial_running = True
                         return True
-                    self._lock.wait(None if self._trial_running else left)
+                    until = deadline - time.monotonic()
+                    self._lock.wait(until if self._trial_running else min(left, until))
+                if time.monotonic() >= deadline:
+                    raise _Abandoned(_TOO_LONG)
                 return False
             finally:
                 state.held_seconds += time.monotonic() - started
@@ -371,7 +392,9 @@ class Gateway:
                 self._outage, self._failed_trials = False, 0
             self._lock.notify_all()
 
-    def _pause(self, state: _Run, error: anthropic.APIStatusError, pause: float | None) -> bool:
+    def _pause(
+        self, state: _Run, error: anthropic.APIStatusError, pause: float | None, deadline: float
+    ) -> bool:
         """Wait after a rate limit. Say whether to try again."""
         if pause is None:
             return False
@@ -381,12 +404,14 @@ class Gateway:
             asked = 0
         started = time.monotonic()
         until = started + max(pause, min(asked, 120))
+        if until >= deadline:
+            return False  # The refusal is passed on instead.
         with self._lock:
             while not self._stop_paying and not state.closed and time.monotonic() < until:
                 self._lock.wait(until - time.monotonic())
             state.held_seconds += time.monotonic() - started
             if state.closed:
-                raise _Abandoned
+                raise _Abandoned(_ENDED)
             return not self._stop_paying
 
     def _count_failure(self, jobs: set, state: _Run, what: str, reason: str) -> None:

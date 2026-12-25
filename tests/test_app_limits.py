@@ -13,10 +13,18 @@ import pytest
 
 from foresight import app_config, confine, ledger as ledger_module
 from foresight.baseline import simple_estimate
-from foresight.gateway import Gateway
+from foresight.gateway import MAX_HELD, Gateway, RunReport
 from foresight.prices import PRICES, cost_of
 from foresight.recorder import prepare_request
-from foresight.runner import Runner, _as_if_alone, reopen_invalid, saved_run
+from foresight.runner import (
+    Run,
+    Runner,
+    _as_if_alone,
+    _outcome,
+    find_run,
+    reopen_invalid,
+    saved_run,
+)
 from foresight.simulated import SimulatedClaude
 from foresight.trace import Call, Trace, cost_of_trace
 from test_app_integration import (  # noqa: F401  (fixtures)
@@ -314,6 +322,57 @@ def test_three_invalid_jobs_in_a_row_stop_and_run_again_only_when_asked(project)
     assert not reopen_invalid(project.database, again.runs["d.txt"])
     third = run_jobs(project, client, config=config)
     assert third.runs["a.txt"].counted and len(client.requests) == 5
+
+
+def test_a_saved_answer_is_replayed_during_an_outage_without_ending_it(ledger):
+    client = SimulatedClaude()
+    with Gateway(recorder_for(ledger, client), hold=30, stop_after=3) as gateway:
+        assert send(gateway, "a")[0] == 200
+        client.errors = [http_error(anthropic.AuthenticationError, 401)]
+        send(gateway, "b")
+        gateway._failed(False)  # An outage begins.
+        started = time.monotonic()
+        status, report = send(gateway, "a")  # The same run of the same job again.
+        assert status == 200 and time.monotonic() - started < 5
+        assert report.held_seconds == 0 and len(client.requests) == 2
+        assert gateway._outage and len(gateway._streak) == 1
+
+
+def test_a_request_is_not_sent_after_it_was_held_too_long(ledger):
+    client = SimulatedClaude()
+    client.errors = [overloaded()]
+    with Gateway(recorder_for(ledger, client), hold=30, max_held=0.3) as gateway:
+        status, report = send(gateway, "job")
+    assert status == 502 and len(client.requests) == 1
+    assert "longer than a request may be held" in report.problem
+
+
+def test_a_pause_past_the_limit_is_not_waited(ledger):
+    client = SimulatedClaude()
+    client.errors = [http_error(anthropic.RateLimitError, 429)]
+    with Gateway(recorder_for(ledger, client), pauses=(30,), max_held=1) as gateway:
+        assert send(gateway, "job")[0] == 429
+    assert len(client.requests) == 1
+    assert MAX_HELD < 300
+
+
+def test_a_run_with_a_refused_request_after_an_answer_is_finished(project):
+    client = SimulatedClaude()
+    with Gateway(recorder_for(ledger_module.Ledger(project.database), client)) as gateway:
+        url = gateway.register("tiny", "v", "job", 1)
+        assert post(url)[0] == 200
+        assert post(url, request_body(temperature=1))[0] == 400
+        report = gateway.close(url)
+    outcome, _ = _outcome(report, False, False, False, 0)
+    assert outcome == {"counted": False, "cut_short": False, "finished": True,
+                       "temporary_failures": 0}
+    # Without any answer, running it again costs nothing, as before.
+    none = RunReport(1, (), report.problem, report.unanswered)
+    assert _outcome(none, False, False, False, 0)[0]["finished"] is False
+    run = Run("tiny", "v", "job", 1, "c", "h", "start", problem=report.problem, finished=True)
+    find_run(project.database, "tiny", "v", "job", 1)  # Makes the table.
+    assert reopen_invalid(project.database, run)
+    assert not find_run(project.database, "tiny", "v", "job", 1).finished
 
 
 def test_a_lone_surrogate_gets_a_400_and_halts_nothing(served):

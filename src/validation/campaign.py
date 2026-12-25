@@ -16,6 +16,7 @@ import json
 import os
 import re
 import signal
+import sqlite3
 import sys
 import time
 from collections.abc import Callable
@@ -109,10 +110,20 @@ def _used(database: Path, experiment: str | None = None) -> int:
         ledger.close()
 
 
+def _reopen(database: Path, config, version: str, jobs, run_number: int) -> int:
+    """Reopen the runs refused as invalid among these jobs. Return how many."""
+    label = config.label(version)
+    try:
+        found = [find_run(database, config.name, label, job, run_number) for job in jobs]
+    except sqlite3.Error as error:
+        raise Stopped(f"cannot read {database}: {error}") from None
+    return sum(reopen_invalid(database, run) for run in found if run)
+
+
 # --- check ---
 
 
-def check(setup: Setup, approved: str, say=print) -> None:
+def check(setup: Setup, approved: str, say=print, *, retry_invalid: bool = False) -> None:
     if not 0 < from_dollars(approved) <= from_dollars(CHECK_LIMIT):
         raise Stopped(f"The cost check may use at most ${CHECK_LIMIT}.")
     configs = {name: _config(setup, app) for name, app in setup.apps.items()}
@@ -123,6 +134,9 @@ def check(setup: Setup, approved: str, say=print) -> None:
             config = configs[name]
             jobs = job_list(app, setup.paths.project, config, setup.rules)
             drawn = check_jobs(jobs, setup.rules)
+            if retry_invalid:
+                again = _reopen(setup.paths.main_db, config, ORIGINAL, drawn, RUN)
+                say(f"{name}: {again} job(s) refused as invalid will be run again.")
             ledger = Ledger(setup.paths.main_db)
             try:
                 with _gateway(setup, ledger, config, CHECK_EXPERIMENT, approved) as gateway:
@@ -386,10 +400,7 @@ def run(setup: Setup, approved: str, say=print, *, retry_invalid: bool = False) 
             again = 0
             for name, number, names, order in phases:
                 for version in order:
-                    label = configs[name].label(version)
-                    for job in names:
-                        saved = find_run(setup.paths.main_db, name, label, job, number)
-                        again += bool(saved) and reopen_invalid(setup.paths.main_db, saved)
+                    again += _reopen(setup.paths.main_db, configs[name], version, names, number)
             say(f"{again} job(s) refused as invalid will be run again.")
         stopped = None
         try:
@@ -458,7 +469,7 @@ def main(argv: list[str] | None = None, *, project: Path = validation.PROJECT) -
     parser.add_argument("--approved-dollars", help="the amount approved")
     parser.add_argument("--simulated", metavar="FOLDER", help="use a stand-in provider")
     parser.add_argument("--retry-invalid", action="store_true",
-                        help="with run: run jobs refused as invalid again, after a correction")
+                        help="with check or run: run jobs refused as invalid again")
     parser.add_argument("--workers", type=int, default=MAX_WORKERS)
     args = parser.parse_args(argv)
     previous = signal.signal(signal.SIGTERM, _interrupt)  # Stop as for Ctrl-C.
@@ -484,7 +495,7 @@ def main(argv: list[str] | None = None, *, project: Path = validation.PROJECT) -
             raise Stopped(f"{args.command} needs --approved-dollars.")
         setup = Setup(APPS, paths, Rules(), client, workers=args.workers)
         if args.command == "check":
-            check(setup, args.approved_dollars)
+            check(setup, args.approved_dollars, retry_invalid=args.retry_invalid)
         elif args.command == "limit":
             limit(setup)
         else:
