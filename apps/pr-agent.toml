@@ -51,3 +51,7 @@ commit = "e34269a5faca6de7c5ef29b0a8eee417ee3019d0"
 [versions.model-change] # The original with another model.
 commit = "c3f0b12133ff287b343a4bb3af5900c1e65cac69"
 env = { CONFIG__MODEL = "anthropic/claude-opus-5-5" }
+
+[versions.failure-modes] # The original with an optional review feature switched on (experiment 6).
+commit = "c3f0b12133ff287b343a4bb3af5900c1e65cac69"
+env = { PR_REVIEWER__REQUIRE_FAILURE_MODES = "true" }
