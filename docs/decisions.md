@@ -292,6 +292,12 @@ All entries were recorded on **2026-12-23**. If a decision changes, a new entry 
   - SWE-bench and telecom are unlocked for one grading.
   - The result of the independent validation does not change.
 
+### 32. Test on a list of 500 jobs
+- **Context:** In the holdout test, up to three quarters of the jobs were run. Whether version 2 is accurate with a small share of a long list was not tested on real, different jobs.
+- **Decision:** The owner approved a test on public records of mini-SWE-agent on 2026-12-24, with 100 of 500 jobs run, 11 changes of model and three pass criteria. See [long-list.md](long-list.md).
+- **Rejected answers:** Some requests have no token counts, because the agent rejected the answer and did not store them. The owner decided to leave them out, before any cost was seen. Recorded costs are therefore slightly too low.
+- **Data:** The owner asked for the downloaded records (about 6 GB) to be deleted after the test. A small table of token counts is kept locally.
+
 ---
 
 ## Confirmed items

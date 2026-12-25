@@ -52,4 +52,34 @@ LIST_PRICES = PRICES | {
     # 2026-05-15, nearly four months after the model's release:
     # https://web.archive.org/web/20260515072717/https://platform.kimi.ai/docs/pricing/chat-k25.md
     "Kimi-K2.5": (600, 3_000),
+    # The models of the mini-SWE-agent records (docs/long-list.md), under the
+    # names in those records. Current or last listed prices.
+    # $5 / $25 per million.
+    # https://platform.claude.com/docs/en/about-claude/pricing
+    "claude-opus-4-5-20251101": (5_000, 25_000),
+    "claude-opus-4-6": (5_000, 25_000),
+    # $3 / $15 per million (same page), and $6 / $22.50 for requests above
+    # 200,000 input tokens (read as a search result of
+    # https://docs.claude.com/en/docs/about-claude/pricing).
+    "claude-sonnet-4-5-20250929": TieredPrice(200_000, (3_000, 15_000), (6_000, 22_500)),
+    # $1 / $5 per million.
+    # https://platform.claude.com/docs/en/about-claude/pricing
+    "claude-haiku-4-5-20251001": (1_000, 5_000),
+    # $0.25 / $2 per million.
+    # https://developers.openai.com/api/docs/models/gpt-5-mini
+    "gpt-5-mini-2025-08-07": (250, 2_000),
+    # $0.50 / $3 per million, from the launch announcement:
+    # https://blog.google/products/gemini/gemini-3-flash/
+    "gemini-3-flash-preview": (500, 3_000),
+    # $1 / $3.20 per million.
+    # https://docs.z.ai/guides/overview/pricing
+    "z-ai/glm-5": (1_000, 3_200),
+    # $0.30 / $1.20 per million. NOT an official source:
+    # https://pricepertoken.com/pricing-page/model/minimax-minimax-m2.5
+    # The announcement (https://www.minimax.io/news/minimax-m25) gives $0.30 and
+    # $2.40 for the faster version and says that this one costs half.
+    "minimax/minimax-m2.5": (300, 1_200),
+    # The same prices as "DeepSeek-V3.2" and "Kimi-K2.5" above.
+    "deepseek/deepseek-v3.2": (280, 420),
+    "moonshotai/kimi-k2.5": (600, 3_000),
 }

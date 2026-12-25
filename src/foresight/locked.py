@@ -4,8 +4,11 @@ They are kept unseen so that a later predictor can be tested on them once. This
 is the only list: every importer of public records checks it.
 """
 
-# Every form of telecom in both sources, and software engineering.
-LOCKED_APPS = frozenset({"swebench", "telecom", "telecom-workflow", "tau2_telecom"})
+# Every form of telecom in both sources, software engineering, and the long-list
+# test's records of SWE-bench Verified (docs/long-list.md).
+LOCKED_APPS = frozenset(
+    {"swebench", "telecom", "telecom-workflow", "tau2_telecom", "swebench-verified"}
+)
 
 
 class LockedApplication(ValueError):

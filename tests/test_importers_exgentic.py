@@ -143,7 +143,9 @@ def test_task_keys_of_the_other_benchmarks():
 
 
 def test_locked_applications_are_refused(tmp_path):
-    assert LOCKED_APPS == {"swebench", "telecom", "telecom-workflow", "tau2_telecom"}
+    assert LOCKED_APPS == {
+        "swebench", "telecom", "telecom-workflow", "tau2_telecom", "swebench-verified",
+    }  # fmt: skip
     for app in LOCKED_APPS:
         with pytest.raises(LockedApplication):
             read_exgentic(tmp_path, app)  # Refused before any file is looked for.

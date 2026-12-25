@@ -58,6 +58,7 @@ ALLOWED_STOPS = ("target reached", "job limit", "end of the list")
 FIXED = (30, 50, 75)  # 75 is also "always run 75 jobs and always report success".
 METHODS = ("v2", "fixed 30", "fixed 50", "fixed 75", "v1", "v1 30", "simple", "average")
 RANGED = ("v2", "fixed 30", "fixed 50", "fixed 75")  # The methods of version 2.
+UNRANGED = ("v1", "v1 30", "simple", "average")  # No range or success report is graded.
 LABELS = {
     "v2": "version 2", "fixed 30": "v2, 30 jobs", "fixed 50": "v2, 50 jobs",
     "fixed 75": "v2, 75 jobs", "v1": "version 1", "v1 30": "v1, 30 jobs",
@@ -119,43 +120,65 @@ SHARED_JOBS = dict(zip((i.name for i in HOLDOUT), (98, 100, 100, 114, 114, 114, 
 # --- Grading ---
 
 
-def play(task: tuple) -> dict[str, dict[str, np.ndarray]]:
-    """Play every repetition of one comparison. Return numbers per method and repetition."""
+def play(
+    task: tuple, *, max_jobs: int = MAX_JOBS, fixed: tuple = FIXED, normal_limit: bool = False
+) -> dict[str, dict[str, np.ndarray]]:
+    """Play every repetition of one comparison. Return numbers per method and repetition.
+
+    normal_limit also runs version 2 with its own job limit (the method "normal").
+    """
     jobs, seed, repetitions = task
     # The same streams as evaluate.simulate, so the drawn runs are the same.
     original_picks = evaluate.run_picks(seed, jobs, evaluate.ORIGINAL_RUNS, repetitions)
     changed_picks = evaluate.run_picks(seed, jobs, evaluate.CHANGED_RUNS, repetitions)
-    names = ("jobs", "share", "error", "unseen_error", "success", "inside", "above", "below")
-    out = {
-        method: {name: np.zeros(repetitions) for name in (*names, "width")} for method in METHODS
-    }
+    out = {}
     for r in range(repetitions):
         estimates = [jobs.estimates[i][run] for i, run in enumerate(original_picks[r])]
         changed = jobs.changed[np.arange(jobs.count), changed_picks[r]]
         costs = {job.key: int(cost) for job, cost in zip(estimates, changed)}
-        for method, values in _one_repetition(jobs.app, estimates, costs, seed, r).items():
+        found = _one_repetition(
+            jobs.app, estimates, costs, seed, r,
+            max_jobs=max_jobs, fixed=fixed, normal_limit=normal_limit,
+        )  # fmt: skip
+        for method, values in found.items():
+            arrays = out.setdefault(method, {name: np.zeros(repetitions) for name in values})
             for name, value in values.items():
-                out[method][name][r] = value
+                arrays[name][r] = value
     return out
 
 
-def _one_repetition(app: str, estimates: list, costs: dict, seed: int, r: int) -> dict:
+def _one_repetition(
+    app: str,
+    estimates: list,
+    costs: dict,
+    seed: int,
+    r: int,
+    *,
+    max_jobs: int = MAX_JOBS,
+    fixed: tuple = FIXED,
+    normal_limit: bool = False,
+) -> dict:
     """Run version 2 once, and give every other method the same sampling order."""
     total = sum(costs.values())
-    measured = {}
-
-    def run(keys):
-        found = {key: costs[key] for key in keys}
-        measured.update(found)
-        return StepRun(found)
 
     # The stream depends on the application, not on the comparison.
     def order_stream():
         return evaluate.stream(seed, app, ORDER, r)
 
-    result = run_adaptively(estimates, run, order_stream(), max_jobs=MAX_JOBS)
-    if result.stop_reason not in ALLOWED_STOPS:
-        raise RuntimeError(f"Version 2 stopped for an unexpected reason: {result.stop_reason}")
+    def adaptive(**limit) -> tuple[dict, predictor_v2.Result]:
+        measured = {}
+
+        def run(keys):
+            found = {key: costs[key] for key in keys}
+            measured.update(found)
+            return StepRun(found)
+
+        result = run_adaptively(estimates, run, order_stream(), **limit)
+        if result.stop_reason not in ALLOWED_STOPS:
+            raise RuntimeError(f"Version 2 stopped for an unexpected reason: {result.stop_reason}")
+        return measured, result
+
+    measured, result = adaptive(max_jobs=max_jobs)
 
     def figures(sample: dict, remaining: float, low=None, high=None, success=False) -> dict:
         run_total = sum(sample.values())
@@ -187,18 +210,22 @@ def _one_repetition(app: str, estimates: list, costs: dict, seed: int, r: int) -
     order = sampling_order(estimates, order_stream())  # The order of the adaptive run.
     samples = {
         count: {key: costs[key] for key in sample_at(order, min(count, len(costs)))}
-        for count in FIXED
+        for count in fixed
     }
     for count, sample in samples.items():
         one = estimate(estimates, sample)
         success = _enough_jobs(len(sample), len(costs)) and _close_enough(one, sum(sample.values()))
         found[f"fixed {count}"] = figures(sample, one.remaining, one.low, one.high, success)
     found["v1"] = version_1(measured)
-    found["v1 30"] = version_1(samples[30])
+    if 30 in samples:
+        found["v1 30"] = version_1(samples[30])
     found["simple"] = figures(measured, sum(job.simple_estimate for job in plain(measured)))
     found["average"] = figures(
         measured, sum(measured.values()) / len(measured) * len(plain(measured))
     )
+    if normal_limit:
+        sample, own = adaptive()
+        found["normal"] = figures(sample, own.remaining, own.low, own.high, own.reached)
     return found
 
 
@@ -216,7 +243,7 @@ def summarise(out: dict) -> dict[str, dict]:
             "close": int(close.sum()),
             "unseen_error": float(values["unseen_error"].mean()),
         }
-        if method in RANGED:
+        if method not in UNRANGED:
             widths = values["width"][~np.isnan(values["width"])]
             figures |= {
                 "successes": int(success.sum()),
@@ -445,12 +472,30 @@ def _points(difference: float | None) -> str:
     return "none" if difference is None else f"{100 * difference:+.1f} points"
 
 
-def _tables(pairs: list, jobs: dict) -> list[str]:
-    row = "  {:<16}{:>5}{:>9}{:>7}{:>8}{:>9}{:>9}{:>8}{:>9}{:>7}{:>7}{:>7}"
-    header = row.format(
-        "method", "jobs", "measured", "error", "within", "not-run", "success", "right",
-        "in range", "width", "above", "below",
+TABLE_ROW = "  {:<16}{:>5}{:>9}{:>7}{:>8}{:>9}{:>9}{:>8}{:>9}{:>7}{:>7}{:>7}"
+TABLE_HEADER = TABLE_ROW.format(
+    "method", "jobs", "measured", "error", "within", "not-run", "success", "right",
+    "in range", "width", "above", "below",
+)  # fmt: skip
+
+
+def _table_row(label: str, f: dict) -> str:
+    """One method of one comparison. Methods without a range leave those columns empty."""
+    extra = [""] * 6
+    if "successes" in f:
+        right = f["right"] / f["successes"] if f["successes"] else None
+        shares = [f[n] / f["repetitions"] for n in ("successes", "inside")]
+        extra = [
+            _percent(shares[0]), _percent(right), _percent(shares[1]),
+            *[_percent(f[n]) for n in ("width", "above", "below")],
+        ]  # fmt: skip
+    return TABLE_ROW.format(
+        label, f"{f['jobs']:.0f}", _percent(f["measured_share"]), _percent(f["error"]),
+        _percent(f["close"] / f["repetitions"]), _percent(f["unseen_error"]), *extra,
     )  # fmt: skip
+
+
+def _tables(pairs: list, jobs: dict) -> list[str]:
     lines = [
         "",
         "Each comparison (seed 0). error = whole list; within = share of repetitions within 10%;",
@@ -459,24 +504,8 @@ def _tables(pairs: list, jobs: dict) -> list[str]:
         "of that range, as a share of the actual cost of the jobs not run.",
     ]
     for item, summary in pairs:
-        lines += ["", f"{item.name} ({item.kind}, {jobs[item.name]} jobs)", header]
-        for method in METHODS:
-            f = summary[method]
-            extra = [""] * 6
-            if method in RANGED:
-                right = f["right"] / f["successes"] if f["successes"] else None
-                shares = [f[n] / f["repetitions"] for n in ("successes", "inside")]
-                extra = [
-                    _percent(shares[0]), _percent(right), _percent(shares[1]),
-                    *[_percent(f[n]) for n in ("width", "above", "below")],
-                ]  # fmt: skip
-            lines.append(
-                row.format(
-                    LABELS[method], f"{f['jobs']:.0f}", _percent(f["measured_share"]),
-                    _percent(f["error"]), _percent(f["close"] / f["repetitions"]),
-                    _percent(f["unseen_error"]), *extra,
-                )  # fmt: skip
-            )
+        lines += ["", f"{item.name} ({item.kind}, {jobs[item.name]} jobs)", TABLE_HEADER]
+        lines += [_table_row(LABELS[method], summary[method]) for method in METHODS]
         f = summary["v2"]
         unsure = [
             name
@@ -595,13 +624,8 @@ def main(
         print("\n".join(record_lines(listed, records, ready, problems)))
         return 1
 
-    tasks = [(ready[item.name], seed, repetitions) for seed in SEEDS for item in listed]
-    workers = max(1, min(args.workers, 4))
-    played = iter(evaluate.run_tasks(play, tasks, workers, validation._progress("Grading")))
-    found = {}
-    for seed in SEEDS:
-        summaries = [summarise(next(played)) for _ in listed]
-        found[seed] = {"summaries": summaries, "judgement": judge(summaries)}
+    chosen = [ready[item.name] for item in listed]
+    found = grade_seeds(chosen, play, judge, repetitions, args.workers)
 
     counts = {name: jobs.count for name, jobs in ready.items()}
     text = report(found, listed, counts, args.open)
@@ -614,10 +638,7 @@ def main(
         "max_jobs": MAX_JOBS,
         "list_prices_checked_on": LIST_PRICES_CHECKED_ON,
         "sources": validation._sources(data / "external", listed),
-        "code_sha256": {
-            Path(path).name: hashlib.sha256(Path(path).read_bytes()).hexdigest()
-            for path in (predictor_v2.__file__, __file__, evaluate.__file__)
-        },
+        "code_sha256": code_sha256(predictor_v2.__file__, __file__, evaluate.__file__),
         "records": records,
         "comparisons": [{"name": i.name, "kind": i.kind, "jobs": counts[i.name]} for i in listed],
         "seeds": found,
@@ -627,6 +648,22 @@ def main(
     validation._save(data / "results", name, complete, text)
     print(text)
     return 0
+
+
+def grade_seeds(jobs: list, player, judging, repetitions: int, workers: int) -> dict:
+    """Play every comparison with every seed, using at most 4 processes, and judge."""
+    tasks = [(one, seed, repetitions) for seed in SEEDS for one in jobs]
+    workers = max(1, min(workers, 4))
+    played = iter(evaluate.run_tasks(player, tasks, workers, validation._progress("Grading")))
+    found = {}
+    for seed in SEEDS:
+        summaries = [summarise(next(played)) for _ in jobs]
+        found[seed] = {"summaries": summaries, "judgement": judging(summaries)}
+    return found
+
+
+def code_sha256(*paths: str) -> dict[str, str]:
+    return {Path(path).name: hashlib.sha256(Path(path).read_bytes()).hexdigest() for path in paths}
 
 
 def _missing_files(external: Path, listed: list) -> dict[str, list[str]]:
