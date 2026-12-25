@@ -50,6 +50,7 @@ The predictor works on job identifiers, estimates and measured costs. It contain
 | [`baseline.py`](../../src/foresight/baseline.py) | Calculates the simple estimate from recorded tokens |
 | [`predictor_v2.py`](../../src/foresight/predictor_v2.py) | Current predictor: chooses the jobs, decides when to stop, and calculates the prediction and range |
 | [`predictor_v3.py`](../../src/foresight/predictor_v3.py) | Version 3, tested and [not adopted](../predictor/v3/comparison.md). Kept so that the comparison can be repeated |
+| [`predictor_v5.py`](../../src/foresight/predictor_v5.py), [`change_analysis.py`](../../src/foresight/change_analysis.py) | AI-guided sampling, tested and [not adopted](../experiments/06-ai-guided-sampling/results.md) |
 | [`predictor.py`](../../src/foresight/predictor.py) | Version 1, kept unchanged for comparison |
 | [`app_predict.py`](../../src/foresight/app_predict.py) | Connects these parts and writes the report |
 | [`evaluate.py`](../../src/foresight/evaluate.py), [`grader.py`](../../src/foresight/grader.py) | Compare predictions with actual costs over repeated random samples |
@@ -58,7 +59,7 @@ The predictor works on job identifiers, estimates and measured costs. It contain
 
 - **`apps/`** contains the configuration, job lists and driver scripts of the [external applications](external-apps.md).
 - **`src/test_app/`** contains the four applications of [experiment 1](../experiments/01-internal-apps/protocol.md).
-- **`src/validation/`** contains the commands for experiments 2 to 5 and for the comparison of version 3. Each experiment checks the data before any cost is shown, and checks or records the code version.
+- **`src/validation/`** contains the commands for experiments 2 to 6 and for the comparison of version 3. Each experiment checks the data before any cost is shown, and checks or records the code version.
 
 ## Spending control
 

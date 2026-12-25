@@ -2,9 +2,9 @@
 
 | | |
 |---|---|
-| **Status** | Approved. The prediction engine, the integration with external applications and five evaluations are complete |
+| **Status** | Approved. The prediction engine, the integration with external applications and six evaluations are complete |
 | **Last updated** | 2026-12-26 |
-| **Next step** | Decide with the project owner whether to improve the simple estimate, test more applications or examine demand. A new formula ([version 3](../predictor/v3/comparison.md)) and [numerical job features](../predictor/v4/feature-check.md) gave no improvement |
+| **Next step** | Decide with the project owner whether to improve the simple estimate, test more applications or examine demand. A new formula ([version 3](../predictor/v3/comparison.md)), [numerical job features](../predictor/v4/feature-check.md) and [AI-guided sampling](../experiments/06-ai-guided-sampling/results.md) gave no clear improvement |
 
 ## Objective
 
@@ -18,7 +18,7 @@ The change may affect the model, the prompt, the code or all three. Foresight ru
 |---|---|---|
 | **1. Prove the method** | Predict cost changes on four purpose-built applications | Complete: [passed](../experiments/01-internal-apps/results.md) |
 | **2. Validate independently** | Test the unchanged predictor on public records | Complete: [not passed](../experiments/02-exgentic-tau2/results.md) |
-| **3. Improve the predictor** | Choose the number of jobs by measuring | Complete: [passed](../experiments/03-holdout/results.md) on lists of about 100 jobs, and [narrowly](../experiments/04-swe-bench/results.md) on about 500. A third version was tested and [not adopted](../predictor/v3/comparison.md) |
+| **3. Improve the predictor** | Choose the number of jobs by measuring | Complete: [passed](../experiments/03-holdout/results.md) on lists of about 100 jobs, and [narrowly](../experiments/04-swe-bench/results.md) on about 500. Three further ideas were tested and not adopted: [shrinkage](../predictor/v3/comparison.md), [job features](../predictor/v4/feature-check.md) and [AI-guided sampling](../experiments/06-ai-guided-sampling/results.md) |
 | **4. Test real applications** | Predict actual prompt and code changes, without code specific to the application | Tested on three applications: [not passed](../experiments/05-pr-agent-paperqa-gptme/results.md). Connection worked for all three; PaperQA met every criterion, PR-Agent and gptme each missed one |
 | **5. Build the GitHub App** | Detect affected calls, replay safely and comment on pull requests | Not started |
 | **6. Learn from use** | Improve samples and ranges from past predictions | Not started |
@@ -58,8 +58,8 @@ Each stage depends on the results of the earlier ones.
 | | Amount |
 |---|---|
 | **Hard limit** | **$75.00** |
-| Spent | $67.63 |
-| Remaining | $7.37 |
+| Spent | $67.69 |
+| Remaining | $7.31 |
 
 Every paid step needs the project owner's approval, and every paid request passes through the [spending guard](../architecture/overview.md#spending-control).
 

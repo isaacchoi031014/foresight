@@ -645,7 +645,7 @@ def test_config_errors_are_clear(project, old, new, message):
 
 def test_the_shipped_configuration_loads():
     config = app_config.load(Path(__file__).parents[1] / "apps" / "pr-agent.toml")
-    assert set(config.versions) == {"original", "prompt-change", "release", "model-change"}
+    assert set(config.versions) == {"original", "prompt-change", "release", "model-change", "failure-modes"}
     assert config.versions["original"].env["CONFIG__MODEL"].endswith(MODEL)
 
 

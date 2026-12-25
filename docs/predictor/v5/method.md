@@ -4,7 +4,7 @@ A language model reads a code change and judges which jobs it is likely to affec
 
 | | |
 |---|---|
-| **Status** | Design of 2026-12-26, corrected after a statistical review. Both were written before any label or result existed |
+| **Status** | **Not adopted.** [Experiment 6](../../experiments/06-ai-guided-sampling/results.md) was not passed. The design and its corrections after two reviews were written on 2026-12-26, before any label existed |
 | **Current predictor** | [Version 2](../v2/method.md), unchanged |
 | **Test** | [Experiment 6](../../experiments/06-ai-guided-sampling/protocol.md) |
 
@@ -70,6 +70,24 @@ The simulation costs nothing. Its noise comes from recorded data: the 14 compari
 **Rule for the choice.** *Balanced* is used unless another candidate has an average error at least 5% lower over the cases *right* and *partly right*. If several do, the best is used. The average error of the chosen candidate with *random* scores must be at most 5% above version 2. Each application counts equally. If no candidate meets this condition, the method is not continued.
 
 **Also reported:** how often each size group is divided, the coverage of the range, and the error relative to version 2 for the layout of comparison B.
+
+## Result of the simulation
+
+***Balanced* was chosen.** No other candidate had an error at least 5% lower.
+
+| Average error, each application equally | Version 2 | Balanced | Oversampled | Term | Balanced with term |
+|---|---|---|---|---|---|
+| Right and partly right | 9.04% | **8.94%** | 8.97% | 9.24% | 8.95% |
+| Random | 9.04% | 9.14% | 9.53% | 9.49% | 9.23% |
+| Right, increase of 50% | 8.54% | 8.52% | 8.45% | 8.69% | 8.49% |
+| Right, increase of 100% | 9.77% | 9.40% | 8.94% | 9.52% | 9.24% |
+| Right, increase of 200% | 12.34% | 11.26% | 10.50% | 11.38% | 10.95% |
+
+- **The possible gain is small.** Even a correct AI helps only when some jobs become at least twice as expensive.
+- **Oversampling is a bet.** It gains most when the AI is right and the effect is large, and loses most when the AI is wrong.
+- The range was correct in 90.6% to 90.7% of the cases with *balanced*, and in 90.4% with version 2.
+
+Command: `uv run python -m validation.guided_simulation`
 
 ## Limits
 

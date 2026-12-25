@@ -62,7 +62,7 @@ The first two experiments used version 1 of the predictor, and the others used v
 
 **Main finding.** Accuracy comes from running a balanced sample, not from the formula. In experiments 3 and 4, multiplying the average cost of the sampled jobs by the number of remaining jobs was as accurate as version 2.
 
-A third version, which trusts the simple estimate more when the evidence is weak, was [not more accurate](docs/predictor/v3/comparison.md) and was not adopted. Learning from the number of requests and the input size of each job [did not help either](docs/predictor/v4/feature-check.md).
+A third version, which trusts the simple estimate more when the evidence is weak, was [not more accurate](docs/predictor/v3/comparison.md) and was not adopted. Learning from the number of requests and the input size of each job [did not help either](docs/predictor/v4/feature-check.md). Letting an AI judge which jobs a change affects was better than chance, but [reduced the error only from 3.6% to 3.4%](docs/experiments/06-ai-guided-sampling/results.md).
 
 See [Experiments](docs/experiments/README.md) for the full summary, with links to each protocol and result.
 
@@ -107,7 +107,7 @@ Spending and paid answers are stored in `data/foresight.db`. The spending limit 
 ```
 src/foresight/     Prediction engine, spending guard, graders and record importers
 src/test_app/      Four sample applications used in the first experiment
-src/validation/    Commands for experiments 2 to 5
+src/validation/    Commands for experiments 2 to 6
 apps/              Configuration and job lists of the external applications
 tests/             Automated tests
 docs/              Design, method and evaluation
@@ -118,8 +118,8 @@ docs/              Design, method and evaluation
 ```
 docs/
 ├── architecture/    How the system is built, and how external applications are connected
-├── predictor/       The prediction method: v1, v2 (current), v3 and v4 (not adopted)
-├── experiments/     Protocol and results of each of the five experiments
+├── predictor/       The prediction method: v1, v2 (current), v3 to v5 (not adopted)
+├── experiments/     Protocol and results of each of the six experiments
 ├── decisions/       Main decisions, alternatives and consequences
 └── planning/        Status, scope, budget and next steps
 ```
