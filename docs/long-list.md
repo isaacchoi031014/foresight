@@ -1,6 +1,6 @@
 # Long-list test of predictor v2
 
-**Status:** Plan and pass criteria approved by the owner on 2026-12-24, before any costs of the versions were compared. The criteria must not be changed after grading.
+**Status:** Plan and pass criteria approved by the owner on 2026-12-24, before any costs of the versions were compared. The records were graded once on 2026-12-25: a narrow pass. See [long-list-results.md](long-list-results.md). The criteria must not be changed.
 
 ## Purpose
 

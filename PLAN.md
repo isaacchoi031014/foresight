@@ -2,9 +2,9 @@
 
 | | |
 |---|---|
-| **Status** | Approved on 2026-12-23. The first experiment passed. The independent validation is complete and did **not** pass: 3 of 14 comparisons met the first criterion, and 12 were required. See [docs/validation-results.md](docs/validation-results.md). Predictor v2 **passed** its holdout test, on lists of about 100 jobs and with a target for the whole list. See [docs/holdout-results.md](docs/holdout-results.md) |
+| **Status** | Approved on 2026-12-23. The first experiment passed. The independent validation is complete and did **not** pass: 3 of 14 comparisons met the first criterion, and 12 were required. See [docs/validation-results.md](docs/validation-results.md). Predictor v2 **passed** its holdout test, on lists of about 100 jobs and with a target for the whole list. See [docs/holdout-results.md](docs/holdout-results.md). It also **passed narrowly** on lists of 500 jobs, running 100 of them. See [docs/long-list-results.md](docs/long-list-results.md) |
 | **Last updated** | 2026-12-25 |
-| **Next step** | Grade predictor v2 once on lists of 500 jobs, running only 100 of them. See [docs/long-list.md](docs/long-list.md) |
+| **Next step** | The owner decides how to continue. The main open questions are changes to prompts and code in real applications, and whether potential users need the product |
 
 ## Objective
 
