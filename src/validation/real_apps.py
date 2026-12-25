@@ -24,7 +24,7 @@ from foresight.app_predict import changed_models
 from foresight.predictor import JobEstimate
 from foresight.predictor_v2 import StepRun, estimate, run_adaptively
 from foresight.prices import PRICES, format_dollars
-from foresight.runner import INTERRUPTED, SavedRun, find_run, saved_run
+from foresight.runner import INTERRUPTED, SavedRun, database_lock, find_run, saved_run
 from foresight.trace import cost_of_trace
 from validation import __main__ as validation
 from validation import holdout
@@ -108,6 +108,15 @@ class Paths:
     plan: Path  # The limit and the size chosen after the cost check. To be committed.
     progress: Path
     results: Path
+
+    # The extension has its own plan and progress, next to the first ones.
+    @property
+    def plan_2(self) -> Path:
+        return self.plan.with_name(f"{self.plan.stem}-2.json")
+
+    @property
+    def progress_2(self) -> Path:
+        return self.progress.with_name(f"{self.progress.stem}-2.json")
 
     @classmethod
     def real(cls, project: Path) -> "Paths":
@@ -552,7 +561,7 @@ def _repeat_lines(originals: dict, repeats: dict) -> list[str]:
         if s.counts and originals[job].counts
     ]
     if not pairs:
-        return ["", "repeat: no job counts in both runs."]
+        return ["", "repeat: no job was run twice and counts both times."]
     first, second = sum(a for a, _ in pairs), sum(b for _, b in pairs)
     each = sum(abs(b - a) / a for a, b in pairs) / len(pairs)
     return [
@@ -576,6 +585,36 @@ class Records:
     repeats: dict  # Job -> the repeat runs that are complete.
 
 
+def ended(progress: Path) -> bool:
+    """Whether a run is complete, or the money limit stopped it for good."""
+    state = json.loads(progress.read_text(encoding="utf-8")) if progress.is_file() else {}
+    return bool(state.get("done") or state.get("limit_reached"))
+
+
+def read_plans(paths: Paths) -> dict:
+    """Return the first plan and its extension as one, once nothing more will run."""
+    if not paths.plan.is_file():
+        raise evaluate.Ungradable(f"there is no plan: {paths.plan}")
+    if not paths.plan_2.is_file():
+        raise evaluate.Ungradable(
+            "it is not decided yet whether the left-out application is run. Run: "
+            "python -m validation.campaign extend"
+        )
+    first, second = (
+        json.loads(p.read_text(encoding="utf-8")) for p in (paths.plan, paths.plan_2)
+    )
+    for plan, progress in ((first, paths.progress), (second, paths.progress_2)):
+        if plan["apps"] and not ended(progress):
+            raise evaluate.Ungradable(f"a run has not ended. See {progress}.")
+    return {
+        "apps": first["apps"] + second["apps"],
+        "jobs": first["jobs"] | second["jobs"],
+        "versions": first["versions"] | second["versions"],
+        "repeat": [n for plan in (first, second) if plan["repeat"] for n in plan["apps"]],
+        "plans": [first, second],
+    }
+
+
 def load(app: App, paths: Paths, plan: dict, rules: Rules) -> Records | str:
     """Read one application, or say why it has no result. Shows no cost.
 
@@ -595,7 +634,8 @@ def load(app: App, paths: Paths, plan: dict, rules: Rules) -> Records | str:
     if missing:
         return f"{missing} run(s) are not complete"
     problems = [x for v in app.versions for x in run_problems(app, config, v, runs[v], jobs)]
-    found = read_runs(paths.main_db, config, ORIGINAL, repeat_jobs(jobs, rules), REPEAT_RUN)
+    again = repeat_jobs(jobs, rules) if app.name in plan["repeat"] else []
+    found = read_runs(paths.main_db, config, ORIGINAL, again, REPEAT_RUN)
     repeats = {job: s for job, s in found.items() if complete(s)}
     problems += run_problems(app, config, ORIGINAL, repeats, jobs)
     if problems:
@@ -651,7 +691,10 @@ def grade_app(
     if errors:
         lines.append(f"More than {ERROR_PERCENT}% application errors in: {', '.join(errors)}")
     if by_chance is None:
-        lines.append("Chance: not known, because there is no repeat.")
+        lines.append(
+            "Chance: not measured, so it cannot be said whether the effect of "
+            f"{code.name} is larger than chance."
+        )
     else:
         separated = "larger than" if abs(effect) >= by_chance else "CANNOT be separated from"
         lines.append(
@@ -699,9 +742,7 @@ def grade(
     """Grade all applications. Nothing is graded unless all of them can be read."""
     if holdout.code_sha256(predictor_v2.__file__) != {"predictor_v2.py": PREDICTOR_V2_SHA256}:
         raise evaluate.Ungradable("predictor_v2.py is not the file tagged predictor-v2.")
-    if not paths.plan.is_file():
-        raise evaluate.Ungradable(f"there is no plan: {paths.plan}")
-    plan = json.loads(paths.plan.read_text(encoding="utf-8"))
+    plan = read_plans(paths)
     records = {name: load(app, paths, plan, rules) for name, app in apps.items()}
     results, parts = {}, []
     for name, app in apps.items():
@@ -785,14 +826,10 @@ def main(
             return 0
         if (paths.results / "three-apps-result.json").exists():
             raise evaluate.Ungradable(f"the result is already saved in {paths.results}.")
-        # Ended: every run is complete, or the money limit stopped it for good.
-        state = {}
-        if paths.progress.is_file():
-            state = json.loads(paths.progress.read_text(encoding="utf-8"))
-        if not (state.get("done") or state.get("limit_reached")):
-            raise evaluate.Ungradable("the run has not ended. See the progress file.")
-        saved, text = grade(apps, paths, rules, repetitions, args.workers)
-        save_result(paths.results, saved, text)
+        # No run may start while grading: a restarted run still says it reached its limit.
+        with database_lock(paths.main_db):
+            saved, text = grade(apps, paths, rules, repetitions, args.workers)
+            save_result(paths.results, saved, text)
     except (evaluate.Ungradable, ValueError, OSError) as error:
         print(f"Cannot grade: {error}", file=sys.stderr)
         return 2

@@ -14,7 +14,7 @@ import pytest
 from foresight import app_config, ledger as ledger_module
 from foresight.predictor import JobEstimate
 from foresight.prices import cost_of
-from foresight.runner import Run, _save, find_run
+from foresight.runner import Run, _save, database_lock, find_run
 from validation import real_apps as grader
 
 APPS = grader.APPS
@@ -59,14 +59,18 @@ class World:
             self.jobs[app.name] = grader.job_list(app, folder, config, RULES)
         self.plan()
 
-    def plan(self, apps=tuple(APPS)):
-        self.paths.plan.write_text(json.dumps({
-            "apps": list(apps),
-            "jobs": {n: list(self.jobs[n]) for n in apps},
-            "versions": {
-                n: {v: self.configs[n].label(v) for v in APPS[n].versions} for n in apps
-            },
-        }))
+    def plan(self, apps=tuple(APPS), extension=(), repeat=True):
+        for path, names, again in (
+            (self.paths.plan, apps, repeat), (self.paths.plan_2, extension, False)
+        ):
+            path.write_text(json.dumps({
+                "apps": list(names),
+                "repeat": again,
+                "jobs": {n: list(self.jobs[n]) for n in names},
+                "versions": {
+                    n: {v: self.configs[n].label(v) for v in APPS[n].versions} for n in names
+                },
+            }))
 
     def save(self, database, name, version, job, calls, *, run=1, counted=True, problem=None,
              cut_short=False, result=None):  # fmt: skip
@@ -404,3 +408,35 @@ def test_a_run_that_ended_at_the_limit_is_graded_and_an_unfinished_one_is_not(wo
         world.run("--grade", "--incomplete")
     world.done(done=False, limit_reached=True)
     assert world.run("--grade", repetitions=5) == 0
+
+
+def test_both_plans_are_graded_together_and_without_a_repeat(world, capsys):
+    world.plan(("pr-agent", "gptme"), extension=("paper-qa",), repeat=False)
+    world.fill()
+    world.done()
+    assert world.run("--grade", repetitions=5) == 2  # The extension has not ended.
+    world.paths.progress_2.write_text(json.dumps({"done": False, "limit_reached": True}))
+    assert world.run("--grade", repetitions=5) == 0
+    saved, out = world.result(), capsys.readouterr().out
+    assert all("seeds" in saved["apps"][name] for name in APPS)
+    assert all(saved["apps"][n]["chance"] is None for n in APPS)
+    assert all(saved["apps"][n]["repeat_costs"] == {} for n in APPS)
+    assert out.count("Chance: not measured") == 3
+
+
+def test_no_grading_before_the_extension_is_decided(world, capsys):
+    world.fill()
+    world.done()
+    world.paths.plan_2.unlink()
+    assert world.run("--grade") == 2
+    assert "not decided yet" in capsys.readouterr().err
+
+
+def test_no_grading_while_a_run_holds_the_database(world, capsys):
+    world.plan()
+    world.fill()
+    world.done(done=False, limit_reached=True)
+    with database_lock(world.paths.main_db):
+        assert world.run("--grade") == 2
+    assert "Another Foresight command" in capsys.readouterr().err
+    assert not (world.paths.results / "three-apps-result.json").exists()

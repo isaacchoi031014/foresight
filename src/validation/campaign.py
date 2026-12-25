@@ -3,6 +3,8 @@
     check  --paid --approved-dollars 3   five jobs of each application, original only
     limit                                chooses the size and saves it with the limit
     run    --paid --approved-dollars N   the main run, then the repeat; N is the limit
+    extend                               after it: can the left-out application run?
+    run    --plan 2 --paid --approved-dollars M   that application; M is its limit
 
 --simulated FOLDER replaces the provider with a stand-in and keeps every file in
 that folder. The protocol is docs/agent-apps-test.md. Every command can be
@@ -20,7 +22,7 @@ import sqlite3
 import sys
 import time
 from collections.abc import Callable
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import datetime
 from pathlib import Path
 
@@ -46,6 +48,7 @@ from validation.real_apps import (
     application_error,
     check_jobs,
     complete,
+    ended,
     job_list,
     model_of,
     read_runs,
@@ -53,6 +56,8 @@ from validation.real_apps import (
 )
 
 CHECK_EXPERIMENT, MAIN_EXPERIMENT = "three-apps-check", "three-apps-main"
+EXTENSION_EXPERIMENT = "three-apps-extension"
+EXTENSION_FACTOR = 1.1  # The left-out estimate, times this, must fit what remains.
 CHECK_LIMIT = 3  # Dollars, for the whole cost check.
 FACTOR, LOW_FACTOR = 1.5, 1.25  # The estimate, times this, must fit to start.
 LIMIT_FACTOR = 2  # The main run may cost this many times the estimate.
@@ -75,6 +80,7 @@ class Setup:
     workers: int = MAX_WORKERS
     pauses: tuple = PAUSES
     hold: float = HOLD
+    experiment: str = MAIN_EXPERIMENT  # What a run's spending is recorded under.
 
 
 def _config(setup: Setup, app):
@@ -255,6 +261,38 @@ def _require_checked(setup: Setup, say) -> None:
         )
 
 
+def _plan(
+    setup: Setup, apps: list, considered: list, estimate: float, remaining: int, *,
+    factor: float, repeat: bool,
+) -> dict:
+    """What a run follows: its limit, applications, jobs and versions."""
+    amount = min(round(LIMIT_FACTOR * estimate), remaining)
+    amount -= amount % 1_000  # Six decimals, so that it can be typed exactly.
+    plan = {
+        "date": datetime.now().isoformat(timespec="seconds"),
+        "limit_dollars": f"{amount / 1_000_000_000:.6f}",
+        "estimate_dollars": f"{estimate / 1_000_000_000:.6f}",
+        "remaining_dollars": f"{remaining / 1_000_000_000:.6f}",
+        "factor": factor,
+        "repeat": repeat,
+        "apps": apps,
+        "left_out": [n for n in considered if n not in apps],
+        "jobs": {},
+        "versions": {},
+    }
+    for name in apps:
+        app, config = setup.apps[name], _config(setup, setup.apps[name])
+        plan["jobs"][name] = list(job_list(app, setup.paths.project, config, setup.rules))
+        plan["versions"][name] = {v: config.label(v) for v in app.versions}
+    return plan
+
+
+def _write_plan(path: Path, plan: dict) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "x", encoding="utf-8") as file:  # Never replaced.
+        json.dump(plan, file, indent=1)
+
+
 def limit(setup: Setup, say=print) -> dict:
     if setup.paths.plan.exists():
         raise Stopped(f"{setup.paths.plan} already exists. The limit is chosen only once.")
@@ -265,27 +303,11 @@ def limit(setup: Setup, say=print) -> dict:
     chosen = choose(setup.apps, found, remaining)
     if chosen is None:
         raise Stopped("Even the smallest experiment does not fit. Nothing is run.")
-    amount = min(round(LIMIT_FACTOR * chosen["estimate"]), remaining)
-    amount -= amount % 1_000  # Six decimals, so that it can be typed exactly.
-    plan = {
-        "date": datetime.now().isoformat(timespec="seconds"),
-        "limit_dollars": f"{amount / 1_000_000_000:.6f}",
-        "estimate_dollars": f"{chosen['estimate'] / 1_000_000_000:.6f}",
-        "remaining_dollars": f"{remaining / 1_000_000_000:.6f}",
-        "factor": chosen["factor"],
-        "repeat": chosen["repeat"],
-        "apps": chosen["apps"],
-        "left_out": [n for n in setup.apps if n not in chosen["apps"]],
-        "jobs": {},
-        "versions": {},
-    }
-    for name in chosen["apps"]:
-        app, config = setup.apps[name], _config(setup, setup.apps[name])
-        plan["jobs"][name] = list(job_list(app, setup.paths.project, config, setup.rules))
-        plan["versions"][name] = {v: config.label(v) for v in app.versions}
-    setup.paths.plan.parent.mkdir(parents=True, exist_ok=True)
-    with open(setup.paths.plan, "x", encoding="utf-8") as file:
-        json.dump(plan, file, indent=1)
+    plan = _plan(
+        setup, chosen["apps"], list(setup.apps), chosen["estimate"], remaining,
+        factor=chosen["factor"], repeat=chosen["repeat"],
+    )  # fmt: skip
+    _write_plan(setup.paths.plan, plan)
     say(
         f"Limit of the main run: ${plan['limit_dollars']} (estimate ${plan['estimate_dollars']}, "
         f"factor {plan['factor']}, remaining ${plan['remaining_dollars']})"
@@ -293,6 +315,50 @@ def limit(setup: Setup, say=print) -> dict:
     say(f"Applications: {', '.join(plan['apps'])}. Repeat: {'yes' if plan['repeat'] else 'no'}.")
     say(f"Saved {setup.paths.plan}")
     return plan
+
+
+# --- extend ---
+
+
+def extension(setup: Setup) -> Setup:
+    """The setup of the extension's run: its own plan, progress and experiment."""
+    paths = replace(setup.paths, plan=setup.paths.plan_2, progress=setup.paths.progress_2)
+    return replace(setup, paths=paths, experiment=EXTENSION_EXPERIMENT)
+
+
+def extend(setup: Setup, say=print) -> bool:
+    """Decide once, after the first run, whether the left-out application is run."""
+    paths = setup.paths
+    if paths.plan_2.exists():
+        raise Stopped(f"{paths.plan_2} already exists. This is decided only once.")
+    if not paths.plan.is_file() or not ended(paths.progress):
+        raise Stopped("The first run is not complete. Finish it first.")
+    first = json.loads(paths.plan.read_text(encoding="utf-8"))
+    left = {n: app for n, app in setup.apps.items() if n not in first["apps"]}
+    if not left:
+        raise Stopped("No application was left out.")
+    complete_first = json.loads(paths.progress.read_text(encoding="utf-8")).get("done", False)
+    only = replace(setup, apps=left)
+    with database_lock(paths.main_db):
+        _require_checked(only, say)
+        estimate = sum(_sum(estimates(only, app), False) for app in left.values())
+        remaining = ledger_module.HARD_LIMIT - _used(paths.main_db)
+    # A first run that the limit ended leaves nothing to spend on more.
+    fits = complete_first and EXTENSION_FACTOR * estimate <= remaining
+    plan = _plan(
+        only, list(left) if fits else [], list(left), estimate, remaining,
+        factor=EXTENSION_FACTOR, repeat=False,
+    )  # fmt: skip
+    _write_plan(paths.plan_2, plan)
+    say(
+        f"{'YES' if fits else 'NO'}: {', '.join(left)} "
+        f"{'is run' if fits else 'is not run'}. Estimate ${plan['estimate_dollars']}, times "
+        f"{EXTENSION_FACTOR}; remaining ${plan['remaining_dollars']}."
+    )
+    if fits:
+        say(f"Limit of its run: ${plan['limit_dollars']}")
+    say(f"Saved {paths.plan_2}")
+    return fits
 
 
 # --- run ---
@@ -321,7 +387,7 @@ class Progress:
         if money or self.spent is None:
             self.spent = (
                 format_dollars(_used(database)),
-                format_dollars(_used(database, MAIN_EXPERIMENT)),
+                format_dollars(_used(database, self.setup.experiment)),
             )
         counts = {}
         for name in self.plan["apps"]:
@@ -366,12 +432,14 @@ class Progress:
 
 def run(setup: Setup, approved: str, say=print, *, retry_invalid: bool = False) -> int:
     if not setup.paths.plan.is_file():
-        raise Stopped("There is no plan. Run check and limit first.")
+        raise Stopped("There is no plan. Run check and limit (or extend) first.")
     plan = json.loads(setup.paths.plan.read_text(encoding="utf-8"))
     if from_dollars(approved) != from_dollars(plan["limit_dollars"]):
         raise Stopped(
             f"The approved amount and the plan disagree: the plan says ${plan['limit_dollars']}."
         )
+    if not plan["apps"]:
+        raise Stopped("The plan has no application to run.")
     configs = {name: _config(setup, setup.apps[name]) for name in plan["apps"]}
     hashes = {}
     for name, config in configs.items():
@@ -408,7 +476,7 @@ def run(setup: Setup, approved: str, say=print, *, retry_invalid: bool = False) 
                 ledger = Ledger(setup.paths.main_db)
                 try:
                     with _gateway(
-                        setup, ledger, configs[name], MAIN_EXPERIMENT, approved
+                        setup, ledger, configs[name], setup.experiment, approved
                     ) as gateway:
                         runner = Runner(
                             configs[name], gateway, setup.paths.main_db, apps_root=setup.apps_root
@@ -464,7 +532,9 @@ def _summary(content: dict, name: str) -> str:
 
 def main(argv: list[str] | None = None, *, project: Path = validation.PROJECT) -> int:
     parser = argparse.ArgumentParser(prog="validation.campaign", description=__doc__)
-    parser.add_argument("command", choices=("check", "limit", "run"))
+    parser.add_argument("command", choices=("check", "limit", "run", "extend"))
+    parser.add_argument("--plan", type=int, choices=(1, 2), default=1,
+                        help="with run: 2 runs the extension")
     parser.add_argument("--paid", action="store_true", help="allow real, paid requests")
     parser.add_argument("--approved-dollars", help="the amount approved")
     parser.add_argument("--simulated", metavar="FOLDER", help="use a stand-in provider")
@@ -486,19 +556,24 @@ def main(argv: list[str] | None = None, *, project: Path = validation.PROJECT) -
             print("SIMULATED: these costs are not real")
         else:
             paths = Paths.real(project)
-            if args.command != "limit" and not args.paid:
+            free = args.command in ("limit", "extend")  # They send nothing.
+            if not free and not args.paid:
                 raise Stopped(f"{args.command} needs --paid, or --simulated FOLDER.")
             # A missing or empty ledger would forget all earlier spending.
             if not paths.main_db.exists() or not _has_requests(paths.main_db):
                 raise Stopped(f"{paths.main_db} does not hold the earlier spending.")
-        if args.command != "limit" and not args.approved_dollars:
+        if args.command not in ("limit", "extend") and not args.approved_dollars:
             raise Stopped(f"{args.command} needs --approved-dollars.")
         setup = Setup(APPS, paths, Rules(), client, workers=args.workers)
         if args.command == "check":
             check(setup, args.approved_dollars, retry_invalid=args.retry_invalid)
         elif args.command == "limit":
             limit(setup)
+        elif args.command == "extend":
+            extend(setup)
         else:
+            if args.plan == 2:
+                setup = extension(setup)
             return run(setup, args.approved_dollars, retry_invalid=args.retry_invalid)
         return 0
     except (Stopped, ValueError, ArithmeticError, OSError, evaluate.Ungradable,

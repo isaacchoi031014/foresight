@@ -164,11 +164,12 @@ def test_a_whole_campaign_with_a_stop_and_a_resume(project, capsys):
     before = sent(project)
     assert project.run(plan) == 0 and sent(project) == before
 
-    code = grader.main(
-        ["--grade", "--simulated", str(project.paths.plan.parent), "--workers", "1"],
-        project=project.folder, apps=project.apps, rules=RULES, repetitions=5,
-    )  # fmt: skip
-    assert code == 0, capsys.readouterr().err
+    with pytest.raises(campaign.Stopped, match="No application was left out"):
+        campaign.extend(project.setup())
+    project.paths.plan_2.write_text(json.dumps(
+        {"apps": [], "repeat": False, "jobs": {}, "versions": {}}
+    ))
+    assert grade(project) == 0, capsys.readouterr().err
     saved = json.loads((project.paths.results / "three-apps-result.json").read_text())
     assert all("seeds" in result for result in saved["apps"].values())
 
@@ -429,3 +430,100 @@ def test_the_cost_check_can_run_refused_jobs_again(project):
     assert not project.client.requests  # No automatic repeat.
     campaign.check(project.setup(), "3", project.said.append, retry_invalid=True)
     assert "pr-agent: 2 of 2 jobs count; application errors: 0" in project.said
+
+
+def without_paper_qa(monkeypatch):
+    """Make the first plan leave PaperQA out, as the real one did."""
+    def choose(apps, found, remaining):
+        names = ["pr-agent", "gptme"]
+        estimate = sum(campaign._sum(found[n], False) for n in names)
+        return {"apps": names, "repeat": False, "factor": 1.25, "estimate": estimate}
+
+    monkeypatch.setattr(campaign, "choose", choose)
+
+
+def grade(project):
+    return grader.main(
+        ["--grade", "--simulated", str(project.paths.plan.parent), "--workers", "1"],
+        project=project.folder, apps=project.apps, rules=RULES, repetitions=5,
+    )  # fmt: skip
+
+
+def test_the_left_out_application_is_run_as_an_extension(project, monkeypatch, capsys):
+    without_paper_qa(monkeypatch)
+    plan = project.planned()
+    assert plan["apps"] == ["pr-agent", "gptme"] and plan["left_out"] == ["paper-qa"]
+    with pytest.raises(campaign.Stopped, match="not complete"):
+        campaign.extend(project.setup())
+    assert project.run(plan) == 0
+    first_progress = project.paths.progress.read_text()
+    assert grade(project) == 2 and "not decided yet" in capsys.readouterr().err
+
+    before = sent(project)
+    assert campaign.extend(project.setup(), project.said.append) is True
+    assert sent(project) == before  # Deciding sends nothing.
+    second = json.loads(project.paths.plan_2.read_text())
+    assert second["apps"] == ["paper-qa"] and second["repeat"] is False
+    assert float(second["limit_dollars"]) == pytest.approx(
+        2 * float(second["estimate_dollars"]), abs=2e-6
+    )
+    with pytest.raises(campaign.Stopped, match="only once"):
+        campaign.extend(project.setup())
+    assert grade(project) == 2 and "has not ended" in capsys.readouterr().err
+
+    setup = campaign.extension(project.setup())
+    with pytest.raises(campaign.Stopped, match="disagree"):
+        campaign.run(setup, plan["limit_dollars"])
+    assert campaign.run(setup, second["limit_dollars"], project.said.append) == 0
+    assert project.paths.progress.read_text() == first_progress
+    state = json.loads(project.paths.progress_2.read_text())
+    assert state["done"] and set(state["counts"]) == {"paper-qa"}
+    ledger = ledger_module.Ledger(project.paths.main_db)
+    spent = ledger.amount_used(campaign.EXTENSION_EXPERIMENT)
+    assert 0 < spent <= float(second["limit_dollars"]) * 1e9
+    ledger.close()
+
+    assert grade(project) == 0, capsys.readouterr().err
+    saved = json.loads((project.paths.results / "three-apps-result.json").read_text())
+    assert all("seeds" in result for result in saved["apps"].values())
+
+
+def test_an_extension_that_does_not_fit_is_refused_and_has_no_result(project, monkeypatch):
+    without_paper_qa(monkeypatch)
+    assert project.run(project.planned()) == 0
+    used = campaign._used(project.paths.main_db)
+    monkeypatch.setattr(ledger_module, "HARD_LIMIT", used + 1_000_000)
+    assert campaign.extend(project.setup(), project.said.append) is False
+    assert any(line.startswith("NO") for line in project.said)
+    second = json.loads(project.paths.plan_2.read_text())
+    with pytest.raises(campaign.Stopped, match="no application"):
+        campaign.run(campaign.extension(project.setup()), second["limit_dollars"])
+    assert grade(project) == 0
+    saved = json.loads((project.paths.results / "three-apps-result.json").read_text())
+    assert "left out" in saved["apps"]["paper-qa"]["no_result"] and not saved["passed"]
+
+
+def test_no_extension_after_a_first_run_that_the_limit_ended(project, monkeypatch):
+    without_paper_qa(monkeypatch)
+    plan = project.planned()
+    plan["limit_dollars"] = "0.030000"
+    project.paths.plan.write_text(json.dumps(plan))
+    assert project.run(plan) == 1
+    assert campaign.extend(project.setup(), project.said.append) is False
+
+
+def test_the_extension_needs_1_1_times_its_estimate_and_is_capped(project, monkeypatch):
+    without_paper_qa(monkeypatch)
+    assert project.run(project.planned()) == 0
+    assert campaign.extend(project.setup(), project.said.append) is True
+    estimate = float(json.loads(project.paths.plan_2.read_text())["estimate_dollars"]) * 1e9
+    used = campaign._used(project.paths.main_db)
+    for remaining, fits in ((1.1 * estimate - 2_000, False), (1.1 * estimate + 2_000, True)):
+        project.paths.plan_2.unlink()
+        monkeypatch.setattr(ledger_module, "HARD_LIMIT", used + round(remaining))
+        assert campaign.extend(project.setup(), project.said.append) is fits
+    second = json.loads(project.paths.plan_2.read_text())
+    # Less than twice the estimate remains, so that is the limit (rounded down).
+    limit = float(second["limit_dollars"]) * 1e9
+    assert limit == pytest.approx(round(remaining), abs=1_000) and limit <= round(remaining)
+    assert limit < 2 * estimate
