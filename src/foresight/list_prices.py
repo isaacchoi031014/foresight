@@ -52,7 +52,7 @@ LIST_PRICES = PRICES | {
     # 2026-05-15, nearly four months after the model's release:
     # https://web.archive.org/web/20260515072717/https://platform.kimi.ai/docs/pricing/chat-k25.md
     "Kimi-K2.5": (600, 3_000),
-    # The models of the mini-SWE-agent records (docs/long-list.md), under the
+    # The models of the mini-SWE-agent records (docs/experiments/04-swe-bench/protocol.md), under the
     # names in those records. Current or last listed prices.
     # $5 / $25 per million.
     # https://platform.claude.com/docs/en/about-claude/pricing

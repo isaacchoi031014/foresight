@@ -20,6 +20,9 @@ This document records the main design decisions of Foresight, the alternatives c
 | [14](#14-enforce-a-fixed-spending-limit) | Enforce a fixed spending limit | Operations |
 | [15](#15-keep-the-technology-small) | Keep the technology small | Operations |
 | [16](#16-run-replays-in-the-customers-environment) | Run replays in the customer's environment | Product |
+| [17](#17-test-three-external-applications-together) | Test three external applications together | Evaluation |
+| [18](#18-estimate-the-input-with-a-free-rehearsal) | Estimate the input with a free rehearsal | Prediction |
+| [19](#19-keep-version-2-instead-of-shrinkage) | Keep version 2 instead of shrinkage | Prediction |
 
 ---
 
@@ -90,7 +93,7 @@ This document records the main design decisions of Foresight, the alternatives c
 ### 8. Choose the sample size by measuring
 **2026-12-24**
 
-- **Context:** With a fixed sample of 30 jobs, version 1 did not pass the [independent validation](validation-results.md). Running more jobs reduced the error, while other formulas hardly did.
+- **Context:** With a fixed sample of 30 jobs, version 1 did not pass the [independent validation](../experiments/02-exgentic-tau2/results.md). Running more jobs reduced the error, while other formulas hardly did.
 - **Decision:** Version 2 starts with 30 jobs and continues until the 90% range is within 10% of the predicted total, or a limit is reached. Success needs at least 100 jobs, or half of a list of fewer than 200.
 - **Alternative:** A target of 20%, which needed about a third as many jobs. It was rejected because an error below 10% is what the product should offer.
 - **Consequences:** Uneven applications need more jobs, and some predictions end as "not reliable yet". A limit in money is needed for expensive applications.
@@ -102,6 +105,23 @@ This document records the main design decisions of Foresight, the alternatives c
 - **Decision:** Apply the 10% target to the total cost of the list: measured costs plus predicted costs.
 - **Reason:** Users want to know the total cost.
 - **Consequences:** The target is easier to meet, because part of the total is measured. The error for the jobs not run is therefore always reported as well. The result of the independent validation did not change.
+
+### 18. Estimate the input with a free rehearsal
+**2026-12-25**
+
+- **Decision:** Before any paid run, run every job on both versions against a simulated provider, and use the change in request size in the simple estimate.
+- **Context:** In one real change, a single job of 100 caused almost all of the growth in input. A sample of 50 jobs misses it about half of the time.
+- **Alternative:** Keep the simple estimate based only on the original's records.
+- **Consequence:** Changes in what an application sends are found at no cost. Changes in the length of answers are not. Rehearsal is of little use for agents, whose later requests depend on real answers.
+
+### 19. Keep version 2 instead of shrinkage
+**2026-12-26**
+
+- **Context:** In experiment 5, version 2 was less accurate than the simple estimate for PR-Agent. *Shrinkage* moves a prediction toward the simple estimate when the sample gives little evidence against it.
+- **Decision:** Do not adopt [version 3](../predictor/v3/method.md), which uses shrinkage. Version 2 remains the predictor.
+- **Evidence:** On 39 known comparisons, the average error was the same (9.1% with 30 jobs). Version 3 was clearly worse in 7 comparisons, and too low when a few jobs became much more expensive. It missed two of three conditions fixed in advance ([comparison](../predictor/v3/comparison.md)).
+- **Alternative:** PPI++, a published method, was compared as well and was no better.
+- **Consequence:** Further work should bring in more information, not another formula.
 
 ---
 
@@ -119,7 +139,7 @@ This document records the main design decisions of Foresight, the alternatives c
 
 - **Context:** The first experiment originally required Foresight to have a smaller error than the simple estimate for every version. When the simple estimate is already accurate, a small sample adds more error than it removes. In simulations, a correctly working predictor then won only about 13% of the time.
 - **Decision:** Require a smaller average error over all versions, and an error at most 2 percentage points larger in any single version.
-- **Consequences:** This criterion is easier than the original one. It was changed after five jobs had been run in live checks, but before any prediction was graded. Under the original rule, the experiment would not have passed. The [report](experiments.md#full-experiment) states this.
+- **Consequences:** This criterion is easier than the original one. It was changed after five jobs had been run in live checks, but before any prediction was graded. Under the original rule, the experiment would not have passed. The [report](../experiments/01-internal-apps/results.md) states this.
 
 ### 12. Validate on independent records
 **2026-12-24**
@@ -134,6 +154,14 @@ This document records the main design decisions of Foresight, the alternatives c
 - **Context:** Checks before grading found two problems. Some BrowseCompPlus records contained estimated tokens instead of the usage reported by the provider. Some mini-SWE-agent requests had no token counts, because the agent had rejected the answer.
 - **Decision:** Compare only versions with measured usage, and leave out requests without token counts. Both decisions were made before any cost was seen.
 - **Consequences:** Four comparisons in the independent validation were replaced, without changing the criteria. In the long-list test, recorded costs are too low by the cost of the rejected answers. Their share is reported for each version.
+
+### 17. Test three external applications together
+**2026-12-25**
+
+- **Decision:** Test PR-Agent, gptme and PaperQA in one experiment, with the pass criteria approved for PR-Agent applied to each application.
+- **Context:** One application that sends a single request for each job would say little about agents, whose number of requests changes from run to run.
+- **Alternatives:** PR-Agent alone, or DocETL as the third application. No recent change to DocETL that clearly alters its requests was found.
+- **Consequence:** The gateway must support prompt caching, which agents rely on. Agents run commands written by the model, so they are confined to the folder of the job.
 
 ---
 
@@ -165,22 +193,6 @@ This document records the main design decisions of Foresight, the alternatives c
 - **Decision:** Deliver Foresight as a GitHub App. Replays run in the customer's own GitHub Actions environment, and only numerical results leave it.
 - **Alternative:** A GitHub Action alone, which cannot manage comments and history as well.
 - **Consequence:** Customer code, records and API keys stay under the customer's control. A small hosted service will be needed.
-
-### 17. Test three external applications together
-**2026-12-25**
-
-- **Decision:** Test PR-Agent, gptme and PaperQA in one experiment, with the pass criteria approved for PR-Agent applied to each application.
-- **Context:** One application that sends a single request for each job would say little about agents, whose number of requests changes from run to run.
-- **Alternatives:** PR-Agent alone, or DocETL as the third application. No recent change to DocETL that clearly alters its requests was found.
-- **Consequence:** The gateway must support prompt caching, which agents rely on. Agents run commands written by the model, so they are confined to the folder of the job.
-
-### 18. Estimate the input with a free rehearsal
-**2026-12-25**
-
-- **Decision:** Before any paid run, run every job on both versions against a simulated provider, and use the change in request size in the simple estimate.
-- **Context:** In one real change, a single job of 100 caused almost all of the growth in input. A sample of 50 jobs misses it about half of the time.
-- **Alternative:** Keep the simple estimate based only on the original's records.
-- **Consequence:** Changes in what an application sends are found at no cost. Changes in the length of answers are not. Rehearsal is of little use for agents, whose later requests depend on real answers.
 
 ---
 

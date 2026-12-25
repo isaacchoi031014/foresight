@@ -1,4 +1,4 @@
-"""Grades Foresight on records made by other people, as fixed in docs/phase2.md.
+"""Grades Foresight on records made by other people, as fixed in docs/experiments/02-exgentic-tau2/protocol.md.
 
 A "comparison" is an original version of an application and one changed version,
 with the recorded runs of the same jobs. Each "repetition" plays one possible
@@ -21,7 +21,7 @@ from foresight.locked import check_unlocked
 from foresight.predictor import JobEstimate, choose_sample, predict
 from foresight.trace import Prices, Trace, cost_of_trace
 
-# Fixed in docs/phase2.md before any result was seen. Do not change them.
+# Fixed in docs/experiments/02-exgentic-tau2/protocol.md before any result was seen. Do not change them.
 SIZES = (3, 5, 10, 20, 30)
 MAIN_SIZE = 30  # Only this sample size decides.
 APPROXIMATE_RANGE_SIZES = (3, 5)  # Too few jobs to call the range a 90% range.
@@ -205,7 +205,7 @@ def stream(seed: int, app: str, purpose: int, *more: int) -> np.random.Generator
 def prepare(comparison: Comparison, prices: Prices, *, allow_locked: bool = False) -> Jobs:
     """Check that the records are complete, and price every run.
 
-    Raises Ungradable with the reason, as listed in step 7 of docs/phase2.md.
+    Raises Ungradable with the reason if a comparison cannot be graded.
     """
     check_unlocked(comparison.app, allow_locked)
     for trace in (*comparison.original, *comparison.changed):
@@ -579,7 +579,7 @@ def evaluate(
 
 
 def judge(results: list[ComparisonResult]) -> Overall:
-    """Apply the pass criteria of docs/phase2.md at 30 sampled jobs."""
+    """Apply the pass criteria of docs/experiments/02-exgentic-tau2/protocol.md at 30 sampled jobs."""
     reasons = [f"{r.name}: {r.problem}" for r in results if r.problem]
     reasons += [
         f"{r.name}: no result with {MAIN_SIZE} sampled jobs"

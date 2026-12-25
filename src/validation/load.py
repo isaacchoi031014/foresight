@@ -15,7 +15,7 @@ from foresight.locked import LOCKED_APPS, LockedApplication, check_unlocked
 from foresight.trace import Trace
 from validation.comparisons import Listed
 
-# The open set of docs/phase2.md. The validation command reads nothing else.
+# The open set of docs/experiments/02-exgentic-tau2/protocol.md. The validation command reads nothing else.
 OPEN_APPS = ("appworld", "browsecompplus", "airline", "retail")
 
 
@@ -30,7 +30,7 @@ def load(
 
     folder holds "exgentic-v2" and "tau2". Records that cannot be read make their
     comparison ungradable, with the reason. A locked application is refused,
-    unless allow_locked is True (only the holdout test, docs/holdout.md).
+    unless allow_locked is True (only the holdout test, docs/experiments/03-holdout/protocol.md).
     domains names tau2 files that call their application something else than the
     comparison does. Their traces are given the comparison's application.
     """

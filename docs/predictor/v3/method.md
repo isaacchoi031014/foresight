@@ -4,8 +4,12 @@ Version 3 changes one thing in [version 2](../v2/method.md): the simple estimate
 
 | | |
 |---|---|
-| **Status** | Design. Written on 2026-12-26 and revised after two statistical reviews, before version 3 was calculated on any recorded data |
-| **Current predictor** | Version 2 stays the default until version 3 has passed a test on new data |
+| **Status** | **Not adopted.** Two of three conditions were missed. See the [comparison](comparison.md) |
+| **Fixed on** | 2026-12-26, after two statistical reviews and before version 3 was calculated on any recorded data |
+| **Current predictor** | [Version 2](../v2/method.md) |
+| **Code** | [predictor_v3.py](../../../src/foresight/predictor_v3.py) |
+
+The text below was written before the result was known. Only this table was changed afterward.
 
 ## Why
 

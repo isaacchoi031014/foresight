@@ -3,23 +3,23 @@
 | | |
 |---|---|
 | **Status** | Approved. The prediction engine, the integration with external applications and five evaluations are complete |
-| **Last updated** | 2026-12-25 |
-| **Next step** | Decide with the project owner how to respond to the [three-application results](docs/three-apps-results.md) |
+| **Last updated** | 2026-12-26 |
+| **Next step** | Decide with the project owner whether to improve the simple estimate, test more applications or examine demand. A new formula ([version 3](../predictor/v3/comparison.md)) gave no improvement |
 
 ## Objective
 
 > When an application is changed, can Foresight predict its new API cost more accurately than a simple estimate?
 
-The change may affect the model, the prompt, the code or all three. Foresight runs the changed application on a sample of jobs and predicts the cost of the full workload. See [Architecture](docs/architecture.md) for the design and terms.
+The change may affect the model, the prompt, the code or all three. Foresight runs the changed application on a sample of jobs and predicts the cost of the full workload. See [Architecture](../architecture/overview.md) for the design and terms.
 
 ## Progress
 
 | Stage | Goal | Status |
 |---|---|---|
-| **1. Prove the method** | Predict cost changes on four purpose-built applications | Complete: [passed](docs/experiments.md#full-experiment) |
-| **2. Validate independently** | Test the unchanged predictor on public records | Complete: [not passed](docs/validation-results.md) |
-| **3. Improve the predictor** | Choose the number of jobs by measuring | Complete: [passed](docs/holdout-results.md) on lists of about 100 jobs, and [narrowly](docs/long-list-results.md) on about 500 |
-| **4. Test real applications** | Predict actual prompt and code changes, without code specific to the application | Tested on three applications: [not passed](docs/three-apps-results.md). Connection worked for all three; PaperQA met every criterion, PR-Agent and gptme each missed one |
+| **1. Prove the method** | Predict cost changes on four purpose-built applications | Complete: [passed](../experiments/01-internal-apps/results.md) |
+| **2. Validate independently** | Test the unchanged predictor on public records | Complete: [not passed](../experiments/02-exgentic-tau2/results.md) |
+| **3. Improve the predictor** | Choose the number of jobs by measuring | Complete: [passed](../experiments/03-holdout/results.md) on lists of about 100 jobs, and [narrowly](../experiments/04-swe-bench/results.md) on about 500. A third version was tested and [not adopted](../predictor/v3/comparison.md) |
+| **4. Test real applications** | Predict actual prompt and code changes, without code specific to the application | Tested on three applications: [not passed](../experiments/05-pr-agent-paperqa-gptme/results.md). Connection worked for all three; PaperQA met every criterion, PR-Agent and gptme each missed one |
 | **5. Build the GitHub App** | Detect affected calls, replay safely and comment on pull requests | Not started |
 | **6. Learn from use** | Improve samples and ranges from past predictions | Not started |
 | **7. Predict cost per user** | Estimate average cost per end user from cost records | Not started |
@@ -61,7 +61,7 @@ Each stage depends on the results of the earlier ones.
 | Spent | $67.63 |
 | Remaining | $7.37 |
 
-Every paid step needs the project owner's approval, and every paid request passes through the [spending guard](docs/architecture.md#spending-control).
+Every paid step needs the project owner's approval, and every paid request passes through the [spending guard](../architecture/overview.md#spending-control).
 
 ## Tools
 
@@ -79,4 +79,4 @@ Every paid step needs the project owner's approval, and every paid request passe
 
 1. The method and pass criteria are written and reviewed before implementation.
 2. Each step is tested and reviewed before the next begins. The predictor, graders and spending guard also receive a statistical or safety review.
-3. Paid runs, results and failures are recorded in the [evaluation documents](docs/evaluation.md).
+3. Paid runs, results and failures are recorded in the [experiment documents](../experiments/README.md).

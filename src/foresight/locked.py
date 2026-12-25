@@ -1,11 +1,11 @@
-"""The applications that must not be read yet (see docs/phase2.md).
+"""The applications that must not be read yet (see docs/experiments/02-exgentic-tau2/protocol.md).
 
 They are kept unseen so that a later predictor can be tested on them once. This
 is the only list: every importer of public records checks it.
 """
 
 # Every form of telecom in both sources, software engineering, and the long-list
-# test's records of SWE-bench Verified (docs/long-list.md).
+# test's records of SWE-bench Verified (docs/experiments/04-swe-bench/protocol.md).
 LOCKED_APPS = frozenset(
     {"swebench", "telecom", "telecom-workflow", "tau2_telecom", "swebench-verified"}
 )

@@ -1,4 +1,4 @@
-"""The long-list test of predictor v2 (docs/long-list.md): uv run python -m validation.long_list
+"""The long-list test of predictor v2 (docs/experiments/04-swe-bench/protocol.md): uv run python -m validation.long_list
 
 --extract makes the small tables of token counts and --check reports on them;
 both print counts only. --grade reads the locked records and grades them, once.
@@ -21,7 +21,7 @@ from validation import __main__ as validation
 from validation import holdout
 from validation.comparisons import Listed
 
-# Fixed in docs/long-list.md before any cost was seen. Do not change them.
+# Fixed in docs/experiments/04-swe-bench/protocol.md before any cost was seen. Do not change them.
 ORIGINAL = "claude-4-5-opus-high"
 CHANGED = (
     "claude-4-5-haiku-high", "claude-4-5-sonnet-high", "claude-4-6-opus", "deepseek-3-2-high",
@@ -37,7 +37,7 @@ HONEST_NEEDED = 9  # Criterion 2: the range holds the cost in 85%, in this many.
 COUNT = 11
 JOBS = 500  # Every version has one record for each job.
 
-# The model name the records must give, from the price table of docs/long-list.md.
+# The model name the records must give. The prices are in foresight/list_prices.py.
 EXPECTED_MODELS = dict(
     zip(
         (ORIGINAL, *CHANGED),
@@ -52,7 +52,7 @@ EXPECTED_MODELS = dict(
 
 # Token problems that stop grading unless their exact count is listed here.
 TOKEN_PROBLEMS = (*mini_swe.VIOLATIONS, "mismatched_jobs", "missing_response")
-# {version: {name: count}}. Each entry must be explained in docs/long-list.md.
+# {version: {name: count}}. Each entry must be explained in docs/experiments/04-swe-bench/protocol.md.
 ACCEPTED: dict[str, dict[str, int]] = {
     "deepseek-3-2-high": {"reasoning_above_output": 6},
     "glm-5-high": {"reasoning_above_output": 817},
@@ -225,7 +225,7 @@ def prepare(tables: dict[str, dict], version: str, min_jobs: int) -> evaluate.Jo
 
 
 def judge(summaries: list[dict]) -> dict:
-    """Apply the three criteria of docs/long-list.md to the summaries of all comparisons."""
+    """Apply the three criteria of docs/experiments/04-swe-bench/protocol.md to the summaries of all comparisons."""
 
     def accurate(f: dict) -> bool:
         return 100 * f["close"] >= ACCURATE_PERCENT * f["repetitions"]
@@ -389,7 +389,7 @@ def report(found: dict, names: list[str], counts: dict) -> str:
     pairs = [(listed(n), s) for n, s in zip(names, official["summaries"])]
     unseen = verdict["unseen_errors"]
     lines = [
-        "Long-list test of predictor v2 (docs/long-list.md)",
+        "Long-list test of predictor v2 (docs/experiments/04-swe-bench/protocol.md)",
         "Rejected answers (no token counts stored) are left out, for the sampled jobs and the",
         "actual cost alike: only recorded requests are counted.",
         "",

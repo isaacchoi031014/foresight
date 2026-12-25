@@ -1,4 +1,4 @@
-"""The holdout test of predictor v2 (docs/holdout.md): uv run python -m validation.holdout
+"""The holdout test of predictor v2 (docs/experiments/03-holdout/protocol.md): uv run python -m validation.holdout
 
 Without a flag, only the comparisons and their files are checked. --grade reads
 the locked records and grades them, once. --open grades the open records with
@@ -39,7 +39,7 @@ from validation.comparisons import (
 )
 from validation.load import load
 
-# Fixed in docs/holdout.md before any result was seen. Do not change them.
+# Fixed in docs/experiments/03-holdout/protocol.md before any result was seen. Do not change them.
 MAX_JOBS = 75
 REPETITIONS = 1000
 SEEDS = (0, 1, 2)  # Only seed 0 decides.
@@ -114,7 +114,7 @@ HOLDOUT = (
     _tau2("agent op", "agent", _tau2_file(GPT_4_1, "telecom", "op")),
 )
 
-# The "Shared jobs" of the table in docs/holdout.md, in the order of HOLDOUT.
+# The numbers of shared jobs, fixed before grading, in the order of HOLDOUT.
 SHARED_JOBS = dict(zip((i.name for i in HOLDOUT), (98, 100, 100, 114, 114, 114, 114, 114)))
 
 # --- Grading ---
@@ -271,7 +271,7 @@ def _useful(figures: dict) -> bool:
 
 
 def judge(summaries: list[dict]) -> dict:
-    """Apply the four criteria of docs/holdout.md to the summaries of all comparisons."""
+    """Apply the four criteria of docs/experiments/03-holdout/protocol.md to the summaries of all comparisons."""
     successes = sum(s["v2"]["successes"] for s in summaries)
     right = sum(s["v2"]["right"] for s in summaries)
     honest = sum(_honest(s["v2"]) for s in summaries)
@@ -356,7 +356,7 @@ def report(found: dict[int, dict], listed: list, jobs: dict, is_open: bool) -> s
     official = found[SEEDS[0]]
     verdict = official["judgement"]
     pairs = list(zip(listed, official["summaries"]))
-    lines = ["Holdout test of predictor v2 (docs/holdout.md)"]
+    lines = ["Holdout test of predictor v2 (docs/experiments/03-holdout/protocol.md)"]
     if is_open:
         lines = [
             "OPEN DATA, NOT A HOLDOUT. This only tries out the holdout program.",
@@ -407,7 +407,7 @@ def _criteria(verdict: dict) -> list[str]:
 
 
 def _claims(verdict: dict, pairs: list) -> list[str]:
-    """What the report may and may not say (docs/holdout.md, "Limits on claims")."""
+    """What the report may and may not say (docs/experiments/03-holdout/protocol.md, "Limits on claims")."""
     lines = [
         "",
         "Within 10%: repetitions with a success report "
@@ -608,7 +608,7 @@ def main(
     if any(item.source == "exgentic" for item in listed):
         revision = data / "external" / "exgentic-v2" / "REVISION"
         if revision.read_text(encoding="utf-8").strip() != validation.EXGENTIC_REVISION:
-            _say(f"Stopped: {revision} is not the revision in docs/phase2.md.")
+            _say(f"Stopped: {revision} is not the revision in docs/experiments/02-exgentic-tau2/protocol.md.")
             return 1
     for name in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "VECLIB_MAXIMUM_THREADS"):
         os.environ.setdefault(name, "1")

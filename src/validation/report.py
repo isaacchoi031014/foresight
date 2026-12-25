@@ -62,7 +62,7 @@ def official_report(
 
 
 def _overall(overall: Overall, seed: int, repetitions: int) -> list[str]:
-    title = "Validation on independent data (docs/phase2.md)"
+    title = "Validation on independent data (docs/experiments/02-exgentic-tau2/protocol.md)"
     lines = [title, f"{repetitions} repetitions, seed {seed}."]
     if seed != evaluate.SEED or repetitions != evaluate.REPETITIONS:
         lines.append("NOT THE OFFICIAL RESULT: the official one uses 1,000 repetitions and seed 0.")

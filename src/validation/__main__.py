@@ -20,10 +20,10 @@ from validation.load import load
 
 PROJECT = Path(__file__).resolve().parents[2]
 
-# The revision of the Exgentic records named in docs/phase2.md.
+# The revision of the Exgentic records named in docs/experiments/02-exgentic-tau2/protocol.md.
 EXGENTIC_REVISION = "a66623128fe567c67c3cc467642c671a465f8fc2"
 
-# The predictor tagged predictor-v1. docs/phase2.md says to use it unchanged.
+# The predictor tagged predictor-v1. docs/experiments/02-exgentic-tau2/protocol.md says to use it unchanged.
 PREDICTOR_V1_SHA256 = "7c4bb32498e5eb46feb3fc840c663e0e530f892afe288b35949a3bf890cfce96"
 
 

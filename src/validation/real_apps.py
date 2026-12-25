@@ -1,6 +1,6 @@
 """Grades the three external applications together: uv run python -m validation.real_apps
 
-The protocols are docs/pr-agent-test.md and docs/agent-apps-test.md. The runs are
+The protocols are docs/experiments/05-pr-agent-paperqa-gptme/pr-agent-protocol.md and docs/experiments/05-pr-agent-paperqa-gptme/agent-apps-protocol.md. The runs are
 made by validation.campaign. --check counts them and shows no cost. --grade
 grades all applications at once, saves the result and only then shows it. The
 main database is only read. It makes no API calls and costs nothing.

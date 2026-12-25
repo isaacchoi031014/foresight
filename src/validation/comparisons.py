@@ -1,4 +1,4 @@
-"""The 14 comparisons of docs/phase2.md, written as data. Do not add or remove any."""
+"""The 14 comparisons of docs/experiments/02-exgentic-tau2/protocol.md, written as data. Do not add or remove any."""
 
 from dataclasses import dataclass
 
@@ -63,7 +63,7 @@ COMPARISONS = (
     _exgentic_model("appworld", "Gemini 3 Pro", GEMINI),
     _exgentic_agent("appworld", "openai_solo"),
     # Its versions with Claude, Gemini and GPT-5.2 have estimated token counts, so
-    # DeepSeek V3.2 is the original here. See the correction in docs/phase2.md.
+    # DeepSeek V3.2 is the original here. See the correction in docs/experiments/02-exgentic-tau2/protocol.md.
     _exgentic_model("browsecompplus", "Kimi K2.5", KIMI, DEEPSEEK),
     _exgentic_agent("browsecompplus", "openai_solo", DEEPSEEK),
     _exgentic_agent("browsecompplus", "smolagents_code", DEEPSEEK),

@@ -1,4 +1,4 @@
-"""Reads the records of mini-SWE-agent on SWE-bench Verified (docs/long-list.md).
+"""Reads the records of mini-SWE-agent on SWE-bench Verified (docs/experiments/04-swe-bench/protocol.md).
 
 One folder per version holds one file per job, <job id>.traj.json. Each version
 is read into a small table of token counts, saved as JSON with the SHA-256 of
@@ -16,7 +16,7 @@ from pathlib import Path
 from foresight.locked import check_unlocked
 from foresight.trace import Call, Trace
 
-APP = "swebench-verified"  # docs/long-list.md: this name must not be changed.
+APP = "swebench-verified"  # Must not be changed: it is part of the seed and of LOCKED_APPS.
 FINISHED = "Submitted"  # Any other exit status means that the job ended early.
 FORMAT = 2
 MAX_WORKERS = 4

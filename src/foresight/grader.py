@@ -16,7 +16,7 @@ import numpy as np
 from foresight.predictor import JobEstimate, choose_sample, predict, size_groups
 from foresight.prices import format_dollars
 
-# The pass criteria, fixed in docs/experiments.md. Do not change them after seeing results.
+# The pass criteria, fixed in docs/experiments/01-internal-apps/protocol.md. Do not change them after seeing results.
 CLOSE_ENOUGH = 0.10  # A prediction is close if it is within 10% of the actual total.
 PASS_SHARE = 0.80  # Criterion 1: at least this share of samples must be close, in every version.
 ALLOWED_WORSE = 0.02  # Criterion 2: in no version is Foresight's error this much above the simple one.

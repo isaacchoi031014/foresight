@@ -2,8 +2,8 @@
 
 Only the changed costs are altered, for sampled and unseen jobs alike. The
 original costs and simple estimates stay the same, and the predictor is not
-told. These are not pass criteria (see docs/phase2.md). This file only
-calculates. All costs are in nanodollars.
+told. These are not pass criteria (see docs/experiments/02-exgentic-tau2/results.md).
+This file only calculates. All costs are in nanodollars.
 """
 
 from collections.abc import Callable

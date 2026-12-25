@@ -11,7 +11,7 @@ Foresight runs the changed application on a small, balanced sample of real jobs,
 - **Accurate from a small sample.** On 11 model changes to a coding agent, running 100 of about 500 jobs predicted the total cost with an average error of **5.8%**. Assuming unchanged token usage gave an error of 44.8%.
 - **Runs external applications.** All 540 jobs of PR-Agent, PaperQA and gptme were run and their costs recorded. With half of the jobs measured, the average error was 2.8%, but a simple estimate was nearly as accurate (3.1%).
 - **Independent of the change.** New models, prompts, code or agent structures are all handled by the same method.
-- **States its uncertainty.** Each prediction has a 90% range. In the long-list test it contained the actual cost in 87% to 91% of repetitions.
+- **States its uncertainty.** Each prediction has a 90% range. In experiment 4 it contained the actual cost in 87% to 91% of repetitions.
 - **Controls spending.** Every paid request must pass a guard that enforces a fixed limit.
 - **Tested openly.** Pass criteria were fixed before each result was known, and failed tests are published.
 
@@ -46,23 +46,25 @@ flowchart LR
 4. **Continue or stop.** Run more jobs until the 90% range is within 10% of the total cost, or a limit is reached.
 5. **Report.** Give the prediction, the range, and the risk of rare, expensive jobs that the sample may have missed.
 
-The full method is described in [docs/predictor-v2.md](docs/predictor-v2.md).
+The full method is described in [Prediction method, version 2](docs/predictor/v2/method.md).
 
 ## Results
 
-| Test | Data | Jobs run | Average error | Outcome |
+| Experiment | Data | Jobs run | Average error | Outcome |
 |---|---|---|---|---|
-| **First experiment** | 4 purpose-built applications, 6 changes | 40 of 100 | 1.4% (jobs not run) | Passed |
-| **Independent validation** | 4 public agent applications, 14 changes | 30 of 50 to 114 | 15.4% (jobs not run) | **Not passed** |
-| **Holdout test** | 2 further applications, 8 changes | 53 to 75 of about 100 | 3.9% (whole list) | Passed |
-| **Long-list test** | 1 coding agent, 11 model changes | 100 of about 500 | 5.8% (whole list) | Passed narrowly |
-| **Three applications** | PR-Agent, PaperQA and gptme, 6 changes | 30 of 60 | 2.8% (whole list) | **Not passed** (PaperQA passed) |
+| [**1. Internal applications**](docs/experiments/01-internal-apps/results.md) | 4 purpose-built applications, 6 changes | 40 of 100 | 1.4% (jobs not run) | Passed |
+| [**2. Exgentic and tau2-bench**](docs/experiments/02-exgentic-tau2/results.md) | 4 public agent applications, 14 changes | 30 of 50 to 114 | 15.4% (jobs not run) | **Not passed** |
+| [**3. Holdout**](docs/experiments/03-holdout/results.md) | 2 further applications, 8 changes | 53 to 75 of about 100 | 3.9% (whole list) | Passed |
+| [**4. SWE-bench Verified**](docs/experiments/04-swe-bench/results.md) | 1 coding agent, 11 model changes | 100 of about 500 | 5.8% (whole list) | Passed narrowly |
+| [**5. PR-Agent, PaperQA, gptme**](docs/experiments/05-pr-agent-paperqa-gptme/results.md) | PR-Agent, PaperQA and gptme, 6 changes | 30 of 60 | 2.8% (whole list) | **Not passed** (PaperQA passed) |
 
-The first two tests used version 1 of the predictor, and the others used version 2, which was developed after the failed validation. Whole-list errors include the measured cost of the jobs that were run, so they are lower than errors for the jobs not run. For version 2, the errors for the jobs not run were 13.1%, 7.3% and 5.5%.
+The first two experiments used version 1 of the predictor, and the others used version 2, which was developed after experiment 2 failed. Whole-list errors include the measured cost of the jobs that were run, so they are lower than errors for the jobs not run. For version 2, the errors for the jobs not run were 13.1%, 7.3% and 5.5%.
 
-**Main finding.** Accuracy comes from running a balanced sample, not from the formula. In the holdout and long-list tests, multiplying the average cost of the sampled jobs by the number of remaining jobs was as accurate as version 2.
+**Main finding.** Accuracy comes from running a balanced sample, not from the formula. In experiments 3 and 4, multiplying the average cost of the sampled jobs by the number of remaining jobs was as accurate as version 2.
 
-See [docs/evaluation.md](docs/evaluation.md) for the full summary, with links to each protocol and result.
+A third version, which trusts the simple estimate more when the evidence is weak, was [not more accurate](docs/predictor/v3/comparison.md) and was not adopted.
+
+See [Experiments](docs/experiments/README.md) for the full summary, with links to each protocol and result.
 
 ## Limitations
 
@@ -94,7 +96,7 @@ uv run python -m test_app --app single_turn --version original --jobs single-01 
 |---|---|
 | `--app` | `single_turn`, `pipeline`, `chatbot` or `agent` |
 | `--paid` | Allows paid requests. Without it, only saved answers are used |
-| `--approved-dollars` | The highest amount this run may spend |
+| `--approved-dollars` | The most that this experiment (`--experiment`) may spend in total, including earlier runs |
 | `--fresh` | Requests new answers for a job that is already saved |
 | `--run-number` | Reads or continues an earlier run |
 
@@ -105,18 +107,28 @@ Spending and paid answers are stored in `data/foresight.db`. The spending limit 
 ```
 src/foresight/     Prediction engine, spending guard, graders and record importers
 src/test_app/      Four sample applications used in the first experiment
-src/validation/    Commands for the tests on public data
+src/validation/    Commands for experiments 2 to 5
+apps/              Configuration and job lists of the external applications
 tests/             Automated tests
 docs/              Design, method and evaluation
 ```
 
 ## Documentation
 
-| Document | Contents |
+```
+docs/
+├── architecture/    How the system is built, and how external applications are connected
+├── predictor/       The prediction method: v1, v2 (current) and v3 (not adopted)
+├── experiments/     Protocol and results of each of the five experiments
+├── decisions/       Main decisions, alternatives and consequences
+└── planning/        Status, scope, budget and next steps
+```
+
+| To learn about | Read |
 |---|---|
-| [Architecture](docs/architecture.md) | Components, data flow and the planned product |
-| [Prediction method](docs/predictor-v2.md) | Algorithm, formulas and supporting evidence |
-| [Integration](docs/integration.md) | How an external application is connected |
-| [Evaluation](docs/evaluation.md) | Summary of all tests, with protocols and results |
-| [Design decisions](docs/decisions.md) | Main decisions, alternatives and consequences |
-| [Project plan](PLAN.md) | Status, scope, budget and roadmap |
+| The results | [Experiments](docs/experiments/README.md) |
+| How a prediction is made | [Prediction method, version 2](docs/predictor/v2/method.md) |
+| The components | [Architecture](docs/architecture/overview.md) |
+| Connecting an application | [External applications](docs/architecture/external-apps.md) |
+| The reasons behind the design | [Design decisions](docs/decisions/decisions.md) |
+| What comes next | [Project plan](docs/planning/plan.md) |

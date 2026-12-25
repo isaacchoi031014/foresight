@@ -7,7 +7,7 @@
     run    --plan 2 --paid --approved-dollars M   that application; M is its limit
 
 --simulated FOLDER replaces the provider with a stand-in and keeps every file in
-that folder. The protocol is docs/agent-apps-test.md. Every command can be
+that folder. The protocol is docs/experiments/05-pr-agent-paperqa-gptme/agent-apps-protocol.md. Every command can be
 stopped and started again; finished jobs are not run or paid twice. While it
 runs, only counts, time and total spending are shown, and written to the
 progress file, so that no cost of a version is seen before grading.
