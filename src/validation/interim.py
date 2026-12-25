@@ -12,7 +12,7 @@ from contextlib import closing
 from dataclasses import replace
 from datetime import datetime
 
-import validation
+from validation import __main__ as validation
 from validation import holdout, real_apps
 
 
