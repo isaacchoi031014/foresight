@@ -23,6 +23,7 @@ This document records the main design decisions of Foresight, the alternatives c
 | [17](#17-test-three-external-applications-together) | Test three external applications together | Evaluation |
 | [18](#18-estimate-the-input-with-a-free-rehearsal) | Estimate the input with a free rehearsal | Prediction |
 | [19](#19-keep-version-2-instead-of-shrinkage) | Keep version 2 instead of shrinkage | Prediction |
+| [20](#20-do-not-learn-from-numerical-job-features) | Do not learn from numerical job features | Prediction |
 
 ---
 
@@ -122,6 +123,15 @@ This document records the main design decisions of Foresight, the alternatives c
 - **Evidence:** On 39 known comparisons, the average error was the same (9.1% with 30 jobs). Version 3 was clearly worse in 7 comparisons, and too low when a few jobs became much more expensive. It missed two of three conditions fixed in advance ([comparison](../predictor/v3/comparison.md)).
 - **Alternative:** PPI++, a published method, was compared as well and was no better.
 - **Consequence:** Further work should bring in more information, not another formula.
+
+### 20. Do not learn from numerical job features
+**2026-12-26**
+
+- **Context:** A predictor could learn from the sample which kinds of jobs become more expensive.
+- **Decision:** Do not build it with the features that every record contains: input part, number of requests and size of the first request.
+- **Evidence:** In a [check with a rule fixed in advance](../predictor/v4/feature-check.md), these features raised the expected error by 8% with 30 jobs. A reduction of 7% was needed. A more flexible fit missed the limit as well.
+- **Alternative:** Categories based on the content of a job, assigned by a model. This was not tested. It costs money, needs access to the content of customers' jobs, and leaves few measured jobs in each category.
+- **Consequence:** Version 2 remains the predictor.
 
 ---
 

@@ -96,3 +96,35 @@ def test_each_application_counts_once_and_the_rule_is_applied():
     assert verdict["continue"]
     results[2]["all"] = 0.14
     assert not feature_check.judge(cases, results)["continue"]
+
+
+def test_an_effect_is_found_in_uneven_costs_with_several_runs():
+    rng = np.random.default_rng(6)
+    size = np.exp(rng.normal(10, 1, size=(200, 1)))  # A few jobs are far larger than the others.
+    same = np.repeat(size, 4, axis=1)
+    steps = rng.integers(1, 40, size=(200, 4)).astype(float)
+    noise = rng.normal(size=(200, 4)) * 9000
+    jobs = tuple(tuple(JobEstimate("a", f"{i:03}", int(s), int(s), False) for s in row)
+                 for i, row in enumerate(same))  # fmt: skip
+    level = np.repeat(rng.integers(1, 40, size=(200, 1)), 4, axis=1).astype(float)
+    changed = (2 * same + 500 * level + 90_000 + noise).astype(int)
+    known = [[(float(s) / 2, float(n), float(m)) for s, n, m in zip(*rows)]
+             for rows in zip(same, level, steps)]  # fmt: skip
+    case = compare_v3.Case("c", "s", "a", jobs, changed, (30,), 30)
+    found = feature_check.check(case, known)
+    # Noise of 9000 and a feature worth 500 * 11.3 = 5600: sqrt(1 / (1 + 0.39)) = 0.85.
+    assert found["requests"] / found["v2"] == pytest.approx(0.86, abs=0.05)
+    assert found["all"] / found["v2"] < 0.95
+
+
+def test_features_are_joined_to_the_right_job_and_run():
+    jobs = tuple(tuple(JobEstimate("a", name, 1, 10 * i + r + 1, False) for r in range(2))
+                 for i, name in enumerate("xyz"))  # fmt: skip
+    case = compare_v3.Case("c", "s", "a", jobs, np.ones((3, 2)), (30,), 30)
+    runs = {name: [((10 * i + r,), 10 * i + r + 1) for r in range(2)] for i, name in enumerate("xyz")}
+    shuffled = {name: runs[name] for name in "zxy"}
+    assert feature_check.in_order(case, shuffled) == [[(0,), (1,)], [(10,), (11,)], [(20,), (21,)]]
+    with pytest.raises(ValueError, match="other runs"):
+        feature_check.in_order(case, runs | {"y": runs["y"][::-1]})
+    with pytest.raises(ValueError, match="differ"):
+        feature_check.in_order(case, runs | {"y": runs["y"][:1]})

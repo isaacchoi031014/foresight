@@ -62,7 +62,7 @@ The first two experiments used version 1 of the predictor, and the others used v
 
 **Main finding.** Accuracy comes from running a balanced sample, not from the formula. In experiments 3 and 4, multiplying the average cost of the sampled jobs by the number of remaining jobs was as accurate as version 2.
 
-A third version, which trusts the simple estimate more when the evidence is weak, was [not more accurate](docs/predictor/v3/comparison.md) and was not adopted.
+A third version, which trusts the simple estimate more when the evidence is weak, was [not more accurate](docs/predictor/v3/comparison.md) and was not adopted. Learning from the number of requests and the input size of each job [did not help either](docs/predictor/v4/feature-check.md).
 
 See [Experiments](docs/experiments/README.md) for the full summary, with links to each protocol and result.
 
@@ -118,7 +118,7 @@ docs/              Design, method and evaluation
 ```
 docs/
 ├── architecture/    How the system is built, and how external applications are connected
-├── predictor/       The prediction method: v1, v2 (current) and v3 (not adopted)
+├── predictor/       The prediction method: v1, v2 (current), v3 and v4 (not adopted)
 ├── experiments/     Protocol and results of each of the five experiments
 ├── decisions/       Main decisions, alternatives and consequences
 └── planning/        Status, scope, budget and next steps

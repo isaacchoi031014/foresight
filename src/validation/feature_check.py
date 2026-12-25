@@ -16,6 +16,7 @@ from pathlib import Path
 import numpy as np
 
 import validation.__main__ as validation
+from foresight.baseline import simple_estimate
 from foresight.importers import mini_swe
 from foresight.list_prices import LIST_PRICES
 from foresight.predictor import size_groups
@@ -26,6 +27,7 @@ from validation.load import load
 
 LIMIT = 0.934  # Continue only if the error ratio is at most this. Do not change it.
 RUN = 30  # Jobs that would be measured.
+REHEARSED = "pr-agent"  # Its simple estimates come from rehearsals.
 CUTOFF = 1e-6  # Features that nearly duplicate each other share one weight.
 FEATURES = ("input part", "requests", "first input")
 PENALTIES = tuple(10.0**power for power in range(-4, 5))
@@ -130,12 +132,13 @@ def check(case: compare_v3.Case, known: list[list[tuple[float, ...]]]) -> dict[s
 
 def known_features(data: Path, cases: list[compare_v3.Case]) -> dict[str, list]:
     """The features of every comparison: one row per job, one entry per recorded run."""
-    runs: dict[str, dict[str, list[tuple[float, ...]]]] = {}
+    runs: dict[str, dict[str, list[tuple]]] = {}
 
     def add(name: str, traces, changes, prices) -> None:
         rows = runs.setdefault(name, {})
         for trace in sorted(traces, key=lambda t: (t.job_id, t.run)):
-            rows.setdefault(trace.job_id, []).append(features(trace, changes, prices))
+            found = features(trace, changes, prices), simple_estimate(trace, changes, prices)
+            rows.setdefault(trace.job_id, []).append(found)
 
     for listed, locked in ((comparisons.COMPARISONS, False), (holdout.HOLDOUT, True)):
         found, _ = load(
@@ -162,13 +165,25 @@ def known_features(data: Path, cases: list[compare_v3.Case]) -> dict[str, list]:
             changes = real_apps.changed_models(records.config, real_apps.ORIGINAL, name)
             saved = records.runs[real_apps.ORIGINAL].values()
             add(f"{app.name}: {name}", [one.trace for one in saved], changes, PRICES)
-    # The rows in the order of the comparison's jobs.
-    ordered = {}
-    for case in cases:
-        rows = [runs[case.name][row[0].job_id] for row in case.estimates]
-        if any(len(row) != case.runs for row in rows):
+    return {case.name: in_order(case, runs[case.name]) for case in cases}
+
+
+def in_order(case: compare_v3.Case, runs: Mapping[str, list[tuple]]) -> list[list[tuple]]:
+    """The features in the order of the comparison's jobs and runs.
+
+    runs holds the features and the simple estimate of every run of every job. The
+    estimate must be that of the comparison, which shows that the right runs were
+    joined. PR-Agent's estimates come from rehearsals instead, so they may differ.
+    """
+    ordered = []
+    for row in case.estimates:
+        found = runs[row[0].job_id]
+        if len(found) != case.runs:
             raise ValueError(f"{case.name}: the runs of the features and the costs differ.")
-        ordered[case.name] = rows
+        same = [one.simple_estimate for one in row] == [estimate for _, estimate in found]
+        if not same and case.app != REHEARSED:
+            raise ValueError(f"{case.name}: the features belong to other runs than the costs.")
+        ordered.append([values for values, _ in found])
     return ordered
 
 
@@ -210,6 +225,7 @@ def report(cases: list[compare_v3.Case], results: list[dict[str, float]], verdic
     return "\n".join([
         "Expected error with job features, divided by that with the simple estimate alone",
         f"({RUN} jobs run, whole list; below 1 the features help; a check on known data)",
+        "The flexible fit leaves out the cost of learning, so its figure is too good.",
         "",
         f"CONTINUE: {'yes' if verdict['continue'] else 'NO'} "
         f"({verdict['ratio']['all']:.3f}; at most {LIMIT} is needed)",

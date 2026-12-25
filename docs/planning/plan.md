@@ -4,7 +4,7 @@
 |---|---|
 | **Status** | Approved. The prediction engine, the integration with external applications and five evaluations are complete |
 | **Last updated** | 2026-12-26 |
-| **Next step** | Decide with the project owner whether to improve the simple estimate, test more applications or examine demand. A new formula ([version 3](../predictor/v3/comparison.md)) gave no improvement |
+| **Next step** | Decide with the project owner whether to improve the simple estimate, test more applications or examine demand. A new formula ([version 3](../predictor/v3/comparison.md)) and [numerical job features](../predictor/v4/feature-check.md) gave no improvement |
 
 ## Objective
 
