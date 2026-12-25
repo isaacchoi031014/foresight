@@ -110,6 +110,40 @@ def test_the_labels_are_saved_once(tmp_path, monkeypatch):
     assert len(client.requests) == 1
 
 
+def test_an_answer_that_was_paid_for_is_not_paid_again(tmp_path, monkeypatch):
+    notes = [JobNote(f"job-{i}", 1, 1, 1, "text") for i in range(10)]
+    monkeypatch.setattr(test, "change_text", lambda external: "change")
+    monkeypatch.setattr(test, "job_notes", lambda external: notes)
+    client = SimulatedClaude(reply="\n".join(f"{i}:{3 * (i > 5)}" for i in range(1, 11)))
+    with pytest.raises(FileNotFoundError):  # The answer arrives, but cannot be saved.
+        test.ask(EXTERNAL, tmp_path / "missing" / "labels.json", "0.10", client, tmp_path / "t.db")
+    test.ask(EXTERNAL, tmp_path / "labels.json", "0.10", client, tmp_path / "t.db")
+    assert len(client.requests) == 1
+
+
+@pytest.mark.parametrize(
+    ("guided", "in_b", "divided", "why"),
+    [(0.03, 0.04, True, ""), (0.045, 0.04, True, "criterion 1 is out of reach"),
+     (0.03, 0.10, True, "criterion 1 is out of reach"), (0.06, 0.04, True, "A fails criterion 2"),
+     (0.03, 0.04, False, "no size group is divided")],
+)  # fmt: skip
+def test_the_decision_about_b(monkeypatch, guided, in_b, divided, why):
+    case, affected = make_case(effect=1.0)
+    monkeypatch.setattr(test, "load_case", lambda name, external: case)
+    monkeypatch.setattr(test, "chance", lambda case, likely: {})
+    found = {"v2": {"error": 0.05, "inside": 0.9}, "guided": {"error": guided, "inside": 0.9}}
+    monkeypatch.setattr(test, "figures", lambda *a: found)
+    if not divided:
+        real = test.cells
+        monkeypatch.setattr(test, "cells", lambda jobs, likely, *rest: real(jobs, None, *rest))
+    row = {"layout": "layout of B", "judge": "right", "increase": 0.3, "share": 0.3,
+           "v2": 0.04, "balanced": in_b}  # fmt: skip
+    likely = sorted(job.job_id for job in case.jobs if job.key in affected)
+    result = test.grade(Path("unused"), {"likely": likely, "problem": None}, [row], 10, 1)
+    assert result["run_b"] is (why == "")
+    assert why in result["why"]
+
+
 @pytest.mark.skipif(not (EXTERNAL / "tau2").is_dir(), reason="needs the public records")
 def test_the_real_request_does_not_name_the_faults():
     notes = test.job_notes(EXTERNAL)

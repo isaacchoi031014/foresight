@@ -39,7 +39,7 @@ Does an AI that reads a code change make predictions more accurate? This experim
 5. **Decide whether B is run.** B is not run, and the experiment is not passed, if
    - A has no guidance, or no size group is divided although the candidate balances the sample (the same applies to B in step 6),
    - A fails criterion 2, or
-   - criterion 1 is out of reach: B would need a lower ratio to version 2 than *right* labels reach in the simulation with B's layout and an increase of 30%. The error of version 2 in B is taken from the same simulation, and the most favorable share of affected jobs is used.
+   - criterion 1 is out of reach: B would need a lower ratio to version 2 than *right* labels reach in the simulation with B's layout and an increase of 30%, averaged over the two forms of increase. The error of version 2 in B is taken from the same simulation, and the most favorable share of affected jobs is used.
 6. Otherwise, request the labels for B. If they give guidance, run its 40 jobs, then grade A and B together.
 
 Stopping early can only lead to "not passed", so it cannot create a false success. If the limit is reached before all 40 jobs are complete, the result is reported as incomplete.
@@ -69,7 +69,7 @@ The error is the average absolute error of the whole list's cost. **All three mu
 `E = sqrt(sum over cells of M * (M - n) / n * V) / actual total cost`
 
 - `M` and `n` are the jobs and places of a cell. `V` is the variance (divisor `M - 1`) of the residuals in the complete list.
-- The residuals come from one line fitted to the complete list, without the labels. If the candidate has a term, the line contains it, and the cells are those of the candidate's sample.
+- The residuals come from one line fitted to the complete list with version 2's weights, without the labels. If the candidate has a term, the line contains it, and the cells are those of the candidate's sample.
 - `E` is calculated for each changed run and averaged over the runs, and then over A and B.
 - A random labeling exchanges the labels between jobs of the same size group, once for all runs of a job.
 
@@ -81,6 +81,9 @@ The error is the average absolute error of the whole list's cost. **All three mu
 | Only 3 met | The judgments contain information, but too little to improve predictions |
 | 3 not met | There is no evidence that the judgments contain information |
 
+- **If B is not run,** the experiment is not passed. `p` is then calculated for A alone with the same limit of 0.05, and described as a result "in A only". C is not a confirmation.
+- **A small `p` does not prove that reading the change helped.** The AI also sees the size of each job. If the labels *largest jobs* have an equal or lower expected error, the information may be job size only.
+
 If the experiment is not passed, version 2 remains the predictor.
 
 ## Expectation
@@ -89,10 +92,12 @@ If the experiment is not passed, version 2 remains the predictor.
 - **A has more room.** With GPT-4.1, version 2's error for this change was about 7%. About half of the variation in the telecom data is chance between runs, which no judgment can predict. To pass, A must improve by about 15% if B does not improve.
 - **A failure is therefore more likely than a pass.**
 
-**After the simulation, and before any label was requested,** the best possible result was estimated. The data of C and of other graded comparisons was used, with labels derived from the actual costs of all runs, which no real judge could know. For the workflow change, the chosen candidate then reached 0.88 to 0.95 times the error of version 2. In the layout of B, correct labels reached about 0.97 for an increase of 30%. **A pass is therefore very unlikely, whatever the AI answers.** The criteria are not changed. Because of this, the labels for B are only requested if the result of A still allows a pass. The main open question is criterion 3: whether the judgments contain any information.
+**After the simulation, and before any label was requested,** the best possible result was estimated. The data of C and of other graded comparisons was used, with labels derived from the actual costs of all runs, which no real judge could know (`uv run python -m validation.guided_simulation --best`). For the workflow change, the chosen candidate then reached about 0.89 to 0.96 times the error of version 2. In the layout of B, correct labels reached about 0.97 for an increase of 30%. **A pass is therefore very unlikely, whatever the AI answers.** The criteria are not changed. Because of this, the labels for B are only requested if the result of A still allows a pass. The main open question is criterion 3: whether the judgments contain any information.
 
 ## Limits
 
 - tau2-bench is public, so the AI may know its tasks. This cannot be tested here.
+- Many first messages in A are nearly identical, although the faults behind them differ. For such jobs, the AI can only use the numbers of requests and tokens. A weak result may therefore reflect the input and not the idea.
+- With a limit of $0.10, a second request for the labels of A probably does not fit. An unusable first answer then means that there is no guidance.
 - B has one run for each job and changes a setting.
 - B's jobs and original runs are also part of the simulation data, with another change.

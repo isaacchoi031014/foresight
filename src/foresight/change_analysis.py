@@ -12,6 +12,7 @@ from dataclasses import dataclass
 
 import numpy as np
 
+from foresight.ledger import BudgetExceeded
 from foresight.recorder import Recorder
 
 MODEL = "claude-sonnet-5-6"
@@ -132,7 +133,8 @@ def analyse(
 ) -> Analysis:
     """Ask for the scores through the spending guard. A wrong format is asked for once more.
 
-    The jobs are shown in random order. Errors of the spending guard and of the
+    The jobs are shown in random order. If the second request does not fit in the
+    limit, there is no guidance. Other errors of the spending guard and of the
     connection pass through.
     """
     if len({note.job_id for note in notes}) != len(notes):
@@ -144,7 +146,13 @@ def analyse(
         run = recorder.start_job(
             app_type=f"{app} (analysis)", app_version=version, job_id="scores", run_number=attempt
         )
-        response = run.send(build_request(change, notes))
+        try:
+            response = run.send(build_request(change, notes))
+        except BudgetExceeded:
+            if attempt == 1:
+                raise
+            problem += ", and a second request does not fit in the limit"
+            break
         cost += run.cost
         if response.stop_reason != "end_turn":
             problem = f"the answer ended with {response.stop_reason}"

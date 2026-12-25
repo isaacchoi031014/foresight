@@ -72,6 +72,12 @@ def test_the_spending_guard_stops_a_request_above_the_limit(tmp_path):
         ask(tmp_path, GOOD, dollars="0.01")
 
 
+def test_a_second_request_above_the_limit_means_no_guidance(tmp_path):
+    result, client = ask(tmp_path, "unusable", dollars="0.0320")  # One reservation, not two.
+    assert result.likely is None and "does not fit" in result.problem and result.cost > 0
+    assert len(client.requests) == 1
+
+
 def test_jobs_listed_twice_are_refused():
     with pytest.raises(ValueError, match="twice"):
         analyse(None, "app", "v", "change", [NOTES[0], NOTES[0]])

@@ -31,7 +31,7 @@ Jobs are shown in random order with neutral numbers, because a job's name can gi
 
 **Question.** How strongly does the change alter the cost of this job, compared with its present cost? 0: not at all, 1: slightly, 2: clearly, 3: strongly.
 
-**Request.** One request for each change, to Claude Sonnet 5.6 with low effort, through the spending guard. The answer must score every job exactly once. An unusable answer is requested once more. If that fails too, there is no guidance.
+**Request.** One request for each change, to Claude Sonnet 5.6 with low effort, through the spending guard. The answer must score every job exactly once. An unusable answer is requested once more, if the spending limit allows it. Otherwise, and if the second answer is unusable too, there is no guidance.
 
 **From scores to two classes.** The jobs are divided between two score levels into *likely affected* and *others*. Of the possible divisions, the one with the largest `p * (1 - p) * d²` is used, where `p` is the share of likely affected jobs and `d` the difference between the average scores of the classes. Each class needs at least 10% of the jobs and at least 4 jobs. Otherwise there is no guidance.
 
@@ -76,5 +76,6 @@ The simulation costs nothing. Its noise comes from recorded data: the 14 compari
 - **It helps only if a change affects some jobs much more than others.** A preliminary calculation with the noise of PR-Agent showed no measurable gain for an increase of 20%, and about 0.5 points from an increase of 50%.
 - **A rehearsal already finds jobs whose *request* changes,** at no cost. The AI can add information only where the *answers* change.
 - **It works with one fixed number of jobs.** Version 2's stepwise stopping is not included. It would be added only if the test is passed.
+- **Few strongly affected jobs may be mixed with slightly affected ones.** If less than about 12% of the jobs have a high score, the division can fall between scores 0 and 1. This costs accuracy, but does not bias the result. In the simulation, it made *right* less useful for 10% of affected jobs.
 - **The affected jobs are drawn at random in the simulation,** and the errors of a real AI may look different.
 - **Text in a job could try to influence the scores.** The worst result is a wrong judgment.

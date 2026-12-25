@@ -30,6 +30,7 @@ from validation import holdout
 from validation.comparisons import GPT_4_1, O4_MINI, Listed
 
 CANDIDATE = "balanced"  # Chosen by validation.guided_simulation.
+SIMULATION = "guided-simulation-20261226-020302.json"  # The result that chose it.
 EXPERIMENT = "guided-sampling-labels"
 REPETITIONS = 10_000
 SEEDS = (0, 1, 2)  # Only seed 0 decides.
@@ -220,10 +221,13 @@ def chance(case: Case, likely: frozenset, labelings: int = LABELINGS) -> dict:
     rng = np.random.default_rng([0, SHUFFLES])
     actual = expected_error(case, likely)
     random = [expected_error(case, shuffled(case, likely, rng)) for _ in range(labelings)]
-    as_good = sum(value <= actual * (1 + 1e-12) for value in random)
+    largest = expected_error(case, largest_jobs(case, likely))
+
+    def p_value(value: float) -> float:
+        return (1 + sum(r <= value * (1 + 1e-12) for r in random)) / (1 + labelings)
+
     return {"expected": actual, "v2": expected_error(case, None), "random": float(np.mean(random)),
-            "largest": expected_error(case, largest_jobs(case, likely)),
-            "p": (1 + as_good) / (1 + labelings)}  # fmt: skip
+            "largest": largest, "p": p_value(actual), "p largest": p_value(largest)}  # fmt: skip
 
 
 def harmless(found: dict) -> bool:
@@ -290,7 +294,8 @@ def report(result: dict, labels: dict) -> str:
         c = one["chance"]
         lines.append(
             f"  expected error: AI {100 * c['expected']:.2f}%, random labels {100 * c['random']:.2f}%, "
-            f"largest jobs {100 * c['largest']:.2f}%, version 2 {100 * c['v2']:.2f}%. p = {c['p']:.3f}"
+            f"largest jobs {100 * c['largest']:.2f}%, version 2 {100 * c['v2']:.2f}%. "
+            f"p = {c['p']:.3f}, for the largest jobs {c['p largest']:.3f}"
         )
     lines.append("")
     if "b" in result:
@@ -318,9 +323,10 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Cost: {format_dollars(found.cost)}. Usable: {'yes' if found.likely else found.problem}")
     elif options.grade:
         labels = json.loads(target.read_text(encoding="utf-8"))
-        simulated = sorted((data / "results").glob("guided-simulation-*.json"))[-1]
-        rows = json.loads(simulated.read_text(encoding="utf-8"))["rows"]
-        result = grade(external, labels, rows, REPETITIONS, options.workers)
+        simulated = json.loads((data / "results" / SIMULATION).read_text(encoding="utf-8"))
+        if simulated["verdict"]["chosen"] != CANDIDATE:
+            raise SystemExit("The simulation chose another candidate.")
+        result = grade(external, labels, simulated["rows"], REPETITIONS, options.workers)
         text = report(result, labels)
         print(text)
         name = f"guided-test-{datetime.now():%Y%m%d-%H%M%S}"

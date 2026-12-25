@@ -177,12 +177,52 @@ def report(rows: list[dict], verdict: dict) -> str:
     return "\n".join(lines)
 
 
+def best_task(task: tuple) -> np.ndarray:
+    jobs, changed, places, likely, repetitions = task
+    found = []
+    for r in range(repetitions):
+        rng = np.random.default_rng([SEED, 99, r])
+        base = changed[np.arange(len(jobs)), rng.integers(changed.shape[1], size=len(jobs))]
+        costs = {j.key: int(c) for j, c in zip(jobs, base)}
+        found.append([error for error, _ in one(jobs, costs, likely, places, rng).values()])
+    return np.mean(found, axis=0)
+
+
+def best_possible(cases: list, workers: int, repetitions: int = 1500) -> str:
+    """Use labels from the actual costs of data already graded. No real judge could know them."""
+    tasks, names = [], []
+    for case in cases:
+        if case.app not in ("telecom", "pr-agent", "paper-qa", "gptme"):
+            continue
+        jobs = [row[0] for row in case.estimates]
+        s = np.array([j.simple_estimate for j in jobs], dtype=float)
+        y = case.changed.mean(axis=1)
+        for kind, value in (("increase", y / s), ("residual", y - np.polyval(np.polyfit(s, y, 1), s))):
+            for share in (0.5, 0.3):
+                limit = np.quantile(value, 1 - share)
+                likely = {j.key for j, v in zip(jobs, value) if v > limit}
+                tasks.append((jobs, case.changed, 30, likely, repetitions))
+                names.append(f"{case.name[:34]:<36}{kind}, top {share:.0%}")
+    found = evaluate.run_tasks(best_task, tasks, workers)
+    head = f"{'Error of version 2, then ratios to it':<56}" + "".join(f"{m:>20}" for m in ("v2", *CANDIDATES))
+    return "\n".join([head] + [
+        f"{name:<56}{100 * row[0]:>19.2f}%" + "".join(f"{v / row[0]:>20.2f}" for v in row[1:])
+        for name, row in zip(names, found)
+    ])  # fmt: skip
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("--repetitions", type=int, default=REPETITIONS)
     parser.add_argument("--workers", type=int, default=7)
+    parser.add_argument("--best", action="store_true", help="only show the best possible result")
     options = parser.parse_args(argv)
     data = Path(validation.PROJECT) / "data"
+    if options.best:
+        text = best_possible(compare_v3.load_cases(data), options.workers)
+        print(text)
+        (data / "results" / "guided-best-possible.txt").write_text(text + "\n", encoding="utf-8")
+        return 0
     found = layouts(compare_v3.load_cases(data))
     tasks = [(n, one, i, options.repetitions) for i in INCREASES for n, one in enumerate(found)]
     rows = [r for part in evaluate.run_tasks(play, tasks, options.workers) for r in part]
