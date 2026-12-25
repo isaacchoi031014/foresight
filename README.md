@@ -4,13 +4,14 @@
 
 Foresight runs the changed application on a small, balanced sample of real jobs, measures what they cost, and predicts the cost of the full workload with a 90% range. It does not need to know what was changed, and contains no rules for a specific application.
 
-> **Status: research prototype.** The prediction engine and its evaluation are complete. The GitHub App is planned and has not been built. Foresight has not yet been tested on a live production application.
+> **Status: research prototype.** The prediction engine and its evaluation are complete. The GitHub App is planned and has not been built. Foresight has been tested on three external open-source applications, but not on a live production system.
 
 ## Highlights
 
 - **Accurate from a small sample.** On 11 model changes to a coding agent, running 100 of about 500 jobs predicted the total cost with an average error of **5.8%**. Assuming unchanged token usage gave an error of 44.8%.
+- **Runs external applications.** All 540 jobs of PR-Agent, PaperQA and gptme were run and their costs recorded. With half of the jobs measured, the average error was 2.8%, but a simple estimate was nearly as accurate (3.1%).
 - **Independent of the change.** New models, prompts, code or agent structures are all handled by the same method.
-- **States its uncertainty.** Each prediction has a 90% range. In the latest test it contained the actual cost in 87% to 91% of repetitions.
+- **States its uncertainty.** Each prediction has a 90% range. In the long-list test it contained the actual cost in 87% to 91% of repetitions.
 - **Controls spending.** Every paid request must pass a guard that enforces a fixed limit.
 - **Tested openly.** Pass criteria were fixed before each result was known, and failed tests are published.
 
@@ -55,10 +56,11 @@ The full method is described in [docs/predictor-v2.md](docs/predictor-v2.md).
 | **Independent validation** | 4 public agent applications, 14 changes | 30 of 50 to 114 | 15.4% (jobs not run) | **Not passed** |
 | **Holdout test** | 2 further applications, 8 changes | 53 to 75 of about 100 | 3.9% (whole list) | Passed |
 | **Long-list test** | 1 coding agent, 11 model changes | 100 of about 500 | 5.8% (whole list) | Passed narrowly |
+| **Three applications** | PR-Agent, PaperQA and gptme, 6 changes | 30 of 60 | 2.8% (whole list) | **Not passed** (PaperQA passed) |
 
-The first two tests used version 1 of the predictor, and the last two used version 2, which was developed after the failed validation. Whole-list errors include the measured cost of the jobs that were run, so they are lower than errors for the jobs not run. For version 2, the errors for the jobs not run were 13.1% and 7.3%.
+The first two tests used version 1 of the predictor, and the others used version 2, which was developed after the failed validation. Whole-list errors include the measured cost of the jobs that were run, so they are lower than errors for the jobs not run. For version 2, the errors for the jobs not run were 13.1%, 7.3% and 5.5%.
 
-**Main finding.** Accuracy comes from running a balanced sample, not from the formula. In the last two tests, multiplying the average cost of the sampled jobs by the number of remaining jobs was as accurate as version 2.
+**Main finding.** Accuracy comes from running a balanced sample, not from the formula. In the holdout and long-list tests, multiplying the average cost of the sampled jobs by the number of remaining jobs was as accurate as version 2.
 
 See [docs/evaluation.md](docs/evaluation.md) for the full summary, with links to each protocol and result.
 
@@ -66,8 +68,8 @@ See [docs/evaluation.md](docs/evaluation.md) for the full summary, with links to
 
 - **Rare, expensive jobs can be missed.** If 1% of jobs become 30 times more expensive, a sample may contain none of them. Foresight reports this risk but cannot remove it.
 - **Predictions cost money.** The sample must be run on the changed application.
-- **Evidence is limited.** The tests on public data cover agents. Prompt and code changes were tested only on purpose-built applications.
-- **Caching discounts are ignored.** Costs are calculated at list price.
+- **Evidence is limited.** The tests on public data cover agents. Real code changes were tested on three applications, with one such change each.
+- **Caching discounts are ignored for public records.** Live runs include them.
 - **Agents that act on real systems** need a safe way to replay jobs, which has not been solved.
 - **Outside the scope:** growth in the number of users, and new features without recorded jobs.
 
@@ -114,7 +116,7 @@ docs/              Design, method and evaluation
 |---|---|
 | [Architecture](docs/architecture.md) | Components, data flow and the planned product |
 | [Prediction method](docs/predictor-v2.md) | Algorithm, formulas and supporting evidence |
-| [Integration](docs/integration.md) | Design for connecting an external application (proposed) |
+| [Integration](docs/integration.md) | How an external application is connected |
 | [Evaluation](docs/evaluation.md) | Summary of all tests, with protocols and results |
 | [Design decisions](docs/decisions.md) | Main decisions, alternatives and consequences |
 | [Project plan](PLAN.md) | Status, scope, budget and roadmap |

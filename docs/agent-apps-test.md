@@ -4,7 +4,7 @@ The fifth test covers three external applications. [pr-agent-test.md](pr-agent-t
 
 | | |
 |---|---|
-| **Status** | Written on 2026-12-25 and revised after a statistical review, before any cost was measured |
+| **Status** | Complete: [not passed](three-apps-results.md). Written on 2026-12-25 and revised after a statistical review, before any cost was measured. Later additions are marked |
 | **Criteria** | The thresholds of [pr-agent-test.md](pr-agent-test.md#pass-criteria), unchanged, applied to the three versions and two changes of each application, as described under [Reduced plan](#reduced-plan). Decided by the owner on 2026-12-25 |
 | **Predictor** | Version 2, Git tag `predictor-v2`, unchanged |
 

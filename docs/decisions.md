@@ -145,7 +145,7 @@ This document records the main design decisions of Foresight, the alternatives c
 - **Decision:** The project may not spend more than **$75** in total. The spending guard reserves the highest possible cost of each request and blocks any request that could exceed the limit.
 - **Context:** The first limit was $20. The pilot showed that the full experiment would cost about $32, so the limit was raised to $35 instead of reducing the number of jobs. It was raised to $50, and then to $75, on 2026-12-25 for the tests on real applications.
 - **Alternative:** Batch processing, at half the price. It was not used because the experiment could have taken more than a day. The unfinished code is not part of the main branch.
-- **Consequence:** The first four evaluations cost $33.41, which leaves $41.59.
+- **Consequence:** The first four evaluations cost $33.41 and the three-application experiment $34.22. $7.37 remains.
 - **Raised on 2026-12-25:** For the joint test of [three external applications](#17-test-three-external-applications-together), the owner raised the limit from $50 to $75 and approved the paid runs of this experiment in advance, on condition that money is not wasted.
 
 ### 15. Keep the technology small

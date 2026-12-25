@@ -221,6 +221,9 @@ Calculated on 2026-12-23, after the full experiment, at no cost. It is not part 
 | 2026-12-23 | Agent live check | Sonnet 5.5, Sonnet 5.6 | 2 jobs on 2 versions | $0.1507 | Completed; no flags |
 | 2026-12-23 | Pilot | Sonnet 5.5, Sonnet 5.6, Opus 5.6 | 10 jobs three times on the original; 4 jobs on 6 versions | $1.3140 | Completed; no flags. Some answers came from the live checks |
 | 2026-12-23 | Full experiment | Sonnet 5.5, Sonnet 5.6, Opus 5.6 | 100 jobs on 7 versions | $31.5507 | Completed; no flags. Overall result: PASS. Some answers came from earlier runs |
+| 2026-12-25 | Three applications: cost check | Sonnet 5.5 | 5 jobs of each application on the original | $0.7686 | Completed; all 15 jobs count |
+| 2026-12-25 | Three applications: PR-Agent and gptme | Sonnet 5.5, Opus 5.5 | 60 jobs on 3 versions of each | $11.2941 | Completed; 360 of 360 count; 1 application error. Some jobs came from the cost check |
+| 2026-12-25 | Three applications: PaperQA | Sonnet 5.5, Opus 5.5 | 60 jobs on 3 versions | $22.1540 | Completed; 180 of 180 count. Some jobs came from the cost check. Overall result of the three: [NOT PASSED](three-apps-results.md) |
 
 ## Appendix: preliminary runs
 
