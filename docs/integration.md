@@ -1,6 +1,6 @@
 # Integration with real applications
 
-**Status:** Proposed on 2026-12-25. Nothing in this document has been built.
+**Status:** Built on 2026-12-25 and checked with a simulated provider. The first paid test is described in [agent-apps-test.md](agent-apps-test.md).
 
 ## Goal
 
@@ -84,13 +84,15 @@ These records are also the raw material for a later learning engine. It should b
 ## Spending and safety
 
 - **Spending guard.** Every request reserves its highest possible cost before it is sent, including each automatic retry by the application. Requests that cannot be priced are refused with a clear message.
-- **Prompt caching.** Real applications use it, so cache reads and writes must be recorded and priced. The present guard rejects caching.
-- **Streaming.** Answers sent in small pieces must be supported and their final token counts recorded.
+- **Prompt caching.** Cache reads and writes are recorded and priced separately.
+- **Streaming.** Answers sent in small pieces are not supported yet. Such requests are refused.
 - **Side effects.** Only applications that read input and return output are supported. Applications that send messages or change databases are outside the scope of this version.
-- **Untrusted code.** An external application runs code written by others. Each version is pinned to a commit and runs with a temporary home folder and without the user's credentials. This limits accidents, but is not a full security barrier.
+- **Untrusted code.** An external application runs code written by others. Each version is pinned to a commit and runs with a temporary home folder and without the user's credentials. This limits accidents, but is not a full security barrier. An application that runs commands written by a model, such as gptme, is also confined to the folder of its job by macOS.
 - **Failures.** Failed and incomplete jobs keep their actual cost and are reported.
 
-## First application: PR-Agent
+## Applications
+
+### PR-Agent
 
 [PR-Agent](https://github.com/The-PR-Agent/pr-agent) is a widely used open-source tool that reviews pull requests with an LLM.
 
@@ -103,37 +105,16 @@ These records are also the raw material for a later learning engine. It should b
 | Realistic jobs are available | Yes. Any public code change can be reviewed |
 
 **Alternatives considered**
-- **paper-qa** (Apache-2.0) answers questions about scientific papers. It would test retrieval, but its prompt file has changed only once since June 2026.
 - **DocETL** (MIT) runs document pipelines. The pipelines are written by its users, so changes to its code are less typical of an LLM application. It is a good second application.
 - **mini-SWE-agent** (MIT) was already used in the long-list test.
 
-**Limits of this choice.** PR-Agent sends only a few requests for each job. It does not test long agent sessions or conversations. One application cannot show that Foresight works for others.
+**Limits of this choice.** PR-Agent sends only one request for each job. Two agents were therefore added:
+- **gptme** (MIT), a coding agent that edits files and runs tests
+- **PaperQA** (Apache-2.0), an agent that searches papers and answers questions
 
 ## Test plan
 
-### Changes
-
-The changes come from PR-Agent's own history or settings, so that they are not designed to suit Foresight:
-
-| Kind | Source |
-|---|---|
-| **No change** | The same version twice, to measure normal variation |
-| **Model** | The same commit with another supported Claude model |
-| **Prompt** | A commit that changes the review prompt, such as `cc014f5f`, which asks for a fix with each finding |
-| **Logic** | A commit that changes how the request is prepared |
-
-A written rule for selecting commits, the jobs and the pass criteria will be fixed before any cost is measured.
-
-### Stages
-
-| Stage | Work | API cost |
-|---|---|---|
-| **A. Build** | Gateway, version manager, runner and report, tested with a simulated provider | $0 |
-| **B. Dry run** | Run the real PR-Agent versions against the simulated provider, to confirm the connection and count requests | $0 |
-| **C. Cost check** | Run about 5 jobs with the real model | To be approved |
-| **D. Main test** | Run all jobs on all versions, then grade the predictions | To be approved, after stage C |
-
-Grading needs the actual cost of every job on every version. This makes the test much more expensive than normal use, in which only a sample is run. The remaining budget is **$16.59**. If a job costs about $0.03, 100 jobs on four versions would cost about $12. This figure is an assumption, and stage C will replace it. The number of jobs or changes will be reduced if necessary.
+Three applications are tested together: PR-Agent, gptme and PaperQA. The jobs, changes, spending rules and pass criteria were fixed before any cost was measured. They are defined in [agent-apps-test.md](agent-apps-test.md) and [pr-agent-test.md](pr-agent-test.md).
 
 ## Outside the scope of the first version
 
@@ -142,9 +123,3 @@ Grading needs the actual cost of every job on every version. This makes the test
 - Sessions with several users, and cost per user
 - The GitHub App
 - A learning engine
-
-## Open points
-
-1. Commit `cc014f5f` lists Claude Sonnet 5.5 and Opus 5.5 as supported, but not Sonnet 5.6. Do the other selected versions support the same models?
-2. How much does an identical job vary in cost? If it varies widely, more jobs or repeated runs are needed.
-3. Which public code changes should be used as jobs, and are their licenses suitable?

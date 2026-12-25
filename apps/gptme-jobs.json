@@ -1,0 +1,702 @@
+[
+ {
+  "job": "acronym.json",
+  "rank": 1,
+  "source": "https://github.com/exercism/python/tree/9c6b24c0741e28d3cf0b01930c40e68f48ceb53e/exercises/practice/acronym",
+  "license": "MIT",
+  "sha256": "a6eea6a2f93be2abc1edad9ff9260a0ef5980694aad184977baeba7cd1b19baf"
+ },
+ {
+  "job": "affine-cipher.json",
+  "rank": 2,
+  "source": "https://github.com/exercism/python/tree/9c6b24c0741e28d3cf0b01930c40e68f48ceb53e/exercises/practice/affine-cipher",
+  "license": "MIT",
+  "sha256": "2c4c682743d240818e96a95af8141c0da458aa17068c9b052cef943200ef9aec"
+ },
+ {
+  "job": "all-your-base.json",
+  "rank": 3,
+  "source": "https://github.com/exercism/python/tree/9c6b24c0741e28d3cf0b01930c40e68f48ceb53e/exercises/practice/all-your-base",
+  "license": "MIT",
+  "sha256": "3334fbc93b1436d1c6c343da6e41d9f807d988c2334a17aefc208d37f7252fba"
+ },
+ {
+  "job": "allergies.json",
+  "rank": 4,
+  "source": "https://github.com/exercism/python/tree/9c6b24c0741e28d3cf0b01930c40e68f48ceb53e/exercises/practice/allergies",
+  "license": "MIT",
+  "sha256": "5a392556ae03d78bd65f3739cf4bdeb679efbb293f5d159fc3441945739f8d9c"
+ },
+ {
+  "job": "alphametics.json",
+  "rank": 5,
+  "source": "https://github.com/exercism/python/tree/9c6b24c0741e28d3cf0b01930c40e68f48ceb53e/exercises/practice/alphametics",
+  "license": "MIT",
+  "sha256": "39e1b70e09c657d12508492f26215178c4846be9f4f786bb631ec32c60ade9f0"
+ },
+ {
+  "job": "anagram.json",
+  "rank": 6,
+  "source": "https://github.com/exercism/python/tree/9c6b24c0741e28d3cf0b01930c40e68f48ceb53e/exercises/practice/anagram",
+  "license": "MIT",
+  "sha256": "5f266d92baac32c3b42d7724d3948ea9adeaaeb8105ff97ba58d3ce852447aef"
+ },
+ {
+  "job": "armstrong-numbers.json",
+  "rank": 7,
+  "source": "https://github.com/exercism/python/tree/9c6b24c0741e28d3cf0b01930c40e68f48ceb53e/exercises/practice/armstrong-numbers",
+  "license": "MIT",
+  "sha256": "e7bbfe69c8ea4d08d280e94388afca7a96317e84cdfa454eb13a3eb753a8a874"
+ },
+ {
+  "job": "atbash-cipher.json",
+  "rank": 8,
+  "source": "https://github.com/exercism/python/tree/9c6b24c0741e28d3cf0b01930c40e68f48ceb53e/exercises/practice/atbash-cipher",
+  "license": "MIT",
+  "sha256": "3045fd89dbc50f50007c258892d4988f74983216f380f8b5c1c0f08eff0147d9"
+ },
+ {
+  "job": "baffling-birthdays.json",
+  "rank": 9,
+  "source": "https://github.com/exercism/python/tree/9c6b24c0741e28d3cf0b01930c40e68f48ceb53e/exercises/practice/baffling-birthdays",
+  "license": "MIT",
+  "sha256": "bf8ada25694d306394ae9215247b8a4ea191997e20d460f7fba207493674256f"
+ },
+ {
+  "job": "bank-account.json",
+  "rank": 10,
+  "source": "https://github.com/exercism/python/tree/9c6b24c0741e28d3cf0b01930c40e68f48ceb53e/exercises/practice/bank-account",
+  "license": "MIT",
+  "sha256": "875555949b949908d414809e40a3c934d8e9d1ae0bd0456cefb31c540187d861"
+ },
+ {
+  "job": "binary-search.json",
+  "rank": 11,
+  "source": "https://github.com/exercism/python/tree/9c6b24c0741e28d3cf0b01930c40e68f48ceb53e/exercises/practice/binary-search",
+  "license": "MIT",
+  "sha256": "aab975687fb3cd14fa882482d6ebe544e364a15ac9067f15575a13bb0dffc2dc"
+ },
+ {
+  "job": "binary-search-tree.json",
+  "rank": 12,
+  "source": "https://github.com/exercism/python/tree/9c6b24c0741e28d3cf0b01930c40e68f48ceb53e/exercises/practice/binary-search-tree",
+  "license": "MIT",
+  "sha256": "b961d6cdf1d52309ee7cc94cba886cc392850a21138f8d300dc246aa4d19ba9d"
+ },
+ {
+  "job": "bob.json",
+  "rank": 13,
+  "source": "https://github.com/exercism/python/tree/9c6b24c0741e28d3cf0b01930c40e68f48ceb53e/exercises/practice/bob",
+  "license": "MIT",
+  "sha256": "35b9c6191b6559d789f3ac72ff4318e9699a6c3f0a3f9522da0bc9834f5306ed"
+ },
+ {
+  "job": "book-store.json",
+  "rank": 14,
+  "source": "https://github.com/exercism/python/tree/9c6b24c0741e28d3cf0b01930c40e68f48ceb53e/exercises/practice/book-store",
+  "license": "MIT",
+  "sha256": "f534071107045d2dae12fa5585d53ab3dff8697e790d73f814b1d5e3115b28cd"
+ },
+ {
+  "job": "bottle-song.json",
+  "rank": 15,
+  "source": "https://github.com/exercism/python/tree/9c6b24c0741e28d3cf0b01930c40e68f48ceb53e/exercises/practice/bottle-song",
+  "license": "MIT",
+  "sha256": "4b892a90f8ac2fe588a03b6a2cab5b69acf06ac1072dd62e82eec5808316a77e"
+ },
+ {
+  "job": "bowling.json",
+  "rank": 16,
+  "source": "https://github.com/exercism/python/tree/9c6b24c0741e28d3cf0b01930c40e68f48ceb53e/exercises/practice/bowling",
+  "license": "MIT",
+  "sha256": "eab177caefbc73364e9bf6603aac552bf4911dc1e633343dd3870aeea448c455"
+ },
+ {
+  "job": "camicia.json",
+  "rank": 17,
+  "source": "https://github.com/exercism/python/tree/9c6b24c0741e28d3cf0b01930c40e68f48ceb53e/exercises/practice/camicia",
+  "license": "MIT",
+  "sha256": "d3fa75ca7a4bbe6a9c12c3247512e5f8c1949c5ad8534d53ddb0c50c1fec48a1"
+ },
+ {
+  "job": "change.json",
+  "rank": 18,
+  "source": "https://github.com/exercism/python/tree/9c6b24c0741e28d3cf0b01930c40e68f48ceb53e/exercises/practice/change",
+  "license": "MIT",
+  "sha256": "d75a85dd519532815b88bd5bb42d942578d9a79021c2e4e29a811b48aa6f4bb0"
+ },
+ {
+  "job": "circular-buffer.json",
+  "rank": 19,
+  "source": "https://github.com/exercism/python/tree/9c6b24c0741e28d3cf0b01930c40e68f48ceb53e/exercises/practice/circular-buffer",
+  "license": "MIT",
+  "sha256": "15c2338abd0326e5185ed34a2552cefa7745947934f110f4765165f227d3cb9a"
+ },
+ {
+  "job": "clock.json",
+  "rank": 20,
+  "source": "https://github.com/exercism/python/tree/9c6b24c0741e28d3cf0b01930c40e68f48ceb53e/exercises/practice/clock",
+  "license": "MIT",
+  "sha256": "eccd9fd46cf020b6b35bc1bb959ec02ea02ed6d6ecf0d2c3a964764b60493f4f"
+ },
+ {
+  "job": "collatz-conjecture.json",
+  "rank": 21,
+  "source": "https://github.com/exercism/python/tree/9c6b24c0741e28d3cf0b01930c40e68f48ceb53e/exercises/practice/collatz-conjecture",
+  "license": "MIT",
+  "sha256": "530e7b8bc2722dcc529a66bfb73e2f58498d8b6434d0624b573cc3ad7e57203e"
+ },
+ {
+  "job": "complex-numbers.json",
+  "rank": 22,
+  "source": "https://github.com/exercism/python/tree/9c6b24c0741e28d3cf0b01930c40e68f48ceb53e/exercises/practice/complex-numbers",
+  "license": "MIT",
+  "sha256": "f9bc695693e9d88a5d9c3055855df9df690519ac00c902f1627ab42096a2c066"
+ },
+ {
+  "job": "connect.json",
+  "rank": 23,
+  "source": "https://github.com/exercism/python/tree/9c6b24c0741e28d3cf0b01930c40e68f48ceb53e/exercises/practice/connect",
+  "license": "MIT",
+  "sha256": "f9e052450c9edfdba37bf84fa2c70fffe1620fb1f6d1cf03a0de0b6730dbb794"
+ },
+ {
+  "job": "crypto-square.json",
+  "rank": 24,
+  "source": "https://github.com/exercism/python/tree/9c6b24c0741e28d3cf0b01930c40e68f48ceb53e/exercises/practice/crypto-square",
+  "license": "MIT",
+  "sha256": "f70aa35e74f319cf148ce9d418ac3a4b07cd25a2b95e693bf35e9ba0da4a2e08"
+ },
+ {
+  "job": "custom-set.json",
+  "rank": 25,
+  "source": "https://github.com/exercism/python/tree/9c6b24c0741e28d3cf0b01930c40e68f48ceb53e/exercises/practice/custom-set",
+  "license": "MIT",
+  "sha256": "b8969f1a32c320f35d6d22445c6c0399773f1bd47e3817b04b6ac35062bc0b8b"
+ },
+ {
+  "job": "darts.json",
+  "rank": 26,
+  "source": "https://github.com/exercism/python/tree/9c6b24c0741e28d3cf0b01930c40e68f48ceb53e/exercises/practice/darts",
+  "license": "MIT",
+  "sha256": "d9dbe7579dd8b58b70d7f2ca0d0c79b68747cb3e717c86879f84c5254278b34e"
+ },
+ {
+  "job": "diamond.json",
+  "rank": 27,
+  "source": "https://github.com/exercism/python/tree/9c6b24c0741e28d3cf0b01930c40e68f48ceb53e/exercises/practice/diamond",
+  "license": "MIT",
+  "sha256": "da4b41f9300f451ab9e038171c3b38241bc494df66dc22f9f292f5e4fbce8355"
+ },
+ {
+  "job": "difference-of-squares.json",
+  "rank": 28,
+  "source": "https://github.com/exercism/python/tree/9c6b24c0741e28d3cf0b01930c40e68f48ceb53e/exercises/practice/difference-of-squares",
+  "license": "MIT",
+  "sha256": "8c2e3b4a95471061b1b4b249d9b2334b8c40a99b6855ce6435beaea61f1bc218"
+ },
+ {
+  "job": "dnd-character.json",
+  "rank": 29,
+  "source": "https://github.com/exercism/python/tree/9c6b24c0741e28d3cf0b01930c40e68f48ceb53e/exercises/practice/dnd-character",
+  "license": "MIT",
+  "sha256": "c08a48aa5fc5389ac2ceef076a5d3af29515558047bf85e2524ca6f188ef670c"
+ },
+ {
+  "job": "dominoes.json",
+  "rank": 30,
+  "source": "https://github.com/exercism/python/tree/9c6b24c0741e28d3cf0b01930c40e68f48ceb53e/exercises/practice/dominoes",
+  "license": "MIT",
+  "sha256": "d5a427fa5af840dc8d0c8dc8db7cc1d12fe4b824dd07beb86466e29db687cbfc"
+ },
+ {
+  "job": "dot-dsl.json",
+  "rank": 31,
+  "source": "https://github.com/exercism/python/tree/9c6b24c0741e28d3cf0b01930c40e68f48ceb53e/exercises/practice/dot-dsl",
+  "license": "MIT",
+  "sha256": "43829b09643c4ecaa71c124ce96a9f94758aadb0cac4169c481109c4d558191a"
+ },
+ {
+  "job": "eliuds-eggs.json",
+  "rank": 32,
+  "source": "https://github.com/exercism/python/tree/9c6b24c0741e28d3cf0b01930c40e68f48ceb53e/exercises/practice/eliuds-eggs",
+  "license": "MIT",
+  "sha256": "82ea277168073f72d16a3162df78c048b27de1b0fc9bedba69ce756e440c64ac"
+ },
+ {
+  "job": "etl.json",
+  "rank": 33,
+  "source": "https://github.com/exercism/python/tree/9c6b24c0741e28d3cf0b01930c40e68f48ceb53e/exercises/practice/etl",
+  "license": "MIT",
+  "sha256": "18a9dcf697bd494ad10a25880af95dab4f1538556c6fea39cf047dda7edbd530"
+ },
+ {
+  "job": "flatten-array.json",
+  "rank": 34,
+  "source": "https://github.com/exercism/python/tree/9c6b24c0741e28d3cf0b01930c40e68f48ceb53e/exercises/practice/flatten-array",
+  "license": "MIT",
+  "sha256": "175740eb9bc4c0eb707ab30e0d97d97b0f8976a1d0e2415411a9e63b6d2e8ca0"
+ },
+ {
+  "job": "flower-field.json",
+  "rank": 35,
+  "source": "https://github.com/exercism/python/tree/9c6b24c0741e28d3cf0b01930c40e68f48ceb53e/exercises/practice/flower-field",
+  "license": "MIT",
+  "sha256": "8835f1e119823547b1b3b76911194e7f874fc5c4fb339ff250a797a8893a14b7"
+ },
+ {
+  "job": "food-chain.json",
+  "rank": 36,
+  "source": "https://github.com/exercism/python/tree/9c6b24c0741e28d3cf0b01930c40e68f48ceb53e/exercises/practice/food-chain",
+  "license": "MIT",
+  "sha256": "08dfb119e37c6d0e260937b0296bcb3b6601e882292dc144588a96c1158e31b0"
+ },
+ {
+  "job": "forth.json",
+  "rank": 37,
+  "source": "https://github.com/exercism/python/tree/9c6b24c0741e28d3cf0b01930c40e68f48ceb53e/exercises/practice/forth",
+  "license": "MIT",
+  "sha256": "e0d880a57af7e2abbf8bfd359ff6714c2c3f7788b9ba79478c5b34b0b3806ca4"
+ },
+ {
+  "job": "game-of-life.json",
+  "rank": 38,
+  "source": "https://github.com/exercism/python/tree/9c6b24c0741e28d3cf0b01930c40e68f48ceb53e/exercises/practice/game-of-life",
+  "license": "MIT",
+  "sha256": "e7b85efc83ca2064e4fc304c5fffd64ccfac2d710bff866ed097504369766b32"
+ },
+ {
+  "job": "gigasecond.json",
+  "rank": 39,
+  "source": "https://github.com/exercism/python/tree/9c6b24c0741e28d3cf0b01930c40e68f48ceb53e/exercises/practice/gigasecond",
+  "license": "MIT",
+  "sha256": "8f96f273aa1dc7dade9abb304b07a679fab0c4d3f06af98d1c0f2c4a6dcbb706"
+ },
+ {
+  "job": "go-counting.json",
+  "rank": 40,
+  "source": "https://github.com/exercism/python/tree/9c6b24c0741e28d3cf0b01930c40e68f48ceb53e/exercises/practice/go-counting",
+  "license": "MIT",
+  "sha256": "b455e4dc95f72b8a7c3b803b1f6499e7f55853dffa687266f75108bf49ce4c66"
+ },
+ {
+  "job": "grade-school.json",
+  "rank": 41,
+  "source": "https://github.com/exercism/python/tree/9c6b24c0741e28d3cf0b01930c40e68f48ceb53e/exercises/practice/grade-school",
+  "license": "MIT",
+  "sha256": "d9f0d5f6a5adc2a62d8afde8379d699eacfb9b6e8e56f814bd0427bb8732afb3"
+ },
+ {
+  "job": "grains.json",
+  "rank": 42,
+  "source": "https://github.com/exercism/python/tree/9c6b24c0741e28d3cf0b01930c40e68f48ceb53e/exercises/practice/grains",
+  "license": "MIT",
+  "sha256": "cd87272dc4377fc8c5862bbc9103defddc1acc6734b88416bab07f88b90d7f37"
+ },
+ {
+  "job": "grep.json",
+  "rank": 43,
+  "source": "https://github.com/exercism/python/tree/9c6b24c0741e28d3cf0b01930c40e68f48ceb53e/exercises/practice/grep",
+  "license": "MIT",
+  "sha256": "564b3cce4b49edee45aca3e3670c55aebf674f77a4263a559bae5c0858977fb9"
+ },
+ {
+  "job": "hamming.json",
+  "rank": 44,
+  "source": "https://github.com/exercism/python/tree/9c6b24c0741e28d3cf0b01930c40e68f48ceb53e/exercises/practice/hamming",
+  "license": "MIT",
+  "sha256": "ac3bc456b08f2b81b611a33189560c8fe14b7419d83686a40159b9d4c27a387c"
+ },
+ {
+  "job": "hello-world.json",
+  "rank": 45,
+  "source": "https://github.com/exercism/python/tree/9c6b24c0741e28d3cf0b01930c40e68f48ceb53e/exercises/practice/hello-world",
+  "license": "MIT",
+  "sha256": "b62dab53dddc08df43cc560efa379374580f166a5956db78d65ae24e32c2aa11"
+ },
+ {
+  "job": "high-scores.json",
+  "rank": 46,
+  "source": "https://github.com/exercism/python/tree/9c6b24c0741e28d3cf0b01930c40e68f48ceb53e/exercises/practice/high-scores",
+  "license": "MIT",
+  "sha256": "203e9288da5523d8b6306822535aa89cee529b7a52038bf78876f6e7f3dbf320"
+ },
+ {
+  "job": "house.json",
+  "rank": 47,
+  "source": "https://github.com/exercism/python/tree/9c6b24c0741e28d3cf0b01930c40e68f48ceb53e/exercises/practice/house",
+  "license": "MIT",
+  "sha256": "3bc72c7cacf2af7292892b7a9a68e55518b0299c431e0374297761d1ff640919"
+ },
+ {
+  "job": "isbn-verifier.json",
+  "rank": 48,
+  "source": "https://github.com/exercism/python/tree/9c6b24c0741e28d3cf0b01930c40e68f48ceb53e/exercises/practice/isbn-verifier",
+  "license": "MIT",
+  "sha256": "8eaf7fcc736155c3860c3df03b5e3d6c6946a98a1b1744b8b947ab4c9c725bba"
+ },
+ {
+  "job": "isogram.json",
+  "rank": 49,
+  "source": "https://github.com/exercism/python/tree/9c6b24c0741e28d3cf0b01930c40e68f48ceb53e/exercises/practice/isogram",
+  "license": "MIT",
+  "sha256": "bed5df3e88bf052e56792bc5034e37af298993e1b86423b2eea1b8d9ea7985ca"
+ },
+ {
+  "job": "killer-sudoku-helper.json",
+  "rank": 50,
+  "source": "https://github.com/exercism/python/tree/9c6b24c0741e28d3cf0b01930c40e68f48ceb53e/exercises/practice/killer-sudoku-helper",
+  "license": "MIT",
+  "sha256": "7caa0e683ff3393cae9e725aa42bf9675afeb9e37a34d8a912a0890fdc028989"
+ },
+ {
+  "job": "kindergarten-garden.json",
+  "rank": 51,
+  "source": "https://github.com/exercism/python/tree/9c6b24c0741e28d3cf0b01930c40e68f48ceb53e/exercises/practice/kindergarten-garden",
+  "license": "MIT",
+  "sha256": "2475a5601c575f814bace12685e71b26189f8e0f990936acc566d87a9b432203"
+ },
+ {
+  "job": "knapsack.json",
+  "rank": 52,
+  "source": "https://github.com/exercism/python/tree/9c6b24c0741e28d3cf0b01930c40e68f48ceb53e/exercises/practice/knapsack",
+  "license": "MIT",
+  "sha256": "c6a20b690b36a3018139bf715667200e5051227ba2022c2db224b6104e3ccb52"
+ },
+ {
+  "job": "largest-series-product.json",
+  "rank": 53,
+  "source": "https://github.com/exercism/python/tree/9c6b24c0741e28d3cf0b01930c40e68f48ceb53e/exercises/practice/largest-series-product",
+  "license": "MIT",
+  "sha256": "b68d8de27abebb56810db952517a15883e084eb944a2d431b0e1750737b0e278"
+ },
+ {
+  "job": "leap.json",
+  "rank": 54,
+  "source": "https://github.com/exercism/python/tree/9c6b24c0741e28d3cf0b01930c40e68f48ceb53e/exercises/practice/leap",
+  "license": "MIT",
+  "sha256": "ae8ea4319507a30801b240b8e4550064ad722a1b232f05f807ab5ee8e2b6d6b5"
+ },
+ {
+  "job": "ledger.json",
+  "rank": 55,
+  "source": "https://github.com/exercism/python/tree/9c6b24c0741e28d3cf0b01930c40e68f48ceb53e/exercises/practice/ledger",
+  "license": "MIT",
+  "sha256": "24d2a0268224275a1a7e97577c31f672e53660a4cb5139effc552a5c9977d8af"
+ },
+ {
+  "job": "line-up.json",
+  "rank": 56,
+  "source": "https://github.com/exercism/python/tree/9c6b24c0741e28d3cf0b01930c40e68f48ceb53e/exercises/practice/line-up",
+  "license": "MIT",
+  "sha256": "547a8f42275414b7bfb6d75a5dd85f9d2df14be1d0003e748a40fd1c0b4f8584"
+ },
+ {
+  "job": "linked-list.json",
+  "rank": 57,
+  "source": "https://github.com/exercism/python/tree/9c6b24c0741e28d3cf0b01930c40e68f48ceb53e/exercises/practice/linked-list",
+  "license": "MIT",
+  "sha256": "6d1708b7673f0445a19a9191d51e9b979ed2f78505766e2294a503c570d12e49"
+ },
+ {
+  "job": "list-ops.json",
+  "rank": 58,
+  "source": "https://github.com/exercism/python/tree/9c6b24c0741e28d3cf0b01930c40e68f48ceb53e/exercises/practice/list-ops",
+  "license": "MIT",
+  "sha256": "15c94b677b78dd31f5a0b49b0627bb6a9d8c408d13259251ee6fbeb4d9979efe"
+ },
+ {
+  "job": "luhn.json",
+  "rank": 59,
+  "source": "https://github.com/exercism/python/tree/9c6b24c0741e28d3cf0b01930c40e68f48ceb53e/exercises/practice/luhn",
+  "license": "MIT",
+  "sha256": "34392fcfb0f430ca267d4976fe53bac2b8ff0395b458749596b409d0e122e091"
+ },
+ {
+  "job": "markdown.json",
+  "rank": 60,
+  "source": "https://github.com/exercism/python/tree/9c6b24c0741e28d3cf0b01930c40e68f48ceb53e/exercises/practice/markdown",
+  "license": "MIT",
+  "sha256": "b1b271f0355530144c69f5f5f97e9f5377f75c6420492df812436123e381855e"
+ },
+ {
+  "job": "matching-brackets.json",
+  "rank": 61,
+  "source": "https://github.com/exercism/python/tree/9c6b24c0741e28d3cf0b01930c40e68f48ceb53e/exercises/practice/matching-brackets",
+  "license": "MIT",
+  "sha256": "f2a475ae59376c99776b90aadb2e2fb63f31e29793248afacdf8e387d78e101f"
+ },
+ {
+  "job": "matrix.json",
+  "rank": 62,
+  "source": "https://github.com/exercism/python/tree/9c6b24c0741e28d3cf0b01930c40e68f48ceb53e/exercises/practice/matrix",
+  "license": "MIT",
+  "sha256": "a0b8d240d267002f0ece91fc6eb4708e12bfe9558e79ce346c848c21d3d491f9"
+ },
+ {
+  "job": "meetup.json",
+  "rank": 63,
+  "source": "https://github.com/exercism/python/tree/9c6b24c0741e28d3cf0b01930c40e68f48ceb53e/exercises/practice/meetup",
+  "license": "MIT",
+  "sha256": "0089b6125d251f4f857253e2c7c2db6edac024130173188eb02ef7febffa5406"
+ },
+ {
+  "job": "micro-blog.json",
+  "rank": 64,
+  "source": "https://github.com/exercism/python/tree/9c6b24c0741e28d3cf0b01930c40e68f48ceb53e/exercises/practice/micro-blog",
+  "license": "MIT",
+  "sha256": "799b918faeed30c31775627e70b58f6ffce914991c618651ad0e151f39a70b67"
+ },
+ {
+  "job": "nth-prime.json",
+  "rank": 65,
+  "source": "https://github.com/exercism/python/tree/9c6b24c0741e28d3cf0b01930c40e68f48ceb53e/exercises/practice/nth-prime",
+  "license": "MIT",
+  "sha256": "0719e8c2b3f1e7ddaef2e9d6a3849f9deb6e563e1093cb512d8220fe8c178aa9"
+ },
+ {
+  "job": "ocr-numbers.json",
+  "rank": 66,
+  "source": "https://github.com/exercism/python/tree/9c6b24c0741e28d3cf0b01930c40e68f48ceb53e/exercises/practice/ocr-numbers",
+  "license": "MIT",
+  "sha256": "2e252d3afed15c780cd33375b3d14a912fc1add9a1824f175c2b572a90cb8faf"
+ },
+ {
+  "job": "paasio.json",
+  "rank": 67,
+  "source": "https://github.com/exercism/python/tree/9c6b24c0741e28d3cf0b01930c40e68f48ceb53e/exercises/practice/paasio",
+  "license": "MIT",
+  "sha256": "4339e8791308210b962624496b64db6f998bc83b99e0b48a4af84c2d251d8a2f"
+ },
+ {
+  "job": "palindrome-products.json",
+  "rank": 68,
+  "source": "https://github.com/exercism/python/tree/9c6b24c0741e28d3cf0b01930c40e68f48ceb53e/exercises/practice/palindrome-products",
+  "license": "MIT",
+  "sha256": "08c9f05ee374293ce5b31b0e7d8352d54809703690e209a29983001f8a466aef"
+ },
+ {
+  "job": "pangram.json",
+  "rank": 69,
+  "source": "https://github.com/exercism/python/tree/9c6b24c0741e28d3cf0b01930c40e68f48ceb53e/exercises/practice/pangram",
+  "license": "MIT",
+  "sha256": "d560a2b2e20d934c73462cc99d3845d53448528851ec07654a989693a9bbea0d"
+ },
+ {
+  "job": "pascals-triangle.json",
+  "rank": 70,
+  "source": "https://github.com/exercism/python/tree/9c6b24c0741e28d3cf0b01930c40e68f48ceb53e/exercises/practice/pascals-triangle",
+  "license": "MIT",
+  "sha256": "2915bc1939383c8af2b112175c8643e0ea2e8224613f6dcba4c0f290f4cd172c"
+ },
+ {
+  "job": "perfect-numbers.json",
+  "rank": 71,
+  "source": "https://github.com/exercism/python/tree/9c6b24c0741e28d3cf0b01930c40e68f48ceb53e/exercises/practice/perfect-numbers",
+  "license": "MIT",
+  "sha256": "679c88d25811b67790fe38d1a29d249734b0f4f3b1d9479807ccd08a6c1ec2eb"
+ },
+ {
+  "job": "phone-number.json",
+  "rank": 72,
+  "source": "https://github.com/exercism/python/tree/9c6b24c0741e28d3cf0b01930c40e68f48ceb53e/exercises/practice/phone-number",
+  "license": "MIT",
+  "sha256": "3706cf4eb37d9d449679784cab79b609b0f27a52c20eca169527165b8e36fbde"
+ },
+ {
+  "job": "pig-latin.json",
+  "rank": 73,
+  "source": "https://github.com/exercism/python/tree/9c6b24c0741e28d3cf0b01930c40e68f48ceb53e/exercises/practice/pig-latin",
+  "license": "MIT",
+  "sha256": "91789f727addf0be1c6f8674ae116f906e3cfdabacf014ddf7f6c265bcbe3b5c"
+ },
+ {
+  "job": "poker.json",
+  "rank": 74,
+  "source": "https://github.com/exercism/python/tree/9c6b24c0741e28d3cf0b01930c40e68f48ceb53e/exercises/practice/poker",
+  "license": "MIT",
+  "sha256": "1e9ce263af2058cfb8132824d642fca9ed697cdc52b0e14995a97cf371d0dd0b"
+ },
+ {
+  "job": "pov.json",
+  "rank": 75,
+  "source": "https://github.com/exercism/python/tree/9c6b24c0741e28d3cf0b01930c40e68f48ceb53e/exercises/practice/pov",
+  "license": "MIT",
+  "sha256": "86a14dad967582ee03581550c2c89091eea28de9713ef00f5cab19e13ddbfc65"
+ },
+ {
+  "job": "prime-factors.json",
+  "rank": 76,
+  "source": "https://github.com/exercism/python/tree/9c6b24c0741e28d3cf0b01930c40e68f48ceb53e/exercises/practice/prime-factors",
+  "license": "MIT",
+  "sha256": "d7811cd5ad293e798f7c16c235f5d8414dc3002332dcaa59ae1f6a1cd17f0af8"
+ },
+ {
+  "job": "prism.json",
+  "rank": 77,
+  "source": "https://github.com/exercism/python/tree/9c6b24c0741e28d3cf0b01930c40e68f48ceb53e/exercises/practice/prism",
+  "license": "MIT",
+  "sha256": "8bd83d2b976ec0fb613ac5422f2529520ee66c5e25b5a1d616148a83d40523c6"
+ },
+ {
+  "job": "protein-translation.json",
+  "rank": 78,
+  "source": "https://github.com/exercism/python/tree/9c6b24c0741e28d3cf0b01930c40e68f48ceb53e/exercises/practice/protein-translation",
+  "license": "MIT",
+  "sha256": "b4f64d8f00f83b0ce643aa46e8aba0cd5defdb8446a5ecf46a1574a808c01807"
+ },
+ {
+  "job": "proverb.json",
+  "rank": 79,
+  "source": "https://github.com/exercism/python/tree/9c6b24c0741e28d3cf0b01930c40e68f48ceb53e/exercises/practice/proverb",
+  "license": "MIT",
+  "sha256": "49735ecdba9ba8e1643077ab7c8240e54e97d45f863400471a926687e53bf32f"
+ },
+ {
+  "job": "pythagorean-triplet.json",
+  "rank": 80,
+  "source": "https://github.com/exercism/python/tree/9c6b24c0741e28d3cf0b01930c40e68f48ceb53e/exercises/practice/pythagorean-triplet",
+  "license": "MIT",
+  "sha256": "e828b5b9609f78e09e8060b10031fe16e6434182d1b7cfc0b904d514b6e84e09"
+ },
+ {
+  "job": "queen-attack.json",
+  "rank": 81,
+  "source": "https://github.com/exercism/python/tree/9c6b24c0741e28d3cf0b01930c40e68f48ceb53e/exercises/practice/queen-attack",
+  "license": "MIT",
+  "sha256": "71a3a9d86f23fd4d42f095b318de6181d2240868f4d304ab2e732c360d0b1abb"
+ },
+ {
+  "job": "rail-fence-cipher.json",
+  "rank": 82,
+  "source": "https://github.com/exercism/python/tree/9c6b24c0741e28d3cf0b01930c40e68f48ceb53e/exercises/practice/rail-fence-cipher",
+  "license": "MIT",
+  "sha256": "2358c4b5024617477d6ced2a0788de87d41cd1cdd2a60b7022783e538f0c993b"
+ },
+ {
+  "job": "raindrops.json",
+  "rank": 83,
+  "source": "https://github.com/exercism/python/tree/9c6b24c0741e28d3cf0b01930c40e68f48ceb53e/exercises/practice/raindrops",
+  "license": "MIT",
+  "sha256": "3c4c3749314f0c32f9e27fe2686a7892654135fcea56c0e6eb8dc51bf57d8295"
+ },
+ {
+  "job": "rational-numbers.json",
+  "rank": 84,
+  "source": "https://github.com/exercism/python/tree/9c6b24c0741e28d3cf0b01930c40e68f48ceb53e/exercises/practice/rational-numbers",
+  "license": "MIT",
+  "sha256": "43322347c7b343d72170fa3cbd57d1c3bfa4c99369996a1b3b0135a67783b322"
+ },
+ {
+  "job": "react.json",
+  "rank": 85,
+  "source": "https://github.com/exercism/python/tree/9c6b24c0741e28d3cf0b01930c40e68f48ceb53e/exercises/practice/react",
+  "license": "MIT",
+  "sha256": "1f7c49bf7e2f0ad7534f0335c28edd01e38c255adca14b5c499bad0c6e461cfe"
+ },
+ {
+  "job": "rectangles.json",
+  "rank": 86,
+  "source": "https://github.com/exercism/python/tree/9c6b24c0741e28d3cf0b01930c40e68f48ceb53e/exercises/practice/rectangles",
+  "license": "MIT",
+  "sha256": "af6c1b6b1214d2459ea56264da2d9ff63bf12e2068f8c86eb091884a26fa638f"
+ },
+ {
+  "job": "relative-distance.json",
+  "rank": 87,
+  "source": "https://github.com/exercism/python/tree/9c6b24c0741e28d3cf0b01930c40e68f48ceb53e/exercises/practice/relative-distance",
+  "license": "MIT",
+  "sha256": "1351a10df11ffbbb1ce5d462f97ee39ef5b29a04dbf5b2f052dc3c29ea69c98d"
+ },
+ {
+  "job": "resistor-color.json",
+  "rank": 88,
+  "source": "https://github.com/exercism/python/tree/9c6b24c0741e28d3cf0b01930c40e68f48ceb53e/exercises/practice/resistor-color",
+  "license": "MIT",
+  "sha256": "2f4f1961ed9b511ea1170079f7ebb89be256466b278be8cc286be28857821b88"
+ },
+ {
+  "job": "resistor-color-duo.json",
+  "rank": 89,
+  "source": "https://github.com/exercism/python/tree/9c6b24c0741e28d3cf0b01930c40e68f48ceb53e/exercises/practice/resistor-color-duo",
+  "license": "MIT",
+  "sha256": "a9f9734e51393e59d32deff8ab9c6ab06d16046624cf19ae9996f2289e7fe236"
+ },
+ {
+  "job": "resistor-color-tolerance.json",
+  "rank": 90,
+  "source": "https://github.com/exercism/python/tree/9c6b24c0741e28d3cf0b01930c40e68f48ceb53e/exercises/practice/resistor-color-tolerance",
+  "license": "MIT",
+  "sha256": "640ba4ab71e5d9ea15895ad1517b141fe8180a0f055640e8c29be5dc8f0a110b"
+ },
+ {
+  "job": "resistor-color-trio.json",
+  "rank": 91,
+  "source": "https://github.com/exercism/python/tree/9c6b24c0741e28d3cf0b01930c40e68f48ceb53e/exercises/practice/resistor-color-trio",
+  "license": "MIT",
+  "sha256": "c7105828cef7bf0ef4e765bac18267ab5354287853a0cf055cae541afad802d6"
+ },
+ {
+  "job": "rest-api.json",
+  "rank": 92,
+  "source": "https://github.com/exercism/python/tree/9c6b24c0741e28d3cf0b01930c40e68f48ceb53e/exercises/practice/rest-api",
+  "license": "MIT",
+  "sha256": "90c4d461d3bf8ee5e2bf26dd297dffd64c3636c7f6723167f678062335c6a579"
+ },
+ {
+  "job": "reverse-string.json",
+  "rank": 93,
+  "source": "https://github.com/exercism/python/tree/9c6b24c0741e28d3cf0b01930c40e68f48ceb53e/exercises/practice/reverse-string",
+  "license": "MIT",
+  "sha256": "d4a64d5ccc4cbd36de8eab9a33895271f7702dd41033c65a0b0077aa75a4fe4d"
+ },
+ {
+  "job": "reverse-string-unicode-style.json",
+  "rank": 94,
+  "source": "https://github.com/exercism/python/tree/9c6b24c0741e28d3cf0b01930c40e68f48ceb53e/exercises/practice/reverse-string-unicode-style",
+  "license": "MIT",
+  "sha256": "6e1daa0df19580aa8ed26f21b91e18ab6d1b9ef12aa80660e39b5fa05b1e1681"
+ },
+ {
+  "job": "rna-transcription.json",
+  "rank": 95,
+  "source": "https://github.com/exercism/python/tree/9c6b24c0741e28d3cf0b01930c40e68f48ceb53e/exercises/practice/rna-transcription",
+  "license": "MIT",
+  "sha256": "07129f36e65588bebfa15155c4a72c6ed9d55798376281f611327984f507c11f"
+ },
+ {
+  "job": "robot-name.json",
+  "rank": 96,
+  "source": "https://github.com/exercism/python/tree/9c6b24c0741e28d3cf0b01930c40e68f48ceb53e/exercises/practice/robot-name",
+  "license": "MIT",
+  "sha256": "60155df4ea8c790bf4da083251feb22db14eb3012229a1140ecbc6fdd6a56c5f"
+ },
+ {
+  "job": "robot-simulator.json",
+  "rank": 97,
+  "source": "https://github.com/exercism/python/tree/9c6b24c0741e28d3cf0b01930c40e68f48ceb53e/exercises/practice/robot-simulator",
+  "license": "MIT",
+  "sha256": "58b5269fc82ed0e9f0dfe504201d676fd562088c3180480e7ce737b698a9c46b"
+ },
+ {
+  "job": "roman-numerals.json",
+  "rank": 98,
+  "source": "https://github.com/exercism/python/tree/9c6b24c0741e28d3cf0b01930c40e68f48ceb53e/exercises/practice/roman-numerals",
+  "license": "MIT",
+  "sha256": "a058a8964bf372b43b6cf16200e507ab62086d276211d498ae97736bb256df2d"
+ },
+ {
+  "job": "rotational-cipher.json",
+  "rank": 99,
+  "source": "https://github.com/exercism/python/tree/9c6b24c0741e28d3cf0b01930c40e68f48ceb53e/exercises/practice/rotational-cipher",
+  "license": "MIT",
+  "sha256": "7b262b5cfe15250f6790b758e612329e9e565c2d891595dcf3d94ef7fec8b953"
+ },
+ {
+  "job": "run-length-encoding.json",
+  "rank": 100,
+  "source": "https://github.com/exercism/python/tree/9c6b24c0741e28d3cf0b01930c40e68f48ceb53e/exercises/practice/run-length-encoding",
+  "license": "MIT",
+  "sha256": "867452d6586e9ad2fb803ae3846fe9d0f718298ac32074099e8d18a2c0c12c87"
+ }
+]

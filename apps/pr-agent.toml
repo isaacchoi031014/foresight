@@ -1,0 +1,53 @@
+# PR-Agent, an open-source tool that reviews code changes: the first external application.
+name = "pr-agent"
+repository = "https://github.com/The-PR-Agent/pr-agent.git"
+install = ["uv", "sync", "--frozen", "--no-dev"]
+# Plain-diff mode: it reads one file and writes one file.
+run = [
+    "{source}/.venv/bin/python", "-m", "pr_agent.cli",
+    "--diff-file", "{input}", "--json-output", "{output_dir}/review.json", "review",
+]
+time_limit_seconds = 600
+
+# What the simulated provider answers, so that PR-Agent can read the reply.
+simulated_reply = """```yaml
+review:
+  estimated_effort_to_review_[1-5]: |
+    2
+  relevant_tests: |
+    No
+  key_issues_to_review: []
+  security_concerns: |
+    No
+```"""
+
+[jobs]
+folder = "../data/apps/pr-agent/jobs" # One diff file per job.
+pattern = "*.diff"
+
+[env]
+CONFIG__MODEL = "anthropic/claude-sonnet-5-5"
+CONFIG__FALLBACK_MODELS = "[]"
+CONFIG__MAX_OUTPUT_TOKENS = "8000"
+CONFIG__PROPAGATE_COMMAND_ERRORS = "true" # A failed review exits with an error.
+CONFIG__NUM_RETRIES = "0"
+# PR-Agent still asks once more after an empty answer. That is its normal
+# behavior: the second request is paid too, and counts in the job's cost.
+# A retry after a timeout would be paid for twice: the first request still arrives.
+CONFIG__RETRY_SAME_MODEL_ON_TIMEOUT = "false"
+CONFIG__AI_TIMEOUT = "300"
+LITELLM_MODE = "PRODUCTION" # Stops litellm reading .env files.
+LITELLM_LOCAL_MODEL_COST_MAP = "True" # Stops a download at every start.
+
+[versions.original]
+commit = "c3f0b12133ff287b343a4bb3af5900c1e65cac69"
+
+[versions.prompt-change] # "Offer a fix with each finding and report up to six."
+commit = "cc014f5fd5243786ebd197b0f0b9f77f09279f04"
+
+[versions.release] # Release v0.51.0: 264 commits after the original.
+commit = "e34269a5faca6de7c5ef29b0a8eee417ee3019d0"
+
+[versions.model-change] # The original with another model.
+commit = "c3f0b12133ff287b343a4bb3af5900c1e65cac69"
+env = { CONFIG__MODEL = "anthropic/claude-opus-5-5" }

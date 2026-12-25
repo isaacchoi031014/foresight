@@ -142,10 +142,11 @@ This document records the main design decisions of Foresight, the alternatives c
 ### 14. Enforce a fixed spending limit
 **2026-12-23**
 
-- **Decision:** The project may not spend more than **$50** in total. The spending guard reserves the highest possible cost of each request and blocks any request that could exceed the limit.
-- **Context:** The first limit was $20. The pilot showed that the full experiment would cost about $32, so the limit was raised to $35 instead of reducing the number of jobs. It was raised to $50 on 2026-12-25 for the test on a real application.
+- **Decision:** The project may not spend more than **$75** in total. The spending guard reserves the highest possible cost of each request and blocks any request that could exceed the limit.
+- **Context:** The first limit was $20. The pilot showed that the full experiment would cost about $32, so the limit was raised to $35 instead of reducing the number of jobs. It was raised to $50, and then to $75, on 2026-12-25 for the tests on real applications.
 - **Alternative:** Batch processing, at half the price. It was not used because the experiment could have taken more than a day. The unfinished code is not part of the main branch.
-- **Consequence:** The first four evaluations cost $33.41, which leaves $16.59.
+- **Consequence:** The first four evaluations cost $33.41, which leaves $41.59.
+- **Raised on 2026-12-25:** For the joint test of [three external applications](#17-test-three-external-applications-together), the owner raised the limit from $50 to $75 and approved the paid runs of this experiment in advance, on condition that money is not wasted.
 
 ### 15. Keep the technology small
 **2026-12-23**
@@ -164,6 +165,22 @@ This document records the main design decisions of Foresight, the alternatives c
 - **Decision:** Deliver Foresight as a GitHub App. Replays run in the customer's own GitHub Actions environment, and only numerical results leave it.
 - **Alternative:** A GitHub Action alone, which cannot manage comments and history as well.
 - **Consequence:** Customer code, records and API keys stay under the customer's control. A small hosted service will be needed.
+
+### 17. Test three external applications together
+**2026-12-25**
+
+- **Decision:** Test PR-Agent, gptme and PaperQA in one experiment, with the pass criteria approved for PR-Agent applied to each application.
+- **Context:** One application that sends a single request for each job would say little about agents, whose number of requests changes from run to run.
+- **Alternatives:** PR-Agent alone, or DocETL as the third application. No recent change to DocETL that clearly alters its requests was found.
+- **Consequence:** The gateway must support prompt caching, which agents rely on. Agents run commands written by the model, so they are confined to the folder of the job.
+
+### 18. Estimate the input with a free rehearsal
+**2026-12-25**
+
+- **Decision:** Before any paid run, run every job on both versions against a simulated provider, and use the change in request size in the simple estimate.
+- **Context:** In one real change, a single job of 100 caused almost all of the growth in input. A sample of 50 jobs misses it about half of the time.
+- **Alternative:** Keep the simple estimate based only on the original's records.
+- **Consequence:** Changes in what an application sends are found at no cost. Changes in the length of answers are not. Rehearsal is of little use for agents, whose later requests depend on real answers.
 
 ---
 

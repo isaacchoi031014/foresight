@@ -171,8 +171,8 @@ def test_unexpected_pricing_keeps_the_full_reservation(ledger, claude, extra_usa
         {"max_tokens": True},
         {"speed": "fast"},
         {"tools": [{"type": "web_search_20260318", "name": "web_search"}]},
-        {"system": [{"type": "text", "text": "Hi", "cache_control": {"type": "ephemeral"}}]},
-        {"system": ({"type": "text", "text": "Hi", "cache_control": {"type": "ephemeral"}},)},
+        {"system": [{"type": "text", "text": "Hi", "cache_control": {"type": "ephemeral", "ttl": "1d"}}]},
+        {"system": ({"type": "text", "text": "Hi", "cache_control": {"type": "ephemeral", "ttl": "1d"}},)},
     ],
 )
 def test_requests_that_cannot_be_priced_are_refused(ledger, claude, changes):

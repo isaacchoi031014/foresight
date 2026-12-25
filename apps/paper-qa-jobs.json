@@ -1,0 +1,702 @@
+[
+ {
+  "job": "qasper-1503.00841.json",
+  "rank": 1,
+  "source": "QASPER v0.3 dev, paper arXiv:1503.00841, question 50be4a737dc0951b35d139f51075011095d77f2a, with arXiv:1601.02403 and arXiv:1603.01514",
+  "license": "CC-BY-4.0 (dataset)",
+  "sha256": "e9b9e83caa2f364481b0351f7c9d5fc1326ce39b3d0df91297d1b57542a84942"
+ },
+ {
+  "job": "qasper-1601.02403.json",
+  "rank": 2,
+  "source": "QASPER v0.3 dev, paper arXiv:1601.02403, question 2cd37743bcc7ea3bd405ce6d91e79e5339d7642e, with arXiv:1603.01514 and arXiv:1603.01987",
+  "license": "CC-BY-4.0 (dataset)",
+  "sha256": "06a8cf99fcf5697342e4de953a0a16d6462963f803d0449516c6b1d49327339b"
+ },
+ {
+  "job": "qasper-1603.01514.json",
+  "rank": 3,
+  "source": "QASPER v0.3 dev, paper arXiv:1603.01514, question 6bf5620f295b5243230bc97b340fae6e92304595, with arXiv:1603.01987 and arXiv:1603.08594",
+  "license": "CC-BY-4.0 (dataset)",
+  "sha256": "e32da042a2b8baea26b9e1f666ad87854df8d68d0d312d2119442950f338f263"
+ },
+ {
+  "job": "qasper-1603.08594.json",
+  "rank": 4,
+  "source": "QASPER v0.3 dev, paper arXiv:1603.08594, question 9cf070d6671ee4a6353f79a165aa648309e01295, with arXiv:1603.09631 and arXiv:1604.00400",
+  "license": "CC-BY-4.0 (dataset)",
+  "sha256": "06d1ca1c08204d3aedab331535061f51bf5fbac09d01e0a06682cb3fde98b85d"
+ },
+ {
+  "job": "qasper-1603.09631.json",
+  "rank": 5,
+  "source": "QASPER v0.3 dev, paper arXiv:1603.09631, question 455d4ef8611f62b1361be4f6387b222858bb5e56, with arXiv:1604.00400 and arXiv:1604.00727",
+  "license": "CC-BY-4.0 (dataset)",
+  "sha256": "2e3699a247d5deef1b77c6bcd671ba089d274f336ced9738985f8eb877997756"
+ },
+ {
+  "job": "qasper-1604.00400.json",
+  "rank": 6,
+  "source": "QASPER v0.3 dev, paper arXiv:1604.00400, question 3f856097be2246bde8244add838e83a2c793bd17, with arXiv:1604.00727 and arXiv:1604.03114",
+  "license": "CC-BY-4.0 (dataset)",
+  "sha256": "669955761a029d15eebe637eca6cdd43fbb1290e42efe16e9ee8894822963248"
+ },
+ {
+  "job": "qasper-1604.00727.json",
+  "rank": 7,
+  "source": "QASPER v0.3 dev, paper arXiv:1604.00727, question 784ce5a983c5f2cc95a2c60ce66f2a8a50f3636f, with arXiv:1604.03114 and arXiv:1604.05372",
+  "license": "CC-BY-4.0 (dataset)",
+  "sha256": "eb1035c0c21702cdfe9eeede7190266ded1c15d140262b6b60cfda754a78a316"
+ },
+ {
+  "job": "qasper-1604.03114.json",
+  "rank": 8,
+  "source": "QASPER v0.3 dev, paper arXiv:1604.03114, question 26327ccebc620a73ba37a95aabe968864e3392b2, with arXiv:1604.05372 and arXiv:1604.08504",
+  "license": "CC-BY-4.0 (dataset)",
+  "sha256": "a9df241593b37c1aa55566f866351da9439f1008125ba7164537de664bf1482d"
+ },
+ {
+  "job": "qasper-1604.05372.json",
+  "rank": 9,
+  "source": "QASPER v0.3 dev, paper arXiv:1604.05372, question aefa333b2cf0a4000cd40566149816f5b36135e7, with arXiv:1604.08504 and arXiv:1605.03481",
+  "license": "CC-BY-4.0 (dataset)",
+  "sha256": "28084d34c30b2ef1c51072ccdf30e4bdc8af9238ef03e8bb9b2d9906871bffe2"
+ },
+ {
+  "job": "qasper-1604.08504.json",
+  "rank": 10,
+  "source": "QASPER v0.3 dev, paper arXiv:1604.08504, question dac087e1328e65ca08f66d8b5307d6624bf3943f, with arXiv:1605.03481 and arXiv:1605.06083",
+  "license": "CC-BY-4.0 (dataset)",
+  "sha256": "d4caaceaf2af20266c0a2fb39029800af3eca2f0af398cd5f5d47b21bc29b1d4"
+ },
+ {
+  "job": "qasper-1605.03481.json",
+  "rank": 11,
+  "source": "QASPER v0.3 dev, paper arXiv:1605.03481, question b85fc420eb2f77f6f14f375cc1fcc5155eb5c0a8, with arXiv:1605.06083 and arXiv:1605.07333",
+  "license": "CC-BY-4.0 (dataset)",
+  "sha256": "3c38d72de5db434b92951860ca7d00a1cacf1c2146d71fc7f660138804a1432a"
+ },
+ {
+  "job": "qasper-1605.06083.json",
+  "rank": 12,
+  "source": "QASPER v0.3 dev, paper arXiv:1605.06083, question 7561a968470a8936d10e1ba722d2f38b5a9a4d38, with arXiv:1605.07333 and arXiv:1606.02891",
+  "license": "CC-BY-4.0 (dataset)",
+  "sha256": "90023ee40fd9baa0fddddc1c87ca09bf36f1bf243588af6fe935a19266533747"
+ },
+ {
+  "job": "qasper-1605.07333.json",
+  "rank": 13,
+  "source": "QASPER v0.3 dev, paper arXiv:1605.07333, question 6cd8bad8a031ce6d802ded90f9754088e0c8d653, with arXiv:1606.02891 and arXiv:1606.03676",
+  "license": "CC-BY-4.0 (dataset)",
+  "sha256": "3b9427f26454bd791ed3882c63c9f7fc605722a241f18849d408ac076745bd3d"
+ },
+ {
+  "job": "qasper-1606.02891.json",
+  "rank": 14,
+  "source": "QASPER v0.3 dev, paper arXiv:1606.02891, question 642e8cf1d39faa1cd985d16750cdc6696c52db2f, with arXiv:1606.03676 and arXiv:1608.01084",
+  "license": "CC-BY-4.0 (dataset)",
+  "sha256": "a9a955eb265ee178695543003bd4e2d0110c08569366f0f76e46f7b722343415"
+ },
+ {
+  "job": "qasper-1606.03676.json",
+  "rank": 15,
+  "source": "QASPER v0.3 dev, paper arXiv:1606.03676, question 3ddff6b707767c3dd54d7104fe88b628765cae58, with arXiv:1608.01084 and arXiv:1608.01884",
+  "license": "CC-BY-4.0 (dataset)",
+  "sha256": "7dd5c564dcb2ec83fa105da2a0e349c85aaa528faa96e8b6ffdb511c8b9bcae8"
+ },
+ {
+  "job": "qasper-1608.01084.json",
+  "rank": 16,
+  "source": "QASPER v0.3 dev, paper arXiv:1608.01084, question 1f07e837574519f2b696f3d6fa3230af0b931e5d, with arXiv:1608.01884 and arXiv:1608.06757",
+  "license": "CC-BY-4.0 (dataset)",
+  "sha256": "dc56dd8963aae50889bbf9926c57e6adbd183b3de5ed46628642460c6d705b4a"
+ },
+ {
+  "job": "qasper-1608.01884.json",
+  "rank": 17,
+  "source": "QASPER v0.3 dev, paper arXiv:1608.01884, question 1dc2da5078a7e5ea82ccd1c90d81999a922bc9bf, with arXiv:1608.06757 and arXiv:1608.08188",
+  "license": "CC-BY-4.0 (dataset)",
+  "sha256": "8327c8a39ae5646618997e416dfd1940f61e633b5d97cd22c4cd1fd42f7c27d6"
+ },
+ {
+  "job": "qasper-1608.06757.json",
+  "rank": 18,
+  "source": "QASPER v0.3 dev, paper arXiv:1608.06757, question c2b8ee872b99f698b3d2082d57f9408a91e1b4c1, with arXiv:1608.08188 and arXiv:1609.00425",
+  "license": "CC-BY-4.0 (dataset)",
+  "sha256": "f68cbe1da12ee8cc7caec481a259fb1e59bbdfeccdd0be91e78ca723ad75b782"
+ },
+ {
+  "job": "qasper-1608.08188.json",
+  "rank": 19,
+  "source": "QASPER v0.3 dev, paper arXiv:1608.08188, question ecd5770cf8cb12cb34285e26ab834301c17c53e1, with arXiv:1609.00425 and arXiv:1609.00559",
+  "license": "CC-BY-4.0 (dataset)",
+  "sha256": "f86f4c36d6d65de2efdf35be6e9682e4feb58cf29eee18d37e17dba79706f714"
+ },
+ {
+  "job": "qasper-1609.00425.json",
+  "rank": 20,
+  "source": "QASPER v0.3 dev, paper arXiv:1609.00425, question b6ae8e10c6a0d34c834f18f66ab730b670fb528c, with arXiv:1609.00559 and arXiv:1610.00956",
+  "license": "CC-BY-4.0 (dataset)",
+  "sha256": "7e6aeea857e64ee24974223f0f8f662066f87a84c5682fdc3d03cfbda68e6c3e"
+ },
+ {
+  "job": "qasper-1609.00559.json",
+  "rank": 21,
+  "source": "QASPER v0.3 dev, paper arXiv:1609.00559, question 88e62ea7a4d1d2921624b8480b5c6b50cfa5ad42, with arXiv:1610.00956 and arXiv:1610.07809",
+  "license": "CC-BY-4.0 (dataset)",
+  "sha256": "839204a6ceb354558fce73380ff9cf823ad1782b685bb838cfb6409eceb8ca15"
+ },
+ {
+  "job": "qasper-1610.00956.json",
+  "rank": 22,
+  "source": "QASPER v0.3 dev, paper arXiv:1610.00956, question 09c86ef78e567033b725fc56b85c5d2602c1a7c3, with arXiv:1610.07809 and arXiv:1610.08815",
+  "license": "CC-BY-4.0 (dataset)",
+  "sha256": "c11ed545d2bdec3a4f8bb335dc130b0a14df89b3599ecf8b53de56dfce29324f"
+ },
+ {
+  "job": "qasper-1610.07809.json",
+  "rank": 23,
+  "source": "QASPER v0.3 dev, paper arXiv:1610.07809, question 06eb9f2320451df83e27362c22eb02f4a426a018, with arXiv:1610.08815 and arXiv:1610.09225",
+  "license": "CC-BY-4.0 (dataset)",
+  "sha256": "870ef4692bc1c818d9407ba4b8f5989318eac93c7c01cc06170d632a1b4a74a9"
+ },
+ {
+  "job": "qasper-1610.08815.json",
+  "rank": 24,
+  "source": "QASPER v0.3 dev, paper arXiv:1610.08815, question 3a6e843c6c81244c14730295cfb8b865cd7ede46, with arXiv:1610.09225 and arXiv:1611.01576",
+  "license": "CC-BY-4.0 (dataset)",
+  "sha256": "7a61b04d44b375c377572a1349aeeb14fd7f0f46e3cda0dce19c38776375d94c"
+ },
+ {
+  "job": "qasper-1610.09225.json",
+  "rank": 25,
+  "source": "QASPER v0.3 dev, paper arXiv:1610.09225, question 4c07c33dfaf4f3e6db55e377da6fa69825d0ba15, with arXiv:1611.01576 and arXiv:1611.02988",
+  "license": "CC-BY-4.0 (dataset)",
+  "sha256": "6dab71c4e2a4d507aaf429a8e1be8e72e52e11c1aea3b57a67d6cf7f9fba6181"
+ },
+ {
+  "job": "qasper-1611.01576.json",
+  "rank": 26,
+  "source": "QASPER v0.3 dev, paper arXiv:1611.01576, question 2f901dab6b757e12763b23ae8b37ae2e517a2271, with arXiv:1611.02988 and arXiv:1611.03599",
+  "license": "CC-BY-4.0 (dataset)",
+  "sha256": "d4bfa1cf834c297d1c99316993cb0b76746555187c5c45889908bd42a738b490"
+ },
+ {
+  "job": "qasper-1611.02988.json",
+  "rank": 27,
+  "source": "QASPER v0.3 dev, paper arXiv:1611.02988, question fa30a938b58fc05131c3854f12efe376cbad887f, with arXiv:1611.03599 and arXiv:1611.04798",
+  "license": "CC-BY-4.0 (dataset)",
+  "sha256": "32acd59c61134e0ced2cc7dac63255d3a17d08b4b40885023100ea97fb5ad6b2"
+ },
+ {
+  "job": "qasper-1611.03599.json",
+  "rank": 28,
+  "source": "QASPER v0.3 dev, paper arXiv:1611.03599, question 37a79be0148e1751ffb2daabe4c8ec6680036106, with arXiv:1611.04798 and arXiv:1611.08661",
+  "license": "CC-BY-4.0 (dataset)",
+  "sha256": "3230e4241e5ed21c8c1a737d7a52375470f645c4bc5e390953732de773475c96"
+ },
+ {
+  "job": "qasper-1611.04798.json",
+  "rank": 29,
+  "source": "QASPER v0.3 dev, paper arXiv:1611.04798, question 897ba53ef44f658c128125edd26abf605060fb13, with arXiv:1611.08661 and arXiv:1612.02482",
+  "license": "CC-BY-4.0 (dataset)",
+  "sha256": "3b3d97f92cfbd4df4f0d22077a811002ad8b4b1a3222ba7d9a9882c864161422"
+ },
+ {
+  "job": "qasper-1611.08661.json",
+  "rank": 30,
+  "source": "QASPER v0.3 dev, paper arXiv:1611.08661, question b49598b05358117ab1471b8ebd0b042d2f04b2a4, with arXiv:1612.02482 and arXiv:1612.03226",
+  "license": "CC-BY-4.0 (dataset)",
+  "sha256": "e6e63a92859960a102d8a388639af0b8d439fe29b752277f90111c43890562f6"
+ },
+ {
+  "job": "qasper-1612.02482.json",
+  "rank": 31,
+  "source": "QASPER v0.3 dev, paper arXiv:1612.02482, question 0ee73909ac638903da4a0e5565c8571fc794ab96, with arXiv:1612.03226 and arXiv:1612.06685",
+  "license": "CC-BY-4.0 (dataset)",
+  "sha256": "204f8376ce2092f911f705c4c609616d323191a86589c99b53620342aeba7698"
+ },
+ {
+  "job": "qasper-1612.03226.json",
+  "rank": 32,
+  "source": "QASPER v0.3 dev, paper arXiv:1612.03226, question f94b53db307685d572aefad52cd55f53d23769c2, with arXiv:1612.06685 and arXiv:1612.08205",
+  "license": "CC-BY-4.0 (dataset)",
+  "sha256": "0d94349d366819b664745ceff459bde0faca2ded84285ed8a0bc22ea4b910366"
+ },
+ {
+  "job": "qasper-1612.06685.json",
+  "rank": 33,
+  "source": "QASPER v0.3 dev, paper arXiv:1612.06685, question 8d4ac4afbf5b14f412171729ceb5e822afcfa3f4, with arXiv:1612.08205 and arXiv:1701.02962",
+  "license": "CC-BY-4.0 (dataset)",
+  "sha256": "9b1ddd23524c16991ce37a25f8fc6f6f3c4ffc90bc9c40101351c2d4ce9daaf7"
+ },
+ {
+  "job": "qasper-1612.08205.json",
+  "rank": 34,
+  "source": "QASPER v0.3 dev, paper arXiv:1612.08205, question 692c9c5d9ff9cd3e0ce8b5e4fa68dda9bd23dec1, with arXiv:1701.02962 and arXiv:1701.04056",
+  "license": "CC-BY-4.0 (dataset)",
+  "sha256": "2c9b0646f26eeb43343289b5f204584e514f092d9a4e9471ecbc6d20bd660031"
+ },
+ {
+  "job": "qasper-1701.02962.json",
+  "rank": 35,
+  "source": "QASPER v0.3 dev, paper arXiv:1701.02962, question 2fbb6322e485e7743ec3fb4bb02d44bf4b5ea8a6, with arXiv:1701.04056 and arXiv:1701.05574",
+  "license": "CC-BY-4.0 (dataset)",
+  "sha256": "7c560d8564b06d7b54db07c5eaaad6a95225ad3c305af28c15b87e58d2cc0b21"
+ },
+ {
+  "job": "qasper-1701.04056.json",
+  "rank": 36,
+  "source": "QASPER v0.3 dev, paper arXiv:1701.04056, question 5260cb56b7d127772425583c5c28958c37cb9bea, with arXiv:1701.05574 and arXiv:1701.08229",
+  "license": "CC-BY-4.0 (dataset)",
+  "sha256": "698e15ba2a1c2e96babcf4a1cf9fd61f8d76e53548a747b5b21ab6d1bfee3abd"
+ },
+ {
+  "job": "qasper-1701.05574.json",
+  "rank": 37,
+  "source": "QASPER v0.3 dev, paper arXiv:1701.05574, question bbb77f2d6685c9257763ca38afaaef29044b4018, with arXiv:1701.08229 and arXiv:1702.03342",
+  "license": "CC-BY-4.0 (dataset)",
+  "sha256": "a410ac3f28d623d874d581875a6749ef70febf01c8cb753f2d08d0825d1d9cec"
+ },
+ {
+  "job": "qasper-1701.08229.json",
+  "rank": 38,
+  "source": "QASPER v0.3 dev, paper arXiv:1701.08229, question 00c57e45ac6afbdfa67350a57e81b4fad0ed2885, with arXiv:1702.03342 and arXiv:1702.03856",
+  "license": "CC-BY-4.0 (dataset)",
+  "sha256": "826954a912c54f665a6995d2a2d1822aec3499bfdc60d28b13cf378aeef885d6"
+ },
+ {
+  "job": "qasper-1702.03342.json",
+  "rank": 39,
+  "source": "QASPER v0.3 dev, paper arXiv:1702.03342, question f4496316ddd35ee2f0ccc6475d73a66abf87b611, with arXiv:1702.03856 and arXiv:1703.04001",
+  "license": "CC-BY-4.0 (dataset)",
+  "sha256": "4fc8b01ac56a9ef167f0270f4a8c7fe83855d194b52ff2446758ab5e2efe7c19"
+ },
+ {
+  "job": "qasper-1702.03856.json",
+  "rank": 40,
+  "source": "QASPER v0.3 dev, paper arXiv:1702.03856, question 53aa07cc4cc4e7107789ae637dbda8c9f6c1e6aa, with arXiv:1703.04001 and arXiv:1703.07090",
+  "license": "CC-BY-4.0 (dataset)",
+  "sha256": "85d055b1ac6e7f06e07fb40e80bb68f5250e5819aae1ed42191a4f90db705ad7"
+ },
+ {
+  "job": "qasper-1703.04001.json",
+  "rank": 41,
+  "source": "QASPER v0.3 dev, paper arXiv:1703.04001, question 4e1a67f8dc68b55a5ce18e6cd385ae9ab90d891f, with arXiv:1703.07090 and arXiv:1703.07476",
+  "license": "CC-BY-4.0 (dataset)",
+  "sha256": "39b3220e48d0bfc7b178ca4fd0b92537855b54f7f3ed714b07c786ed05c41e73"
+ },
+ {
+  "job": "qasper-1703.07090.json",
+  "rank": 42,
+  "source": "QASPER v0.3 dev, paper arXiv:1703.07090, question 8060a773f6a136944f7b59758d08cc6f2a59693b, with arXiv:1703.07476 and arXiv:1703.10344",
+  "license": "CC-BY-4.0 (dataset)",
+  "sha256": "5c4e21fd24325378d5c836e75229f51846840448a1f73f23235dc606d5cb5098"
+ },
+ {
+  "job": "qasper-1703.07476.json",
+  "rank": 43,
+  "source": "QASPER v0.3 dev, paper arXiv:1703.07476, question 01e2d10178347d177519f792f86f25575106ddc7, with arXiv:1703.10344 and arXiv:1704.04452",
+  "license": "CC-BY-4.0 (dataset)",
+  "sha256": "4732931d6fc5da42ac437136374ecf18167575687f4e303cd816651bd04dcd54"
+ },
+ {
+  "job": "qasper-1703.10344.json",
+  "rank": 44,
+  "source": "QASPER v0.3 dev, paper arXiv:1703.10344, question 77c34f1033702278f7f044806c1eba0c6ecb8b04, with arXiv:1704.04452 and arXiv:1704.06194",
+  "license": "CC-BY-4.0 (dataset)",
+  "sha256": "549fa92296c02e56f8b9bc71e75c252c30d4fc95a6fd8a4793c7f3f7e198d1c0"
+ },
+ {
+  "job": "qasper-1704.04452.json",
+  "rank": 45,
+  "source": "QASPER v0.3 dev, paper arXiv:1704.04452, question 1522ccedbb1f668958f24cca070f640274bc2549, with arXiv:1704.06194 and arXiv:1705.01214",
+  "license": "CC-BY-4.0 (dataset)",
+  "sha256": "8a21e1148cf552e54ce2a98e683a4898475a87d2a1e4aeb11acab7cc14c6e023"
+ },
+ {
+  "job": "qasper-1704.06194.json",
+  "rank": 46,
+  "source": "QASPER v0.3 dev, paper arXiv:1704.06194, question 9ee07edc371e014df686ced4fb0c3a7b9ce3d5dc, with arXiv:1705.01214 and arXiv:1705.01265",
+  "license": "CC-BY-4.0 (dataset)",
+  "sha256": "bbe980a3b4cc74e76f11dff0c2e3db264a56127a2b59ced5b7f556464fb387f3"
+ },
+ {
+  "job": "qasper-1705.01214.json",
+  "rank": 47,
+  "source": "QASPER v0.3 dev, paper arXiv:1705.01214, question cc608df2884e1e82679f663ed9d9d67a4b6c03f3, with arXiv:1705.01265 and arXiv:1705.04153",
+  "license": "CC-BY-4.0 (dataset)",
+  "sha256": "db285321c424a38b8435537aee1d97856900281c28e96821da987bd8107c4d57"
+ },
+ {
+  "job": "qasper-1705.01265.json",
+  "rank": 48,
+  "source": "QASPER v0.3 dev, paper arXiv:1705.01265, question 92d1a6df3041667dc662376938bc65527a5a1c3c, with arXiv:1705.04153 and arXiv:1705.05437",
+  "license": "CC-BY-4.0 (dataset)",
+  "sha256": "82f65e5f2d83c0139dfd0bd33e4b2935c05b5c8255d668422d8010acdd185eb7"
+ },
+ {
+  "job": "qasper-1705.04153.json",
+  "rank": 49,
+  "source": "QASPER v0.3 dev, paper arXiv:1705.04153, question ef396a34436072cb3c40b0c9bc9179fee4a168ae, with arXiv:1705.05437 and arXiv:1706.00139",
+  "license": "CC-BY-4.0 (dataset)",
+  "sha256": "0f9b3215e6ab88ae61738fdb2215d1a8e5c100d710a6b179288056c88b8c847d"
+ },
+ {
+  "job": "qasper-1705.05437.json",
+  "rank": 50,
+  "source": "QASPER v0.3 dev, paper arXiv:1705.05437, question cf874cd9023d901e10aa8664b813d32501e7e4d2, with arXiv:1706.00139 and arXiv:1706.01678",
+  "license": "CC-BY-4.0 (dataset)",
+  "sha256": "063d160cc99362f196e8727a0b1d62717ddccd830f0bc36c80f52daba51809d4"
+ },
+ {
+  "job": "qasper-1706.00139.json",
+  "rank": 51,
+  "source": "QASPER v0.3 dev, paper arXiv:1706.00139, question 981fd79dd69581659cb1d4e2b29178e82681eb4d, with arXiv:1706.01678 and arXiv:1706.01875",
+  "license": "CC-BY-4.0 (dataset)",
+  "sha256": "dcb6a42b43a2f07fad870bf541ecedf2475196125ad7bd4c11597658818e3fde"
+ },
+ {
+  "job": "qasper-1706.01678.json",
+  "rank": 52,
+  "source": "QASPER v0.3 dev, paper arXiv:1706.01678, question e8f969ffd637b82d04d3be28c51f0f3ca6b3883e, with arXiv:1706.01875 and arXiv:1706.06894",
+  "license": "CC-BY-4.0 (dataset)",
+  "sha256": "551fb58c406ccdee9dcccfb3eb4ee51885cc7d2cbdc8140eb52febd9fa400fea"
+ },
+ {
+  "job": "qasper-1706.01875.json",
+  "rank": 53,
+  "source": "QASPER v0.3 dev, paper arXiv:1706.01875, question bdf93053b1b9b0a21f77ed370cf4d5a10df70e3e, with arXiv:1706.06894 and arXiv:1706.08198",
+  "license": "CC-BY-4.0 (dataset)",
+  "sha256": "1bffdfa1354e1699b6c2e77d5e649027167d2c1e5375ba2fe7bd596d8d7cccc4"
+ },
+ {
+  "job": "qasper-1706.06894.json",
+  "rank": 54,
+  "source": "QASPER v0.3 dev, paper arXiv:1706.06894, question 05887a8466e0a2f0df4d6a5ffc5815acd7d9066a, with arXiv:1706.08198 and arXiv:1706.09673",
+  "license": "CC-BY-4.0 (dataset)",
+  "sha256": "1c8db8c4e33f189d366c879586437f20c30fbd260f2320224beb782c0a4573fc"
+ },
+ {
+  "job": "qasper-1706.08198.json",
+  "rank": 55,
+  "source": "QASPER v0.3 dev, paper arXiv:1706.08198, question 8ce11515634236165cdb06ba80b9a36a8b9099a2, with arXiv:1706.09673 and arXiv:1707.03569",
+  "license": "CC-BY-4.0 (dataset)",
+  "sha256": "63efe521ab0cc8e48ade215e95fd54c9332ff3014cf967e601daaa3321b56ca4"
+ },
+ {
+  "job": "qasper-1706.09673.json",
+  "rank": 56,
+  "source": "QASPER v0.3 dev, paper arXiv:1706.09673, question 2c7494d47b2a69f182e83455fe4c75ae3b2893e9, with arXiv:1707.03569 and arXiv:1707.05236",
+  "license": "CC-BY-4.0 (dataset)",
+  "sha256": "4ab422c164a9f5af1869141dad29d32a8c617fd751a22636ec781f0a95f9453a"
+ },
+ {
+  "job": "qasper-1707.03569.json",
+  "rank": 57,
+  "source": "QASPER v0.3 dev, paper arXiv:1707.03569, question 37edc25e39515ffc2d92115d2fcd9e6ceb18898b, with arXiv:1707.05236 and arXiv:1707.06806",
+  "license": "CC-BY-4.0 (dataset)",
+  "sha256": "b810fdd366f76035277fdd5754acd7e1e2daef30156ea42866c3ae94c5f9f486"
+ },
+ {
+  "job": "qasper-1707.05236.json",
+  "rank": 58,
+  "source": "QASPER v0.3 dev, paper arXiv:1707.05236, question 7b4992e2d26577246a16ac0d1efc995ab4695d24, with arXiv:1707.06806 and arXiv:1708.01464",
+  "license": "CC-BY-4.0 (dataset)",
+  "sha256": "328b55e8eb833456ae1cbeed1fd95507ef72212d566627fdc2f836eda313fb3d"
+ },
+ {
+  "job": "qasper-1707.06806.json",
+  "rank": 59,
+  "source": "QASPER v0.3 dev, paper arXiv:1707.06806, question ed67359889cf61fa11ee291d6c378cccf83d599d, with arXiv:1708.01464 and arXiv:1708.06185",
+  "license": "CC-BY-4.0 (dataset)",
+  "sha256": "eb8932f24008beba0d6185ae777884df4ac69f85701a40741bb254b46a7a6fc0"
+ },
+ {
+  "job": "qasper-1708.01464.json",
+  "rank": 60,
+  "source": "QASPER v0.3 dev, paper arXiv:1708.01464, question 113d791df6fcfc9cecfb7b1bebaf32cc2e4402ab, with arXiv:1708.06185 and arXiv:1709.05036",
+  "license": "CC-BY-4.0 (dataset)",
+  "sha256": "3838c6b01ff1b5cbf433575dc465da524c6bb4001bea71274feaef3e7cc59721"
+ },
+ {
+  "job": "qasper-1708.06185.json",
+  "rank": 61,
+  "source": "QASPER v0.3 dev, paper arXiv:1708.06185, question e48e750743aef36529fbea4328b8253dbe928b4d, with arXiv:1709.05036 and arXiv:1709.07814",
+  "license": "CC-BY-4.0 (dataset)",
+  "sha256": "8a7aeaab0e3710be82866df999ff5a3cc252a834e7fb915e9f93877cb919975c"
+ },
+ {
+  "job": "qasper-1709.05036.json",
+  "rank": 62,
+  "source": "QASPER v0.3 dev, paper arXiv:1709.05036, question 50cb50657572e315fd452a89f3e0be465094b66f, with arXiv:1709.07814 and arXiv:1709.10367",
+  "license": "CC-BY-4.0 (dataset)",
+  "sha256": "9c8bcff4c739b7872f2014f2bd12fa30cd404c70d49ccca5fc956e35759e4a8a"
+ },
+ {
+  "job": "qasper-1709.07814.json",
+  "rank": 63,
+  "source": "QASPER v0.3 dev, paper arXiv:1709.07814, question 1b23c4535a6c10eb70bbc95313c465e4a547db5e, with arXiv:1709.10367 and arXiv:1710.03348",
+  "license": "CC-BY-4.0 (dataset)",
+  "sha256": "419cde0b56905014892e9cba5f73fc227603707a7dd21b4675c80a9015617b4d"
+ },
+ {
+  "job": "qasper-1709.10367.json",
+  "rank": 64,
+  "source": "QASPER v0.3 dev, paper arXiv:1709.10367, question 777217e025132ddc173cf33747ee590628a8f62f, with arXiv:1710.03348 and arXiv:1710.04203",
+  "license": "CC-BY-4.0 (dataset)",
+  "sha256": "fb69bd6e0fdf1a30b82b5a60283c757d39127755e9fa7d53800028635eb582a7"
+ },
+ {
+  "job": "qasper-1710.03348.json",
+  "rank": 65,
+  "source": "QASPER v0.3 dev, paper arXiv:1710.03348, question beac555c4aea76c88f19db7cc901fa638765c250, with arXiv:1710.04203 and arXiv:1710.07960",
+  "license": "CC-BY-4.0 (dataset)",
+  "sha256": "4b7a2a5ce10d1d2a2b936ad147b3c26fc4533662a9a96785da661430b13e64ca"
+ },
+ {
+  "job": "qasper-1710.04203.json",
+  "rank": 66,
+  "source": "QASPER v0.3 dev, paper arXiv:1710.04203, question c09a92e25e6a81369fcc4ae6045491f2690ccc10, with arXiv:1710.07960 and arXiv:1712.00991",
+  "license": "CC-BY-4.0 (dataset)",
+  "sha256": "2a7ae3df8ed642714f1f39a0924db6468f8dda2f47509da93d4241c971d88250"
+ },
+ {
+  "job": "qasper-1710.07960.json",
+  "rank": 67,
+  "source": "QASPER v0.3 dev, paper arXiv:1710.07960, question 5e324846a99a5573cd2e843d1657e87f4eb22fa6, with arXiv:1712.00991 and arXiv:1712.05608",
+  "license": "CC-BY-4.0 (dataset)",
+  "sha256": "b757761d8b45f5a65204567fb50370f0b4a5b3827a89ef614debf1b2c0473a85"
+ },
+ {
+  "job": "qasper-1712.00991.json",
+  "rank": 68,
+  "source": "QASPER v0.3 dev, paper arXiv:1712.00991, question 443d2448136364235389039cbead07e80922ec5c, with arXiv:1712.05608 and arXiv:1712.05999",
+  "license": "CC-BY-4.0 (dataset)",
+  "sha256": "54d1bd113303cd1ef49bdef6b029cd283390a70a0a03aab5904a56576374d8c7"
+ },
+ {
+  "job": "qasper-1712.05608.json",
+  "rank": 69,
+  "source": "QASPER v0.3 dev, paper arXiv:1712.05608, question 218bc82796eb8d91611996979a4a42500131a936, with arXiv:1712.05999 and arXiv:1801.02073",
+  "license": "CC-BY-4.0 (dataset)",
+  "sha256": "6f3907a10207e435cf79a3e5ee355d7a92827930fe0b78d171e1e4375c485328"
+ },
+ {
+  "job": "qasper-1712.05999.json",
+  "rank": 70,
+  "source": "QASPER v0.3 dev, paper arXiv:1712.05999, question 907b3af3cfaf68fe188de9467ed1260e52ec6cf1, with arXiv:1801.02073 and arXiv:1801.05147",
+  "license": "CC-BY-4.0 (dataset)",
+  "sha256": "5252ee5f39176fd51446785078d5b2925d621591e1e9409260b0f3ba807fff2f"
+ },
+ {
+  "job": "qasper-1801.02073.json",
+  "rank": 71,
+  "source": "QASPER v0.3 dev, paper arXiv:1801.02073, question a9337636b52de375c852682a2561af2c1db5ec63, with arXiv:1801.05147 and arXiv:1801.06482",
+  "license": "CC-BY-4.0 (dataset)",
+  "sha256": "0a4b863a2be74abb6c00f2d7279f3d4b92f4a6db48697eb3ab9f3533c87a5bbb"
+ },
+ {
+  "job": "qasper-1801.05147.json",
+  "rank": 72,
+  "source": "QASPER v0.3 dev, paper arXiv:1801.05147, question ef4dba073d24042f24886580ae77add5326f2130, with arXiv:1801.06482 and arXiv:1801.07887",
+  "license": "CC-BY-4.0 (dataset)",
+  "sha256": "c25fa85698bf4fedae6e7b1f19e052148b8c8e02cd8859d12b23963991e57c19"
+ },
+ {
+  "job": "qasper-1801.06482.json",
+  "rank": 73,
+  "source": "QASPER v0.3 dev, paper arXiv:1801.06482, question 5c6fa86757410aee6f5a0762328637de03a569e9, with arXiv:1801.07887 and arXiv:1801.10293",
+  "license": "CC-BY-4.0 (dataset)",
+  "sha256": "d4c8a11e55cc03f46851a00e48d6fa130682a0f31973fea81d5caf18de187f3b"
+ },
+ {
+  "job": "qasper-1801.07887.json",
+  "rank": 74,
+  "source": "QASPER v0.3 dev, paper arXiv:1801.07887, question 1cfed6b0c9b5a079a51166209649a987e7553e4e, with arXiv:1801.10293 and arXiv:1802.00396",
+  "license": "CC-BY-4.0 (dataset)",
+  "sha256": "f77ad3426b55923903bbaa5f2224d66d6c0d4802d16fd272b1fd7f668b40168a"
+ },
+ {
+  "job": "qasper-1801.10293.json",
+  "rank": 75,
+  "source": "QASPER v0.3 dev, paper arXiv:1801.10293, question 22b740cc3c8598247ee102279f96575bdb10d53f, with arXiv:1802.00396 and arXiv:1802.06024",
+  "license": "CC-BY-4.0 (dataset)",
+  "sha256": "be17b3e3b30f13432c1cbf11e6bf6931757fd1213adaf990ab00973d5c31de9c"
+ },
+ {
+  "job": "qasper-1802.00396.json",
+  "rank": 76,
+  "source": "QASPER v0.3 dev, paper arXiv:1802.00396, question 06be47e2f50b902b05ebf1ff1c66051925f5c247, with arXiv:1802.06024 and arXiv:1802.07862",
+  "license": "CC-BY-4.0 (dataset)",
+  "sha256": "7c2fc26c0596be646c277146f06db4059d348827a8f4a6e4e899f9137a782fb2"
+ },
+ {
+  "job": "qasper-1802.06024.json",
+  "rank": 77,
+  "source": "QASPER v0.3 dev, paper arXiv:1802.06024, question 8f16dc7d7be0d284069841e456ebb2c69575b32b, with arXiv:1802.07862 and arXiv:1802.08636",
+  "license": "CC-BY-4.0 (dataset)",
+  "sha256": "753cbcefd620e3dc90577a8404f3c8f4a36a07027e1bc5ab3fc782c141c77f31"
+ },
+ {
+  "job": "qasper-1802.07862.json",
+  "rank": 78,
+  "source": "QASPER v0.3 dev, paper arXiv:1802.07862, question 7cd22ca9e107d2b13a7cc94252aaa9007976b338, with arXiv:1802.08636 and arXiv:1803.05223",
+  "license": "CC-BY-4.0 (dataset)",
+  "sha256": "1da6407f1e58326f1272a02e34c7ea072f7d386cc01c4806eb61e473db3ad857"
+ },
+ {
+  "job": "qasper-1802.08636.json",
+  "rank": 79,
+  "source": "QASPER v0.3 dev, paper arXiv:1802.08636, question f03112b868b658c954db62fc64430bebbaa7d9e0, with arXiv:1803.05223 and arXiv:1803.09123",
+  "license": "CC-BY-4.0 (dataset)",
+  "sha256": "6ae9f0d364ecae8571d667dd0110cc2aa68d68f1c539b934fa5a1cef697fc03b"
+ },
+ {
+  "job": "qasper-1803.05223.json",
+  "rank": 80,
+  "source": "QASPER v0.3 dev, paper arXiv:1803.05223, question ad1be65c4f0655ac5c902d17f05454c0d4c4a15d, with arXiv:1803.09123 and arXiv:1804.00720",
+  "license": "CC-BY-4.0 (dataset)",
+  "sha256": "8719a1218e43b597d7344640f1df224e8edcb030627ae556237306a6ac0d8763"
+ },
+ {
+  "job": "qasper-1803.09123.json",
+  "rank": 81,
+  "source": "QASPER v0.3 dev, paper arXiv:1803.09123, question 493e971ee3f57a821ef1f67ef3cd47ade154e7c4, with arXiv:1804.00720 and arXiv:1804.05918",
+  "license": "CC-BY-4.0 (dataset)",
+  "sha256": "cae5945d248019225051b5f689d4d27a17a8af27dae64d8c1d6ac23d3a91814f"
+ },
+ {
+  "job": "qasper-1804.05918.json",
+  "rank": 82,
+  "source": "QASPER v0.3 dev, paper arXiv:1804.05918, question f17ca24b135f9fe6bb25dc5084b13e1637ec7744, with arXiv:1804.07789 and arXiv:1804.11346",
+  "license": "CC-BY-4.0 (dataset)",
+  "sha256": "028bfdecde26570d287dffe03d6b89fac7a029da38262e98e9d718df031fbfe3"
+ },
+ {
+  "job": "qasper-1804.07789.json",
+  "rank": 83,
+  "source": "QASPER v0.3 dev, paper arXiv:1804.07789, question c2e475adeddcdc4d637ef0d4f5065b6a9b299827, with arXiv:1804.11346 and arXiv:1805.01445",
+  "license": "CC-BY-4.0 (dataset)",
+  "sha256": "66a93f01d2db02f664d64d926d740ecb042fd0b5057dbe6ca66bcb528253e099"
+ },
+ {
+  "job": "qasper-1804.11346.json",
+  "rank": 84,
+  "source": "QASPER v0.3 dev, paper arXiv:1804.11346, question 7793805982354947ea9fc742411bec314a6998f6, with arXiv:1805.01445 and arXiv:1805.03710",
+  "license": "CC-BY-4.0 (dataset)",
+  "sha256": "1f2d805529d2838ea11f3f41538e86f849f4f601f055c0fb2ea08e7807ef146f"
+ },
+ {
+  "job": "qasper-1805.01445.json",
+  "rank": 85,
+  "source": "QASPER v0.3 dev, paper arXiv:1805.01445, question 22744c3bc68f120669fc69490f8e539b09e34b94, with arXiv:1805.03710 and arXiv:1805.04508",
+  "license": "CC-BY-4.0 (dataset)",
+  "sha256": "366f8786c82840578d3db490ed5753d0765b69c9dcb29d7cce4ce14abf30e72f"
+ },
+ {
+  "job": "qasper-1805.03710.json",
+  "rank": 86,
+  "source": "QASPER v0.3 dev, paper arXiv:1805.03710, question b7381927764536bd97b099b6a172708125364954, with arXiv:1805.04508 and arXiv:1805.06966",
+  "license": "CC-BY-4.0 (dataset)",
+  "sha256": "370b56424c9e9ee5ff3bb8511ca65b2c06aa9a17e050a21e37de96e3935804e3"
+ },
+ {
+  "job": "qasper-1805.04508.json",
+  "rank": 87,
+  "source": "QASPER v0.3 dev, paper arXiv:1805.04508, question cc354c952b5aaed2d4d1e932175e008ff2d801dd, with arXiv:1805.06966 and arXiv:1805.07133",
+  "license": "CC-BY-4.0 (dataset)",
+  "sha256": "1ca751307adf0ee418ee0e68e6073a07a3584c0781a7f9bbac9a4a088c559024"
+ },
+ {
+  "job": "qasper-1805.06966.json",
+  "rank": 88,
+  "source": "QASPER v0.3 dev, paper arXiv:1805.06966, question 7006c66a15477b917656f435d66f63760d33a304, with arXiv:1805.07133 and arXiv:1805.08241",
+  "license": "CC-BY-4.0 (dataset)",
+  "sha256": "9c1ce1c4012fa765ccdf6dad42cd9065c0a140746864df5c02ab167090a1aea3"
+ },
+ {
+  "job": "qasper-1805.07133.json",
+  "rank": 89,
+  "source": "QASPER v0.3 dev, paper arXiv:1805.07133, question 1269c5d8f61e821ee0029080c5ba2500421d5fa6, with arXiv:1805.08241 and arXiv:1805.10824",
+  "license": "CC-BY-4.0 (dataset)",
+  "sha256": "f89d15dda253857a885f0537ec6ed65fe019854db50d20bf46c3d57a2c489443"
+ },
+ {
+  "job": "qasper-1805.08241.json",
+  "rank": 90,
+  "source": "QASPER v0.3 dev, paper arXiv:1805.08241, question 14b74ad5a6f5b0506511c9b454e9c464371ef8c4, with arXiv:1805.10824 and arXiv:1806.00738",
+  "license": "CC-BY-4.0 (dataset)",
+  "sha256": "a40969e4a50443d484cc77495b44a3f512d488d4ec2b7afa562bbc149c31844c"
+ },
+ {
+  "job": "qasper-1805.10824.json",
+  "rank": 91,
+  "source": "QASPER v0.3 dev, paper arXiv:1805.10824, question e1ab11885f72b4658263a60751d956ba661c1d61, with arXiv:1806.00738 and arXiv:1806.03125",
+  "license": "CC-BY-4.0 (dataset)",
+  "sha256": "b330c78af657569e6a6e8e1ff0b2e5dc06b0bb4d9a5e8073e8995b47ce8393b9"
+ },
+ {
+  "job": "qasper-1806.00738.json",
+  "rank": 92,
+  "source": "QASPER v0.3 dev, paper arXiv:1806.00738, question c37f65c9f0d543a35c784263b79236ccf1c44fac, with arXiv:1806.03125 and arXiv:1806.04330",
+  "license": "CC-BY-4.0 (dataset)",
+  "sha256": "7abe139958fce8de809305e46def981c57c741a100c559fce7b882ab938b53e8"
+ },
+ {
+  "job": "qasper-1806.03125.json",
+  "rank": 93,
+  "source": "QASPER v0.3 dev, paper arXiv:1806.03125, question 440faf8d0af8291d324977ad0f68c8d661fe365e, with arXiv:1806.04330 and arXiv:1806.04511",
+  "license": "CC-BY-4.0 (dataset)",
+  "sha256": "8035b084cda3519eb9bfce79538b4072a52b873f6c456b27be8e284a0b6c6544"
+ },
+ {
+  "job": "qasper-1806.04330.json",
+  "rank": 94,
+  "source": "QASPER v0.3 dev, paper arXiv:1806.04330, question 8bf7f1f93d0a2816234d36395ab40c481be9a0e0, with arXiv:1806.04511 and arXiv:1806.05504",
+  "license": "CC-BY-4.0 (dataset)",
+  "sha256": "3ec6d01b6b88497ffa14478d10a92ce902511b463e935cee7dc5ac672aac99f4"
+ },
+ {
+  "job": "qasper-1806.04511.json",
+  "rank": 95,
+  "source": "QASPER v0.3 dev, paper arXiv:1806.04511, question e79a5b6b6680bd2f63e9f4adbaae1d7795d81e38, with arXiv:1806.05504 and arXiv:1806.05513",
+  "license": "CC-BY-4.0 (dataset)",
+  "sha256": "c9237c90194ddb6ac3f1cce76cfef09674562cbd8e7d3a2a86c2197a4f3e48f9"
+ },
+ {
+  "job": "qasper-1806.05504.json",
+  "rank": 96,
+  "source": "QASPER v0.3 dev, paper arXiv:1806.05504, question ef7212075e80bf35b7889dc8dd52fcbae0d1400a, with arXiv:1806.05513 and arXiv:1806.11432",
+  "license": "CC-BY-4.0 (dataset)",
+  "sha256": "17fc2636c3c15fc082b3e7d31d2021356d5fb9267edd34d8a867f1fef0a32385"
+ },
+ {
+  "job": "qasper-1806.05513.json",
+  "rank": 97,
+  "source": "QASPER v0.3 dev, paper arXiv:1806.05513, question dea9e7fe8e47da5e7f31d9b1a46ebe34e731a596, with arXiv:1806.11432 and arXiv:1807.07279",
+  "license": "CC-BY-4.0 (dataset)",
+  "sha256": "73156b0b9c5b2a33d247552a8fc9f9dcf24c58a7dbdb8638763a2e788a49f972"
+ },
+ {
+  "job": "qasper-1806.11432.json",
+  "rank": 98,
+  "source": "QASPER v0.3 dev, paper arXiv:1806.11432, question 506d21501d54a12d0c9fd3dbbf19067802439a04, with arXiv:1807.07279 and arXiv:1808.03738",
+  "license": "CC-BY-4.0 (dataset)",
+  "sha256": "b9f10c0ba4d358d6e7f3becac4be380d1c3a1de811b3bd8ec2f8b3d5821830b5"
+ },
+ {
+  "job": "qasper-1807.07279.json",
+  "rank": 99,
+  "source": "QASPER v0.3 dev, paper arXiv:1807.07279, question 17a1eff7993c47c54eddc7344e7454fbe64191cd, with arXiv:1808.03738 and arXiv:1808.09029",
+  "license": "CC-BY-4.0 (dataset)",
+  "sha256": "9ea904023c37487cec190b8c1e928a86ef8a8f9996ec1107334793bad082383e"
+ },
+ {
+  "job": "qasper-1808.03738.json",
+  "rank": 100,
+  "source": "QASPER v0.3 dev, paper arXiv:1808.03738, question 27dbbd63c86d6ca82f251d4f2f030ed3e88f58fa, with arXiv:1808.09029 and arXiv:1808.09111",
+  "license": "CC-BY-4.0 (dataset)",
+  "sha256": "de35166940a9cac91d9fc88ab943fd50f607a1c276382eaac3652258767eef21"
+ }
+]

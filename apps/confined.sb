@@ -1,0 +1,21 @@
+; A job may read the system, its application and its own folder, write only its
+; own folder, and reach only the gateway on this computer.
+(version 1)
+(deny default)
+(allow process-fork)
+(allow process-exec)
+(allow signal (target same-sandbox))
+(allow sysctl-read)
+(allow file-read-metadata)
+(allow file-read* (literal "/")
+  (subpath "/usr") (subpath "/bin") (subpath "/sbin") (subpath "/System") (subpath "/dev")
+  (subpath "/private/etc") (subpath "/private/var/db/timezone")
+  (subpath "{python}") (subpath "{source}") (subpath "{config_dir}/gptme") (subpath "{work}"))
+;; A second path to the user's files, and programs installed by the user.
+(deny file-read* (subpath "/System/Volumes") (subpath "/Volumes") (subpath "/usr/local")
+  (subpath "/.vol"))
+(allow file-write* (subpath "{work}") (literal "/dev/null"))
+(allow file-ioctl (subpath "/dev"))
+(allow pseudo-tty)
+(allow file-write* (regex #"^/dev/ttys[0-9]+") (literal "/dev/ptmx"))
+(allow network-outbound (remote ip "localhost:{port}"))

@@ -24,8 +24,8 @@ def complete(ledger, row_id, cost):
     ledger.mark_completed(row_id, cost=cost, input_tokens=1, output_tokens=1, response_json="{}")
 
 
-def test_hard_limit_is_thirty_five_dollars():
-    assert HARD_LIMIT == from_dollars(50)
+def test_hard_limit_is_seventy_five_dollars():
+    assert HARD_LIMIT == from_dollars(75)
 
 
 def test_spending_may_reach_but_not_pass_the_hard_limit(ledger):
@@ -98,6 +98,9 @@ def test_saved_request_returns_its_response_cost_and_tokens(ledger):
     assert dict(ledger.find_saved("key")) == {
         "response_json": "{}",
         "cost_nanodollars": 300,
+        "cache_read_tokens": 0,
+        "cache_write_5m_tokens": 0,
+        "cache_write_1h_tokens": 0,
         "usage_input_tokens": 1,
         "usage_output_tokens": 1,
         "unresolved_attempts": 0,

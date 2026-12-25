@@ -11,6 +11,8 @@ All costs are in nanodollars.
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
 
+from foresight.prices import cached_input_cost
+
 
 @dataclass(frozen=True)
 class TieredPrice:
@@ -36,9 +38,14 @@ class Call:
     order: int  # The position of the call within its trace. Smaller comes first.
     call_id: str | None = None
     parent_id: str | None = None  # What started this call, if the record says.
+    # Input read from or written to the prompt cache; input_tokens leaves it out.
+    cache_read_tokens: int = 0
+    cache_write_5m_tokens: int = 0
+    cache_write_1h_tokens: int = 0
 
     def __post_init__(self):
-        for name in ("input_tokens", "output_tokens"):
+        for name in ("input_tokens", "output_tokens", "cache_read_tokens",
+                     "cache_write_5m_tokens", "cache_write_1h_tokens"):
             tokens = getattr(self, name)
             if type(tokens) is not int or tokens < 0:
                 raise ValueError(f"{name} must be a whole number of 0 or more, not {tokens!r}.")
@@ -68,9 +75,23 @@ def cost_of_trace(trace: Trace, prices: Prices) -> int:
     """Return what all the calls of a trace cost at these prices, in nanodollars."""
     total = 0
     for call in trace.calls:
-        input_price, output_price = price_of(call.model, prices, call.input_tokens)
+        input_price, output_price = price_of(call.model, prices, all_input(call))
         total += call.input_tokens * input_price + call.output_tokens * output_price
+        total += cached_input_cost(
+            input_price,
+            call.cache_read_tokens,
+            call.cache_write_5m_tokens,
+            call.cache_write_1h_tokens,
+        )
     return total
+
+
+def all_input(call: Call) -> int:
+    """Return all the input tokens of a call, cached or not."""
+    return (
+        call.input_tokens + call.cache_read_tokens
+        + call.cache_write_5m_tokens + call.cache_write_1h_tokens
+    )
 
 
 def price_of(model: str, prices: Prices, input_tokens: int) -> tuple[int, int]:

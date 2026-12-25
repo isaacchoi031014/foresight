@@ -1,0 +1,45 @@
+# gptme, a coding agent written by others (MIT license): the second external application.
+name = "gptme"
+repository = "https://github.com/gptme/gptme.git"
+# The locked dependencies, plus pytest, which the agent may use on the exercises.
+install = [
+    "uv", "run", "--frozen", "--no-dev", "--managed-python", "--python", "3.12.16",
+    "/bin/sh", "-c",
+    "\"$UV\" pip install --python .venv/bin/python pytest==9.2.0 pluggy==1.6.0 iniconfig==2.3.1 packaging==26.3 pygments==2.21.0",
+]
+# The driver unpacks the exercise and runs the unmodified gptme in it.
+run = [
+    "{source}/.venv/bin/python", "-I", "-B", "{config_dir}/gptme/driver.py",
+    "{input}", "{output_dir}", "{source}",
+]
+time_limit_seconds = 600
+max_output_tokens = 16000 # gptme asks for 128,000.
+sandbox_profile = "confined.sb" # The agent runs commands written by the model.
+fingerprint_files = ["gptme/driver.py"]
+rehearsal = false # The number of requests differs between equal runs.
+simulated_reply = "I cannot change anything in this rehearsal."
+
+[jobs]
+folder = "../data/apps/gptme/jobs" # One exercise per file.
+pattern = "*.json"
+
+[env]
+GPTME_JOB_MODEL = "anthropic/claude-sonnet-5-5"
+GPTME_LLM_MAX_RETRIES = "1" # One attempt: the gateway does the retrying.
+GPTME_MAX_STEPS = "30" # gptme stops a conversation after this many model turns.
+GPTME_SHELL_TIMEOUT = "60" # Seconds for one command of the agent.
+GPTME_SHELL_FOREGROUND_TIMEOUT = "0" # No move to the background after a time.
+GPTME_DISABLE_PATH_INCLUDE = "1" # Sends the task as written; reads no linked pages.
+PYTHONDONTWRITEBYTECODE = "1"
+PYTEST_ADDOPTS = "-p no:cacheprovider" # Leaves no extra folder behind.
+LANG = "en_US.UTF-8"
+
+[versions.original]
+commit = "4ac96251014f69cec9286491e77171e15a133693"
+
+[versions.release] # 484 commits after the original.
+commit = "167f6f0d41bfdb5ca9bc413a5a1e2e6d4b42b61e"
+
+[versions.model-change] # The original with another model.
+commit = "4ac96251014f69cec9286491e77171e15a133693"
+env = { GPTME_JOB_MODEL = "anthropic/claude-opus-5-5" }

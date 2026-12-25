@@ -11,7 +11,7 @@
 - Challenge assumptions, and state limitations openly.
 
 ## Spending rules
-- The hard limit for all API costs of the project is **$50**, including the $33.41 already spent. Never raise it without the owner's approval.
+- The hard limit for all API costs of the project is **$75**, including the $33.41 already spent. Never raise it without the owner's approval.
 - Ask for approval before **every** step that makes paid API calls, including small checks.
 - Send every paid call through the spending guard.
 - Automated tests must use simulated AI replies and cost nothing.

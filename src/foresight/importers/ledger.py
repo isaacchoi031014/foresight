@@ -47,6 +47,9 @@ def trace_from_job_run(
             output_tokens=exchange.output_tokens,
             order=order,
             call_id=exchange.response.id,
+            cache_read_tokens=exchange.cache_read_tokens,
+            cache_write_5m_tokens=exchange.cache_write_5m_tokens,
+            cache_write_1h_tokens=exchange.cache_write_1h_tokens,
         )
         for order, exchange in enumerate(job_run.exchanges, start=1)
     )

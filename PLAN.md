@@ -57,9 +57,9 @@ Each stage depends on the results of the earlier ones.
 
 | | Amount |
 |---|---|
-| **Hard limit** | **$50.00** |
+| **Hard limit** | **$75.00** |
 | Spent | $33.41 |
-| Remaining | $16.59 |
+| Remaining | $41.59 |
 
 Every paid step needs the project owner's approval, and every paid request passes through the [spending guard](docs/architecture.md#spending-control). The remaining amount is reserved for stage 4.
 

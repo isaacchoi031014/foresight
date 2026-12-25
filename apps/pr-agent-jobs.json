@@ -1,0 +1,902 @@
+[
+ {
+  "job": "django-22485.diff",
+  "repository": "django/django",
+  "license": "BSD-3-Clause",
+  "rank": 1,
+  "merged": "2026-12-18T08:44:50Z",
+  "url": "https://github.com/django/django/pull/22485",
+  "sha256": "36a284a4d07b79a86fb7042b8661e795716f1f5aeecf2f6e402909753598b7c4"
+ },
+ {
+  "job": "django-22456.diff",
+  "repository": "django/django",
+  "license": "BSD-3-Clause",
+  "rank": 2,
+  "merged": "2026-12-18T08:44:06Z",
+  "url": "https://github.com/django/django/pull/22456",
+  "sha256": "cb28d0234f727737066e6f0dc421ff5d855d87b2685fcc8e94bb9d1f0ff6f5e9"
+ },
+ {
+  "job": "django-22452.diff",
+  "repository": "django/django",
+  "license": "BSD-3-Clause",
+  "rank": 3,
+  "merged": "2026-12-16T13:47:14Z",
+  "url": "https://github.com/django/django/pull/22452",
+  "sha256": "f7c8cf74080e947f237f3dcf140c8c0aa559718656b9bfaa99aa688fd2930862"
+ },
+ {
+  "job": "django-22464.diff",
+  "repository": "django/django",
+  "license": "BSD-3-Clause",
+  "rank": 4,
+  "merged": "2026-12-15T15:23:36Z",
+  "url": "https://github.com/django/django/pull/22464",
+  "sha256": "10d8765428eca93bc9dae3febc435375db3ad498656b396c06e8398a909468f9"
+ },
+ {
+  "job": "django-22467.diff",
+  "repository": "django/django",
+  "license": "BSD-3-Clause",
+  "rank": 5,
+  "merged": "2026-12-15T13:03:14Z",
+  "url": "https://github.com/django/django/pull/22467",
+  "sha256": "21c5c1c42a4ebd3962c5360a6afd184f2af07401adfe9edb28ec441e9674d095"
+ },
+ {
+  "job": "django-22413.diff",
+  "repository": "django/django",
+  "license": "BSD-3-Clause",
+  "rank": 6,
+  "merged": "2026-12-15T10:57:24Z",
+  "url": "https://github.com/django/django/pull/22413",
+  "sha256": "307a5f35935af0ad1406b79e1363b8c4e25c73f47339e0a959ade54479c4f1d2"
+ },
+ {
+  "job": "django-22462.diff",
+  "repository": "django/django",
+  "license": "BSD-3-Clause",
+  "rank": 7,
+  "merged": "2026-12-14T22:11:15Z",
+  "url": "https://github.com/django/django/pull/22462",
+  "sha256": "513e537f50398141b15fa3df176849c701aa1c14a5f78394e2fec1d558a2fbfc"
+ },
+ {
+  "job": "django-22443.diff",
+  "repository": "django/django",
+  "license": "BSD-3-Clause",
+  "rank": 8,
+  "merged": "2026-12-12T14:53:48Z",
+  "url": "https://github.com/django/django/pull/22443",
+  "sha256": "6e30c6e312e810a41932fddd6f5774bc53afa4fe241bf69107da5b733888ed04"
+ },
+ {
+  "job": "django-22409.diff",
+  "repository": "django/django",
+  "license": "BSD-3-Clause",
+  "rank": 9,
+  "merged": "2026-12-11T13:04:03Z",
+  "url": "https://github.com/django/django/pull/22409",
+  "sha256": "30bbe1aca742409d1cbcc42e18ca631671b7cb1abfb078a06f3f45ab5670de2f"
+ },
+ {
+  "job": "django-22404.diff",
+  "repository": "django/django",
+  "license": "BSD-3-Clause",
+  "rank": 10,
+  "merged": "2026-12-11T09:54:40Z",
+  "url": "https://github.com/django/django/pull/22404",
+  "sha256": "10d188754d59f0b02b1104465fbec3a71e7e7f43bc669ae7830409e2ba1d3b4e"
+ },
+ {
+  "job": "fastapi-16895.diff",
+  "repository": "fastapi/fastapi",
+  "license": "MIT",
+  "rank": 1,
+  "merged": "2026-12-19T13:31:59Z",
+  "url": "https://github.com/fastapi/fastapi/pull/16895",
+  "sha256": "7054b56867a11021ac4f5f046b37c135696b941faa68dd4e161a8d529e836d6a"
+ },
+ {
+  "job": "fastapi-16974.diff",
+  "repository": "fastapi/fastapi",
+  "license": "MIT",
+  "rank": 2,
+  "merged": "2026-12-17T21:29:31Z",
+  "url": "https://github.com/fastapi/fastapi/pull/16974",
+  "sha256": "654cbccd2a5b47281a703c23a039ab7ff4a4d71e07b6b4dbe0747599f8e51935"
+ },
+ {
+  "job": "fastapi-16973.diff",
+  "repository": "fastapi/fastapi",
+  "license": "MIT",
+  "rank": 3,
+  "merged": "2026-12-17T17:25:50Z",
+  "url": "https://github.com/fastapi/fastapi/pull/16973",
+  "sha256": "3b1efa72faaf38fd152da4823bc8f6931d6e3c0cbca2d9bbc8a8c9d134b07f2a"
+ },
+ {
+  "job": "fastapi-16970.diff",
+  "repository": "fastapi/fastapi",
+  "license": "MIT",
+  "rank": 4,
+  "merged": "2026-12-17T15:00:42Z",
+  "url": "https://github.com/fastapi/fastapi/pull/16970",
+  "sha256": "a16e7ed4afed13ed72dbd659db1c2b412cb08fa098983a680a7f145e06d6ae7a"
+ },
+ {
+  "job": "fastapi-16968.diff",
+  "repository": "fastapi/fastapi",
+  "license": "MIT",
+  "rank": 5,
+  "merged": "2026-12-17T14:00:54Z",
+  "url": "https://github.com/fastapi/fastapi/pull/16968",
+  "sha256": "d22d41253a658c83d30524b5a4d8e658c63bb55102c32873be7f4ba6974e4ad3"
+ },
+ {
+  "job": "fastapi-16967.diff",
+  "repository": "fastapi/fastapi",
+  "license": "MIT",
+  "rank": 6,
+  "merged": "2026-12-17T13:42:37Z",
+  "url": "https://github.com/fastapi/fastapi/pull/16967",
+  "sha256": "0c8cb50345dc1eacc94e59c3f01727b02fb68544da4c9cbc04dbace30c9a6952"
+ },
+ {
+  "job": "fastapi-16954.diff",
+  "repository": "fastapi/fastapi",
+  "license": "MIT",
+  "rank": 7,
+  "merged": "2026-12-15T10:31:32Z",
+  "url": "https://github.com/fastapi/fastapi/pull/16954",
+  "sha256": "7a36e4f019383fcdcacba3d50087fc510c2de23e09dde31fb433dce52c0836e7"
+ },
+ {
+  "job": "fastapi-16915.diff",
+  "repository": "fastapi/fastapi",
+  "license": "MIT",
+  "rank": 8,
+  "merged": "2026-12-14T17:57:11Z",
+  "url": "https://github.com/fastapi/fastapi/pull/16915",
+  "sha256": "59e42fc9c27ee4e5bd450a446a1cbf3d6646a35459a63c67533782addb3a2a5e"
+ },
+ {
+  "job": "fastapi-16904.diff",
+  "repository": "fastapi/fastapi",
+  "license": "MIT",
+  "rank": 9,
+  "merged": "2026-12-11T22:31:30Z",
+  "url": "https://github.com/fastapi/fastapi/pull/16904",
+  "sha256": "085c24205ea88f95d725ae11ea854d016112c095b8eeed24b6d2e60c3213d6f3"
+ },
+ {
+  "job": "fastapi-16900.diff",
+  "repository": "fastapi/fastapi",
+  "license": "MIT",
+  "rank": 10,
+  "merged": "2026-12-10T17:47:24Z",
+  "url": "https://github.com/fastapi/fastapi/pull/16900",
+  "sha256": "7fb44def7522f026e5fcc36b098c47ede547ed1a3f593eb979198e26a351fcd5"
+ },
+ {
+  "job": "react-37262.diff",
+  "repository": "react/react",
+  "license": "MIT",
+  "rank": 1,
+  "merged": "2026-12-18T18:05:37Z",
+  "url": "https://github.com/react/react/pull/37262",
+  "sha256": "c4f0745fef23769915b518db02f3c29f0b6b8d74029eba91444cba955e36061b"
+ },
+ {
+  "job": "react-37630.diff",
+  "repository": "react/react",
+  "license": "MIT",
+  "rank": 2,
+  "merged": "2026-12-18T17:32:02Z",
+  "url": "https://github.com/react/react/pull/37630",
+  "sha256": "6de0af294287c461457f05733aafc1c8df5116f8c9d0808bb768bdb545ef22e7"
+ },
+ {
+  "job": "react-36981.diff",
+  "repository": "react/react",
+  "license": "MIT",
+  "rank": 3,
+  "merged": "2026-12-18T16:42:33Z",
+  "url": "https://github.com/react/react/pull/36981",
+  "sha256": "1e128c7e3a6c8dd66f5a191335d53fd9b719810042e3ba84e996d0ca511fff6a"
+ },
+ {
+  "job": "react-37998.diff",
+  "repository": "react/react",
+  "license": "MIT",
+  "rank": 4,
+  "merged": "2026-12-18T16:33:02Z",
+  "url": "https://github.com/react/react/pull/37998",
+  "sha256": "19d855bb15136339ff1f2f853402e78548824e9b0aedec2c45e05f5a0b4c77ea"
+ },
+ {
+  "job": "react-38596.diff",
+  "repository": "react/react",
+  "license": "MIT",
+  "rank": 5,
+  "merged": "2026-12-18T15:06:15Z",
+  "url": "https://github.com/react/react/pull/38596",
+  "sha256": "de840c90e956a523b3502531b08c4365b816f7d54eadfcc784c65d2f711082f2"
+ },
+ {
+  "job": "react-38569.diff",
+  "repository": "react/react",
+  "license": "MIT",
+  "rank": 6,
+  "merged": "2026-12-18T15:06:13Z",
+  "url": "https://github.com/react/react/pull/38569",
+  "sha256": "be408c5b72e0a3a026c5ae446d7f9bb0ba20591b4eaf09538c4d6f5cb521423c"
+ },
+ {
+  "job": "react-38758.diff",
+  "repository": "react/react",
+  "license": "MIT",
+  "rank": 7,
+  "merged": "2026-12-18T14:37:20Z",
+  "url": "https://github.com/react/react/pull/38758",
+  "sha256": "ce991d26cd9c862b43909501237115015130a0f85ef0f061a846644b2ae19335"
+ },
+ {
+  "job": "react-38757.diff",
+  "repository": "react/react",
+  "license": "MIT",
+  "rank": 8,
+  "merged": "2026-12-18T14:37:19Z",
+  "url": "https://github.com/react/react/pull/38757",
+  "sha256": "7a12d4c2d9ddc1c003a83d7bce59b93a1087307a7ebfbcb893f4dbb8aaa02941"
+ },
+ {
+  "job": "react-38756.diff",
+  "repository": "react/react",
+  "license": "MIT",
+  "rank": 9,
+  "merged": "2026-12-18T14:37:18Z",
+  "url": "https://github.com/react/react/pull/38756",
+  "sha256": "7340af395fb55ed7ff159b05398133a2606d47772fcbe927cae271794606c623"
+ },
+ {
+  "job": "react-38755.diff",
+  "repository": "react/react",
+  "license": "MIT",
+  "rank": 10,
+  "merged": "2026-12-18T14:37:17Z",
+  "url": "https://github.com/react/react/pull/38755",
+  "sha256": "0c2e82cc5e3b5062e6db0b44505d14a096042fee34eab9f2a174209aade95357"
+ },
+ {
+  "job": "nextjs-103626.diff",
+  "repository": "vercel/next.js",
+  "license": "MIT",
+  "rank": 1,
+  "merged": "2026-12-19T21:12:06Z",
+  "url": "https://github.com/vercel/next.js/pull/103626",
+  "sha256": "80749e603191a6ad176f094bd1fe8d3ace36e4fab9c32c33861387ca03e2cf5f"
+ },
+ {
+  "job": "nextjs-103620.diff",
+  "repository": "vercel/next.js",
+  "license": "MIT",
+  "rank": 2,
+  "merged": "2026-12-19T21:00:54Z",
+  "url": "https://github.com/vercel/next.js/pull/103620",
+  "sha256": "445dcd7db5ecd6976f9a4850c87e852a54081d6709bbf6652f63173b05b912e6"
+ },
+ {
+  "job": "nextjs-103628.diff",
+  "repository": "vercel/next.js",
+  "license": "MIT",
+  "rank": 3,
+  "merged": "2026-12-19T20:58:04Z",
+  "url": "https://github.com/vercel/next.js/pull/103628",
+  "sha256": "2f644f6278f0d01ff41f12e8176301fd34705c8d082d8b4fc9e494bc2f1265d2"
+ },
+ {
+  "job": "nextjs-103623.diff",
+  "repository": "vercel/next.js",
+  "license": "MIT",
+  "rank": 4,
+  "merged": "2026-12-19T18:19:53Z",
+  "url": "https://github.com/vercel/next.js/pull/103623",
+  "sha256": "f37e604c375a67a46786d368b98c1fcdc400c2628135aef55c45b86fd328101d"
+ },
+ {
+  "job": "nextjs-103625.diff",
+  "repository": "vercel/next.js",
+  "license": "MIT",
+  "rank": 5,
+  "merged": "2026-12-19T18:09:01Z",
+  "url": "https://github.com/vercel/next.js/pull/103625",
+  "sha256": "c8cd886f6987a973a8af4458c028892b755fa9c26ba2666647aeae08eed8c64c"
+ },
+ {
+  "job": "nextjs-103605.diff",
+  "repository": "vercel/next.js",
+  "license": "MIT",
+  "rank": 6,
+  "merged": "2026-12-19T06:06:40Z",
+  "url": "https://github.com/vercel/next.js/pull/103605",
+  "sha256": "046f9cf08aa5e89d5728bd73999722e3f97c86a7f7d8d56d05e43c558e0e62bd"
+ },
+ {
+  "job": "nextjs-103607.diff",
+  "repository": "vercel/next.js",
+  "license": "MIT",
+  "rank": 7,
+  "merged": "2026-12-19T05:59:08Z",
+  "url": "https://github.com/vercel/next.js/pull/103607",
+  "sha256": "15278ea4d1bcde799c82b0a656ec0cb3bd60fa273e80f6047da871122c10ccf4"
+ },
+ {
+  "job": "nextjs-103611.diff",
+  "repository": "vercel/next.js",
+  "license": "MIT",
+  "rank": 8,
+  "merged": "2026-12-19T04:41:03Z",
+  "url": "https://github.com/vercel/next.js/pull/103611",
+  "sha256": "56ac3d26383ff251cd5e2500f3dec69c602d23b27ee481d20511ffe86881fdeb"
+ },
+ {
+  "job": "nextjs-103610.diff",
+  "repository": "vercel/next.js",
+  "license": "MIT",
+  "rank": 9,
+  "merged": "2026-12-19T04:19:56Z",
+  "url": "https://github.com/vercel/next.js/pull/103610",
+  "sha256": "d22f84f1947dc5d9a128023323069612e0af62f9005553e83eb36cc052720975"
+ },
+ {
+  "job": "nextjs-103606.diff",
+  "repository": "vercel/next.js",
+  "license": "MIT",
+  "rank": 10,
+  "merged": "2026-12-19T03:18:42Z",
+  "url": "https://github.com/vercel/next.js/pull/103606",
+  "sha256": "629817a4f5f56996ee3379c87a626406177f37cd52bbfc53e2645876fa2402ef"
+ },
+ {
+  "job": "vscode-354063.diff",
+  "repository": "microsoft/vscode",
+  "license": "MIT",
+  "rank": 1,
+  "merged": "2026-12-19T07:47:37Z",
+  "url": "https://github.com/microsoft/vscode/pull/354063",
+  "sha256": "6b8332dc74389652b49410610a8e33f93240de67287f1b0c00cdfae97f5ef4a9"
+ },
+ {
+  "job": "vscode-354165.diff",
+  "repository": "microsoft/vscode",
+  "license": "MIT",
+  "rank": 2,
+  "merged": "2026-12-19T07:44:58Z",
+  "url": "https://github.com/microsoft/vscode/pull/354165",
+  "sha256": "18adc3bf11ce6e082e1a2a810e328a12561f94e51743366707a2d8484a5aa099"
+ },
+ {
+  "job": "vscode-354321.diff",
+  "repository": "microsoft/vscode",
+  "license": "MIT",
+  "rank": 3,
+  "merged": "2026-12-19T01:00:10Z",
+  "url": "https://github.com/microsoft/vscode/pull/354321",
+  "sha256": "c1873ea568890754d97aa9de6444cbc01624e02e8a1fe043d5389fddafeada69"
+ },
+ {
+  "job": "vscode-354286.diff",
+  "repository": "microsoft/vscode",
+  "license": "MIT",
+  "rank": 4,
+  "merged": "2026-12-19T01:00:10Z",
+  "url": "https://github.com/microsoft/vscode/pull/354286",
+  "sha256": "8097f97a10ae4f9bd619d06b4e3d712864c496a6e60902be515cceee472c7cdc"
+ },
+ {
+  "job": "vscode-354320.diff",
+  "repository": "microsoft/vscode",
+  "license": "MIT",
+  "rank": 5,
+  "merged": "2026-12-19T00:41:16Z",
+  "url": "https://github.com/microsoft/vscode/pull/354320",
+  "sha256": "b57c74ed44a841c8dad7836e029df28becca87830605b2bf9246d09c10f5854d"
+ },
+ {
+  "job": "vscode-353360.diff",
+  "repository": "microsoft/vscode",
+  "license": "MIT",
+  "rank": 6,
+  "merged": "2026-12-19T00:12:48Z",
+  "url": "https://github.com/microsoft/vscode/pull/353360",
+  "sha256": "a8974f7d6217b8c69414592d96b5516141222727ee2f2b17b3e19f2064fe2d6a"
+ },
+ {
+  "job": "vscode-330983.diff",
+  "repository": "microsoft/vscode",
+  "license": "MIT",
+  "rank": 7,
+  "merged": "2026-12-19T00:12:48Z",
+  "url": "https://github.com/microsoft/vscode/pull/330983",
+  "sha256": "3801d653b56374d77d53daea2e5bec910142c8a5d21d4f09e4f7a37bf97b1eac"
+ },
+ {
+  "job": "vscode-354314.diff",
+  "repository": "microsoft/vscode",
+  "license": "MIT",
+  "rank": 8,
+  "merged": "2026-12-19T00:12:13Z",
+  "url": "https://github.com/microsoft/vscode/pull/354314",
+  "sha256": "71b237d6599fb1546bd7228a2419c7572184d7e8be442b0685e045de16a4d719"
+ },
+ {
+  "job": "vscode-354303.diff",
+  "repository": "microsoft/vscode",
+  "license": "MIT",
+  "rank": 9,
+  "merged": "2026-12-19T00:12:13Z",
+  "url": "https://github.com/microsoft/vscode/pull/354303",
+  "sha256": "8981355cf7a19e849297196573c7fe5611506b027a1469752fb9efeb9104dce1"
+ },
+ {
+  "job": "vscode-354298.diff",
+  "repository": "microsoft/vscode",
+  "license": "MIT",
+  "rank": 10,
+  "merged": "2026-12-19T00:12:13Z",
+  "url": "https://github.com/microsoft/vscode/pull/354298",
+  "sha256": "c40d2829af83e9b68d5be28dcfa4df0c3a1b0ef3cdb7f42ede21824dfb2fedc0"
+ },
+ {
+  "job": "hugo-15787.diff",
+  "repository": "gohugoio/hugo",
+  "license": "Apache-2.0",
+  "rank": 1,
+  "merged": "2026-12-19T15:24:54Z",
+  "url": "https://github.com/gohugoio/hugo/pull/15787",
+  "sha256": "ea3f2ce4d119fcd2606a146149530e8264c921f19207f87abc85a8b0c8025de2"
+ },
+ {
+  "job": "hugo-15734.diff",
+  "repository": "gohugoio/hugo",
+  "license": "Apache-2.0",
+  "rank": 2,
+  "merged": "2026-12-19T11:36:45Z",
+  "url": "https://github.com/gohugoio/hugo/pull/15734",
+  "sha256": "b7e9e1b76c633fefce83a15c9e83174757815d29f3dff0c059d6b6d2519468b6"
+ },
+ {
+  "job": "hugo-15747.diff",
+  "repository": "gohugoio/hugo",
+  "license": "Apache-2.0",
+  "rank": 3,
+  "merged": "2026-12-19T11:29:32Z",
+  "url": "https://github.com/gohugoio/hugo/pull/15747",
+  "sha256": "0ad6f6cbf4f02b961b17f5ca51eeaec44e5c847963b188f23edb6587994ac793"
+ },
+ {
+  "job": "hugo-15788.diff",
+  "repository": "gohugoio/hugo",
+  "license": "Apache-2.0",
+  "rank": 4,
+  "merged": "2026-12-19T10:23:12Z",
+  "url": "https://github.com/gohugoio/hugo/pull/15788",
+  "sha256": "5280bfd8d8650b29ab2c3dd98236500edbc832dd31696181abe6b1c54df086e9"
+ },
+ {
+  "job": "hugo-15785.diff",
+  "repository": "gohugoio/hugo",
+  "license": "Apache-2.0",
+  "rank": 5,
+  "merged": "2026-12-18T19:40:02Z",
+  "url": "https://github.com/gohugoio/hugo/pull/15785",
+  "sha256": "dc05a281c7473c990635def71e2ccf53e9fd2147c409e38d726af76fafb2686f"
+ },
+ {
+  "job": "hugo-15772.diff",
+  "repository": "gohugoio/hugo",
+  "license": "Apache-2.0",
+  "rank": 6,
+  "merged": "2026-12-18T17:13:36Z",
+  "url": "https://github.com/gohugoio/hugo/pull/15772",
+  "sha256": "07a10bf3e3e805108b35253dff33ac457a46fb35005aa8e4a5008b0e64dfa8c5"
+ },
+ {
+  "job": "hugo-15771.diff",
+  "repository": "gohugoio/hugo",
+  "license": "Apache-2.0",
+  "rank": 7,
+  "merged": "2026-12-18T15:29:12Z",
+  "url": "https://github.com/gohugoio/hugo/pull/15771",
+  "sha256": "89d310e55dbeffc96761f7b5f25cf9a0beb4b947b33a81e6610c584120a310b7"
+ },
+ {
+  "job": "hugo-15745.diff",
+  "repository": "gohugoio/hugo",
+  "license": "Apache-2.0",
+  "rank": 8,
+  "merged": "2026-12-18T15:27:44Z",
+  "url": "https://github.com/gohugoio/hugo/pull/15745",
+  "sha256": "424b6723f16971b18ef661639cc760c1c4359cf932446421b7cb1dc28c36cf4e"
+ },
+ {
+  "job": "hugo-15773.diff",
+  "repository": "gohugoio/hugo",
+  "license": "Apache-2.0",
+  "rank": 9,
+  "merged": "2026-12-18T15:26:41Z",
+  "url": "https://github.com/gohugoio/hugo/pull/15773",
+  "sha256": "15720c8dc37ef85c92f5273488bd2c3a0b5a37133c81f4a9e7db0d12c9636321"
+ },
+ {
+  "job": "hugo-15776.diff",
+  "repository": "gohugoio/hugo",
+  "license": "Apache-2.0",
+  "rank": 10,
+  "merged": "2026-12-18T10:34:22Z",
+  "url": "https://github.com/gohugoio/hugo/pull/15776",
+  "sha256": "00a9d9e82dc9b6024d92be12428e0ed24f7b36de5deff6c389f6f7e0ece09db0"
+ },
+ {
+  "job": "tokio-8746.diff",
+  "repository": "tokio-rs/tokio",
+  "license": "MIT",
+  "rank": 1,
+  "merged": "2026-12-19T22:14:37Z",
+  "url": "https://github.com/tokio-rs/tokio/pull/8746",
+  "sha256": "ed21117e6856e643b4fc98e5627e25e434eb8a1b2bae74c24ca8bfc807757e79"
+ },
+ {
+  "job": "tokio-8822.diff",
+  "repository": "tokio-rs/tokio",
+  "license": "MIT",
+  "rank": 2,
+  "merged": "2026-12-19T22:04:38Z",
+  "url": "https://github.com/tokio-rs/tokio/pull/8822",
+  "sha256": "120e8d822e52e0d522ef0c3ee129c998550858757b1d985c0b658778118588fb"
+ },
+ {
+  "job": "tokio-8776.diff",
+  "repository": "tokio-rs/tokio",
+  "license": "MIT",
+  "rank": 3,
+  "merged": "2026-12-19T21:24:20Z",
+  "url": "https://github.com/tokio-rs/tokio/pull/8776",
+  "sha256": "1066f3ba316957bb247346f882f58102ab9e8f418626bf11610dd8f4e7f465b4"
+ },
+ {
+  "job": "tokio-8919.diff",
+  "repository": "tokio-rs/tokio",
+  "license": "MIT",
+  "rank": 4,
+  "merged": "2026-12-19T21:23:53Z",
+  "url": "https://github.com/tokio-rs/tokio/pull/8919",
+  "sha256": "7d43df365afc5d09db49d06874c8a4c0d855f0f199dcad6990ecda24a19435bd"
+ },
+ {
+  "job": "tokio-8846.diff",
+  "repository": "tokio-rs/tokio",
+  "license": "MIT",
+  "rank": 5,
+  "merged": "2026-12-19T21:17:40Z",
+  "url": "https://github.com/tokio-rs/tokio/pull/8846",
+  "sha256": "4776163e90586849dbe01ce9de5af370fe650f58f030edf86ff06651f41f4a3f"
+ },
+ {
+  "job": "tokio-8927.diff",
+  "repository": "tokio-rs/tokio",
+  "license": "MIT",
+  "rank": 6,
+  "merged": "2026-12-19T21:15:07Z",
+  "url": "https://github.com/tokio-rs/tokio/pull/8927",
+  "sha256": "1ea5fd7859a7b984c808ad58b0823e2f7ab6de654a4b8e6e70a7756652bc3dea"
+ },
+ {
+  "job": "tokio-8935.diff",
+  "repository": "tokio-rs/tokio",
+  "license": "MIT",
+  "rank": 7,
+  "merged": "2026-12-19T21:12:56Z",
+  "url": "https://github.com/tokio-rs/tokio/pull/8935",
+  "sha256": "17bf52284011bd4bf0b0db7043ee0c7d6fb71c0c8bcc49e50a56152d5f5a0e97"
+ },
+ {
+  "job": "tokio-8924.diff",
+  "repository": "tokio-rs/tokio",
+  "license": "MIT",
+  "rank": 8,
+  "merged": "2026-12-19T14:06:44Z",
+  "url": "https://github.com/tokio-rs/tokio/pull/8924",
+  "sha256": "8c783d948c96f73974d88a6c7dbee03fb20f3a0c9218e6e9b7164478d77858aa"
+ },
+ {
+  "job": "tokio-8931.diff",
+  "repository": "tokio-rs/tokio",
+  "license": "MIT",
+  "rank": 9,
+  "merged": "2026-12-19T13:35:02Z",
+  "url": "https://github.com/tokio-rs/tokio/pull/8931",
+  "sha256": "6a8934130e4eae70525636917d48b98540a808c83e73133a5b8ed0dd83a20b54"
+ },
+ {
+  "job": "tokio-8654.diff",
+  "repository": "tokio-rs/tokio",
+  "license": "MIT",
+  "rank": 10,
+  "merged": "2026-12-19T13:30:39Z",
+  "url": "https://github.com/tokio-rs/tokio/pull/8654",
+  "sha256": "c33ecd99eb67b5395cadd727478b8fa4abf857e9b54a98acc749547f0f1c5a08"
+ },
+ {
+  "job": "rails-60752.diff",
+  "repository": "rails/rails",
+  "license": "MIT",
+  "rank": 1,
+  "merged": "2026-12-19T22:02:40Z",
+  "url": "https://github.com/rails/rails/pull/60752",
+  "sha256": "bde2c4ecd866c51bb1e88cdb539c1850e544c3356021784e163a4dbad32f50e8"
+ },
+ {
+  "job": "rails-55833.diff",
+  "repository": "rails/rails",
+  "license": "MIT",
+  "rank": 2,
+  "merged": "2026-12-19T21:39:21Z",
+  "url": "https://github.com/rails/rails/pull/55833",
+  "sha256": "4ea15c9d212969c6354478711fbba2a2fefef08f3d9e93195e6980c1cd39c884"
+ },
+ {
+  "job": "rails-57664.diff",
+  "repository": "rails/rails",
+  "license": "MIT",
+  "rank": 3,
+  "merged": "2026-12-19T12:58:20Z",
+  "url": "https://github.com/rails/rails/pull/57664",
+  "sha256": "0768edb232fb29d419844eb5b9cf1374fe361af76469089bcb47237ffb796478"
+ },
+ {
+  "job": "rails-58074.diff",
+  "repository": "rails/rails",
+  "license": "MIT",
+  "rank": 4,
+  "merged": "2026-12-19T12:15:04Z",
+  "url": "https://github.com/rails/rails/pull/58074",
+  "sha256": "6a901a52815998ef20db5cb0104c00e3b377bc5f9433ccba6135b7085ff1549c"
+ },
+ {
+  "job": "rails-58664.diff",
+  "repository": "rails/rails",
+  "license": "MIT",
+  "rank": 5,
+  "merged": "2026-12-19T11:48:16Z",
+  "url": "https://github.com/rails/rails/pull/58664",
+  "sha256": "8abd4169be8c070cdcff07b5be1cae8960eb67ba6eaa080286139ab574ed508d"
+ },
+ {
+  "job": "rails-58839.diff",
+  "repository": "rails/rails",
+  "license": "MIT",
+  "rank": 6,
+  "merged": "2026-12-19T11:32:32Z",
+  "url": "https://github.com/rails/rails/pull/58839",
+  "sha256": "90ed5814640428151d06672bafa867c6fc66753c8b302593017bf08446987b98"
+ },
+ {
+  "job": "rails-58841.diff",
+  "repository": "rails/rails",
+  "license": "MIT",
+  "rank": 7,
+  "merged": "2026-12-19T10:55:37Z",
+  "url": "https://github.com/rails/rails/pull/58841",
+  "sha256": "48a64ebf4e331e28dfadd41e05543a9fa759c59b18144bb93d47babed566e217"
+ },
+ {
+  "job": "rails-59632.diff",
+  "repository": "rails/rails",
+  "license": "MIT",
+  "rank": 8,
+  "merged": "2026-12-19T09:08:36Z",
+  "url": "https://github.com/rails/rails/pull/59632",
+  "sha256": "d5ef7fd8850b9f7051232cbd9c88088311deaccff91494df2635f54f86c43f6c"
+ },
+ {
+  "job": "rails-59301.diff",
+  "repository": "rails/rails",
+  "license": "MIT",
+  "rank": 9,
+  "merged": "2026-12-19T09:08:20Z",
+  "url": "https://github.com/rails/rails/pull/59301",
+  "sha256": "a75924d4063a56ac1000c999179051bd09bcc026045e69ee71ad04f237c7aba9"
+ },
+ {
+  "job": "rails-59743.diff",
+  "repository": "rails/rails",
+  "license": "MIT",
+  "rank": 10,
+  "merged": "2026-12-19T08:37:07Z",
+  "url": "https://github.com/rails/rails/pull/59743",
+  "sha256": "4b4d5b40a8b5643b27ad5129a57e20a70fe545609934ee12a11e1af9520896ad"
+ },
+ {
+  "job": "kubernetes-144741.diff",
+  "repository": "kubernetes/kubernetes",
+  "license": "Apache-2.0",
+  "rank": 1,
+  "merged": "2026-12-19T18:29:51Z",
+  "url": "https://github.com/kubernetes/kubernetes/pull/144741",
+  "sha256": "026d5bd9365798f7a450b676812c7610aad2072ce35895957b4066258734e192"
+ },
+ {
+  "job": "kubernetes-141936.diff",
+  "repository": "kubernetes/kubernetes",
+  "license": "Apache-2.0",
+  "rank": 2,
+  "merged": "2026-12-19T16:03:50Z",
+  "url": "https://github.com/kubernetes/kubernetes/pull/141936",
+  "sha256": "81031be00c92222bc8bbb264c75b7dd07de31234738398e357d243908ff11a9c"
+ },
+ {
+  "job": "kubernetes-145017.diff",
+  "repository": "kubernetes/kubernetes",
+  "license": "Apache-2.0",
+  "rank": 3,
+  "merged": "2026-12-19T03:03:49Z",
+  "url": "https://github.com/kubernetes/kubernetes/pull/145017",
+  "sha256": "fe637f2dc8dac0066790d02df100bb1cc8a9a4ad8bb00690375d546741cdef5b"
+ },
+ {
+  "job": "kubernetes-142568.diff",
+  "repository": "kubernetes/kubernetes",
+  "license": "Apache-2.0",
+  "rank": 4,
+  "merged": "2026-12-18T19:53:49Z",
+  "url": "https://github.com/kubernetes/kubernetes/pull/142568",
+  "sha256": "73faa70c4315f9ba91014a99fc23befcf5db01f598c8c6899b1c7127e23c60ea"
+ },
+ {
+  "job": "kubernetes-144975.diff",
+  "repository": "kubernetes/kubernetes",
+  "license": "Apache-2.0",
+  "rank": 5,
+  "merged": "2026-12-18T17:39:58Z",
+  "url": "https://github.com/kubernetes/kubernetes/pull/144975",
+  "sha256": "1c2a4063b7f125ec16602356044495aeab7617291070a57b55d2062ec2a9ff21"
+ },
+ {
+  "job": "kubernetes-142960.diff",
+  "repository": "kubernetes/kubernetes",
+  "license": "Apache-2.0",
+  "rank": 6,
+  "merged": "2026-12-18T17:39:49Z",
+  "url": "https://github.com/kubernetes/kubernetes/pull/142960",
+  "sha256": "54ff192337b05fec13e5860bb65112d3eaf7d1d8ddd125c66f3ba279cc0a3fec"
+ },
+ {
+  "job": "kubernetes-145048.diff",
+  "repository": "kubernetes/kubernetes",
+  "license": "Apache-2.0",
+  "rank": 7,
+  "merged": "2026-12-18T15:56:06Z",
+  "url": "https://github.com/kubernetes/kubernetes/pull/145048",
+  "sha256": "69d35333793d7ee3b170bfc52b8d83d3bac1d1b16db670378ef5759f55ba459a"
+ },
+ {
+  "job": "kubernetes-144647.diff",
+  "repository": "kubernetes/kubernetes",
+  "license": "Apache-2.0",
+  "rank": 8,
+  "merged": "2026-12-18T15:55:57Z",
+  "url": "https://github.com/kubernetes/kubernetes/pull/144647",
+  "sha256": "551f291f2d3827861ff4dddb6883f08e4e521d6ea45eb71f14f0de3d93578b4c"
+ },
+ {
+  "job": "kubernetes-144637.diff",
+  "repository": "kubernetes/kubernetes",
+  "license": "Apache-2.0",
+  "rank": 9,
+  "merged": "2026-12-18T15:55:48Z",
+  "url": "https://github.com/kubernetes/kubernetes/pull/144637",
+  "sha256": "a4f865a50a342987b191f71f9cd171077659b8a79566ffe9662898bebd6657e7"
+ },
+ {
+  "job": "kubernetes-144872.diff",
+  "repository": "kubernetes/kubernetes",
+  "license": "Apache-2.0",
+  "rank": 10,
+  "merged": "2026-12-18T13:43:56Z",
+  "url": "https://github.com/kubernetes/kubernetes/pull/144872",
+  "sha256": "ebf48e872301f9b3d3a87578b04aad7d6da6c4b6f21d99b1a45d1606824b9c18"
+ },
+ {
+  "job": "kafka-24732.diff",
+  "repository": "apache/kafka",
+  "license": "Apache-2.0",
+  "rank": 1,
+  "merged": "2026-12-19T22:32:49Z",
+  "url": "https://github.com/apache/kafka/pull/24732",
+  "sha256": "c6b80e1734d54f83a4c284e3c24d112257488ddae8b5b6ce827f73862e829f81"
+ },
+ {
+  "job": "kafka-24710.diff",
+  "repository": "apache/kafka",
+  "license": "Apache-2.0",
+  "rank": 2,
+  "merged": "2026-12-19T21:19:08Z",
+  "url": "https://github.com/apache/kafka/pull/24710",
+  "sha256": "edfeb0aa179c94fb681c517f23c5376b6178458f017bd69e3451bf36206e451f"
+ },
+ {
+  "job": "kafka-24751.diff",
+  "repository": "apache/kafka",
+  "license": "Apache-2.0",
+  "rank": 3,
+  "merged": "2026-12-19T10:14:29Z",
+  "url": "https://github.com/apache/kafka/pull/24751",
+  "sha256": "1e9e6d7f29e64043d0a8245286d427bafdfdbbf0728b45babfc2dcf086615d3d"
+ },
+ {
+  "job": "kafka-24735.diff",
+  "repository": "apache/kafka",
+  "license": "Apache-2.0",
+  "rank": 4,
+  "merged": "2026-12-19T08:34:49Z",
+  "url": "https://github.com/apache/kafka/pull/24735",
+  "sha256": "35081a03c64c9d9e94d73a90ec7a85773dd3c3f06a93e26138c9d3c0a8ce0533"
+ },
+ {
+  "job": "kafka-24661.diff",
+  "repository": "apache/kafka",
+  "license": "Apache-2.0",
+  "rank": 5,
+  "merged": "2026-12-19T08:33:32Z",
+  "url": "https://github.com/apache/kafka/pull/24661",
+  "sha256": "7978cee4a0fc6686f0acc466c04614df4a6c06524ab9f9151d7a01602b2d8de3"
+ },
+ {
+  "job": "kafka-24517.diff",
+  "repository": "apache/kafka",
+  "license": "Apache-2.0",
+  "rank": 6,
+  "merged": "2026-12-19T01:22:31Z",
+  "url": "https://github.com/apache/kafka/pull/24517",
+  "sha256": "fc1b4033114e4466c49d716dfe282a44747499d9cd977017cdf48d37d6b53fc0"
+ },
+ {
+  "job": "kafka-24744.diff",
+  "repository": "apache/kafka",
+  "license": "Apache-2.0",
+  "rank": 7,
+  "merged": "2026-12-19T00:51:36Z",
+  "url": "https://github.com/apache/kafka/pull/24744",
+  "sha256": "5909c2f7eaffa803c53a0dad73e7f06864436d4bc66ef706a00d200b2085a5b6"
+ },
+ {
+  "job": "kafka-23803.diff",
+  "repository": "apache/kafka",
+  "license": "Apache-2.0",
+  "rank": 8,
+  "merged": "2026-12-18T22:22:11Z",
+  "url": "https://github.com/apache/kafka/pull/23803",
+  "sha256": "8dec0ed48da200fde5ba193b88a3600b368a9f1eca9e693a2902b80c153a7bc9"
+ },
+ {
+  "job": "kafka-24294.diff",
+  "repository": "apache/kafka",
+  "license": "Apache-2.0",
+  "rank": 9,
+  "merged": "2026-12-18T20:10:55Z",
+  "url": "https://github.com/apache/kafka/pull/24294",
+  "sha256": "2c5153456ed51eaa81eb5059229ba283a70d9ffa59387a39e189d57ecfc7ffc6"
+ },
+ {
+  "job": "kafka-24665.diff",
+  "repository": "apache/kafka",
+  "license": "Apache-2.0",
+  "rank": 10,
+  "merged": "2026-12-18T17:12:39Z",
+  "url": "https://github.com/apache/kafka/pull/24665",
+  "sha256": "29f8d661e7c311ff9b0b87bc4acf042bd715dabc7b32913ebc7655312f8113ef"
+ }
+]

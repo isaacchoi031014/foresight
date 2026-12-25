@@ -21,7 +21,7 @@ from pathlib import Path
 from foresight.prices import format_dollars, from_dollars
 
 # Approved by the project owner. Do not raise this without their agreement.
-HARD_LIMIT = from_dollars(50)
+HARD_LIMIT = from_dollars(75)
 
 # The spending history lives in this file. Deleting it would reset the total to
 # $0, so never delete it. Paid calls are only allowed with this file.
@@ -46,9 +46,14 @@ CREATE TABLE IF NOT EXISTS requests (
     usage_input_tokens INTEGER,
     usage_output_tokens INTEGER,
     response_json TEXT,
-    note TEXT
+    note TEXT,
+    cache_read_tokens INTEGER,
+    cache_write_5m_tokens INTEGER,
+    cache_write_1h_tokens INTEGER
 )
 """
+# Added later. An older ledger gets these columns, empty in its old rows.
+_CACHE_COLUMNS = ("cache_read_tokens", "cache_write_5m_tokens", "cache_write_1h_tokens")
 
 _AMOUNT_USED = """
 SELECT COALESCE(SUM(CASE status
@@ -71,6 +76,24 @@ class Ledger:
         self._db = sqlite3.connect(self.path, isolation_level=None, timeout=30)
         self._db.row_factory = sqlite3.Row
         self._db.execute(_CREATE_TABLE)
+        self._add_missing_columns()
+
+    def _add_missing_columns(self) -> None:
+        """Bring an older ledger up to date. No row and no other value changes."""
+        def missing() -> list[str]:
+            present = {row["name"] for row in self._db.execute("PRAGMA table_info(requests)")}
+            return [name for name in _CACHE_COLUMNS if name not in present]
+
+        if not missing():
+            return
+        self._db.execute("BEGIN IMMEDIATE")  # Another program may be doing the same.
+        try:
+            for name in missing():
+                self._db.execute(f"ALTER TABLE requests ADD COLUMN {name} INTEGER")
+            self._db.execute("COMMIT")
+        except BaseException:
+            self._db.execute("ROLLBACK")
+            raise
 
     def close(self) -> None:
         self._db.close()
@@ -87,8 +110,14 @@ class Ledger:
 
         unresolved_attempts counts earlier tries that may also have been charged.
         """
+        present = {row["name"] for row in self._db.execute("PRAGMA table_info(requests)")}
+        # A ledger opened only for reading may be older than the cache columns.
+        cached = "".join(
+            f"{name if name in present else 'NULL AS ' + name}, " for name in _CACHE_COLUMNS
+        )
         return self._db.execute(
             "SELECT response_json, cost_nanodollars, usage_input_tokens, usage_output_tokens,"
+            f" {cached}"
             " (SELECT COUNT(*) FROM requests WHERE request_key = ?"
             " AND status IN ('uncertain', 'reserved')) AS unresolved_attempts"
             " FROM requests WHERE request_key = ? AND status = 'completed' ORDER BY id LIMIT 1",
@@ -167,13 +196,17 @@ class Ledger:
             )
 
     def mark_completed(
-        self, row_id: int, *, cost: int, input_tokens: int, output_tokens: int, response_json: str
+        self, row_id: int, *, cost: int, input_tokens: int, output_tokens: int,
+        response_json: str, cache_read_tokens: int = 0, cache_write_5m_tokens: int = 0,
+        cache_write_1h_tokens: int = 0,
     ) -> None:
         self._finish(
             row_id,
             "status = 'completed', cost_nanodollars = ?, usage_input_tokens = ?,"
-            " usage_output_tokens = ?, response_json = ?",
-            (cost, input_tokens, output_tokens, response_json),
+            " usage_output_tokens = ?, response_json = ?, cache_read_tokens = ?,"
+            " cache_write_5m_tokens = ?, cache_write_1h_tokens = ?",
+            (cost, input_tokens, output_tokens, response_json, cache_read_tokens,
+             cache_write_5m_tokens, cache_write_1h_tokens),
         )
 
     def mark_uncertain(self, row_id: int, note: str, response_json: str | None = None) -> None:

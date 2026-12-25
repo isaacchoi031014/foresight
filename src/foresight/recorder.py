@@ -8,6 +8,7 @@ import hashlib
 import json
 import sqlite3
 from dataclasses import dataclass
+from pathlib import Path
 
 import anthropic
 from anthropic.types import Message
@@ -16,7 +17,10 @@ from foresight.ledger import DEFAULT_PATH, Ledger
 from foresight.prices import cost_of, format_dollars, from_dollars
 
 # Only these settings are allowed. Others, such as fast mode, change the price.
-ALLOWED_SETTINGS = {"model", "max_tokens", "messages", "system", "tools", "output_config"}
+ALLOWED_SETTINGS = {
+    "model", "max_tokens", "messages", "system", "tools", "output_config", "thinking",
+}
+THINKING_DISPLAY = ("summarized", "omitted")
 
 # Longer answers would require streaming, which the experiment does not need.
 MAX_OUTPUT_TOKENS = 16_000
@@ -47,6 +51,9 @@ class Exchange:
     input_tokens: int
     output_tokens: int
     cost: int  # In nanodollars.
+    cache_read_tokens: int = 0
+    cache_write_5m_tokens: int = 0
+    cache_write_1h_tokens: int = 0
 
 
 class Recorder:
@@ -82,6 +89,23 @@ class Recorder:
     def allows_paid_calls(self) -> bool:
         return self._client is not None
 
+    @property
+    def ledger_path(self) -> Path:
+        return self._ledger.path
+
+    def using(self, ledger: Ledger, *, saved_only: bool = False) -> "Recorder":
+        """Return a copy that writes through another connection to the same ledger.
+
+        Each thread needs its own connection. With saved_only, the copy cannot pay.
+        """
+        if ledger.path != self._ledger.path:
+            raise ValueError("The copy must use the same ledger file.")
+        other = copy.copy(self)
+        other._ledger = ledger
+        if saved_only:
+            other._client = None
+        return other
+
     def start_job(
         self, *, app_type: str, app_version: str, job_id: str, run_number: int = 1
     ) -> "JobRun":
@@ -105,14 +129,37 @@ class Recorder:
         run_number: int,
     ) -> sqlite3.Row:
         """Return the response to one request, with its cost and tokens."""
-        request_json = json.dumps(request, sort_keys=True, ensure_ascii=False)
-        # Check and send exactly what is saved.
-        request = json.loads(request_json)
-        _check_request(request)
+        request, request_json = prepare_request(request)
         # app_version is left out, so that versions share identical requests.
         identity = json.dumps([app_type, job_id, run_number, step, request_json])
-        request_key = hashlib.sha256(identity.encode()).hexdigest()
+        return self.answer(
+            request,
+            request_json,
+            request_key=hashlib.sha256(identity.encode()).hexdigest(),
+            app_type=app_type,
+            app_version=app_version,
+            job_id=job_id,
+            step=step,
+            run_number=run_number,
+        )
 
+    def answer(
+        self,
+        request: dict,
+        request_json: str,
+        *,
+        request_key: str,
+        app_type: str,
+        app_version: str,
+        job_id: str,
+        step: int,
+        run_number: int,
+    ) -> sqlite3.Row:
+        """Return the saved response for request_key, or send the request through the guard.
+
+        request and request_json must come from prepare_request(). The caller
+        chooses request_key: requests with the same key share one paid answer.
+        """
         saved = self._ledger.find_saved(request_key)
         if saved is not None:
             return saved
@@ -139,11 +186,22 @@ class Recorder:
         return self._ledger.find_saved(request_key)
 
     def _highest_cost(self, request: dict) -> int:
-        """Estimate the most a request could cost, including a safety margin."""
+        """Estimate the most a request could cost, including a safety margin.
+
+        With prompt caching, all input is priced at the highest write price that
+        the request asks for.
+        """
         # Counting tokens is free, but the count is only an estimate.
         countable = {k: v for k, v in request.items() if k != "max_tokens"}
         counted = self._client.messages.count_tokens(**countable).input_tokens
         input_tokens = counted + counted // 10 + 200
+        lasting = cache_lifetimes(request)
+        if "1h" in lasting:
+            return cost_of(request["model"], 0, request["max_tokens"],
+                           cache_write_1h=input_tokens)
+        if lasting:
+            return cost_of(request["model"], 0, request["max_tokens"],
+                           cache_write_5m=input_tokens)
         return cost_of(request["model"], input_tokens, request["max_tokens"])
 
     def _send_reserved(self, row_id: int, request: dict, reserved: int) -> None:
@@ -163,17 +221,23 @@ class Recorder:
             raise
 
         response_json = response.to_json()
-        problem = _pricing_problem(response.usage)
+        usage = response.usage
+        problem = _pricing_problem(usage, caching=bool(cache_lifetimes(request)))
         if problem:
             self._ledger.mark_uncertain(row_id, problem, response_json)
             raise UncertainCost(problem)
-        usage = response.usage
-        cost = cost_of(request["model"], usage.input_tokens, usage.output_tokens)
+        read, write_5m, write_1h = cache_tokens(usage)
+        cost = cost_of(
+            request["model"], usage.input_tokens, usage.output_tokens, read, write_5m, write_1h
+        )
         self._ledger.mark_completed(
             row_id,
             cost=cost,
             input_tokens=usage.input_tokens,
             output_tokens=usage.output_tokens,
+            cache_read_tokens=read,
+            cache_write_5m_tokens=write_5m,
+            cache_write_1h_tokens=write_1h,
             response_json=response_json,
         )
         if cost > reserved:
@@ -230,6 +294,9 @@ class JobRun:
                 input_tokens=result["usage_input_tokens"],
                 output_tokens=result["usage_output_tokens"],
                 cost=result["cost_nanodollars"],
+                cache_read_tokens=result["cache_read_tokens"] or 0,
+                cache_write_5m_tokens=result["cache_write_5m_tokens"] or 0,
+                cache_write_1h_tokens=result["cache_write_1h_tokens"] or 0,
             )
         )
         return response
@@ -238,6 +305,22 @@ class JobRun:
 def as_conversation_turn(response: Message) -> dict:
     """Prepare Claude's reply to be included in the next request."""
     return {"role": "assistant", "content": response.to_dict(mode="json")["content"]}
+
+
+def prepare_request(request: dict) -> tuple[dict, str]:
+    """Check a request and return it with its saved form.
+
+    Raises ValueError if the spending guard cannot price it.
+    """
+    request_json = json.dumps(request, sort_keys=True, ensure_ascii=False)
+    try:  # Half of a two-part character cannot be saved or sent.
+        request_json.encode("utf-8")
+    except UnicodeEncodeError:
+        raise ValueError("The request holds a lone surrogate character.") from None
+    # Check and send exactly what is saved.
+    request = json.loads(request_json)
+    _check_request(request)
+    return request, request_json
 
 
 def _check_request(request: dict) -> None:
@@ -254,22 +337,71 @@ def _check_request(request: dict) -> None:
         raise ValueError(f"max_tokens must be a whole number from 1 to {MAX_OUTPUT_TOKENS}.")
     if any(tool.get("type", "custom") != "custom" for tool in request.get("tools", [])):
         raise ValueError("Anthropic's built-in tools are not allowed; some cost extra.")
-    if _contains_key(request, "cache_control"):
-        raise ValueError("Prompt caching must stay off during the experiment.")
+    cache_lifetimes(request)  # Raises an error for any other kind of caching.
+    if "thinking" in request:
+        thinking = request["thinking"]
+        if not (
+            isinstance(thinking, dict)
+            and thinking.get("type") == "adaptive"
+            and set(thinking) <= {"type", "display"}
+            and thinking.get("display", "omitted") in THINKING_DISPLAY
+        ):
+            # A fixed thinking budget is billed differently from what is reserved.
+            raise ValueError('thinking is only allowed as {"type": "adaptive"}.')
 
 
-def _contains_key(value: object, key: str) -> bool:
-    if isinstance(value, dict):
-        return key in value or any(_contains_key(v, key) for v in value.values())
+def cache_lifetimes(value: object) -> set[str]:
+    """Return how long each cache_control in a request keeps text: "5m" or "1h".
+
+    What the model passes to a tool, and a tool's own description of its input,
+    are data, so a name inside them is not an instruction to cache.
+    """
+    found = set()
     if isinstance(value, list):
-        return any(_contains_key(v, key) for v in value)
-    return False
+        for part in value:
+            found |= cache_lifetimes(part)
+    elif isinstance(value, dict):
+        for name, part in value.items():
+            if name == "cache_control":
+                if not (
+                    isinstance(part, dict)
+                    and part.get("type") == "ephemeral"
+                    and set(part) <= {"type", "ttl"}
+                    and part.get("ttl", "5m") in ("5m", "1h")
+                ):
+                    raise ValueError(
+                        'cache_control is only allowed as {"type": "ephemeral"}, '
+                        'with a ttl of "5m" or "1h".'
+                    )
+                found.add(part.get("ttl", "5m"))
+            elif name != "input_schema" and not (name == "input" and value.get("type") == "tool_use"):
+                found |= cache_lifetimes(part)
+    return found
 
 
-def _pricing_problem(usage: anthropic.types.Usage) -> str | None:
-    """Return a reason if standard prices do not apply to this response."""
-    if usage.cache_creation_input_tokens or usage.cache_read_input_tokens:
-        return "The response used prompt caching, which has different prices."
+def cache_tokens(usage: anthropic.types.Usage) -> tuple[int, int, int]:
+    """Return the tokens read from the cache, and written for 5 minutes and 1 hour."""
+    split = usage.cache_creation
+    if not isinstance(split, dict):
+        split = None if split is None else split.to_dict()
+    split = split or {}
+    return (
+        usage.cache_read_input_tokens or 0,
+        split.get("ephemeral_5m_input_tokens") or 0,
+        split.get("ephemeral_1h_input_tokens") or 0,
+    )
+
+
+def _pricing_problem(usage: anthropic.types.Usage, *, caching: bool) -> str | None:
+    """Return a reason if the known prices do not apply to this response."""
+    used = usage.cache_creation_input_tokens or usage.cache_read_input_tokens or usage.cache_creation
+    if not caching:
+        if usage.cache_creation_input_tokens or usage.cache_read_input_tokens:
+            return "The response used prompt caching, which the request did not ask for."
+    elif used:
+        _, write_5m, write_1h = cache_tokens(usage)
+        if write_5m + write_1h != (usage.cache_creation_input_tokens or 0):
+            return "The response does not say for how long the cache was written."
     if usage.inference_geo not in (None, "", "global", "not_available"):
         return f"The response used region {usage.inference_geo!r}, which may cost more."
     if usage.speed not in (None, "standard") or usage.service_tier not in (None, "standard"):

@@ -10,7 +10,7 @@ NANODOLLARS_PER_DOLLAR = 1_000_000_000
 
 # Confirm these before any paid run:
 # https://platform.claude.com/docs/en/about-claude/pricing
-PRICES_CHECKED_ON = "2026-12-23"
+PRICES_CHECKED_ON = "2026-12-25"
 
 # Nanodollars per token: (input, output). $2 per million tokens = 2,000 each.
 PRICES = {
@@ -21,14 +21,43 @@ PRICES = {
 }
 
 
-def cost_of(model: str, input_tokens: int, output_tokens: int) -> int:
-    """Return the cost of one request, in nanodollars."""
+# Cached input, as a fraction of the input price: (numerator, denominator).
+CACHE_READ = (1, 20)  # 0.05 times.
+CACHE_WRITE_5M = (5, 4)  # 1.25 times.
+CACHE_WRITE_1H = (2, 1)
+
+
+def cost_of(
+    model: str,
+    input_tokens: int,
+    output_tokens: int,
+    cache_read: int = 0,
+    cache_write_5m: int = 0,
+    cache_write_1h: int = 0,
+) -> int:
+    """Return the cost of one request, in nanodollars.
+
+    input_tokens are those neither read from nor written to the prompt cache.
+    """
     if model not in PRICES:
         raise ValueError(f"No price is listed for model {model!r}.")
-    if input_tokens < 0 or output_tokens < 0:
+    if min(input_tokens, output_tokens, cache_read, cache_write_5m, cache_write_1h) < 0:
         raise ValueError("Token counts cannot be negative.")
     input_price, output_price = PRICES[model]
-    return input_tokens * input_price + output_tokens * output_price
+    cached = cached_input_cost(input_price, cache_read, cache_write_5m, cache_write_1h)
+    return input_tokens * input_price + output_tokens * output_price + cached
+
+
+def cached_input_cost(input_price: int, read: int, write_5m: int, write_1h: int) -> int:
+    """Return what the cached tokens of a request cost, in nanodollars."""
+    return sum(
+        tokens * input_price * part // whole
+        for tokens, (part, whole) in (
+            (read, CACHE_READ),
+            (write_5m, CACHE_WRITE_5M),
+            (write_1h, CACHE_WRITE_1H),
+        )
+    )
 
 
 def from_dollars(dollars: str | int | float | Decimal) -> int:
