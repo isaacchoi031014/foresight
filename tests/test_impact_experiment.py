@@ -279,3 +279,24 @@ def test_asking_saves_every_answer(paths, monkeypatch, tmp_path):
     # A second start pays for nothing.
     impact_benchmark.ask(paths, "1", client=client, database=database, say=lambda text: None)
     assert len(client.requests) == 2
+
+
+def test_older_prompt_changes_are_added_once_and_before_any_answer(paths):
+    select(paths)
+    listed = [{"commit": c * 40, "parent": "a" * 40, "title": c, "plain": True} for c in "bcd"]
+    (paths.data / "more-candidates.json").write_text(json.dumps(listed))
+    with sqlite3.connect(paths.data / "more-0.db") as db:
+        db.execute("CREATE TABLE requests (request_key, request_json)")
+        db.execute("CREATE TABLE app_runs (version, job_id, request_keys, result, counted)")
+        for commit, text in zip("abcd", ("old", "new", "old", None)):
+            for job in job_ids():
+                key = f"{commit}{job}"
+                db.execute("INSERT INTO requests VALUES (?, ?)", (key, f"{job} {text}"))
+                keys = [key] if text else []
+                db.execute("INSERT INTO app_runs VALUES (?, ?, ?, '[]', 1)",
+                           (f"c{commit * 12}@x", job, json.dumps(keys)))  # fmt: skip
+    plan = impact_benchmark.extend(paths)
+    assert plan["more"] == {"candidates": 3, "unusable": ["d" * 40], "affected": 1}
+    assert plan["part_1"][-1]["commit"] == "b" * 40 and len(plan["part_1"]) == 19
+    with pytest.raises(SystemExit, match="extended already"):
+        impact_benchmark.extend(paths)

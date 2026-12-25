@@ -19,6 +19,7 @@ Can Foresight tell which jobs a pull request affects, and does this make its pre
 - The older pull requests were added after the truth of the first 130 was known: only #4868 and #4866 change a request there. No AI answer existed.
 - A candidate is left out if a rehearsal of either version sends no request. The number is reported.
 - Of the pull requests that change requests, the 14 most recent are used. Of those that change none, 12 are drawn at random with seed 0. If there are fewer than 14, all are used.
+- **Amendment, before any AI answer.** Only 5 of the 282 candidates change a request, and 3 of them count for part 1. That is too few for criterion 1. The 25 most recent older pull requests that change a prompt of the three commands are therefore rehearsed too. Those that change a request are added, the most recent first, until there are 14. They are easier to recognize than an average pull request, because a prompt is changed. The result is also reported without them. 13 of the 25 could be run, and 4 of these change a request, so part 1 has 19 pull requests: 7 that change a request (13 commands) and 12 that do not. Criterion 1 therefore allows no miss.
 - #4868 and #4866 are used in part 2 and therefore not counted in part 1.
 - The truth for all candidates was collected before this selection. No AI answer existed.
 

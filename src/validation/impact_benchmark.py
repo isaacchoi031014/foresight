@@ -5,6 +5,9 @@ The method and criteria are fixed in docs/experiments/07-code-impact/protocol.md
     uv run python -m validation.impact_benchmark --candidates     list the pull requests, free
     uv run python -m validation.impact_benchmark --collect 0/3    rehearse, free (0/3, 1/3, 2/3)
     uv run python -m validation.impact_benchmark --select         choose the pull requests, free
+    uv run python -m validation.impact_benchmark --more           list older prompt changes, free
+    uv run python -m validation.impact_benchmark --collect 0/3    again, for these
+    uv run python -m validation.impact_benchmark --extend         add those that count, free
     uv run python -m validation.impact_benchmark --ask --approved 1.20    PAID: ask the AI
     uv run python -m validation.impact_benchmark --grade          free
 """
@@ -17,7 +20,7 @@ import sqlite3
 from collections.abc import Iterable
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
 from pathlib import Path
 
 import numpy as np
@@ -42,7 +45,7 @@ from foresight.ledger import DEFAULT_PATH, Ledger, format_dollars
 from foresight.recorder import Recorder
 from foresight.rehearsal import rehearse
 from foresight.runner import database_lock
-from foresight.versions import _git
+from foresight.versions import _git, prepare
 
 EXPERIMENT = "code-impact-analysis"
 APP = "pr-agent-suite"
@@ -51,6 +54,11 @@ DIFFS = ("react-37262", "nextjs-103620", "django-22485")  # Small, medium and la
 ORIGINAL = "42153f226614617cb2c2565fa4b2ffbe12b84eb7"
 JSON_SINCE = "f2ac91bc"  # Pull request #4730: before it, only review could write JSON.
 NEWEST, OLDER = "ed3ae0eb", 150  # Pull request #5025, and how many candidates before #4730.
+PROMPTS = (
+    "pr_agent/settings/pr_reviewer_prompts.toml", "pr_agent/settings/pr_description_prompts.toml",
+    "pr_agent/settings/code_suggestions/",
+)  # fmt: skip
+MORE = 25  # Older pull requests that change one of these prompts.
 PART_2 = {"improve-runs-review": "ad85fcd5", "fixes": "cc014f5f"}
 AFFECTED, UNAFFECTED, SEED = 14, 12, 0
 SAFE, USEFUL, BETTER_BY = 0.95, 0.60, 0.20  # Criteria 1 and 2.
@@ -121,11 +129,60 @@ def candidates(paths: Paths) -> list[dict]:
     return found
 
 
-def write_config(paths: Paths, commits: list[str], *, plain: bool) -> Path:
-    """Write a configuration with these versions. They share the original's packages."""
+def more_candidates(paths: Paths) -> list[dict]:
+    """List the pull requests before the candidates that change a prompt, and save them once."""
+    target = paths.data / "more-candidates.json"
+    if target.exists():
+        raise SystemExit(f"The list exists already: {target}")
+    last = json.loads((paths.data / "candidates.json").read_text(encoding="utf-8"))[-1]
+    log = _git(paths.repository, "log", "--first-parent", "--no-merges", f"-{MORE}",
+               "--format=%H %P %as %s", last["parent"], "--", *PROMPTS)  # fmt: skip
+    found = []
+    for line in log.splitlines():
+        commit, parent, title = line.split(" ", 2)
+        found.append({"commit": commit, "parent": parent, "title": title, "plain": True})
+    target.write_text(json.dumps(found, indent=1), encoding="utf-8")
+    return found
+
+
+def extend(paths: Paths) -> dict:
+    """Add the older pull requests that change a request to the plan, before any answer."""
+    plan = json.loads(paths.plan.read_text(encoding="utf-8"))
+    if "more" in plan or paths.answers.exists():
+        raise SystemExit("The plan was extended already, or answers exist.")
+    rehearsals, unusable, found = read_rehearsals(paths), [], []
+    listed = json.loads((paths.data / "more-candidates.json").read_text(encoding="utf-8"))
+    for one in listed:
+        commands = truth(*(rehearsals.get((True, one[k][:12])) for k in ("parent", "commit")))
+        if commands is None:
+            unusable.append(one["commit"])
+        elif commands:
+            found.append(one | {"affected": commands})
+    free = AFFECTED - sum(bool(one["affected"]) for one in plan["part_1"])
+    plan["more"] = {"candidates": len(listed), "unusable": unusable, "affected": len(found)}
+    plan["part_1"] += found[:free]
+    paths.plan.write_text(json.dumps(plan, indent=1), encoding="utf-8")
+    return plan
+
+
+def packages_of(paths: Paths, commit: str) -> Path:
+    """Install the packages of an older version, once, and return their folder."""
+    config = app_config.load(paths.project / "apps" / f"{APP}.toml")
+    # These versions fail without the optional packages of the Git providers.
+    older = replace(config, repository=str(paths.repository),
+                    install=("uv", "sync", "--frozen", "--no-dev", "--extra", "all"),
+                    versions={"older": app_config.Version("older", commit, {})})  # fmt: skip
+    return prepare(older, "older", paths.data / "older-packages") / ".venv"
+
+
+def write_config(
+    paths: Paths, commits: list[str], *, plain: bool, packages: Path | None = None
+) -> Path:
+    """Write a configuration with these versions. They share one set of packages."""
     text = (paths.project / "apps" / f"{APP}.toml").read_text(encoding="utf-8")
     text = text.partition("[versions.")[0]
-    packages = paths.repository.parent / ORIGINAL / ".venv"
+    name = "more" if packages else "plain" if plain else "json"
+    packages = packages or paths.repository.parent / ORIGINAL / ".venv"
     trace = paths.project / "src" / "foresight" / "path_trace"
     changes = {
         'repository = "https://github.com/The-PR-Agent/pr-agent.git"':
@@ -144,7 +201,7 @@ def write_config(paths: Paths, commits: list[str], *, plain: bool) -> Path:
             raise SystemExit(f"{APP}.toml does not contain {old!r} exactly once.")
         text = text.replace(old, new)
     text += "".join(f'[versions.c{commit[:12]}]\ncommit = "{commit}"\n' for commit in commits)
-    target = paths.data / ("plain.toml" if plain else "json.toml")
+    target = paths.data / f"{name}.toml"
     target.write_text(text, encoding="utf-8")
     return target
 
@@ -152,11 +209,20 @@ def write_config(paths: Paths, commits: list[str], *, plain: bool) -> Path:
 def collect(paths: Paths, part: int, parts: int, say=print) -> None:
     """Rehearse one part of the versions. Finished rehearsals are not repeated."""
     candidates = json.loads((paths.data / "candidates.json").read_text(encoding="utf-8"))
-    for plain in (False, True):
-        chosen = [c for c in candidates if c["plain"] is plain]
+    more = paths.data / "more-candidates.json"
+    older = json.loads(more.read_text(encoding="utf-8")) if more.exists() else []
+    # After the plan is made, only the older ones are still missing.
+    sets = [("more", older)] if paths.plan.exists() else [
+        ("json", [c for c in candidates if not c["plain"]]),
+        ("plain", [c for c in candidates if c["plain"]]),
+    ]  # fmt: skip
+    for kind, chosen in sets:
+        plain = kind != "json"
         commits = list(dict.fromkeys(x for c in chosen for x in (c["parent"], c["commit"])))
-        config = app_config.load(write_config(paths, commits, plain=plain))
-        name = f"{'plain' if plain else 'json'}-{part}"
+        # The original's packages are too new for the oldest versions.
+        packages = packages_of(paths, chosen[0]["commit"]) if kind == "more" else None
+        config = app_config.load(write_config(paths, commits, plain=plain, packages=packages))
+        name = f"{kind}-{part}"
         for commit in commits[part::parts]:
             try:
                 rehearse(config, [f"c{commit[:12]}"], job_ids(), workers=3,
@@ -181,7 +247,7 @@ def read_rehearsals(paths: Paths) -> dict[tuple[bool, str], Rehearsed]:
     """Read every rehearsal, by (plain, first 12 characters of the commit)."""
     found: dict = {}
     for database in sorted(paths.data.glob("*-?.db")):
-        plain = database.name.startswith("plain")
+        plain = not database.name.startswith("json")
         with closing(sqlite3.connect(f"file:{database}?mode=ro", uri=True)) as db:
             texts = dict(db.execute("SELECT request_key, request_json FROM requests"))
             for version, job, keys, result, counted in db.execute(
@@ -368,6 +434,7 @@ def grade(paths: Paths) -> tuple[dict, str]:
         f"Candidates: {plan['candidates']}, unusable: {len(plan['unusable'])}",
         "Pull requests that change the requests of 0, 1, 2 and 3 commands: "
         + ", ".join(map(str, plan["commands_affected"])),
+        f"Older prompt changes: {plan.get('more', 'none')}",
         f"Pull requests in part 1: {len(listed)}. AI cost: {format_dollars(cost)}",
         "No AI needed: {}, unusable answers: {}, code cut: {}".format(
             sum(not a["asked"] for a in own), sum(a["impact"]["groups"] is None for a in own),
@@ -398,6 +465,8 @@ def main(argv: list[str] | None = None, *, project: Path = validation.PROJECT) -
     parser.add_argument("--candidates", action="store_true")
     parser.add_argument("--collect", metavar="PART/PARTS")
     parser.add_argument("--select", action="store_true")
+    parser.add_argument("--more", action="store_true")
+    parser.add_argument("--extend", action="store_true")
     parser.add_argument("--ask", action="store_true", help="PAID")
     parser.add_argument("--approved", help="dollars approved for --ask")
     parser.add_argument("--grade", action="store_true")
@@ -405,6 +474,8 @@ def main(argv: list[str] | None = None, *, project: Path = validation.PROJECT) -
     paths = Paths(project)
     if chosen.candidates:
         print(len(candidates(paths)), "candidates")
+    if chosen.more:
+        print(len(more_candidates(paths)), "older candidates")
     if chosen.collect:
         part, parts = map(int, chosen.collect.split("/"))
         collect(paths, part, parts)
@@ -412,6 +483,11 @@ def main(argv: list[str] | None = None, *, project: Path = validation.PROJECT) -
         plan = select(paths)
         print(json.dumps({k: plan[k] for k in ("candidates", "commands_affected")}))
         for one in plan["part_1"] + plan["part_2"]:
+            print(one["commit"][:8], one["affected"], one["title"][:80])
+    if chosen.extend:
+        plan = extend(paths)
+        print(plan["more"])
+        for one in plan["part_1"]:
             print(one["commit"][:8], one["affected"], one["title"][:80])
     if chosen.ask:
         if not chosen.approved:
