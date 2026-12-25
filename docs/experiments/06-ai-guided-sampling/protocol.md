@@ -34,13 +34,13 @@ Does an AI that reads a code change make predictions more accurate? This experim
 
 1. Choose the candidate by simulation, and save the code in Git.
 2. Confirm the current prices and save a copy of the ledger.
-3. Request and save the labels for both changes.
+3. Request and save the labels for A.
 4. Grade A and C.
 5. **Decide whether B is run.** B is not run, and the experiment is not passed, if
-   - A or B has no guidance, or no size group is divided although the candidate balances the sample,
+   - A has no guidance, or no size group is divided although the candidate balances the sample (the same applies to B in step 6),
    - A fails criterion 2, or
    - criterion 1 is out of reach: B would need a lower ratio to version 2 than *right* labels reach in the simulation with B's layout and an increase of 30%. The error of version 2 in B is taken from the same simulation, and the most favorable share of affected jobs is used.
-6. Run the 40 jobs of B, then grade A and B together.
+6. Otherwise, request the labels for B. If they give guidance, run its 40 jobs, then grade A and B together.
 
 Stopping early can only lead to "not passed", so it cannot create a false success. If the limit is reached before all 40 jobs are complete, the result is reported as incomplete.
 
@@ -88,6 +88,8 @@ If the experiment is not passed, version 2 remains the predictor.
 - **B alone is not expected to show a clear gain.** The change adds up to three short paragraphs to an answer. This is probably an increase of 10% to 30%, which is close to the noise.
 - **A has more room.** With GPT-4.1, version 2's error for this change was about 7%. About half of the variation in the telecom data is chance between runs, which no judgment can predict. To pass, A must improve by about 15% if B does not improve.
 - **A failure is therefore more likely than a pass.**
+
+**After the simulation, and before any label was requested,** the best possible result was estimated. The data of C and of other graded comparisons was used, with labels derived from the actual costs of all runs, which no real judge could know. For the workflow change, the chosen candidate then reached 0.88 to 0.95 times the error of version 2. In the layout of B, correct labels reached about 0.97 for an increase of 30%. **A pass is therefore very unlikely, whatever the AI answers.** The criteria are not changed. Because of this, the labels for B are only requested if the result of A still allows a pass. The main open question is criterion 3: whether the judgments contain any information.
 
 ## Limits
 

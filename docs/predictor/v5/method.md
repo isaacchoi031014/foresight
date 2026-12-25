@@ -64,6 +64,7 @@ The simulation costs nothing. Its noise comes from recorded data: the 14 compari
 | **Affected jobs** | 10%, 30% or 60%, drawn at random |
 | **Average increase** | 10%, 20%, 30%, 50%, 100% or 200% of the job's cost |
 | **Form of the increase** | The same percentage for every affected job, or varying (exponential distribution) |
+| **Repetitions** | 100 for each combination, with seed 0; 1,000 for the layout of the test |
 | **AI** | *Right*: affected jobs have score 2 or 3 and others 0 or 1. *Partly right*: 30% of the scores are drawn from the other pair. *Random*: scores unrelated to the effect |
 
 **Rule for the choice.** *Balanced* is used unless another candidate has an average error at least 5% lower over the cases *right* and *partly right*. If several do, the best is used. The average error of the chosen candidate with *random* scores must be at most 5% above version 2. Each application counts equally. If no candidate meets this condition, the method is not continued.
