@@ -4,7 +4,7 @@
 
 Foresight runs the changed application on a small, balanced sample of real jobs, measures what they cost, and predicts the cost of the full workload with a 90% range. It does not need to know what was changed, and contains no rules for a specific application.
 
-> **Status: research prototype.** The prediction engine and its evaluation are complete. The GitHub App is planned and has not been built. Foresight has been tested on three external open-source applications, but not on a live production system.
+> **Status: research prototype.** The prediction engine and its evaluation are complete. A first version that comments on pull requests is [being built](docs/planning/plan.md#first-product). Foresight has been tested on three external open-source applications, but not on a live production system.
 
 ## Highlights
 

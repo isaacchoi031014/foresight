@@ -4,7 +4,7 @@
 |---|---|
 | **Status** | Approved. The prediction engine, the integration with external applications and eight evaluations are complete |
 | **Last updated** | 2026-12-26 |
-| **Next step** | Decide with the project owner whether to correct the range of [version 6](../experiments/07-code-impact/results.md), build a first pull request comment or examine demand. Version 6 halved the error in one comparison but its range was too narrow in another. A new formula ([version 3](../predictor/v3/comparison.md)), [numerical job features](../predictor/v4/feature-check.md) and [AI-guided sampling](../experiments/06-ai-guided-sampling/results.md) gave no clear improvement |
+| **Next step** | Build the [first product](#first-product). Research on the prediction method is paused until there is feedback from users |
 
 ## Objective
 
@@ -20,11 +20,36 @@ The change may affect the model, the prompt, the code or all three. Foresight ru
 | **2. Validate independently** | Test the unchanged predictor on public records | Complete: [not passed](../experiments/02-exgentic-tau2/results.md) |
 | **3. Improve the predictor** | Choose the number of jobs by measuring | Complete: [passed](../experiments/03-holdout/results.md) on lists of about 100 jobs, and [narrowly](../experiments/04-swe-bench/results.md) on about 500. Four further ideas were tested and not adopted: [shrinkage](../predictor/v3/comparison.md), [job features](../predictor/v4/feature-check.md), [AI-guided sampling](../experiments/06-ai-guided-sampling/results.md) and [code impact analysis](../experiments/07-code-impact/results.md) |
 | **4. Test real applications** | Predict actual prompt and code changes, without code specific to the application | Tested on three applications: [not passed](../experiments/05-pr-agent-paperqa-gptme/results.md). Connection worked for all three; PaperQA met every criterion, PR-Agent and gptme each missed one |
-| **5. Build the GitHub App** | Detect affected calls, replay safely and comment on pull requests | Not started |
+| **5. Build the first product** | Report the cost effect of a pull request as a comment | **In progress:** see [below](#first-product) |
 | **6. Learn from use** | Improve samples and ranges from past predictions | Not started |
 | **7. Predict cost per user** | Estimate average cost per end user from cost records | Not started |
 
 Each stage depends on the results of the earlier ones.
+
+## First product
+
+For each pull request, Foresight answers three questions in one comment: *does it change what is sent to the model, why, and what will it cost?*
+
+```mermaid
+flowchart LR
+    PR["Pull request"] --> Free["Static analysis and<br/>free replay or rehearsal"]
+    Free --> AI["AI analysis (optional):<br/>second opinion and reason"]
+    AI --> Q{"Any change?"}
+    Q -->|"no"| Report["Comment on the<br/>pull request"]
+    Q -->|"yes"| V2["Version 2 with a<br/>sample of paid runs"] --> Report
+```
+
+- **The AI never supplies a cost figure.** It explains the change and warns if it disagrees with the free check. Without it, everything else still works.
+- **If neither finds a change, no sample is run.** The comment then says that no change was found in the tested jobs, not that there is none.
+
+| Step | Result | API cost |
+|---|---|---|
+| **1. Check** | One command compares two versions with the free methods and gives the AI's reason | $0 for tests, a few cents for a trial |
+| **2. Report** | The check and version 2's prediction in one Markdown report | $0, with saved runs of experiment 5 |
+| **3. GitHub** | The report appears as a comment and is updated with each new commit | $0 |
+| **4. Demonstration** | A real pull request of PR-Agent or PaperQA in a private copy | At most $0.10 |
+| **5. Release** | License, installation guide and an example. Then feedback from three to five teams | $0 |
+
 
 ## Open questions
 
@@ -44,7 +69,7 @@ Each stage depends on the results of the earlier ones.
 **Postponed**
 - Automatic detection of the AI calls affected by a code change. Prototypes were accurate in [experiment 7](../experiments/07-code-impact/results.md) and [experiment 8](../experiments/08-agent-code-impact/results.md), but are not part of the product
 - Importing customers' records. An importer for OpenTelemetry, a common standard for application records, exists
-- The GitHub App
+- A hosted GitHub App
 - Average cost per end user. A machine learning method must first be more accurate than a simple average
 
 **Not planned for this version**

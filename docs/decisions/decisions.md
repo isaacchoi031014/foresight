@@ -37,6 +37,14 @@ This document records the main design decisions of Foresight, the alternatives c
 - **Alternative:** Build the complete product and measure accuracy later. This risks building on a method that does not work.
 - **Consequence:** There is no user-facing product yet, and demand has not been tested.
 
+### 24. Pause research and build the product
+**2026-12-26**
+
+- **Decision:** Stop developing the prediction method for now, and build a [first product](../planning/plan.md#first-product) that comments on pull requests. Free methods detect the change, an optional AI analysis explains it, and version 2 predicts the cost.
+- **Context:** Eight experiments showed what the method can and cannot do. What is missing most is feedback from users.
+- **Alternative:** Correct the range of version 6 first. This needs new paid data, and $1.92 of the budget remains.
+- **Consequence:** Known limits, such as rare expensive jobs, must be stated in each report. The improved rehearsal has not been confirmed on a second application.
+
 ### 2. Measure the changed application
 **2026-12-23**
 
