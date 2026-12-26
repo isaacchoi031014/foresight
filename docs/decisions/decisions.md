@@ -231,12 +231,13 @@ This document records the main design decisions of Foresight, the alternatives c
 
 ## Product
 
-### 16. Run replays in the customer's environment
-**2026-12-23, planned**
+### 25. Deliver the first product as a GitHub Action
+**2026-12-26**
 
-- **Decision:** Deliver Foresight as a GitHub App. Replays run in the customer's own GitHub Actions environment, and only numerical results leave it.
-- **Alternative:** A GitHub Action alone, which cannot manage comments and history as well.
-- **Consequence:** Customer code, records and API keys stay under the customer's control. A small hosted service will be needed.
+- **Decision:** Foresight runs as a GitHub Action in the customer's own repository and writes one comment on each pull request. It replaces decision 16, which planned a GitHub App.
+- **Context:** The first version needs feedback from users, not central management. An Action needs no server, and code, records and API keys stay in the customer's GitHub environment.
+- **Alternative:** A GitHub App. It is installed with one click and can manage history across pull requests, but it needs a hosted service.
+- **Consequence:** Users add a workflow file and an API key themselves. An App can follow if there is demand. Pull requests from forks must not receive the key, because they contain code written by others.
 
 ---
 
@@ -248,5 +249,6 @@ This document records the main design decisions of Foresight, the alternatives c
 | Require a smaller error than the simple estimate in every version | [11](#11-judge-improvement-on-average) | One version could decide the result by chance |
 | Spending limit of $20, with batch processing | [14](#14-enforce-a-fixed-spending-limit) | The full experiment needed about $32 at standard prices |
 | Spending limit of $35 | [14](#14-enforce-a-fixed-spending-limit) | A test on a real application needs paid runs |
+| Deliver Foresight as a GitHub App, with replays in the customer's GitHub Actions environment | [25](#25-deliver-the-first-product-as-a-github-action) | An App needs a hosted service, which is not justified before there are users |
 | Always run a fixed number of jobs | [8](#8-choose-the-sample-size-by-measuring) | No fixed number suited every application |
 | Apply the 10% target to the jobs not run, and never run more than half of a list | [9](#9-apply-the-target-to-the-whole-list) | More jobs could make the target harder to reach, and the half-list rule increased the error for the whole list |

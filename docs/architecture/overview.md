@@ -86,7 +86,7 @@ flowchart TB
         Sampler --> Replay["Run with simulated tools"]
         Replay --> Predict["Predictor"]
     end
-    Predict -->|"numbers only"| App["Foresight GitHub App"]
+    Predict -->|"numbers only"| App["GitHub Action"]
     App --> Comment["Comment on the pull request"]
 ```
 

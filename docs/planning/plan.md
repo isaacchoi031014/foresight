@@ -46,7 +46,7 @@ flowchart LR
 |---|---|---|
 | **1. Check** | One command compares two versions with the free methods and gives the AI's reason | $0 for tests, a few cents for a trial |
 | **2. Report** | The check and version 2's prediction in one Markdown report | $0, with saved runs of experiment 5 |
-| **3. GitHub** | The report appears as a comment and is updated with each new commit | $0 |
+| **3. GitHub Action** | The report appears as a comment and is updated with each new commit | $0 |
 | **4. Demonstration** | A real pull request of PR-Agent or PaperQA in a private copy | At most $0.10 |
 | **5. Release** | License, installation guide and an example. Then feedback from three to five teams | $0 |
 
