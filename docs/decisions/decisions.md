@@ -19,11 +19,15 @@ This document records the main design decisions of Foresight, the alternatives c
 | [13](#13-use-only-measured-token-counts) | Use only measured token counts | Evaluation |
 | [14](#14-enforce-a-fixed-spending-limit) | Enforce a fixed spending limit | Operations |
 | [15](#15-keep-the-technology-small) | Keep the technology small | Operations |
-| [16](#16-run-replays-in-the-customers-environment) | Run replays in the customer's environment | Product |
 | [17](#17-test-three-external-applications-together) | Test three external applications together | Evaluation |
 | [18](#18-estimate-the-input-with-a-free-rehearsal) | Estimate the input with a free rehearsal | Prediction |
 | [19](#19-keep-version-2-instead-of-shrinkage) | Keep version 2 instead of shrinkage | Prediction |
 | [20](#20-do-not-learn-from-numerical-job-features) | Do not learn from numerical job features | Prediction |
+| [21](#21-do-not-use-ai-judgments-to-choose-the-sample) | Do not use AI judgments to choose the sample | Prediction |
+| [22](#22-use-ai-code-analysis-for-explanations-not-for-predictions) | Use AI code analysis for explanations, not for predictions | Prediction |
+| [23](#23-prefer-free-replays-and-rehearsals-over-ai-analysis-to-detect-changed-requests) | Prefer free replays and rehearsals over AI analysis to detect changed requests | Prediction |
+| [24](#24-pause-research-and-build-the-product) | Pause research and build the product | Strategy |
+| [25](#25-deliver-the-first-product-as-a-github-action) | Deliver the first product as a GitHub Action | Product |
 
 ---
 
