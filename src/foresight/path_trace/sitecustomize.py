@@ -21,6 +21,8 @@ def _start() -> None:
     skipped = os.path.join(root, ".venv", "")
     # The runner reads this file after the job.
     target = Path(os.environ["TMPDIR"]).parent / "output" / "result.json"
+    # With this setting, each process writes its own file, for the caller to merge.
+    per_process = bool(os.environ.get("FORESIGHT_TRACE_PER_PROCESS"))
     seen: set[tuple[str, str]] = set()
     monitoring = sys.monitoring
     tool = monitoring.PROFILER_ID
@@ -33,7 +35,8 @@ def _start() -> None:
 
     def write():
         monitoring.set_events(tool, 0)
-        target.write_text(json.dumps(sorted(seen)), encoding="utf-8")
+        own = target.with_name(f"trace-{os.getpid()}.json") if per_process else target
+        own.write_text(json.dumps(sorted(seen)), encoding="utf-8")
 
     try:
         monitoring.use_tool_id(tool, "foresight")

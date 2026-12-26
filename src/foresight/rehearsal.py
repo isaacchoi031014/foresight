@@ -13,6 +13,8 @@ from dataclasses import replace
 from fractions import Fraction
 from pathlib import Path
 
+import anthropic
+
 from foresight import ledger as ledger_module
 from foresight import versions
 from foresight.app_config import AppConfig
@@ -59,11 +61,15 @@ def rehearse(
     apps_root: Path | str = versions.DEFAULT_ROOT,
     workers: int = MAX_WORKERS,
     input_hashes: Mapping[str, str] | None = None,
+    client: object | None = None,
 ) -> dict[str, dict[str, SavedRun]]:
     """Run jobs on versions with a simulated provider. Finished rehearsals are reused.
 
-    Returns, for each version, the saved rehearsal of each job.
+    client answers instead of the simulated provider, for example RecordedClaude.
+    It must cost nothing. Returns, for each version, the saved rehearsal of each job.
     """
+    if isinstance(client, anthropic.Anthropic):
+        raise ValueError("A rehearsal cannot use a real client: it would pay.")
     database = Path(database or default_database()).resolve()
     if is_main_database(database):
         raise ValueError("Rehearsals cannot use the main database.")
@@ -74,7 +80,7 @@ def rehearse(
             experiment="rehearsal",
             allow_paid_calls=True,  # "Paid" to the simulated provider only.
             approved_dollars=HARD_LIMIT / NANODOLLARS_PER_DOLLAR,
-            client=SimulatedClaude(reply=config.simulated_reply),
+            client=client or SimulatedClaude(reply=config.simulated_reply),
         )
         found = {}
         with database_lock(database), Gateway(recorder) as gateway:
