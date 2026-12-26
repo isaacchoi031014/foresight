@@ -34,6 +34,8 @@ uv run python -m foresight check --config apps/paper-qa.toml --base <commit> --h
 
 Exit code 2 means that the command was used wrongly, and nothing was checked.
 
+**Limits.** Only the tested jobs are covered. A job that behaves randomly cannot be compared, and an application that hides its own errors looks like one that ran normally. The check does not predict a cost.
+
 `--explain` also asks the AI for a reason. It sends at most two paid requests, the second only if the first answer cannot be used, and needs `--paid`, `--approved-dollars` and `--experiment`. Without them, only a saved answer is used.
 
 Set `simulated_tools = true` only for an application whose tools are safe to call with meaningless arguments. The rehearsal then calls its tools in three orders. Never set it for tools that run commands or change data.

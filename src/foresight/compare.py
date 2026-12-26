@@ -10,10 +10,10 @@ from dataclasses import dataclass, field
 
 Rules = tuple[tuple[re.Pattern, str], ...]
 
-# Folders and ids. Nothing that a person would write in a prompt.
-_NAMES = (
-    # A tool can show the folder's name cut short, as foresight-1a2b3c...
-    (r"foresight-[0-9a-f]{1,16}(?![0-9a-z_])", "foresight-<run>"),
+# Foresight's own folders. A tool can show such a name cut short, as foresight-1a2b3c...
+_OWN = ((r"foresight-[0-9a-f]{1,16}(?![0-9a-z_])", "foresight-<run>"),)
+# Ids that are usually random. A prompt can also hold a fixed one (check.py).
+_IDS = (
     (r"\btmp[a-z0-9_]{8}\b", "tmp<random>"),
     (r"\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b", "<uuid>"),
 )  # fmt: skip
@@ -29,21 +29,22 @@ _CLOCK = (
 )  # fmt: skip
 
 
-def rules(apps_folder: str, *, clock: bool = True) -> Rules:
+def rules(apps_folder: str, *, clock: bool = True, ids: bool = True) -> Rules:
     """Return the rules. apps_folder holds the checkouts, as apps_folder/<app>/<commit>.
 
-    Without clock, dates, times and durations are left as they are.
+    Without clock, dates, times and durations are left as they are, and without ids,
+    ids are.
     """
     # The folder of the version's own checkout, also if it is reached through a link.
     source = r"[^\s\"'`:=()]*" + re.escape(apps_folder) + r"/[\w.-]+/[0-9a-f]{40}"
-    found = ((source, "<source>"), *_NAMES, *(_CLOCK if clock else ()))
+    found = ((source, "<source>"), *_OWN, *(_IDS if ids else ()), *(_CLOCK if clock else ()))
     return tuple((re.compile(pattern), replacement) for pattern, replacement in found)
 
 
-def take_clock(value: object, found: list[str]) -> object:
-    """Replace the values of the clock in a request, and add each one to found."""
+def take_values(value: object, found: list[str]) -> object:
+    """Replace the ids and values of the clock in a request, and add each one to found."""
     if isinstance(value, str):
-        for pattern, replacement in _CLOCK:
+        for pattern, replacement in (*_IDS, *_CLOCK):
             def keep(match: re.Match, replacement: str = replacement) -> str:
                 found.append(match[0])
                 return match.expand(replacement)
@@ -51,9 +52,9 @@ def take_clock(value: object, found: list[str]) -> object:
             value = re.sub(pattern, keep, value)
         return value
     if isinstance(value, list):
-        return [take_clock(part, found) for part in value]
+        return [take_values(part, found) for part in value]
     if isinstance(value, dict):
-        return {name: take_clock(part, found) for name, part in value.items()}
+        return {name: take_values(part, found) for name, part in value.items()}
     return value
 
 
@@ -83,7 +84,7 @@ class Outcome:
     broken: dict[str, str]  # Jobs with a request that was not answered -> why.
     problems: dict[str, str] = field(default_factory=dict)  # Every run that went wrong.
     # The rest is filled by check.py only.
-    # Job -> for each request its text, and the values of the clock taken out of it.
+    # Job -> for each request its text, and the ids and clock values taken out of it.
     clocks: dict[str, tuple] = field(default_factory=dict)
     silent: frozenset[str] = frozenset()  # Ended without an error and without a request.
     unrecorded: frozenset[str] = frozenset()  # Asked for more than a replay holds.

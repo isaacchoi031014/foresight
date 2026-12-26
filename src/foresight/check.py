@@ -20,7 +20,7 @@ from pathlib import Path
 from foresight import ledger as ledger_module
 from foresight import recorded, simulated, versions
 from foresight.app_config import AppConfig
-from foresight.compare import Outcome, Rules, normalized, rules, take_clock, unusable
+from foresight.compare import Outcome, Rules, normalized, rules, take_values, unusable
 from foresight.rehearsal import rehearse, request_size
 from foresight.runner import (
     MAX_WORKERS,
@@ -184,10 +184,10 @@ def _run(
 ) -> list[tuple[list[Outcome], list[Outcome]]]:  # fmt: skip
     """Run the jobs, and return what each version sent, for each order of the tools.
 
-    A job that seems changed, or that differs only in values of the clock, runs
+    A job that seems changed, or that differs only in ids or clock values, runs
     twice more on both versions. Its verdict then rests on all four runs.
     """
-    using = rules(str(Path(apps_root).resolve()), clock=False)
+    using = rules(str(Path(apps_root).resolve()), clock=False, ids=False)
     found = []
     for order in range(TOOL_ORDERS if method == TOOLS else 1):
         runs: tuple[list[Outcome], list[Outcome]] = ([], [])
@@ -243,7 +243,7 @@ def judge(before: list[Outcome], after: list[Outcome], job: str) -> dict:
     and still sent different requests.
 
     Equal requests are no proof if a replay ran out of recorded answers, or if
-    they differ in dates, times or durations that each version always repeats.
+    they differ only in ids, dates, times or durations that do not vary by chance.
     """
     sides = (("original", _of((before, after), job)[0]), ("changed", _of((before, after), job)[1]))
     before, after = sides[0][1], sides[1][1]
@@ -290,18 +290,20 @@ def judge(before: list[Outcome], after: list[Outcome], job: str) -> dict:
         return found | {"verdict": UNDECIDABLE,
                         "reason": "the recorded answers end before the application does"}  # fmt: skip
     if _clock_differs(before, after, job):
-        return found | {"verdict": UNDECIDABLE, "reason": "only dates, times or durations differ",
+        return found | {"verdict": UNDECIDABLE, "reason": "only ids, dates, times or durations differ",
                         "clock": True}  # fmt: skip
     return found | {"verdict": SAME}
 
 
 def _clock_differs(before: list[Outcome], after: list[Outcome], job: str) -> bool:
-    """Say whether a value of the clock separates two versions with equal requests.
+    """Say whether an id or clock value separates two versions with equal requests.
 
     Each value has a place: the text of its request and its position in it. A place
-    whose value varies between runs of one version is a running clock, and says
-    nothing. Requests with the same text share their places, because their order
-    can differ. Places that cannot be lined up count as a difference.
+    whose value varies in both versions is random or a running clock, and says
+    nothing. If it varies in one only, it counts as a difference unless the other
+    version's fixed value is among those seen, as a short duration can be. Requests
+    with the same text share their places, because their order can differ. Places
+    that cannot be lined up count as a difference.
     """
     def places(one: Outcome) -> dict:
         found: dict = {}
@@ -317,8 +319,13 @@ def _clock_differs(before: list[Outcome], after: list[Outcome], job: str) -> boo
     for place in every[0]:
         if len({len(one[place]) for one in every}) > 1:
             return True
-        if all(one[place] == side[0][place] for side in sides for one in side):
+        fixed = [all(one[place] == side[0][place] for one in side) for side in sides]
+        if all(fixed):
             if sides[0][0][place] != sides[1][0][place]:
+                return True
+        elif any(fixed):
+            steady, varying = sides if fixed[0] else sides[::-1]
+            if not set(steady[0][place]) <= {value for one in varying for value in one[place]}:
                 return True
     return False
 
@@ -422,7 +429,7 @@ def _run_number(identity: list, repeat: int) -> int:
 
 
 def _outcome(runs: Mapping[str, SavedRun], using: Rules) -> Outcome:
-    """Reduce one run of a version. using leaves the values of the clock in the requests."""
+    """Reduce one run of a version. using leaves ids and clock values in the requests."""
     requests, results, broken, problems, clocks = {}, {}, {}, {}, {}
     silent, unrecorded = set(), set()
     for job, saved in runs.items():
@@ -430,7 +437,7 @@ def _outcome(runs: Mapping[str, SavedRun], using: Rules) -> Outcome:
         found = []
         for request in saved.requests:
             values: list[str] = []
-            text = json.dumps(take_clock(normalized(request, using), values), sort_keys=True)
+            text = json.dumps(take_values(normalized(request, using), values), sort_keys=True)
             found.append((text, tuple(values)))
         clocks[job] = tuple(found)
         requests[job] = tuple(sorted(text for text, _ in found))

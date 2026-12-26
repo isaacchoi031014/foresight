@@ -333,7 +333,11 @@ def test_the_ai_agrees_or_disagrees(project, new_prompt, effect, warning):
 
 def test_no_ai_is_asked_if_no_executed_code_is_reachable(project):
     old = commit(project, AGENT)
-    new = commit(project, AGENT, files={"README.md": "changed", "docs.lock": "changed"})
+    (project.folder / "repository" / "examples").mkdir()
+    new = commit(project, AGENT, files={"README.md": "changed", "README.rst": "changed",
+                                        "SUPPORT.md": "changed", "docs.lock": "changed",
+                                        "examples/logo.png": "changed",
+                                        "examples/data.bin": "a\0b"})  # fmt: skip
     client = Analyst()
     result = explained(project, old, new, client)
     assert result["ai"]["status"] == check_explain.NOT_NEEDED and not client.requests
@@ -549,7 +553,7 @@ def test_a_running_clock_does_not_hide_a_changed_duration(project):
     new = commit(project, AGENT.replace('FIRST = "Look."', text.replace("30 seconds", "60 seconds")))
     result, _ = compared(project, old, new)
     assert verdicts(result) == {"a.txt": UNDECIDABLE}
-    assert result["jobs"]["a.txt"]["reason"] == "only dates, times or durations differ"
+    assert result["jobs"]["a.txt"]["reason"] == "only ids, dates, times or durations differ"
 
 
 # Asks once more, and goes on to LAST only if the model then calls a tool.
@@ -611,9 +615,10 @@ def test_a_changed_job_is_run_four_times_with_a_fixed_hash_seed(project):
 
 @pytest.mark.parametrize("files", [
     {"prompts/second_step.md": "new"}, {"agent/README.md": "new"},
+    {"src/app/examples/few_shot.yaml": "new"}, {"support-agent.md": "new"},
 ])  # fmt: skip
 def test_a_changed_prompt_file_is_shown_to_the_ai(project, files):
-    (project.folder / "repository" / next(iter(files))).parent.mkdir()
+    (project.folder / "repository" / next(iter(files))).parent.mkdir(parents=True, exist_ok=True)
     old = commit(project, AGENT)
     new = commit(project, AGENT, files=files)
     client = Analyst("none")
@@ -675,3 +680,46 @@ def test_a_report_never_overwrites_a_database_or_the_other_report(project, targe
     assert command_line.main(arguments, apps_root=project.apps) == 2
     assert not (project.folder / "check.db").exists()  # Refused before any work.
     assert (project.folder / "other.db").read_bytes() == before
+
+
+# Fixed ids, and values that vary in one version only
+
+
+@pytest.mark.parametrize(("old_id", "new_id"), [
+    ("11111111-2222-3333-4444-555555555555", "99999999-2222-3333-4444-555555555555"),
+    ("tmpabcd1234", "tmpwxyz9876"),
+])  # fmt: skip
+def test_a_changed_fixed_id_is_not_called_the_same(project, old_id, new_id):
+    old = commit(project, AGENT.replace("Look.", f"Use {old_id}."))
+    new = commit(project, AGENT.replace("Look.", f"Use {new_id}."))
+    assert verdicts(compared(project, old, new)[0]) == {"a.txt": UNDECIDABLE}
+
+
+def test_a_random_id_is_left_out(project):
+    random = AGENT.replace('FIRST = "Look."', 'import uuid; FIRST = f"Use {uuid.uuid4()}."')
+    old = commit(project, random)
+    new = commit(project, random + "# changed\n")
+    assert verdicts(compared(project, old, new)[0]) == {"a.txt": SAME}
+
+
+@pytest.mark.parametrize("running_first", [True, False])
+def test_a_running_time_replaced_by_a_fixed_one_is_undecidable(project, running_first):
+    running = AGENT.replace('FIRST = "Look."', 'import time; FIRST = f"took {time.time_ns()} ms"')
+    fixed = AGENT.replace("Look.", "took 5 ms")
+    old, new = (running, fixed) if running_first else (fixed, running)
+    result, _ = compared(project, commit(project, old), commit(project, new))
+    assert verdicts(result) == {"a.txt": UNDECIDABLE} and result["jobs"]["a.txt"]["runs"] == 4
+
+
+def test_a_short_duration_that_sometimes_differs_is_left_out(project):
+    counter = project.folder / "counter"
+    varying = f"""
+import pathlib
+seen = pathlib.Path({str(counter)!r})
+count = int(seen.read_text()) + 1 if seen.exists() else 1
+seen.write_text(str(count))
+FIRST = "in 0.01s" if count % 2 else "in 0.02s"
+"""
+    old = commit(project, AGENT.replace("Look.", "in 0.01s"))
+    new = commit(project, AGENT.replace('FIRST = "Look."', varying))
+    assert verdicts(compared(project, old, new)[0]) == {"a.txt": SAME}

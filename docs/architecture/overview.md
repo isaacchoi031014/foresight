@@ -44,7 +44,9 @@ The predictor works on job identifiers, estimates and measured costs. It contain
 | [`runner.py`](../../src/foresight/runner.py), [`versions.py`](../../src/foresight/versions.py), [`app_config.py`](../../src/foresight/app_config.py) | Install each version, run its jobs and read its configuration |
 | [`confine.py`](../../src/foresight/confine.py) | Confines applications that run commands written by a model |
 | [`rehearsal.py`](../../src/foresight/rehearsal.py), [`simulated.py`](../../src/foresight/simulated.py) | Free runs against a simulated provider, which can also call an agent's tools |
-| [`recorded.py`](../../src/foresight/recorded.py) | Free runs that receive recorded real answers. Used in [experiment 8](../experiments/08-agent-code-impact/results.md) |
+| [`recorded.py`](../../src/foresight/recorded.py) | Free runs that receive recorded real answers. Used by the check and in [experiment 8](../experiments/08-agent-code-impact/results.md) |
+| [`check.py`](../../src/foresight/check.py), [`compare.py`](../../src/foresight/compare.py), [`tracing.py`](../../src/foresight/tracing.py) | The [free check](external-apps.md#checking-a-change-for-free): runs both versions, compares what they send and records which functions ran |
+| [`check_explain.py`](../../src/foresight/check_explain.py), [`check_report.py`](../../src/foresight/check_report.py) | The AI's optional explanation of the check, and the report as text and Markdown |
 | [`recorder.py`](../../src/foresight/recorder.py) | The only module that sends paid requests. Saves every answer |
 | [`ledger.py`](../../src/foresight/ledger.py) | Stores requests, answers and costs, and enforces the spending limit |
 | [`trace.py`](../../src/foresight/trace.py), [`importers/`](../../src/foresight/importers/) | The common format for jobs and requests, and readers for the ledger, OpenTelemetry and public datasets |
@@ -75,7 +77,7 @@ Amounts are stored as whole billionths of a dollar, which avoids rounding errors
 
 ## Planned product
 
-*This section describes a design. It has not been built.*
+*This section describes a design. So far, only the [free check](external-apps.md#checking-a-change-for-free) has been built.*
 
 ```mermaid
 flowchart TB

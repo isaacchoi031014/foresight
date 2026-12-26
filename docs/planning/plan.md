@@ -4,7 +4,7 @@
 |---|---|
 | **Status** | Approved. The prediction engine, the integration with external applications and eight evaluations are complete |
 | **Last updated** | 2026-12-26 |
-| **Next step** | Build the [first product](#first-product). Research on the prediction method is paused until there is feedback from users |
+| **Next step** | Step 2 of the [first product](#first-product): the report. Step 1, the free check, is built. Research on the prediction method is paused until there is feedback from users |
 
 ## Objective
 
@@ -44,7 +44,7 @@ flowchart LR
 
 | Step | Result | API cost |
 |---|---|---|
-| **1. Check** | One command compares two versions with the free methods and gives the AI's reason | $0 for tests, a few cents for a trial |
+| **1. Check** (built) | [One command](../architecture/external-apps.md#checking-a-change-for-free) compares two versions with the free methods and gives the AI's reason. The AI's part has been tested with simulated answers only | $0 so far, a few cents for a trial of the AI's part |
 | **2. Report** | The check and version 2's prediction in one Markdown report | $0, with saved runs of experiment 5 |
 | **3. GitHub Action** | The report appears as a comment and is updated with each new commit | $0 |
 | **4. Demonstration** | A real pull request of PR-Agent or PaperQA in a private copy | At most $0.10 |
@@ -67,7 +67,7 @@ flowchart LR
 - Analysis of recorded data from any provider
 
 **Postponed**
-- Automatic detection of the AI calls affected by a code change. Prototypes were accurate in [experiment 7](../experiments/07-code-impact/results.md) and [experiment 8](../experiments/08-agent-code-impact/results.md), but are not part of the product
+- Naming the individual AI calls that a code change affects. The first product says which tested jobs change, not which calls. Prototypes were accurate in [experiment 7](../experiments/07-code-impact/results.md) and [experiment 8](../experiments/08-agent-code-impact/results.md), but are not part of the product
 - Importing customers' records. An importer for OpenTelemetry, a common standard for application records, exists
 - A hosted GitHub App
 - Average cost per end user. A machine learning method must first be more accurate than a simple average

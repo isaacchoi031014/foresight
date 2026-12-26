@@ -33,11 +33,12 @@ _IGNORED_SUFFIXES = {".md", ".rst", ".png", ".jpg", ".jpeg", ".gif", ".svg", ".i
 _DEPENDENCIES = {"pyproject.toml", "setup.py", "setup.cfg", "package.json", "uv.lock",
                  "poetry.lock", "package-lock.json"}  # fmt: skip
 # Ignored files that may still hold a prompt, and root documents that hardly do.
+# Text files of examples/ are ignored too, and may also hold one.
 _MAY_HOLD_PROMPTS = {".md", ".rst", ".pdf"}
 _TEST_AND_DOC_FOLDERS = {"tests", "test", "docs", "doc", ".github"}
 _DOCUMENTS = re.compile(
-    r"(README|CHANGELOG|CHANGES|HISTORY|NEWS|CONTRIBUTING|CODE_OF_CONDUCT|SECURITY|SUPPORT"
-    r"|LICEN[CS]E|NOTICE|AUTHORS)\b", re.IGNORECASE,
+    r"README|CHANGELOG|CHANGES|HISTORY|NEWS|CONTRIBUTING|CODE_OF_CONDUCT|SECURITY|SUPPORT"
+    r"|LICEN[CS]E|NOTICE|AUTHORS", re.IGNORECASE,
 )  # fmt: skip
 _HUNK = re.compile(r"@@ -(\d+)(?:,\d+)? \+(\d+)(?:,\d+)? @@")
 _SECTION = re.compile(r"\s*\[+\s*[\"']?([\w.\-]+)[\"']?\s*\]+\s*(?:#.*)?$")
@@ -208,15 +209,22 @@ def ignored_changes(repository: Path, old: str, new: str) -> tuple[list[str], st
 
     Some applications read prompts from such files. Also returns their difference.
     """
-    listed = _git(repository, "diff", "--name-only", "--no-renames", "-z", old, new)
+    listed = _git(repository, "diff", "--numstat", "--no-renames", "-z", old, new)
     files = []
-    for name in filter(None, listed.split("\0")):
+    for entry in filter(None, listed.split("\0")):
+        added, _, name = entry.split("\t", 2)  # Git counts no lines in a binary file.
         path = PurePosixPath(name)
-        if (
-            path.suffix.lower() in _MAY_HOLD_PROMPTS
-            and not _TEST_AND_DOC_FOLDERS & set(path.parts[:-1])
-            and not (len(path.parts) == 1 and _DOCUMENTS.match(name))
-        ):
+        if _TEST_AND_DOC_FOLDERS & set(path.parts[:-1]):
+            continue
+        suffix = path.suffix.lower()
+        example = (
+            "examples" in path.parts[:-1]
+            and added != "-"
+            and suffix not in _IGNORED_SUFFIXES
+            and path.name not in _DEPENDENCIES
+        )
+        document = len(path.parts) == 1 and _DOCUMENTS.fullmatch(path.stem)
+        if example or (suffix in _MAY_HOLD_PROMPTS and not document):
             files.append(name)
     if not files:
         return [], ""
