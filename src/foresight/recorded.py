@@ -19,6 +19,7 @@ from types import SimpleNamespace
 from anthropic.types import Message
 
 MISSING = "I cannot continue."  # For a step that the recorded runs never reached.
+MISSING_ID = "msg_missing_"  # Starts the id of such an answer.
 SHINGLE = 3  # Words.
 # The name of a run's temporary folder (runner.py), which differs between runs.
 _WORK_FOLDER = re.compile(r"foresight-[0-9a-f]{16}")
@@ -60,6 +61,7 @@ class RecordedClaude:
     def create(self, **request) -> Message:
         digest = hashlib.sha256(json.dumps(request, sort_keys=True).encode()).hexdigest()
         candidates = self._of_the_same_job_and_step(request)
+        prefix = "msg_rec_" if candidates else MISSING_ID
         if candidates:
             own = _shingles(request)
             *_, found = max(candidates, key=lambda one: _similarity(own, one[3]))  # The first.
@@ -71,7 +73,7 @@ class RecordedClaude:
             content, stop = [{"type": "text", "text": MISSING}], "end_turn"
         # Tiny figures, so that the pretended costs never reach the ledger's limit.
         return Message.construct(
-            id=f"msg_rec_{digest[:20]}",
+            id=f"{prefix}{digest[:20]}",
             type="message",
             role="assistant",
             model=request["model"],
@@ -96,15 +98,30 @@ def recorded(
             ).fetchall()
             if len(rows) != 1:
                 raise ValueError(f"Not exactly one recorded run of {app} {job}: {len(rows)}.")
-            for key in json.loads(rows[0][0]):
-                found = db.execute(
-                    "SELECT request_json, response_json FROM requests"
-                    " WHERE request_key = ? AND status = 'completed' LIMIT 1",
-                    (key,),
-                ).fetchone()
-                if found is None:
-                    raise ValueError(f"A recorded answer of {app} {job} is missing.")
-                found_all.append((job, *found))
+            found_all += _answers(db, app, job, json.loads(rows[0][0]))
+    return found_all
+
+
+def answers(
+    database: Path | str, app: str, keys: Mapping[str, Iterable[str]]
+) -> list[tuple[str, str, str]]:
+    """Return the records of the requests with these keys, by job. The database is only read."""
+    address = f"{Path(database).resolve().as_uri()}?mode=ro"
+    with closing(sqlite3.connect(address, uri=True)) as db:
+        return [record for job, own in keys.items() for record in _answers(db, app, job, own)]
+
+
+def _answers(db: sqlite3.Connection, app: str, job: str, keys: Iterable[str]) -> list:
+    found_all = []
+    for key in keys:
+        found = db.execute(
+            "SELECT request_json, response_json FROM requests"
+            " WHERE request_key = ? AND status = 'completed' LIMIT 1",
+            (key,),
+        ).fetchone()
+        if found is None:
+            raise ValueError(f"A recorded answer of {app} {job} is missing.")
+        found_all.append((job, *found))
     return found_all
 
 

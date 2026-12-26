@@ -32,6 +32,13 @@ _IGNORED_FOLDERS = {"tests", "test", "docs", "doc", ".github", ".git", "examples
 _IGNORED_SUFFIXES = {".md", ".rst", ".png", ".jpg", ".jpeg", ".gif", ".svg", ".ico", ".lock", ".pdf"}
 _DEPENDENCIES = {"pyproject.toml", "setup.py", "setup.cfg", "package.json", "uv.lock",
                  "poetry.lock", "package-lock.json"}  # fmt: skip
+# Ignored files that may still hold a prompt, and root documents that hardly do.
+_MAY_HOLD_PROMPTS = {".md", ".rst", ".pdf"}
+_TEST_AND_DOC_FOLDERS = {"tests", "test", "docs", "doc", ".github"}
+_DOCUMENTS = re.compile(
+    r"(README|CHANGELOG|CHANGES|HISTORY|NEWS|CONTRIBUTING|CODE_OF_CONDUCT|SECURITY|SUPPORT"
+    r"|LICEN[CS]E|NOTICE|AUTHORS)\b", re.IGNORECASE,
+)  # fmt: skip
 _HUNK = re.compile(r"@@ -(\d+)(?:,\d+)? \+(\d+)(?:,\d+)? @@")
 _SECTION = re.compile(r"\s*\[+\s*[\"']?([\w.\-]+)[\"']?\s*\]+\s*(?:#.*)?$")
 _KEY = re.compile(r"\s*[\"']?([\w.\-]+)[\"']?\s*[=:]")
@@ -173,6 +180,49 @@ def changed_code(repository: Path, old: str, new: str, executed: Set[Function]) 
         all_lines=_code_lines(repository, old),
         kept_lines=text.count("\n") + 1,
     )
+
+
+def tracked_files(repository: Path, commit: str) -> set[str]:
+    """Return the files that Git holds at a commit, without those made by installing."""
+    return set(_git(repository, "ls-tree", "-r", "-z", "--name-only", commit).split("\0"))
+
+
+def whole_change(repository: Path, old: str, new: str) -> Change:
+    """The whole difference, for when it is not known which functions the jobs execute."""
+    text = _git(repository, "diff", "--no-color", "--no-ext-diff", "-M", old, new)
+    return Change(
+        text=text[:MAX_CHARACTERS],
+        functions=frozenset(),
+        module_files=frozenset(),
+        readers=frozenset(),
+        unclear=True,  # So that every job counts as reached.
+        empty=not text,
+        cut=len(text) > MAX_CHARACTERS,
+        all_lines=0,
+        kept_lines=text[:MAX_CHARACTERS].count("\n") + 1,
+    )
+
+
+def ignored_changes(repository: Path, old: str, new: str) -> tuple[list[str], str]:
+    """Return the changed files that changed_code() leaves out, but that may matter.
+
+    Some applications read prompts from such files. Also returns their difference.
+    """
+    listed = _git(repository, "diff", "--name-only", "--no-renames", "-z", old, new)
+    files = []
+    for name in filter(None, listed.split("\0")):
+        path = PurePosixPath(name)
+        if (
+            path.suffix.lower() in _MAY_HOLD_PROMPTS
+            and not _TEST_AND_DOC_FOLDERS & set(path.parts[:-1])
+            and not (len(path.parts) == 1 and _DOCUMENTS.match(name))
+        ):
+            files.append(name)
+    if not files:
+        return [], ""
+    diff = _git(repository, "--literal-pathspecs", "diff", "--no-color", "--no-ext-diff",
+                "--no-renames", old, new, "--", *files)  # fmt: skip
+    return files, diff
 
 
 def statically_affected(change: Change, paths: Mapping[str, Set[Function]]) -> set[str]:

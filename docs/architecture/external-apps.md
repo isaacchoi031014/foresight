@@ -16,6 +16,28 @@ uv run python -m foresight predict --config apps/pr-agent.toml --original origin
 4. The predictor chooses jobs, which are run on the changed version until the prediction is close enough or a limit is reached.
 5. The report gives the predicted change, the 90% range, the cost of the analysis, failed jobs, and the risk of rare, expensive jobs.
 
+## Checking a change for free
+
+```bash
+uv run python -m foresight check --config apps/pr-agent.toml --original original --changed prompt-change
+uv run python -m foresight check --config apps/paper-qa.toml --base <commit> --head <commit>
+```
+
+`check` says whether a change alters what is sent to the model. It runs a few jobs twice on each version, with recorded answers if every chosen job has one, and with a simulated provider otherwise. A job that seems changed runs twice more. The result is printed and written as JSON and Markdown (`--json`, `--markdown`).
+
+| Verdict | Meaning | Exit code |
+|---|---|---|
+| `changed` | At least one job sends something else | 0 |
+| `no change found` | Every tested job sends the same | 0 |
+| `partly checked` | No job changed, at least one is the same, and at least one could not be compared | 1 |
+| `could not be checked` | No job could be compared | 1 |
+
+Exit code 2 means that the command was used wrongly, and nothing was checked.
+
+`--explain` also asks the AI for a reason. It sends at most two paid requests, the second only if the first answer cannot be used, and needs `--paid`, `--approved-dollars` and `--experiment`. Without them, only a saved answer is used.
+
+Set `simulated_tools = true` only for an application whose tools are safe to call with meaningless arguments. The rehearsal then calls its tools in three orders. Never set it for tools that run commands or change data.
+
 ## Design choices
 
 **Connection through a gateway.** The application is connected by changing one setting, the address of the API (`ANTHROPIC_BASE_URL`).

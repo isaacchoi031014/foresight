@@ -30,6 +30,7 @@ from foresight.runner import (
     Runner,
     SavedRun,
     database_lock,
+    is_main_database,
     saved_run,
 )
 from foresight.simulated import SimulatedClaude
@@ -43,15 +44,6 @@ def default_database() -> Path:
     return ledger_module.DEFAULT_PATH.parent / "rehearsal.db"
 
 
-def is_main_database(path: Path | str) -> bool:
-    """Say whether a path leads to the main database, however it is written."""
-    main = ledger_module.DEFAULT_PATH
-    path = Path(path).resolve()
-    if str(path).casefold() == str(main).casefold():
-        return True
-    return path.exists() and main.exists() and path.samefile(main)
-
-
 def rehearse(
     config: AppConfig,
     version_names: list[str],
@@ -62,11 +54,16 @@ def rehearse(
     workers: int = MAX_WORKERS,
     input_hashes: Mapping[str, str] | None = None,
     client: object | None = None,
+    run_number: int = 1,
+    trace: bool = False,
+    env_defaults: Mapping[str, str] | None = None,
 ) -> dict[str, dict[str, SavedRun]]:
     """Run jobs on versions with a simulated provider. Finished rehearsals are reused.
 
     client answers instead of the simulated provider, for example RecordedClaude.
-    It must cost nothing. Returns, for each version, the saved rehearsal of each job.
+    It must cost nothing. run_number keeps runs with different clients apart in one
+    database. With trace, each run's result holds the functions it executed.
+    Returns, for each version, the saved rehearsal of each job.
     """
     if isinstance(client, anthropic.Anthropic):
         raise ValueError("A rehearsal cannot use a real client: it would pay.")
@@ -84,10 +81,12 @@ def rehearse(
         )
         found = {}
         with database_lock(database), Gateway(recorder) as gateway:
-            runner = Runner(config, gateway, database, apps_root=apps_root)
+            runner = Runner(config, gateway, database, apps_root=apps_root,
+                            trace=trace, env_defaults=env_defaults)
             for name in dict.fromkeys(version_names):
                 batch = runner.run_jobs(
-                    name, job_ids, workers=workers, input_hashes=input_hashes
+                    name, job_ids, run_number=run_number, workers=workers,
+                    input_hashes=input_hashes,
                 )
                 if batch.stopped == INTERRUPTED:
                     raise KeyboardInterrupt

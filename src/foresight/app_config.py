@@ -8,7 +8,7 @@ import hashlib
 import json
 import re
 import tomllib
-from dataclasses import dataclass
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 
 from foresight.recorder import MAX_OUTPUT_TOKENS
@@ -50,6 +50,10 @@ class AppConfig:
     sandbox_profile: Path | None = None  # A sandbox-exec profile that confines each job.
     rehearsal: bool = True  # False if the number of requests differs between equal runs.
     fingerprint: tuple = ()  # What else decides how a version behaves.
+    # A rehearsal may call the application's tools with meaningless arguments.
+    # Only for tools that are safe to call so.
+    simulated_tools: bool = False
+    shared_env: dict[str, str] = field(default_factory=dict)  # The [env] table.
 
     def version(self, name: str) -> Version:
         if name not in self.versions:
@@ -71,6 +75,15 @@ class AppConfig:
         content = json.dumps(parts, sort_keys=True)
         return f"{name}@{hashlib.sha256(content.encode()).hexdigest()[:12]}"
 
+    def with_commits(self, commits: dict[str, str]) -> "AppConfig":
+        """Add versions that are only commits, each with the shared settings."""
+        added = {}
+        for name, commit in commits.items():
+            if not _COMMIT.fullmatch(commit):
+                raise ConfigError(f"{name} must be a full 40-character commit hash.")
+            added[name] = Version(name, commit, dict(self.shared_env))
+        return replace(self, versions=self.versions | added)
+
     def job_files(self) -> dict[str, Path]:
         """Return the input file of each job, by job id (the file's name)."""
         if not self.jobs_folder.is_dir():
@@ -84,7 +97,8 @@ class AppConfig:
         return jobs
 
 
-def load(path: Path | str) -> AppConfig:
+def load(path: Path | str, *, versions_required: bool = True) -> AppConfig:
+    """Read a configuration. Without versions_required, it need not name any version."""
     path = Path(path).resolve()
     try:
         data = tomllib.loads(path.read_text(encoding="utf-8"))
@@ -93,7 +107,7 @@ def load(path: Path | str) -> AppConfig:
     _known(data, "the file", {"name", "repository", "install", "run", "time_limit_seconds",
                               "jobs", "env", "versions", "simulated_reply",
                               "max_output_tokens", "max_requests_per_job", "sandbox_profile",
-                              "fingerprint_files", "rehearsal"})
+                              "fingerprint_files", "rehearsal", "simulated_tools"})
 
     name = _text(data, "name")
     if not _NAME.fullmatch(name):
@@ -106,7 +120,10 @@ def load(path: Path | str) -> AppConfig:
 
     shared = _settings(data.get("env", {}), "env")
     versions = {}
-    for version_name, entry in _table(data, "versions").items():
+    listed = data.get("versions", {})
+    if versions_required or listed != {}:
+        listed = _table(data, "versions")
+    for version_name, entry in listed.items():
         where = f"versions.{version_name}"
         if not _NAME.fullmatch(version_name) or not isinstance(entry, dict):
             raise ConfigError(f"{where} is not a usable version.")
@@ -131,6 +148,9 @@ def load(path: Path | str) -> AppConfig:
     rehearsal = data.get("rehearsal", True)
     if type(rehearsal) is not bool:
         raise ConfigError("rehearsal must be true or false.")
+    simulated_tools = data.get("simulated_tools", False)
+    if type(simulated_tools) is not bool:
+        raise ConfigError("simulated_tools must be true or false.")
     max_output = _whole(data, "max_output_tokens", MAX_OUTPUT_TOKENS)
     max_requests = _whole(data, "max_requests_per_job", 10_000)
     profile = None
@@ -173,6 +193,8 @@ def load(path: Path | str) -> AppConfig:
         sandbox_profile=profile,
         rehearsal=rehearsal,
         fingerprint=tuple(sorted(fingerprint)),
+        simulated_tools=simulated_tools,
+        shared_env=shared,
     )
 
 

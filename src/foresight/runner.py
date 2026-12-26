@@ -25,7 +25,8 @@ from dataclasses import asdict, dataclass, replace
 from datetime import UTC, datetime
 from pathlib import Path
 
-from foresight import confine, versions
+from foresight import confine, tracing, versions
+from foresight import ledger as ledger_module
 from foresight.app_config import AppConfig, fill
 from foresight.gateway import (
     BLOCKED,
@@ -47,6 +48,7 @@ TAIL_CHARACTERS = 1_500
 INTERRUPTED = "interrupted"
 _ADDED_COLUMNS = (("result", "TEXT"), ("provider_seconds", "REAL NOT NULL DEFAULT 0"),
                   ("held_seconds", "REAL NOT NULL DEFAULT 0"))
+_SQLITE_HEADER = b"SQLite format 3\x00"
 _CACHE_COUNTS = ("cache_read_tokens", "cache_write_5m_tokens", "cache_write_1h_tokens")
 MAX_RESULT_BYTES = 1_000_000  # An execution path is long (path_trace/).
 RETRY_WAIT = 30  # Seconds before a job is repeated after a temporary failure.
@@ -143,7 +145,14 @@ class Runner:
         database: Path | str,
         *,
         apps_root: Path | str = versions.DEFAULT_ROOT,
+        trace: bool = False,
+        env_defaults: Mapping[str, str] | None = None,
     ):
+        """env_defaults are settings for every job, which a version's own replace.
+
+        With trace, a run's result is the list of functions it executed (tracing.py)."""
+        self._trace = trace
+        self._env_defaults = dict(env_defaults or {})
         self._config = config
         self._gateway = gateway
         self.database = Path(database)
@@ -284,7 +293,9 @@ class Runner:
                 exit_code, timed_out, tail = self._process(version.env, source, copy,
                                                            work, url)
                 written = work / "output" / "result.json"
-                if written.is_file() and not written.is_symlink():
+                if self._trace:
+                    result = tracing.collect(work / "output", MAX_RESULT_BYTES)
+                elif written.is_file() and not written.is_symlink():
                     with open(written, "rb") as file:
                         result = file.read(MAX_RESULT_BYTES).decode(errors="replace")
         except Exception as error:  # For example, the program does not exist.
@@ -351,6 +362,7 @@ class Runner:
             places["python"] = confine.python_folder(source)
         command = [fill(part, **places) for part in self._config.run]
         env = {"PATH": os.defpath}
+        env |= self._env_defaults
         env |= {name: fill(value, source=source) for name, value in settings.items()}
         env |= {
             "HOME": str(folders["home"]),
@@ -360,6 +372,8 @@ class Runner:
             # Some libraries read .env files from parent folders, which may hold keys.
             "PYTHON_DOTENV_DISABLED": "1",
         }
+        if self._trace:
+            tracing.prepare(env, source, work)
         if profile:  # Raises an error rather than run the job unconfined.
             with tempfile.TemporaryDirectory(prefix="foresight-profile-") as folder:
                 prefix = confine.prepare(profile, places, Path(folder))
@@ -467,6 +481,40 @@ def reopen_invalid(database: Path, run: Run) -> bool:
         return False
     _save(database, replace(run, finished=False, cut_short=True))
     return True
+
+
+def forget_problem_runs(database: Path, app: str, version: str, run_number: int) -> None:
+    """Drop the records of runs that went wrong, so that they are run again.
+
+    Only for free runs: saved answers stay, and are used again. In the main database
+    the record of a paid run must stay.
+    """
+    if is_main_database(database):
+        raise ValueError("Records of the main database are never dropped.")
+    with closing(_connect(database)) as db:
+        db.execute(
+            "DELETE FROM app_runs WHERE app = ? AND version = ? AND run_number = ?"
+            " AND problem IS NOT NULL",
+            (app, version, run_number),
+        )
+
+
+def same_file(first: Path | str, second: Path | str) -> bool:
+    """Say whether two paths lead to the same file, however they are written."""
+    first, second = Path(first).resolve(), Path(second).resolve()
+    if str(first).casefold() == str(second).casefold():
+        return True
+    return first.exists() and second.exists() and first.samefile(second)
+
+
+def is_main_database(path: Path | str) -> bool:
+    return same_file(path, ledger_module.DEFAULT_PATH)
+
+
+def is_database(path: Path) -> bool:
+    """Say whether an existing file starts like a SQLite database."""
+    with open(path, "rb") as file:
+        return file.read(len(_SQLITE_HEADER)) == _SQLITE_HEADER
 
 
 def saved_job_ids(database: Path, app: str, version_name: str) -> set[str]:

@@ -12,18 +12,20 @@ The method and criteria are fixed in docs/experiments/08-agent-code-impact/proto
 
 import argparse
 import json
-import re
 import sqlite3
 from collections.abc import Iterable
 from contextlib import closing
-from dataclasses import asdict, dataclass, field, replace
+from dataclasses import asdict, dataclass, replace
+from functools import partial
 from pathlib import Path
 
 import numpy as np
 
 import validation.__main__ as validation
 from foresight import app_config
+from foresight import compare as compare_module
 from foresight.code_impact import changed_code, group_jobs, read_path, statically_affected
+from foresight.compare import Outcome, compare, differs, rules, unusable
 from foresight.impact_analysis import affected_jobs, analyse, build_request
 from foresight.ledger import DEFAULT_PATH, BudgetExceeded, Ledger, format_dollars
 from foresight.prices import from_dollars
@@ -175,7 +177,9 @@ def write_config(paths: Paths, app: str, commits: list[str], name: str) -> Path:
         else [*start, "{source}/.venv/bin/python", f"{apps}/paper-qa/run_job.py",
               "{input}", "{output_dir}"]
     )  # fmt: skip
-    lines = text.split("\n")
+    # Settings of "check", added later. The experiment rehearsed PaperQA with filler text.
+    added = ("simulated_tools",) + (("simulated_reply",) if app == "paper-qa" else ())
+    lines = [line for line in text.split("\n") if not line.startswith(added)]
     first = next(i for i, line in enumerate(lines) if line.startswith("install = "))
     last = next(i for i, line in enumerate(lines) if line.startswith("time_limit_seconds"))
     lines[first:last] = [f"install = {json.dumps(['/bin/sh', '-c', install])}",
@@ -234,49 +238,9 @@ def run_versions(
 
 # --- Reading and normalizing ---
 
-_RULES = tuple(
-    (re.compile(pattern), replacement)
-    for pattern, replacement in (
-        # The folder of the version's own checkout.
-        (r"[^\s\"'`:=()]*/data/agent-impact/apps/[\w-]+/[0-9a-f]{40}", "<source>"),
-        # A tool can show the folder's name cut short, as foresight-1a2b3c...
-        (r"foresight-[0-9a-f]{1,16}(?![0-9a-z_])", "foresight-<run>"),
-        (r"\btmp[a-z0-9_]{8}\b", "tmp<random>"),
-        (r"\d{4}-\d\d-\d\d", "<date>"),
-        # As ls -l writes times.
-        (r"\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) [ \d]\d (\d\d:\d\d| \d{4})",
-         "<ls-time>"),
-        (r"\b\d\d:\d\d:\d\d(\.\d+)?", "<time>"),
-        (r"\b(in|took|after|elapsed:?) \d+(\.\d+)? ?(s|ms|seconds?)\b", r"\1 <duration>"),
-    )
-)  # fmt: skip
-
-
-def normalize_text(text: str) -> str:
-    for pattern, replacement in _RULES:
-        text = pattern.sub(replacement, text)
-    return text
-
-
-def normalized(value: object) -> object:
-    """Remove from every text of a request what differs between two equal runs."""
-    if isinstance(value, str):
-        return normalize_text(value)
-    if isinstance(value, list):
-        return [normalized(part) for part in value]
-    if isinstance(value, dict):
-        return {name: normalized(part) for name, part in value.items()}
-    return value
-
-
-@dataclass(frozen=True)
-class Outcome:
-    """What the jobs of one version sent in one run."""
-
-    requests: dict[str, tuple[str, ...]]  # Job -> what it sent, normalized and sorted.
-    results: dict[str, str | None]  # Job -> the saved execution path.
-    broken: dict[str, str]  # Jobs with a request that was not answered -> why.
-    problems: dict[str, str] = field(default_factory=dict)  # Every run that went wrong.
+_RULES = rules("/data/agent-impact/apps")
+normalize_text = partial(compare_module.normalize_text, using=_RULES)
+normalized = partial(compare_module.normalized, using=_RULES)
 
 
 def read_runs(databases: Iterable[Path]) -> dict[str, Outcome]:
@@ -313,32 +277,6 @@ def errors_of(paths: Paths, app: str) -> dict[str, str]:
             commit, reason = json.loads(line)
             found[commit[:12]] = reason
     return found
-
-
-def unusable(one: Outcome | None, jobs: list[str]) -> str | None:
-    """Say why a run of a version cannot be compared, or None if it can."""
-    if one is None or set(jobs) - set(one.requests):
-        return "missing"
-    silent = [job for job in jobs if not one.requests[job]]
-    if silent:
-        why = one.problems.get(silent[0], "")[:150]
-        return f"no request in {len(silent)} of {len(jobs)} jobs ({why})"
-    if broken := [job for job in jobs if job in one.broken]:
-        return f"a request was not answered: {one.broken[broken[0]][:150]}"
-    return None
-
-
-def differs(before: Outcome, after: Outcome, jobs: list[str]) -> list[str]:
-    return [job for job in jobs if before.requests[job] != after.requests[job]]
-
-
-def compare(before: list, after: list, jobs: list[str]) -> tuple[list[str], list[str]]:
-    """Compare two runs of each version. Return the differing and the undecidable jobs.
-
-    A job is undecidable if the two runs of one version differ in it.
-    """
-    unstable = sorted(set(differs(*before, jobs)) | set(differs(*after, jobs)))
-    return [j for j in differs(before[0], after[0], jobs) if j not in unstable], unstable
 
 
 # --- Candidates and collection ---

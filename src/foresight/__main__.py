@@ -4,24 +4,37 @@
     uv run python -m foresight run --config FILE --version NAME
     uv run python -m foresight rehearse --config FILE --version NAME ...
     uv run python -m foresight predict --config FILE --original NAME --changed NAME
+    uv run python -m foresight check --config FILE --original NAME --changed NAME
+    uv run python -m foresight check --config FILE --base COMMIT --head COMMIT
 """
 
 import argparse
+import json
 import signal
 import sqlite3
 import sys
 import tempfile
 from pathlib import Path
 
-from foresight import app_config, ledger as ledger_module, versions
+from foresight import app_config, check_report, ledger as ledger_module, versions
 from foresight.app_predict import predict, report_text
+from foresight.check import CHANGED, DEFAULT_JOBS, NO_CHANGE, check, default_database as check_database
+from foresight.check_explain import explain
 from foresight.gateway import Gateway
 from foresight.importers.ledger import ReadOnlyLedger
 from foresight.ledger import HARD_LIMIT, Ledger
 from foresight.prices import NANODOLLARS_PER_DOLLAR, format_dollars
 from foresight.recorder import Recorder
-from foresight.rehearsal import default_database, is_main_database, rehearse
-from foresight.runner import MAX_WORKERS, Runner, database_lock, saved_run
+from foresight.rehearsal import default_database, rehearse
+from foresight.runner import (
+    MAX_WORKERS,
+    Runner,
+    database_lock,
+    is_database,
+    is_main_database,
+    same_file,
+    saved_run,
+)
 from foresight.simulated import SimulatedClaude
 
 SIMULATED = "SIMULATED: these costs are not real"
@@ -97,7 +110,27 @@ def _parser() -> argparse.ArgumentParser:
     practice.add_argument("--workers", type=int, default=MAX_WORKERS)
     practice.add_argument("--rehearsal-db", help="default: data/rehearsal.db")
     practice.set_defaults(simulated=False)
+    _check_parser(commands)
     return parser
+
+
+def _check_parser(commands) -> None:
+    checking = commands.add_parser("check", help="see whether a change alters what is sent")
+    checking.add_argument("--config", required=True, help="the application's TOML file")
+    checking.add_argument("--original", help="a version of the configuration")
+    checking.add_argument("--changed", help="a version of the configuration")
+    checking.add_argument("--base", help="a full commit hash, instead of --original")
+    checking.add_argument("--head", help="a full commit hash, instead of --changed")
+    checking.add_argument("--recorded", help="with --base: the version whose answers to replay")
+    checking.add_argument("--jobs", type=int, default=DEFAULT_JOBS, help="how many to test")
+    checking.add_argument("--check-db", help="default: data/check.db")
+    checking.add_argument("--json", help="default: data/results/check.json")
+    checking.add_argument("--markdown", help="default: data/results/check.md")
+    checking.add_argument("--explain", action="store_true", help="also ask the AI for a reason")
+    checking.add_argument("--paid", action="store_true", help="allow real, paid requests")
+    checking.add_argument("--approved-dollars", help="the amount approved for this experiment")
+    checking.add_argument("--experiment", help="the name the spending is recorded under")
+    checking.set_defaults(simulated=False, db=None)
 
 
 def _recorder(args, config) -> tuple[Recorder, Ledger]:
@@ -162,7 +195,74 @@ def _has_requests(database: Path) -> bool:
         return False
 
 
+def _check(args, apps_root) -> int:
+    names, commits = (args.original, args.changed), (args.base, args.head)
+    if not (all(names) and not any(commits) or all(commits) and not any(names)):
+        raise ValueError("Give --original and --changed, or --base and --head.")
+    if args.recorded and not args.base:
+        raise ValueError("--recorded is only for --base and --head.")
+    if args.paid and not args.explain:
+        raise ValueError("--paid is only for --explain. The check itself is free.")
+    config = app_config.load(args.config, versions_required=not args.base)
+    recorded = None
+    if args.base:
+        # The recorded version is one of the file's, so it is named before any is added.
+        recorded = args.recorded or "original"
+        if args.recorded:
+            config.version(args.recorded)
+        kept = config.versions.get(recorded)
+        config = config.with_commits({"base": args.base, "head": args.head})
+        if recorded in ("base", "head"):
+            if kept:
+                raise ValueError("The recorded version cannot be named base or head here.")
+            recorded = None
+        if recorded not in config.versions:
+            recorded = None
+        original, changed = "base", "head"
+    else:
+        original, changed = names
+    folder = ledger_module.DEFAULT_PATH.parent / "results"
+    json_file = Path(args.json or folder / "check.json")
+    markdown_file = Path(args.markdown or folder / "check.md")
+    _check_outputs(json_file, markdown_file, Path(args.check_db or check_database()))
+    # Set up first, so that wrong payment options are reported before any work.
+    recorder, ledger = _recorder(args, config) if args.explain else (None, None)
+    try:
+        result = check(
+            config, original, changed, jobs=args.jobs, recorded_version=recorded or original,
+            database=args.check_db, apps_root=apps_root, say=print,
+        )  # fmt: skip
+        if recorder and not result["problem"]:
+            repository = Path(apps_root) / config.name / "source.git"
+            result["ai"] = explain(recorder, config, result, repository)
+    finally:
+        if ledger:
+            ledger.close()
+    result["warnings"] = check_report.warnings(result)
+    result["paths"] = {job: sorted(found) for job, found in result["paths"].items()}
+    for file, text in ((json_file, json.dumps(result, indent=1)),
+                       (markdown_file, check_report.markdown(result))):  # fmt: skip
+        file.parent.mkdir(parents=True, exist_ok=True)
+        file.write_text(text, encoding="utf-8")
+    print(check_report.screen_text(result))
+    print(f"Written: {json_file} and {markdown_file}")
+    return 0 if result["verdict"] in (CHANGED, NO_CHANGE) else 1
+
+
+def _check_outputs(json_file: Path, markdown_file: Path, checking: Path) -> None:
+    """Refuse a report that would overwrite a database, or the other report."""
+    for file in (json_file, markdown_file):
+        if is_main_database(file) or same_file(file, checking):
+            raise ValueError(f"The report cannot be written over a database: {file}")
+        if file.exists() and (not file.is_file() or is_database(file)):
+            raise ValueError(f"The report cannot be written over a database or folder: {file}")
+    if same_file(json_file, markdown_file):
+        raise ValueError("--json and --markdown cannot be the same file.")
+
+
 def _command(args, apps_root) -> int:
+    if args.command == "check":
+        return _check(args, apps_root)
     config = app_config.load(args.config)
     files = config.job_files()
     if args.command == "rehearse":

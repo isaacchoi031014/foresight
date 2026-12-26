@@ -10,6 +10,10 @@ run = [
 time_limit_seconds = 1200
 fingerprint_files = ["paper-qa/run_job.py"]
 rehearsal = false # The number of requests differs between equal runs.
+# For "check": PaperQA's tools are safe to call with meaningless arguments, and it
+# registers a paper only if the first answer looks like a citation.
+simulated_tools = true
+simulated_reply = 'Doe, Jane. "A Study of Examples." Journal of Examples, 2020.'
 
 [jobs]
 folder = "../data/apps/paper-qa/jobs" # One question with three papers per job.

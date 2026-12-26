@@ -111,7 +111,10 @@ def _value(schema: dict, text: str) -> object:
     """Make a value that a tool's schema allows, for the common simple types."""
     if schema.get("enum"):
         return schema["enum"][0]
-    kinds = [schema.get("type")] + [one.get("type") for one in schema.get("anyOf", [])]
+    kinds = []
+    for one in (schema, *schema.get("anyOf", [])):
+        kind = one.get("type")
+        kinds += kind if isinstance(kind, list) else [kind]
     if "null" in kinds:
         return None
     simple = {"integer": 1, "number": 1, "boolean": False, "array": [], "object": {}}
