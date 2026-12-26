@@ -4,7 +4,7 @@ In [experiment 7](../07-code-impact/results.md), AI code analysis was no better 
 
 | | |
 |---|---|
-| **Status** | Fixed on 2026-12-26 and corrected after a statistical review, before any result |
+| **Status** | Fixed on 2026-12-26 and corrected after a statistical review, before any result. Completed on the same day: [results](results.md) |
 | **Applications** | PaperQA and gptme, as in [experiment 5](../05-pr-agent-paperqa-gptme/agent-apps-protocol.md) |
 | **Budget** | At most $1.00 for the AI analysis. Everything else is free |
 

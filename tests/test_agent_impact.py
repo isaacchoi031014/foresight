@@ -12,7 +12,7 @@ import pytest
 from foresight import app_config
 from foresight.recorded import MISSING, RecordedClaude
 from foresight.rehearsal import rehearse
-from foresight.simulated import SimulatedClaude
+from foresight.simulated import SimulatedClaude, ToolCallingClaude
 from validation import agent_impact as ai
 from validation.agent_impact import Outcome, Paths
 
@@ -362,3 +362,30 @@ def test_the_paths_of_several_processes_are_merged(tmp_path, per_process):
     assert ("one.py", "first") in seen
     # Without the setting, the process that ends last replaces the others, as before.
     assert (("two.py", "second") in seen) is per_process
+
+
+def test_the_simulated_agent_uses_every_tool_and_depends_only_on_the_first_message():
+    tools = [
+        {"name": "search", "input_schema": {
+            "properties": {"query": {"type": "string"}, "year": {"anyOf": [{"type": "integer"},
+                           {"type": "null"}]}}, "required": ["query", "year"]}},
+        {"name": "finish", "input_schema": {"properties": {"ok": {"type": "boolean"}},
+                                            "required": ["ok"]}},
+    ]  # fmt: skip
+    request = {"model": "claude-sonnet-5-5", "max_tokens": 500, "tools": tools,
+               "messages": [{"role": "user", "content": "Which approach performs best?"}]}  # fmt: skip
+    client, inputs = ToolCallingClaude(turns=2, reply="Fine."), {}
+    for _ in range(2):
+        answer = client.create(**request)
+        assert answer.stop_reason == "tool_use"
+        inputs[answer.content[0].name] = answer.content[0].input
+        changed = request | {"system": "Another version."}
+        assert client.create(**changed).content[0].name == answer.content[0].name
+        request["messages"] = request["messages"] + [
+            {"role": "assistant", "content": [answer.content[0].model_dump()]},
+            {"role": "user", "content": "Result"},
+        ]
+    assert inputs == {"search": {"query": "approach", "year": None}, "finish": {"ok": False}}
+    assert client.create(**request).content[0].text == "Fine."  # The turns are used up.
+    del request["tools"]
+    assert client.create(**request).stop_reason == "end_turn"

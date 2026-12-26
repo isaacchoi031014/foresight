@@ -6,6 +6,7 @@ always gets the same answer. Its costs are not real.
 
 import hashlib
 import json
+import re
 import threading
 from types import SimpleNamespace
 
@@ -54,3 +55,60 @@ class SimulatedClaude:
             stop_sequence=None,
             usage={"input_tokens": input_tokens, "output_tokens": length} | self.usage(request),
         )
+
+
+class ToolCallingClaude(SimulatedClaude):
+    """Calls the tools that a request offers, so that a rehearsal of an agent goes further.
+
+    Each conversation uses every offered tool once, in a random order that depends only on
+    its first message, and then starts again. The arguments are made from the tool's schema
+    and the longest of the first words of the first message, because a search for many words
+    can find nothing. Nothing in it depends on the application. Only for
+    tools that are safe to call with meaningless arguments.
+    """
+
+    def __init__(self, *, turns: int = 12, output_tokens: int = 200, reply: str | None = None):
+        super().__init__(output_tokens=output_tokens, reply=reply)
+        self.turns = turns
+
+    def create(self, **request) -> Message:
+        message = super().create(**request)
+        turn = sum(m["role"] == "assistant" for m in request["messages"])
+        tools = request.get("tools")
+        if not tools or turn >= self.turns:
+            return message
+        words = re.findall(r"[A-Za-z0-9]+", _text(request["messages"][0]["content"]))
+        cycle, place = divmod(turn, len(tools))
+        order = sorted(
+            tools,
+            key=lambda tool: hashlib.sha256(
+                f"{' '.join(words)} {cycle} {tool['name']}".encode()
+            ).hexdigest(),
+        )
+        schema = order[place].get("input_schema", {})
+        values = {
+            name: _value(schema.get("properties", {}).get(name, {}), max(words[:20], key=len, default="text"))
+            for name in schema.get("required", [])
+        }
+        call = {"type": "tool_use", "id": f"toolu_sim_{turn}", "name": order[place]["name"],
+                "input": values}  # fmt: skip
+        return message.model_copy(
+            update={"content": Message.construct(content=[call]).content, "stop_reason": "tool_use"}
+        )
+
+
+def _text(content: object) -> str:
+    if isinstance(content, str):
+        return content
+    return " ".join(block.get("text", "") for block in content if block.get("type") == "text")
+
+
+def _value(schema: dict, text: str) -> object:
+    """Make a value that a tool's schema allows, for the common simple types."""
+    if schema.get("enum"):
+        return schema["enum"][0]
+    kinds = [schema.get("type")] + [one.get("type") for one in schema.get("anyOf", [])]
+    if "null" in kinds:
+        return None
+    simple = {"integer": 1, "number": 1, "boolean": False, "array": [], "object": {}}
+    return next((simple[kind] for kind in kinds if kind in simple), text)

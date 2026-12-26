@@ -31,11 +31,14 @@ from foresight.recorded import RecordedClaude
 from foresight.recorder import Recorder
 from foresight.rehearsal import rehearse
 from foresight.runner import database_lock
+from foresight.simulated import ToolCallingClaude
 from foresight.versions import _git, prepare
 from validation.impact_benchmark import Question, nothing, wilson
 
 EXPERIMENT = "agent-code-impact"
 HARD_CAP = "1.00"  # Dollars, for --ask.
+# PaperQA registers a paper only if the answer to its first request looks like a citation.
+TOOL_REPLY = 'Doe, Jane. "A Study of Examples." Journal of Examples, 2020.'
 ORIGINALS = {
     "gptme": "4ac96251014f69cec9286491e77171e15a133693",
     "paper-qa": "565cbb131723a6bcb12437dd67441c6ddc420d5b",
@@ -213,6 +216,8 @@ def run_versions(
     client = None
     if mode == "replay":
         client = RecordedClaude.load(paths.main_database, app, jobs)
+    if mode == "tools":
+        client = ToolCallingClaude(reply=TOOL_REPLY)
     for commit in commits:
         try:
             rehearse(config, [f"c{commit[:12]}"], jobs, workers=WORKERS, client=client,
@@ -555,6 +560,49 @@ def further_results(paths: Paths, chosen: list[dict]) -> dict[str, dict]:
     return found
 
 
+# --- A rehearsal that calls tools, added after the result was known ---
+
+
+def tool_runs(paths: Paths, part: int, parts: int, say=print) -> None:
+    """Rehearse PaperQA's candidates, twice, with a simulated AI that calls tools."""
+    app = "paper-qa"  # gptme's tools run commands, so they need meaningful arguments.
+    jobs = six_jobs(recorded_counts(paths.main_database, app))
+    commits = versions_of(read_json(paths.candidates)[app])[part::parts]
+    for number, commit in enumerate(commits, 1):
+        for run in RUNS:
+            run_versions(paths, app, "tools", [commit], jobs, f"{app}--tools{run}--{part}",
+                         say=say)  # fmt: skip
+        say(f"part {part}: {number}/{len(commits)}")
+
+
+def tool_report(paths: Paths) -> str:
+    """Compare what this rehearsal shows with the truth. It decides nothing."""
+    app = "paper-qa"
+    jobs = six_jobs(recorded_counts(paths.main_database, app))
+    runs = [runs_of(paths, app, "tools", n) for n in RUNS]
+    lines, found, asked = [], {}, {one["commit"] for one in read_json(paths.plan)["chosen"]}
+    for one in read_json(paths.plan)["judged"]:
+        if one["app"] != app or "left_out" in one:
+            continue
+        before, after = ([r.get(one[k][:12]) for r in runs] for k in ("parent", "commit"))
+        why = next(filter(None, (unusable(o, jobs) for o in before + after)), None)
+        differing, unstable = ([], []) if why else compare(before, after, jobs)
+        said = f"unusable: {why}" if why else "undecidable" if unstable else (
+            "yes" if differing else "-")  # fmt: skip
+        found.setdefault(category(one), []).append(said)
+        if said != "-" or category(one) != "none":
+            lines.append(f"{one['commit'][:8]} truth {category(one)} | rehearsal with tools {said} "
+                         f"({len(differing)} jobs) | asked {one['commit'] in asked} | "
+                         f"{one['title'][:70]}")  # fmt: skip
+    for kind, said in found.items():
+        lines.append(f"{kind}: " + ", ".join(f"{s} {said.count(s)}" for s in sorted(set(said))))
+    sent = [len(o.requests[j]) for o in runs[0].values() for j in jobs if j in o.requests]
+    failed = sum(len(o.problems) for o in runs[0].values())
+    lines.append(f"Requests per job: {min(sent)} to {max(sent)}. Jobs with a problem: {failed} "
+                 f"of {len(sent)}")  # fmt: skip
+    return "\n".join(lines)
+
+
 # --- Asking ---
 
 
@@ -654,6 +702,13 @@ def grade(paths: Paths) -> tuple[dict, str]:
                   f"Candidates: {len(judged)}, left out: {len(judged) - len(usable)}; hidden "
                   f"{kinds.count('hidden')}, visible {kinds.count('visible')}, none "
                   f"{kinds.count('none')}. Graded: {len(listed)}"]  # fmt: skip
+        reasons = [f"{one['commit'][:8]} {one['left_out']}" for one in judged if "left_out" in one]
+        lines += [f"  left out: {reason}" for reason in reasons]
+        for mode in MODES if app != "both" else ():
+            jobs = six_jobs(recorded_counts(paths.main_database, app))
+            ended = [o.problems.get(j) for o in runs_of(paths, app, mode, 1).values() for j in jobs]
+            lines.append(f"  {mode}: {sum(p is not None for p in ended)} of {len(ended)} jobs of "
+                         f"all versions ended with a problem {sorted(set(filter(None, ended)))[:2]}")
         for method, name in METHODS:
             r, parts = counts[method], []
             for a, b in (("hidden_found", "hidden"), ("found", "affected"),
@@ -675,6 +730,7 @@ def grade(paths: Paths) -> tuple[dict, str]:
     results["criteria"] = verdict(results["both"]["ai"], results["both"]["static"])
     results["named"] = [app for app in ORIGINALS if results[app]["ai"]["hidden"] >= NAMED]
     results["unasked"] = [one["commit"] for one in chosen if answers[one["commit"]].get("unasked")]
+    results["without_ai"] = sum(answers[one["commit"]].get("asked") is False for one in chosen)
     results["cost"] = sum(a["impact"]["cost"] for a in answers.values() if "impact" in a)
     words = {None: "inconclusive", True: "met", False: "NOT met"}
     criteria = results["criteria"]
@@ -684,6 +740,7 @@ def grade(paths: Paths) -> tuple[dict, str]:
               f"Better than the static baseline: {'yes' if criteria['beats_static'] else 'no'}",
               f"Applications with enough hidden effects to be named: {results['named']}",
               f"Not asked: {len(results['unasked'])}. AI cost: {format_dollars(results['cost'])}. "
+              f"Decided without the AI, because no job reaches the change: {results['without_ai']}. "
               "Unusable answers: "
               f"{sum(a['impact']['groups'] is None for a in answers.values() if 'impact' in a)}",
               ""]  # fmt: skip
@@ -742,6 +799,8 @@ def main(argv: list[str] | None = None, *, project: Path = validation.PROJECT) -
     parser.add_argument("--collect", metavar="PART/PARTS")
     parser.add_argument("--select", action="store_true")
     parser.add_argument("--more-jobs", metavar="PART/PARTS")
+    parser.add_argument("--tools", metavar="PART/PARTS")
+    parser.add_argument("--tools-report", action="store_true")
     parser.add_argument("--ask", action="store_true", help="PAID")
     parser.add_argument("--approved", help="dollars approved for --ask")
     parser.add_argument("--grade", action="store_true")
@@ -755,6 +814,13 @@ def main(argv: list[str] | None = None, *, project: Path = validation.PROJECT) -
         print(summary(select(paths)))
     if chosen.more_jobs:
         further_runs(paths, *map(int, chosen.more_jobs.split("/")))
+    if chosen.tools:
+        tool_runs(paths, *map(int, chosen.tools.split("/")))
+    if chosen.tools_report:
+        text = tool_report(paths)
+        print(text)
+        file = project / "data" / "results" / "agent-impact-tools.txt"
+        file.write_text(text + "\n", encoding="utf-8")
     if chosen.ask:
         if not chosen.approved:
             parser.error("--ask needs --approved")

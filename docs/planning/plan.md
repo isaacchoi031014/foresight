@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | Approved. The prediction engine, the integration with external applications and seven evaluations are complete |
+| **Status** | Approved. The prediction engine, the integration with external applications and eight evaluations are complete |
 | **Last updated** | 2026-12-26 |
 | **Next step** | Decide with the project owner whether to correct the range of [version 6](../experiments/07-code-impact/results.md), build a first pull request comment or examine demand. Version 6 halved the error in one comparison but its range was too narrow in another. A new formula ([version 3](../predictor/v3/comparison.md)), [numerical job features](../predictor/v4/feature-check.md) and [AI-guided sampling](../experiments/06-ai-guided-sampling/results.md) gave no clear improvement |
 
@@ -42,7 +42,7 @@ Each stage depends on the results of the earlier ones.
 - Analysis of recorded data from any provider
 
 **Postponed**
-- Automatic detection of the AI calls affected by a code change. A prototype was accurate on PR-Agent in [experiment 7](../experiments/07-code-impact/results.md), but is not part of the product
+- Automatic detection of the AI calls affected by a code change. Prototypes were accurate in [experiment 7](../experiments/07-code-impact/results.md) and [experiment 8](../experiments/08-agent-code-impact/results.md), but are not part of the product
 - Importing customers' records. An importer for OpenTelemetry, a common standard for application records, exists
 - The GitHub App
 - Average cost per end user. A machine learning method must first be more accurate than a simple average
@@ -58,8 +58,8 @@ Each stage depends on the results of the earlier ones.
 | | Amount |
 |---|---|
 | **Hard limit** | **$75.00** |
-| Spent | $72.83 |
-| Remaining | $2.17 |
+| Spent | $73.08 |
+| Remaining | $1.92 |
 
 Every paid step needs the project owner's approval, and every paid request passes through the [spending guard](../architecture/overview.md#spending-control).
 

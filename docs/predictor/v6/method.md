@@ -88,7 +88,7 @@ These are averages over both agents and four effects (x0.6, x1.0, x1.3 and x2.0)
 
 - **A few check jobs cannot measure rare, large variation.** In experiment 7, three of 90 jobs caused most of the variation between two identical runs, and the range was too narrow when the checks missed them.
 - **The range assumes that the classification is right.** The check jobs only find effects that most of them share. See the simulation below.
-- **For applications that send all requests in a rehearsal, step 4 alone may be sufficient.** Then the AI adds explanations and a second opinion, but no accuracy. In experiment 7, this was the case.
+- **For applications that send all requests in a rehearsal, step 4 alone may be sufficient.** Then the AI adds explanations and a second opinion, but no accuracy. In [experiment 7](../../experiments/07-code-impact/results.md), this was the case. In [experiment 8](../../experiments/08-agent-code-impact/results.md), it was also the case for an agent, once the rehearsal used its tools.
 - Static analysis understands functions in Python only. Calls through computed names are missed by it.
 - Execution paths come from simulated answers. Code that runs only after certain real answers does not appear.
 - Changes outside the code, such as a provider's model update, are not visible.

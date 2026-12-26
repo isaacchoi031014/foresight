@@ -43,7 +43,8 @@ The predictor works on job identifiers, estimates and measured costs. It contain
 | [`gateway.py`](../../src/foresight/gateway.py) | Local server between an external application and the provider |
 | [`runner.py`](../../src/foresight/runner.py), [`versions.py`](../../src/foresight/versions.py), [`app_config.py`](../../src/foresight/app_config.py) | Install each version, run its jobs and read its configuration |
 | [`confine.py`](../../src/foresight/confine.py) | Confines applications that run commands written by a model |
-| [`rehearsal.py`](../../src/foresight/rehearsal.py), [`simulated.py`](../../src/foresight/simulated.py) | Free runs against a simulated provider |
+| [`rehearsal.py`](../../src/foresight/rehearsal.py), [`simulated.py`](../../src/foresight/simulated.py) | Free runs against a simulated provider, which can also call an agent's tools |
+| [`recorded.py`](../../src/foresight/recorded.py) | Free runs that receive recorded real answers. Used in [experiment 8](../experiments/08-agent-code-impact/results.md) |
 | [`recorder.py`](../../src/foresight/recorder.py) | The only module that sends paid requests. Saves every answer |
 | [`ledger.py`](../../src/foresight/ledger.py) | Stores requests, answers and costs, and enforces the spending limit |
 | [`trace.py`](../../src/foresight/trace.py), [`importers/`](../../src/foresight/importers/) | The common format for jobs and requests, and readers for the ledger, OpenTelemetry and public datasets |
@@ -61,7 +62,7 @@ The predictor works on job identifiers, estimates and measured costs. It contain
 
 - **`apps/`** contains the configuration, job lists and driver scripts of the [external applications](external-apps.md).
 - **`src/test_app/`** contains the four applications of [experiment 1](../experiments/01-internal-apps/protocol.md).
-- **`src/validation/`** contains the commands for experiments 2 to 7 and for the comparison of version 3. Each experiment checks the data before any cost is shown, and checks or records the code version.
+- **`src/validation/`** contains the commands for experiments 2 to 8 and for the comparison of version 3. Each experiment checks the data before any cost is shown, and checks or records the code version.
 
 ## Spending control
 
@@ -107,4 +108,4 @@ A pull request would receive a comment like this one. The figures are invented:
 ## Open problems
 
 - **Safe replay** of agents whose tools act on real systems
-- **Automatic detection** of the AI calls affected by a code change, beyond the one application tested in [experiment 7](../experiments/07-code-impact/results.md)
+- **Automatic detection** of the AI calls affected by a code change, beyond the applications tested in experiments [7](../experiments/07-code-impact/results.md) and [8](../experiments/08-agent-code-impact/results.md)
