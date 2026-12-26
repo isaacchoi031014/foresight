@@ -28,6 +28,7 @@ This document records the main design decisions of Foresight, the alternatives c
 | [23](#23-prefer-free-replays-and-rehearsals-over-ai-analysis-to-detect-changed-requests) | Prefer free replays and rehearsals over AI analysis to detect changed requests | Prediction |
 | [24](#24-pause-research-and-build-the-product) | Pause research and build the product | Strategy |
 | [25](#25-deliver-the-first-product-as-a-github-action) | Deliver the first product as a GitHub Action | Product |
+| [26](#26-use-a-quick-check-of-30-jobs-by-default) | Use a quick check of 30 jobs by default | Product |
 
 ---
 
@@ -242,6 +243,14 @@ This document records the main design decisions of Foresight, the alternatives c
 - **Context:** The first version needs feedback from users, not central management. An Action needs no server, and code, records and API keys stay in the customer's GitHub environment.
 - **Alternative:** A GitHub App. It is installed with one click and can manage history across pull requests, but it needs a hosted service.
 - **Consequence:** Users add a workflow file and an API key themselves. An App can follow if there is demand. Pull requests from forks must not receive the key, because they contain code written by others.
+
+### 26. Use a quick check of 30 jobs by default
+**2026-12-26**
+
+- **Decision:** For each pull request, the report runs 30 jobs. It reports a large change, and calls a small one "no clear change". The precise mode, with at least 100 jobs, is used only on request.
+- **Context:** The first product should find pull requests that raise the cost a lot. In a [simulation with saved costs](../predictor/v2/quick-mode.md#evidence), 30 jobs pointed to an increase of 50% as clear or possible in 97% of samples, and to one of 20% in 78%. Without any change, a "clear increase" was reported in at most 5%.
+- **Alternative:** Always run at least 100 jobs. This is more precise, but costs about three times as much: about $2.50 to $9 instead of $0.75 to $2.60 for a code change in the applications of experiment 5.
+- **Consequence:** Small changes are not measured, and an increase of 20% can be missed in applications with uneven costs. The report must say so.
 
 ---
 
