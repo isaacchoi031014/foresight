@@ -37,6 +37,7 @@ from validation.impact_benchmark import Question, nothing, wilson
 
 EXPERIMENT = "agent-code-impact"
 HARD_CAP = "1.00"  # Dollars, for --ask.
+ORDERS = 5  # Further orders of the tools in the rehearsal that calls tools.
 # PaperQA registers a paper only if the answer to its first request looks like a citation.
 TOOL_REPLY = 'Doe, Jane. "A Study of Examples." Journal of Examples, 2020.'
 ORIGINALS = {
@@ -216,8 +217,9 @@ def run_versions(
     client = None
     if mode == "replay":
         client = RecordedClaude.load(paths.main_database, app, jobs)
-    if mode == "tools":
-        client = ToolCallingClaude(reply=TOOL_REPLY)
+    if mode.startswith("tools"):  # tools, or tools-1 and so on for another order.
+        order = int(mode.partition("-")[2] or 0)
+        client = ToolCallingClaude(reply=TOOL_REPLY, order=order)
     for commit in commits:
         try:
             rehearse(config, [f"c{commit[:12]}"], jobs, workers=WORKERS, client=client,
@@ -575,6 +577,29 @@ def tool_runs(paths: Paths, part: int, parts: int, say=print) -> None:
         say(f"part {part}: {number}/{len(commits)}")
 
 
+def tool_orders(paths: Paths, part: int, parts: int, say=print) -> str:
+    """Repeat it with other orders of the tools, for the asked pull requests of PaperQA."""
+    app = "paper-qa"
+    jobs = six_jobs(recorded_counts(paths.main_database, app))
+    chosen = [one for one in read_json(paths.plan)["chosen"] if one["app"] == app]
+    for order in range(1, ORDERS + 1)[part::parts]:
+        run_versions(paths, app, f"tools-{order}", versions_of(chosen), jobs,
+                     f"{app}--order{order}--0", say=say)  # fmt: skip
+    lines = []
+    for order in range(1, ORDERS + 1):
+        runs = runs_of(paths, app, "order", order)
+        if any(unusable(runs.get(c[:12]), jobs) for c in versions_of(chosen)):
+            lines.append(f"order {order}: not complete")
+            continue
+        seen = [(category(one), len(differs(runs[one["parent"][:12]], runs[one["commit"][:12]],
+                                            jobs))) for one in chosen]  # fmt: skip
+        hidden = [n for kind, n in seen if kind == "hidden"]
+        lines.append(f"order {order}: hidden {sum(map(bool, hidden))} of {len(hidden)}, jobs "
+                     f"{hidden}; false alarms {sum(n > 0 for kind, n in seen if kind == 'none')} of "
+                     f"{sum(kind == 'none' for kind, _ in seen)}")  # fmt: skip
+    return "\n".join(lines)
+
+
 def tool_report(paths: Paths) -> str:
     """Compare what this rehearsal shows with the truth. It decides nothing."""
     app = "paper-qa"
@@ -801,6 +826,7 @@ def main(argv: list[str] | None = None, *, project: Path = validation.PROJECT) -
     parser.add_argument("--more-jobs", metavar="PART/PARTS")
     parser.add_argument("--tools", metavar="PART/PARTS")
     parser.add_argument("--tools-report", action="store_true")
+    parser.add_argument("--tool-orders", metavar="PART/PARTS")
     parser.add_argument("--ask", action="store_true", help="PAID")
     parser.add_argument("--approved", help="dollars approved for --ask")
     parser.add_argument("--grade", action="store_true")
@@ -816,6 +842,11 @@ def main(argv: list[str] | None = None, *, project: Path = validation.PROJECT) -
         further_runs(paths, *map(int, chosen.more_jobs.split("/")))
     if chosen.tools:
         tool_runs(paths, *map(int, chosen.tools.split("/")))
+    if chosen.tool_orders:
+        text = tool_orders(paths, *map(int, chosen.tool_orders.split("/")))
+        print(text)
+        file = project / "data" / "results" / "agent-impact-tool-orders.txt"
+        file.write_text(text + "\n", encoding="utf-8")
     if chosen.tools_report:
         text = tool_report(paths)
         print(text)

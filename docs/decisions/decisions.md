@@ -154,8 +154,8 @@ This document records the main design decisions of Foresight, the alternatives c
 ### 23. Prefer free replays and rehearsals over AI analysis to detect changed requests
 **2026-12-26**
 
-- **Decision:** To find out whether a pull request changes requests, use the replay of recorded answers. If there are none, use a rehearsal whose simulated AI calls the agent's tools. The AI analysis remains a second opinion and an explanation.
-- **Context:** In [experiment 8](../experiments/08-agent-code-impact/results.md), the AI found all 5 changes in PaperQA that a basic rehearsal missed. The basic rehearsal had stopped at the first step. With simulated tool calls, it found the same 5 at no cost.
+- **Decision:** To find out whether a pull request changes requests, use the replay of recorded answers. If there are none, use rehearsals whose simulated AI calls the agent's tools in several orders. The AI analysis remains a second opinion and an explanation.
+- **Context:** In [experiment 8](../experiments/08-agent-code-impact/results.md), the AI found all 5 changes in PaperQA that a basic rehearsal missed. The basic rehearsal had stopped at the first step. With simulated tool calls, it found 3 to 5 of them at no cost, depending on the order of the calls.
 - **Alternative:** Rely on the AI alone. It was right in every case, but it judges code instead of observing requests, and the evidence covers only 19 pull requests.
 - **Consequence:** Each application needs a suitable simulated answer or recorded answers. Neither the replay nor the new rehearsal is part of the `predict` command yet.
 

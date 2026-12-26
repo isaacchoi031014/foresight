@@ -387,5 +387,8 @@ def test_the_simulated_agent_uses_every_tool_and_depends_only_on_the_first_messa
         ]
     assert inputs == {"search": {"query": "approach", "year": None}, "finish": {"ok": False}}
     assert client.create(**request).content[0].text == "Fine."  # The turns are used up.
+    first = {"messages": request["messages"][:1]}
+    names = {ToolCallingClaude(order=n).create(**request | first).content[0].name for n in range(9)}
+    assert names == {"search", "finish"}  # Another number gives another order.
     del request["tools"]
     assert client.create(**request).stop_reason == "end_turn"

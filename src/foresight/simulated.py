@@ -67,9 +67,13 @@ class ToolCallingClaude(SimulatedClaude):
     tools that are safe to call with meaningless arguments.
     """
 
-    def __init__(self, *, turns: int = 12, output_tokens: int = 200, reply: str | None = None):
+    def __init__(
+        self, *, turns: int = 12, order: int = 0, output_tokens: int = 200,
+        reply: str | None = None,
+    ):  # fmt: skip
         super().__init__(output_tokens=output_tokens, reply=reply)
         self.turns = turns
+        self.seed = f" order {order}" if order else ""  # Another random order of the tools.
 
     def create(self, **request) -> Message:
         message = super().create(**request)
@@ -82,7 +86,7 @@ class ToolCallingClaude(SimulatedClaude):
         order = sorted(
             tools,
             key=lambda tool: hashlib.sha256(
-                f"{' '.join(words)} {cycle} {tool['name']}".encode()
+                f"{' '.join(words)} {cycle} {tool['name']}{self.seed}".encode()
             ).hexdigest(),
         )
         schema = order[place].get("input_schema", {})

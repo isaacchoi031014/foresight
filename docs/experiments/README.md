@@ -28,7 +28,7 @@ Foresight has been tested in eight experiments. In each one, the method and pass
 
 **[7. Code impact analysis](07-code-impact/results.md)** (2026-12-26, $5.15) tested whether an AI can tell which commands of PR-Agent a pull request affects, and whether this improves predictions. The AI found all 13 affected commands and released 43 of 44 unaffected ones. The error fell from 4.7% to 2.0% and from 6.1% to 4.2%. **Not passed:** in the second comparison, the 90% range was right in only 69% of the repetitions instead of the required 85%. A free comparison of rehearsed requests was as accurate as the AI.
 
-**[8. Code impact analysis on agents](08-agent-code-impact/results.md)** (2026-12-26, $0.25) repeated the first question with PaperQA and gptme, whose later requests depend on real answers. **Criteria met:** in PaperQA, the AI found all 5 request changes that a basic rehearsal missed, and raised no false alarm for 12 other pull requests. However, a free rehearsal that uses the agent's tools, added afterward, found the same 5. gptme had no such case.
+**[8. Code impact analysis on agents](08-agent-code-impact/results.md)** (2026-12-26, $0.25) repeated the first question with PaperQA and gptme, whose later requests depend on real answers. **Criteria met:** in PaperQA, the AI found all 5 request changes that a basic rehearsal missed, and raised no false alarm for 12 other pull requests. However, a free rehearsal that uses the agent's tools, added afterward, found 3 to 5 of them, depending on the order of the tools. gptme had no such case.
 
 ## Conclusions
 
