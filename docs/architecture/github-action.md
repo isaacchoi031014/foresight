@@ -63,11 +63,63 @@ One run at a time for each pull request, and a running one is not cancelled: can
 
 GitHub's runners use Ubuntu. Confinement of applications that run commands written by a model uses macOS's `sandbox-exec`. On Linux, an application with a `sandbox_profile` is refused, and its jobs never run without confinement.
 
-## Not decided
+## Recorded costs
 
-- **Where recorded runs are kept** between workflow runs. A new runner has no database, so no run can be paid (the [spending guard](overview.md#spending-control) refuses a missing one) and no cost is predicted. The pull request still learns whether what is sent to the model changes.
-- **How the original's runs are made or refreshed,** also when the base branch is newer than the recorded version. A paid run without a saved run of the original ends with an error today, which would fail the job.
-- **The limit for a pull request.** `max-dollars` limits one attempt of one workflow run: a new run, and also a rerun, records its spending under another name and gets the full amount again.
+**Status: designed and statistically reviewed, not built.** This follows [decision 27](../decisions/decisions.md#27-record-the-originals-costs-once-and-again-only-when-they-are-out-of-date). Three commits matter:
+
+| Commit | Meaning |
+|---|---|
+| **R**, recorded | Where the costs of all jobs were measured |
+| **M**, merge base | Where the pull request starts |
+| **H**, head | The pull request's newest commit |
+
+### Recording
+
+A second workflow, started by hand on the default branch with a dollar limit, runs every job once on one commit: the newest, or one that is given. Starting it is the approval to pay.
+
+- The jobs run in a random order, with a seed derived from the commit. If the limit stops the recording, the finished jobs are then not only those that come first by name.
+- The database is always kept, also after an early stop. Starting the workflow again for the same commit runs only the missing jobs.
+- It is a workflow artifact, which GitHub deletes after at most 90 days.
+
+### Each pull request
+
+Every step is free except the last. The first one that fails ends the report with the check's finding and the reason why no cost is predicted.
+
+| Step | Condition to go on | Otherwise |
+|---|---|---|
+| **1. Check M to H** | Something changes, or could not be compared | "No change found" |
+| **2. Find the record** | There is one | How to record |
+| **3. Settings** | It was made with the current settings, commands and fingerprint files | A new recording helps only after the pull request is merged, if the pull request made that change |
+| **4. Coverage** | More than 80% of the current jobs have a usable recorded cost | Record again, or finish the recording |
+| **5. Check R to M** | R is M, or the record is confirmed (below) | Out of date, or cannot be confirmed |
+| **6. Paid sample on H** | | |
+
+If several records exist, the newest that passes steps 3 and 4 is used.
+
+**Confirming the record.** A pull request is blamed for earlier changes only through the jobs that are paid for. Exactly those must therefore be tested, before anything is paid:
+
+- Tested are all jobs of the paid sample, which is known in advance, and the 10 most expensive other recorded jobs. A list of up to 40 jobs, and any list in precise mode, is tested completely.
+- One changed job makes the record out of date. A job is never replaced, and the seed never changed, to avoid this.
+- A job that varies by itself counts as the same if one run of R and one of M sent exactly the same.
+- A job that ends with the same error on both versions and in the recording, after the same requests, counts as the same.
+- If the jobs still undecided hold more than 10% of the recorded cost of the tested jobs, the record cannot be confirmed. Otherwise they are named.
+
+**The prediction does not change.** Version 2 compares runs of H with the recorded runs of R. R stands for M in the tested jobs, which include every job that is paid for. If the configuration asks for rehearsals, the simple estimate uses M's in place of R's.
+
+**What the comment adds to a prediction:** the commit and date of the recording, how many jobs were tested against M, that the other jobs were not tested, that one recording serves all pull requests, and that a change at the provider since then is counted as if the pull request had caused it. From 80% to 90% coverage, the headline names the number of jobs. Both sides use current prices.
+
+**A warning for changed packages.** The check runs R again with today's packages. If R no longer sends what was stored when it was recorded, the comment warns that part of the difference may not come from the pull request.
+
+### Access to the record
+
+The database holds the requests and answers of all jobs. In a public repository, anyone signed in to GitHub can download artifacts, so recording is refused there unless it is explicitly allowed. A pull request uses only an artifact from the recording workflow on the default branch of the same repository, never one that a pull request or a fork has uploaded.
+
+### Limits
+
+- `max-dollars` applies to one attempt of one workflow run. A new commit or a rerun gets the full amount again, so many commits on one pull request add up.
+- **The errors of pull requests come in groups.** If a recording is low by chance, every pull request compared with it looks too expensive.
+- **A merged change in an untested job is not seen.** The percentage stays right for the sampled jobs, but the current cost in the table can be out of date.
+- Age alone does not make a record invalid. The comment shows it, and GitHub's 90 days set a limit.
 
 ## Not tested
 

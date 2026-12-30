@@ -4,7 +4,7 @@
 |---|---|
 | **Status** | Approved. The prediction engine, the integration with external applications and eight evaluations are complete |
 | **Last updated** | 2026-12-30 |
-| **Next step** | Step 3 of the [first product](#first-product): the GitHub Action. Its first part, the comment with the free check, is built. The next part, the cost prediction in the comment, needs a decision on how the original's costs are kept and refreshed. Research on the prediction method is paused until there is feedback from users |
+| **Next step** | Step 3 of the [first product](#first-product): the GitHub Action. Its first part, the comment with the free check, is built. The next part, the cost prediction in the comment, is [designed](../architecture/github-action.md#recorded-costs) and being built. Research on the prediction method is paused until there is feedback from users |
 
 ## Objective
 

@@ -29,6 +29,7 @@ This document records the main design decisions of Foresight, the alternatives c
 | [24](#24-pause-research-and-build-the-product) | Pause research and build the product | Strategy |
 | [25](#25-deliver-the-first-product-as-a-github-action) | Deliver the first product as a GitHub Action | Product |
 | [26](#26-use-a-quick-check-of-30-jobs-by-default) | Use a quick check of 30 jobs by default | Product |
+| [27](#27-record-the-originals-costs-once-and-again-only-when-they-are-out-of-date) | Record the original's costs once, and again only when they are out of date | Product |
 
 ---
 
@@ -251,6 +252,14 @@ This document records the main design decisions of Foresight, the alternatives c
 - **Context:** The first product should find pull requests that raise the cost a lot. In a [simulation with saved costs](../predictor/v2/quick-mode.md#evidence), 30 jobs pointed to an increase of 50% as clear or possible in 97% of samples, and to one of 20% in 78%. Without any change, a "clear increase" was reported in at most 5%.
 - **Alternative:** Always run at least 100 jobs. This is more precise, but costs about three times as much: about $2.50 to $9 instead of $0.75 to $2.60 for a code change in the applications of experiment 5. A change to a more expensive model costs more to check: $1.40 to $6.10 for 30 jobs.
 - **Consequence:** Small changes are not measured, and an increase of 20% can be missed in applications with uneven costs. The report must say so.
+
+### 27. Record the original's costs once, and again only when they are out of date
+**2026-12-30**
+
+- **Decision:** The customer records the cost of the whole job list once. Each pull request reuses this record as long as the free check finds that the code it starts from still sends the same to the model. Otherwise the comment says that the record is out of date and what the last recording cost, and predicts nothing. A person must start the new recording.
+- **Context:** A pull request must be compared with the code it starts from. An old record would blame it for changes that others have merged since.
+- **Alternatives:** Measure both versions for every pull request, which is always current but doubles the cost and needs another, untested estimator. Or never refresh the record, which is the cheapest but becomes wrong over time.
+- **Consequence:** A pull request normally costs one sample. Before anything is paid, the free check tests every job of the paid sample and the most expensive other jobs. It can miss a change in the remaining ones, which then makes the current cost out of date, but not the measured difference. The design is in [GitHub Action](../architecture/github-action.md#recorded-costs).
 
 ---
 
