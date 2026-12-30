@@ -2,7 +2,7 @@
 
 The action runs [`foresight report`](external-apps.md#one-report-for-a-pull-request) in the customer's own workflow and keeps the result as one comment on the pull request ([decision 25](../decisions/decisions.md#25-deliver-the-first-product-as-a-github-action)). It consists of [`action.yml`](../../action.yml) and an [example workflow](../examples/foresight-workflow.yml).
 
-**Status.** Built and tested with a local stand-in for GitHub and simulated AI replies. It has not run on GitHub. Until it is decided how recorded runs are kept, it answers with the free check only and pays nothing.
+**Status.** Built and tested with a local stand-in for GitHub and simulated AI replies. It has not run on GitHub. The commands for [recorded costs](#recorded-costs) are built, but the action does not use them yet, so it answers with the free check only and pays nothing.
 
 ## Setup
 
@@ -65,7 +65,7 @@ GitHub's runners use Ubuntu. Confinement of applications that run commands writt
 
 ## Recorded costs
 
-**Status: designed and statistically reviewed, not built.** This follows [decision 27](../decisions/decisions.md#27-record-the-originals-costs-once-and-again-only-when-they-are-out-of-date). Three commits matter:
+**Status: the commands are built and tested with simulated replies. The workflow files and the keeping of the record as an artifact are not.** This follows [decision 27](../decisions/decisions.md#27-record-the-originals-costs-once-and-again-only-when-they-are-out-of-date). Three commits matter:
 
 | Commit | Meaning |
 |---|---|
@@ -73,12 +73,25 @@ GitHub's runners use Ubuntu. Confinement of applications that run commands writt
 | **M**, merge base | Where the pull request starts |
 | **H**, head | The pull request's newest commit |
 
+### Commands
+
+```bash
+python -m foresight record --config FILE --commit COMMIT --paid --approved-dollars X --experiment NAME [--new-database]
+python -m foresight report --config FILE --recorded --head COMMIT --merge-base COMMIT
+```
+
+`record` runs the version `recorded`, a reserved name, with the shared settings (`[env]`), and prints the number of usable jobs, the cost, and whether it stopped early. Its exit code is 0 only if no job was left out and more than 80% have a usable cost. `report --recorded` takes the steps below and takes the usual options of [`report`](external-apps.md#one-report-for-a-pull-request). A missing or unusable record is "no result" (exit code 1), also without a database and with `--paid`. The configuration needs no `[versions]`.
+
+`--new-database` starts the main database on a new machine. Only `record` has it, and it is refused if the database exists, so it cannot replace a record of spending. A database that it starts knows of no earlier spending: the $75 limit counts from there.
+
 ### Recording
 
 A second workflow, started by hand on the default branch with a dollar limit, runs every job once on one commit: the newest, or one that is given. Starting it is the approval to pay.
 
 - The jobs run in a random order, with a seed derived from the commit. If the limit stops the recording, the finished jobs are then not only those that come first by name.
-- The database is always kept, also after an early stop. Starting the workflow again for the same commit runs only the missing jobs.
+- The database is always kept, also after an early stop. Starting the workflow again for the same commit runs only the missing jobs. The amount approved covers everything recorded under one `--experiment` name, earlier starts included.
+- The recording and the runs of a pull request set `PYTHONHASHSEED=0`, as the free check does, so that sets are listed in the same order in the recorded and in the replayed requests. Other commands are unchanged.
+- The recording also stores the list of jobs that it set out to run. An added or changed job can thereby be told from a job that did not finish.
 - It is a workflow artifact, which GitHub deletes after at most 90 days.
 
 ### Each pull request
@@ -89,12 +102,27 @@ Every step is free except the last. The first one that fails ends the report wit
 |---|---|---|
 | **1. Check M to H** | Something changes, or could not be compared | "No change found" |
 | **2. Find the record** | There is one | How to record |
-| **3. Settings** | It was made with the current settings, commands and fingerprint files | A new recording helps only after the pull request is merged, if the pull request made that change |
+| **3. Settings** | It was made with M's `[env]` and the pull request's commands and fingerprint files | A new recording helps only after the pull request is merged, if the pull request made that change |
 | **4. Coverage** | More than 80% of the current jobs have a usable recorded cost | Record again, or finish the recording |
 | **5. Check R to M** | R is M, or the record is confirmed (below) | Out of date, or cannot be confirmed |
 | **6. Paid sample on H** | | |
 
-If several records exist, the newest that passes steps 3 and 4 is used.
+If several records exist, the newest that passes steps 3 and 4 is used. If none passes, the reason given is that of the newest one made with these, or else of the newest one.
+
+A reason names a cause only if it is known:
+
+- **The pull request** is named for changed settings only if its commands or fingerprint files differ from M's, and for a changed list only if a new recording on the default branch could not help: the jobs that it added or changed leave 80% or less, or more than 80% of the others are covered. A moved `[jobs]` table leaves this unknown.
+- **A model without a listed price** that the pull request sets in `[env]` is named as the reason, and nothing is paid. Other values of settings are not shown.
+- **Other merged changes** are named, and a new recording asked for, only if R lies before M.
+- **If R does not lie before M**, for example because it was recorded after the pull request's branch was started, the comment says that bringing the branch up to date may help.
+- **If either cannot be told,** the comment states only the difference.
+
+The comment differs from the table above in two further cases:
+
+- **The missing jobs cannot be completed,** because they ended without a cost and are not run again. The comment asks for a new recording instead.
+- **No price is listed for a model of the record.** The comment says so.
+
+With `--explain`, the AI is asked only if a cost can be predicted, so that nothing is paid in a refusal.
 
 **Confirming the record.** A pull request is blamed for earlier changes only through the jobs that are paid for. Exactly those must therefore be tested, before anything is paid:
 
@@ -102,7 +130,10 @@ If several records exist, the newest that passes steps 3 and 4 is used.
 - One changed job makes the record out of date. A job is never replaced, and the seed never changed, to avoid this.
 - A job that varies by itself counts as the same if one run of R and one of M sent exactly the same.
 - A job that ends with the same error on both versions and in the recording, after the same requests, counts as the same.
-- If the jobs still undecided hold more than 10% of the recorded cost of the tested jobs, the record cannot be confirmed. Otherwise they are named.
+- If the jobs still undecided hold more than 10% of the recorded cost of all tested jobs, or those of the paid sample hold more than 10% of the sample's recorded cost, the record cannot be confirmed. Otherwise they are named.
+- If R is M, there is nothing to confirm. R is replayed only for the warning about changed packages, and no job leads to a refusal.
+
+**Settings that the pull request changes are measured.** M runs with the `[env]` of the configuration file as it was at M, read with `git`, and H with its own. The record must fit M's `[env]`, so a pull request that changes, for example, the model is compared like any other change, and the changed file is not named if only `[env]` or `[versions]` differs. Commands, jobs, fingerprint files and limits are those of the pull request for all versions. If the file cannot be read at M, M runs with H's `[env]`.
 
 **The prediction does not change.** Version 2 compares runs of H with the recorded runs of R. R stands for M in the tested jobs, which include every job that is paid for. If the configuration asks for rehearsals, the simple estimate uses M's in place of R's.
 
@@ -119,6 +150,9 @@ The database holds the requests and answers of all jobs. In a public repository,
 - `max-dollars` applies to one attempt of one workflow run. A new commit or a rerun gets the full amount again, so many commits on one pull request add up.
 - **The errors of pull requests come in groups.** If a recording is low by chance, every pull request compared with it looks too expensive.
 - **A merged change in an untested job is not seen.** The percentage stays right for the sampled jobs, but the current cost in the table can be out of date.
+- **The $75 limit counts per database.** Each pull request starts from the recorded database and its own payments are not carried on, so the limit does not add up over pull requests.
+- **`PYTHONHASHSEED=0` removes noise,** but a pull request that fixes a random order does not show the saving.
+- **Driver files that are not in `fingerprint_files`** are not part of the record's settings.
 - Age alone does not make a record invalid. The comment shows it, and GitHub's 90 days set a limit.
 
 ## Not tested

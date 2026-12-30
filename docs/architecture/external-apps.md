@@ -46,6 +46,8 @@ Set `simulated_tools = true` only for an application whose tools are safe to cal
 uv run python -m foresight report --config apps/pr-agent.toml --original original --changed prompt-change
 ```
 
+`report --recorded` compares the pull request with [recorded costs](github-action.md#recorded-costs) instead of a version of the configuration, and `record` measures them.
+
 `report` joins the check and the prediction into one Markdown comment (`--json`, `--markdown`). The original is a version named in the configuration. The changed one is another (`--changed NAME`), or a commit with the original's settings (`--head COMMIT`, a full hash). With `--head`, `--merge-base COMMIT` names the pull request's merge base; the comment then warns about [what the comparison leaves out](github-action.md#what-is-compared). The command does not post the comment; the [GitHub Action](github-action.md) does.
 
 1. It runs the check. If every tested job sends the same, no sample runs, unless the AI (`--explain`) expects a change. Neither runs if every tested job fails on the changed version only and the answer cannot be the cause: it sent no request at all, or real recorded answers were replayed and it sent no request that the original had not sent.

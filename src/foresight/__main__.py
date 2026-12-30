@@ -8,6 +8,8 @@
     uv run python -m foresight check --config FILE --base COMMIT --head COMMIT
     uv run python -m foresight report --config FILE --original NAME --changed NAME
     uv run python -m foresight report --config FILE --original NAME --head COMMIT
+    uv run python -m foresight record --config FILE --commit COMMIT --paid ...
+    uv run python -m foresight report --config FILE --recorded --head COMMIT --merge-base COMMIT
 
 For the GitHub Action (action.yml):
 
@@ -28,11 +30,13 @@ from fnmatch import fnmatchcase
 from pathlib import Path
 
 from foresight import app_config, check_report, github_comment, pr_report, verdict, versions
+from foresight import confine, recording
 from foresight import ledger as ledger_module
 from foresight.app_predict import predict, report_text
 from foresight.check import (
     CHANGED,
     DEFAULT_JOBS,
+    ENV_DEFAULTS,
     NO_CHANGE,
     check,
     recorded_runs,
@@ -79,6 +83,9 @@ def main(argv: list[str] | None = None, *, apps_root: Path | str = versions.DEFA
     except (ValueError, versions.VersionError) as error:
         print(f"Error: {error}")
         return 2
+    except sqlite3.DatabaseError as error:
+        print(f"Error: a database cannot be read or used: {without_secrets(str(error))}")
+        return 1
     except KeyboardInterrupt:
         print("Interrupted.")
         return 130
@@ -132,6 +139,7 @@ def _parser() -> argparse.ArgumentParser:
     practice.set_defaults(simulated=False)
     _check_parser(commands)
     _report_parser(commands, shared)
+    _record_parser(commands)
     _github_parsers(commands)
     return parser
 
@@ -157,7 +165,9 @@ def _check_parser(commands) -> None:
 
 def _report_parser(commands, shared) -> None:
     report = commands.add_parser("report", parents=[shared], help="check and predict, as a comment")
-    report.add_argument("--original", required=True, help="a version of the configuration")
+    report.add_argument("--original", help="a version of the configuration")
+    report.add_argument("--recorded", action="store_true",
+                        help="compare with the recorded costs, not with a version")  # fmt: skip
     changed = report.add_mutually_exclusive_group(required=True)
     changed.add_argument("--changed", help="a version of the configuration")
     changed.add_argument("--head", help="a full commit hash, with the original's settings")
@@ -173,6 +183,19 @@ def _report_parser(commands, shared) -> None:
     report.add_argument("--rehearsal-db", help="default: data/rehearsal.db")
     report.add_argument("--json", help="default: data/results/report.json")
     report.add_argument("--markdown", help="default: data/results/report.md")
+
+
+def _record_parser(commands) -> None:
+    record = commands.add_parser("record", help="measure every job once on a commit")
+    record.add_argument("--config", required=True, help="the application's TOML file")
+    record.add_argument("--commit", required=True, help="a full commit hash")
+    record.add_argument("--workers", type=int, default=MAX_WORKERS)
+    record.add_argument("--paid", action="store_true", help="allow real, paid requests")
+    record.add_argument("--approved-dollars", help="the amount approved for this experiment")
+    record.add_argument("--experiment", help="the name the spending is recorded under")
+    record.add_argument("--new-database", action="store_true",
+                        help="start the main database; refused if there is one")  # fmt: skip
+    record.set_defaults(simulated=False, db=None)
 
 
 def _github_parsers(commands) -> None:
@@ -247,13 +270,15 @@ def _recorder(args, config) -> tuple[Recorder, Ledger]:
     if args.paid and not (args.approved_dollars and args.experiment):
         raise ValueError("--paid needs --approved-dollars and --experiment.")
     database = ledger_module.DEFAULT_PATH
-    if not database.exists():
+    # Only record has this option, and it refuses it if the database exists.
+    new = getattr(args, "new_database", False)
+    if not database.exists() and not new:
         # A new, empty ledger would forget all earlier spending.
         if args.paid or not getattr(args, "allow_missing_database", False):
             raise ValueError(f"The main database is missing: {database}")
         print("There is no database of recorded runs. Nothing can be paid or predicted.")
         database = Path(tempfile.mkdtemp(prefix="foresight-none-")) / "empty.db"
-    if args.paid and not _has_requests(ledger_module.DEFAULT_PATH):
+    if args.paid and not new and not _has_requests(ledger_module.DEFAULT_PATH):
         raise ValueError(
             f"{ledger_module.DEFAULT_PATH} has no recorded request, so it does not hold the "
             "earlier spending. Restore the real ledger before paying for anything."
@@ -335,6 +360,56 @@ def _check(args, apps_root) -> int:
     return 0 if result["verdict"] in (CHANGED, NO_CHANGE) else 1
 
 
+def _record(args, apps_root) -> int:
+    """Run every job once on one commit, and keep the runs in the main database."""
+    if not (args.paid and args.approved_dollars and args.experiment):
+        raise ValueError("record measures real costs. Give --paid, --approved-dollars and "
+                         "--experiment.")  # fmt: skip
+    if not 1 <= args.workers <= MAX_WORKERS:
+        raise ValueError(f"--workers must be from 1 to {MAX_WORKERS}.")
+    database = ledger_module.DEFAULT_PATH
+    if args.new_database and database.exists():
+        raise ValueError(f"--new-database is refused, because there is a database: {database}")
+    config = app_config.load(args.config, versions_required=False)
+    config = recording.with_recorded(config, args.commit)
+    config.job_files()
+    if config.sandbox_profile and not confine.available():
+        raise ValueError(confine.UNAVAILABLE)
+    # Before a database is started: a commit that cannot be installed leaves none behind.
+    versions.prepare(config, recording.RECORDED, apps_root)
+    recorder, ledger = _recorder(args, config)
+    try:
+        used = ledger.amount_used(args.experiment)
+        with database_lock(ledger.path), Gateway(recorder) as gateway:
+            runner = Runner(config, gateway, ledger.path, apps_root=apps_root,
+                            env_defaults=ENV_DEFAULTS)  # fmt: skip
+            batch = recording.record(config, runner, workers=args.workers)
+        spent = ledger.amount_used(args.experiment) - used
+    finally:
+        ledger.close()
+        if not _has_requests(ledger.path):
+            print(f"No request was sent. {ledger.path} holds no spending, so it cannot be "
+                  "used for another paid run: move it away before starting again.")  # fmt: skip
+    usable = recorded_runs(config, recording.RECORDED, ledger.path)
+    total = len(config.job_files())
+    found = next((one for one in recording.records(config.name, ledger.path)
+                  if one.label == config.label(recording.RECORDED)), None)  # fmt: skip
+    for job, run in sorted(batch.runs.items()):
+        if job not in usable or run.problem:
+            print(f"{job}: {run.problem or 'did not finish'}")
+    print(f"Recorded at {args.commit}: {len(usable)} of {total} jobs have a usable cost.")
+    print(f"Newly spent: {format_dollars(spent)}. All runs of this recording: "
+          f"{format_dollars(found.spent if found else 0)}.")  # fmt: skip
+    if batch.stopped or batch.not_started:
+        print(f"THE RECORDING STOPPED EARLY: {batch.stopped}. "
+              f"{len(batch.not_started)} jobs were not started. Start it again for the same "
+              "commit; only the missing jobs are run.")  # fmt: skip
+    if 5 * len(usable) <= 4 * total:
+        print("It cannot be used yet: more than 80% of the jobs need a usable cost.")
+        return 1
+    return 1 if batch.stopped or batch.not_started else 0
+
+
 def _report(args, apps_root) -> int:
     """Check the change, predict its cost if something may differ, and write one comment."""
     if args.simulated or args.db:
@@ -343,13 +418,28 @@ def _report(args, apps_root) -> int:
         raise ValueError(f"--workers must be from 1 to {MAX_WORKERS}.")
     if args.seed is not None and args.seed < 0:
         raise ValueError("--seed cannot be negative.")
-    config = app_config.load(args.config)
+    if args.recorded:
+        if args.original or args.changed or not (args.head and args.merge_base):
+            raise ValueError("--recorded needs --head and --merge-base, and no version.")
+        if args.run != 1:
+            raise ValueError("--recorded compares with run 1 only.")
+    elif not args.original:
+        raise ValueError("Give --original or --recorded.")
+    config = app_config.load(args.config, versions_required=not args.recorded)
     if args.merge_base is not None:
         if not args.head:
             raise ValueError("--merge-base is only for --head.")
         if not app_config.is_commit(args.merge_base):
             raise ValueError("--merge-base must be a full 40-character commit hash.")
-    if args.head:
+    then = None
+    if args.recorded:
+        # The merge base has its own [env], so that a change of it is measured.
+        then = recording.at_commit(config, Path(args.config), args.merge_base)
+        env = config.shared_env if then.env is None else then.env
+        config = config.with_commits({recording.MERGE_BASE: args.merge_base}, env=env)
+        config = config.with_commits({recording.HEAD: args.head})
+        args.original, args.changed = recording.MERGE_BASE, recording.HEAD
+    elif args.head:
         if args.original == "head":
             raise ValueError("The original version cannot be named head here.")
         settings = config.version(args.original).env
@@ -366,8 +456,24 @@ def _report(args, apps_root) -> int:
     if seed is None:
         seed = int(hashlib.sha256(config.label(args.changed).encode()).hexdigest()[:8], 16)
 
-    pull_request = _pull_request(args, config) if args.head else None
-    no_records = (args.allow_missing_database and not args.paid
+    pull_request = _pull_request(args, config, then) if args.head else None
+    info, replayed = None, None
+    if args.recorded:
+        main = ledger_module.DEFAULT_PATH
+        if not (main.exists() and _has_requests(main)):
+            # Without a record there is nothing to pay for. This is no wrong use.
+            args.paid, args.allow_missing_database = False, True
+        # With [jobs] moved, the changed files do not show which jobs it changed.
+        changed_jobs = None if then.jobs_moved else pull_request["changed_jobs"]
+        config, info = recording.select(
+            config, main, then=then, env=config.version(recording.MERGE_BASE).env,
+            changed_jobs=None if changed_jobs is None else {Path(f).name for f in changed_jobs},
+            all_jobs_checked=not pull_request["unchecked"],
+        )  # fmt: skip
+        # The check replays the record's answers if it was made with these settings.
+        fits = info.get("settings_fit") and info["refusal"] != recording.UNPRICED
+        replayed = recording.RECORDED if fits else None
+    no_records = (not args.recorded and args.allow_missing_database and not args.paid
                   and not ledger_module.DEFAULT_PATH.exists())  # fmt: skip
     # Set up first, so that wrong payment options are reported before any work.
     recorder, ledger = _recorder(args, config)
@@ -375,30 +481,60 @@ def _report(args, apps_root) -> int:
     # Taken before anything can be paid. Other commands record under other names.
     used = ledger.amount_used(recorder.experiment)
     try:
-        if args.paid and not recorded_runs(config, args.original, ledger.path, args.run):
+        if args.paid and not args.recorded and not recorded_runs(
+            config, args.original, ledger.path, args.run
+        ):
             raise ValueError(
                 f"No job has a saved run of {args.original!r} that counts (run {args.run}). "
                 "Run the original version first. Nothing was run."
             )
         checked = check(
             config, args.original, args.changed, jobs=args.jobs, database=args.check_db,
-            apps_root=apps_root, workers=args.workers, say=print,
+            apps_root=apps_root, workers=args.workers, say=print, recorded_version=replayed,
         )  # fmt: skip
         # A version that fails in every job would only look cheap, at a price.
         broken = pr_report.changed_always_fails(checked)
-        if args.explain and not checked["problem"] and not broken:
+        inputs, refused = None, None
+        may_sample = checked["verdict"] != NO_CHANGE or args.explain
+        unpriced = recording.new_model(config) if args.recorded and may_sample else None
+        if unpriced:
+            refused = recording.NEW_MODEL
+            info = info | unpriced | {"refusal": refused}
+            if unpriced["model"] is None:  # The gateway's refusal quotes the value.
+                value = repr(config.version(recording.HEAD).env[unpriced["setting"]])
+                for job in checked["jobs"].values():
+                    job["errors"] = [e.replace(value, "'...'") for e in job["errors"]]
+        elif args.recorded and not broken and may_sample:
+            if info["refusal"] is None:
+                info, inputs = recording.confirm(
+                    config, info, ledger.path, seed=seed,
+                    quick_jobs=pr_report.QUICK_JOBS if args.mode == pr_report.QUICK else None,
+                    check_database=args.check_db, rehearsal_database=args.rehearsal_db,
+                    apps_root=apps_root, workers=args.workers, say=print,
+                )  # fmt: skip
+            refused = info["refusal"]
+            if refused:
+                info = recording.locate(config, info, apps_root)
+        # Nothing at all is paid if the cost cannot be predicted.
+        if args.explain and not checked["problem"] and not broken and not refused:
             repository = Path(apps_root) / config.name / "source.git"
             checked["ai"] = explain(recorder, config, checked, repository)
         expected = (checked.get("ai") or {}).get("expects_change") is True
         sample = not broken and (checked["verdict"] != NO_CHANGE or expected)
-        if sample and no_records:
+        if refused and (sample or unpriced and checked["verdict"] != NO_CHANGE):
+            problem = f"no prediction: {refused}"
+        elif sample and no_records:
             problem = "there are no recorded runs"
         elif sample:
             try:
                 with database_lock(ledger.path), Gateway(recorder) as gateway:
+                    runner = Runner(
+                        config, gateway, ledger.path, apps_root=apps_root,
+                        env_defaults=ENV_DEFAULTS if args.recorded else None,
+                    )  # fmt: skip
                     report = predict(
-                        config, Runner(config, gateway, ledger.path, apps_root=apps_root),
-                        original=args.original, changed=args.changed, run_number=args.run,
+                        config, runner, inputs=inputs, changed=args.changed, run_number=args.run,
+                        original=recording.RECORDED if args.recorded else args.original,
                         workers=args.workers, seed=seed, rehearsal_database=args.rehearsal_db,
                         max_jobs=pr_report.QUICK_JOBS if args.mode == pr_report.QUICK else None,
                     )  # fmt: skip
@@ -432,17 +568,24 @@ def _report(args, apps_root) -> int:
                     spent=spent, seed=seed, seed_by_hand=args.seed is not None,
                     pull_request=pull_request, no_records=no_records,
                     settings=sorted(config.version(args.changed).env),
+                    recorded=info if problem or report else None,
                 )  # fmt: skip
             record = {"result": result, "mode": args.mode, "seed": seed, "problem": problem,
                       "newly_spent": spent, "check": checked, "cost": report,
-                      "pull_request": pull_request}  # fmt: skip
+                      "pull_request": pull_request, "recorded": info}  # fmt: skip
             written = _write(comment, pr_report.cleaned(record), json_file, markdown_file)
     return 1 if result == verdict.NO_RESULT or not written else 0
 
 
-def _pull_request(args, config) -> dict:
+def _pull_request(args, config, then=None) -> dict:
     """Say what the comparison of a pull request's head with the original leaves out."""
     found = {"merge_base": args.merge_base, "changed_files": None, "unchecked": False}
+    if args.recorded:
+        old, new = (config.version(n).env for n in (recording.MERGE_BASE, recording.HEAD))
+        found["changed_settings"] = sorted(
+            name for name in old.keys() | new.keys() if old.get(name) != new.get(name)
+        )
+        found["changed_jobs"] = None
     compared = args.merge_base and versions.compared_files(config.folder, args.merge_base, args.head)
     if not compared:
         return found
@@ -458,7 +601,16 @@ def _pull_request(args, config) -> dict:
     watched = {*named, *jobs, *(file.resolve() for file in [*named, *jobs]), *folders}
     watched |= {file for file in differ
                 if file.parent in folders and fnmatchcase(file.name, config.jobs_pattern)}  # fmt: skip
+    if then and then.only_settings_differ:
+        # The merge base ran with its own [env], so this change of the file is measured.
+        watched -= {given, given.resolve()}
     found["changed_files"] = sorted(str(file.relative_to(top)) for file in differ & watched)
+    # A recording depends on the jobs and on the rest, the settings, in different ways.
+    inputs = folders | set(jobs) | {file.resolve() for file in jobs}
+    of_jobs = {file for file in differ & watched if file in inputs
+               or (file.parent in folders and fnmatchcase(file.name, config.jobs_pattern))}  # fmt: skip
+    if args.recorded:
+        found["changed_jobs"] = sorted(str(file.relative_to(top)) for file in of_jobs)
     # Outside the repository or not committed: no commit can show a change.
     found["unchecked"] = not config.jobs_folder.is_relative_to(top) or any(
         file.resolve() not in tracked for file in [*named, *jobs]
@@ -524,6 +676,8 @@ def _command(args, apps_root) -> int:
         return _check(args, apps_root)
     if args.command == "report":
         return _report(args, apps_root)
+    if args.command == "record":
+        return _record(args, apps_root)
     if args.command == "seed":
         if not args.repository:
             raise ValueError("Give --repository.")

@@ -5,11 +5,14 @@ improves the simple estimates. predictor_v2 then chooses jobs, which are run on
 the changed version until the prediction is close enough.
 """
 
+from dataclasses import dataclass
 from pathlib import Path
 
 import numpy as np
 
+from foresight import versions
 from foresight.app_config import AppConfig
+from foresight.predictor import JobEstimate
 from foresight.predictor_v2 import (
     DEFAULT_MAX_JOBS,
     StepRun,
@@ -28,30 +31,43 @@ from foresight.runner import (
 )
 
 
-def predict(
+@dataclass(frozen=True)
+class Inputs:
+    """Everything that decides which jobs are sampled, fixed before anything is paid."""
+
+    originals: dict[str, SavedRun]  # The original's run of each job that has one.
+    not_covered: list[dict]
+    model_changes: dict[str, str]
+    use_rehearsal: bool
+    estimates: list[JobEstimate]
+    rules: dict[str, str]
+
+
+def prepare(
     config: AppConfig,
-    runner: Runner,
+    database: Path,
     *,
     original: str,
     changed: str,
     run_number: int = 1,
     workers: int = MAX_WORKERS,
-    seed: int = 0,
     use_rehearsal: bool = True,
     rehearsal_database: Path | str | None = None,
-    max_jobs: int | None = None,
-) -> dict:
-    """Run a sample of jobs on the changed version and return the prediction.
+    apps_root: Path | str = versions.DEFAULT_ROOT,
+    rehearsal_original: str | None = None,
+) -> Inputs:
+    """Read the original's runs and give each job its simple estimate. It costs nothing.
 
-    max_jobs limits the sample.
+    rehearsal_original names a version to rehearse in place of the original.
     """
-    old_label, label = config.label(original), config.label(changed)
+    before = rehearsal_original or original
+    old_label = config.label(original)
     files = config.job_files()
     originals: dict[str, SavedRun] = {}
     not_covered = []
     for job in files:
-        run = find_run(runner.database, config.name, old_label, job, run_number)
-        saved = saved_run(runner.database, run) if run else None
+        run = find_run(database, config.name, old_label, job, run_number)
+        saved = saved_run(database, run) if run else None
         changed_input = run is not None and run.input_hash != file_hash(files[job])
         if saved and saved.counts and not changed_input:
             originals[job] = saved
@@ -67,7 +83,10 @@ def predict(
             "Run the original version first."
         )
 
-    model_changes = changed_models(config, original, changed)
+    # A recorded run is of another commit than the merge base, whose settings count.
+    model_changes = changed_models(
+        config, before, changed, any_commit=rehearsal_original is not None
+    )  # fmt: skip
     used = {call.model for saved in originals.values() for call in saved.trace.calls}
     model_changes = {old: new for old, new in model_changes.items() if old in used}
     input_hashes = {job: saved.run.input_hash for job, saved in originals.items()}
@@ -75,13 +94,45 @@ def predict(
     use_rehearsal = use_rehearsal and config.rehearsal
     if use_rehearsal:
         rehearsals = rehearse(
-            config, [original, changed], list(originals), database=rehearsal_database,
-            apps_root=runner.apps_root, workers=workers, input_hashes=input_hashes,
+            config, [before, changed], list(originals), database=rehearsal_database,
+            apps_root=apps_root, workers=workers, input_hashes=input_hashes,
         )
     # Fixed before any cost of the changed version is read.
     estimates, rules = simple_estimates(
-        originals, rehearsals.get(original, {}), rehearsals.get(changed, {}), model_changes, PRICES
+        originals, rehearsals.get(before, {}), rehearsals.get(changed, {}), model_changes, PRICES
     )
+    return Inputs(originals, not_covered, model_changes, use_rehearsal, estimates, rules)
+
+
+def predict(
+    config: AppConfig,
+    runner: Runner,
+    *,
+    original: str,
+    changed: str,
+    run_number: int = 1,
+    workers: int = MAX_WORKERS,
+    seed: int = 0,
+    use_rehearsal: bool = True,
+    rehearsal_database: Path | str | None = None,
+    max_jobs: int | None = None,
+    inputs: "Inputs | None" = None,
+) -> dict:
+    """Run a sample of jobs on the changed version and return the prediction.
+
+    max_jobs limits the sample. inputs are what prepare() already gave, so that the
+    sample is exactly the one that the caller saw.
+    """
+    label = config.label(changed)
+    found = inputs or prepare(
+        config, runner.database, original=original, changed=changed, run_number=run_number,
+        workers=workers, use_rehearsal=use_rehearsal, rehearsal_database=rehearsal_database,
+        apps_root=runner.apps_root,
+    )  # fmt: skip
+    originals, estimates, rules = found.originals, found.estimates, found.rules
+    not_covered, model_changes = found.not_covered, found.model_changes
+    use_rehearsal = found.use_rehearsal
+    input_hashes = {job: saved.run.input_hash for job, saved in originals.items()}
 
     changed_runs: dict[str, SavedRun] = {}
     not_started: list[str] = []
@@ -261,10 +312,15 @@ def report_text(report: dict) -> str:
     return "\n".join(lines)
 
 
-def changed_models(config: AppConfig, original: str, changed: str) -> dict[str, str]:
-    """Return old model -> new model, if a model setting is the only change."""
+def changed_models(
+    config: AppConfig, original: str, changed: str, *, any_commit: bool = False
+) -> dict[str, str]:
+    """Return old model -> new model, if a model setting is the only change.
+
+    With any_commit, only the settings are compared, and the code may differ too.
+    """
     old, new = config.version(original), config.version(changed)
-    if old.commit != new.commit or set(old.env) != set(new.env):
+    if (old.commit != new.commit and not any_commit) or set(old.env) != set(new.env):
         return {}
     changes = {}
     for name, value in old.env.items():

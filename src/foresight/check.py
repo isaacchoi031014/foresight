@@ -43,6 +43,7 @@ ENV_DEFAULTS = {"PYTHONHASHSEED": "0"}
 SAME, CHANGED, UNDECIDABLE, FAILED = "same", "changed", "undecidable", "failed"
 NO_CHANGE, PARTLY, NOT_CHECKED = "no change found", "partly checked", "could not be checked"
 REPLAY, REHEARSAL, TOOLS = "replay", "rehearsal", "rehearsal with tool calls"
+VARIES = "runs of one version differ"  # Why a job is undecidable.
 
 
 def default_database() -> Path:
@@ -267,7 +268,7 @@ def judge(before: list[Outcome], after: list[Outcome], job: str) -> dict:
         "new_requests": bool(new_texts - old_texts),
         "any_request": bool(new_texts),
     }
-    unstable = found | {"verdict": UNDECIDABLE, "reason": "runs of one version differ"}
+    unstable = found | {"verdict": UNDECIDABLE, "reason": VARIES}
 
     def differs_by_itself(runs: list[Outcome]) -> bool:
         return any(one.requests[job] != runs[0].requests[job] for one in runs)

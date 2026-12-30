@@ -7,9 +7,9 @@ of a month. Untrusted text appears only as code (check_report.quoted).
 
 import re
 
-from foresight import check, check_report, verdict
+from foresight import check, check_report, recording, verdict
 from foresight.check_report import SHOWN_JOBS, quoted
-from foresight.prices import format_dollars
+from foresight.prices import PRICES_CHECKED_ON, format_dollars
 from foresight.redact import without_secrets
 
 QUICK, PRECISE = "quick", "precise"
@@ -77,6 +77,7 @@ def markdown(
     pull_request: dict | None = None,
     no_records: bool = False,
     settings: list[str] = (),
+    recorded: dict | None = None,
 ) -> str:
     """Write the comment. report is None if no sample ran, problem says why if it should have.
 
@@ -84,11 +85,21 @@ def markdown(
     merge base and the changed configuration files, each None if not known, and whether
     some files could not be compared. settings are the names of the changed version's.
     no_records says that no sample could run, because nothing was ever recorded.
+    recorded is what recording.py found out, if the costs compared with were recorded.
     """
     checked, report, problem = cleaned(checked), cleaned(report), cleaned(problem)
+    recorded = cleaned(recorded)
     found = _compared(checked, pull_request)
-    lines = [_headline(checked, report, problem, mode, spent, found, no_records), ""]
-    lines += _not_compared(checked, cleaned(pull_request))
+    if recorded and recorded["refusal"]:
+        lines = [_no_prediction(checked, recorded, found), ""]
+    else:
+        headline = _headline(checked, report, problem, mode, spent, found, no_records)
+        if recorded and report and 10 * report["jobs_in_list"] <= 9 * _all_jobs(report):
+            headline += (f" This covers {report['jobs_in_list']} of the {_all_jobs(report)} "
+                         "jobs in the list.")  # fmt: skip
+        lines = [headline, ""]
+    predicted = bool(report) and report["predicted_total"] is not None
+    lines += _not_compared(checked, cleaned(pull_request), predicted)
     if report:
         lines += _stopped_early(report)
     lines += [
@@ -104,6 +115,8 @@ def markdown(
             if estimated and crashed(report) and judged(report).result == verdict.NO_RESULT:
                 caveats = caveats[:-1]  # No figure here to trust as far as in the tests.
             lines += [" ".join(caveats), ""]
+        if recorded:
+            lines += _against_record(checked, report, recorded)
 
     lines += [f"**What is sent to the model:** {_sent(checked)}", ""]
     if settings:
@@ -111,14 +124,161 @@ def markdown(
         names = ", ".join(quoted(name, 100) for name in settings[:SHOWN_JOBS])
         lines += [f"These settings are fixed by the configuration and replace the application's "
                   f"own: {names}{more}. A change to their defaults is not seen.", ""]  # fmt: skip
+    if predicted and (own := (pull_request or {}).get("changed_settings")):
+        names = ", ".join(quoted(name, 100) for name in own[:SHOWN_JOBS])
+        more = f" and {len(own) - SHOWN_JOBS} more" if len(own) > SHOWN_JOBS else ""
+        lines += [f"This pull request changes the settings {names}{more}. Their effect is "
+                  "included.", ""]  # fmt: skip
     if checked["counts"][check.CHANGED]:
         lines += [f"Input of the changed jobs: {check_report.size_text(checked)}", ""]
     lines += _findings(checked)
 
-    lines += [f"> **Warning:** {text}\n" for text in _warnings(checked, report)]
+    warnings = _warnings(checked, report)
+    if recorded and (other := len(recorded.get("sends_other_than_recorded", ()))):
+        text = (
+            f"{_short(recorded['commit'])} no longer sends what it sent when it was recorded, "
+            f"in {other} of {_count(len(recorded['tested']), 'tested job')}. Installed packages, "
+            "or files that run the jobs, may have changed."
+        )
+        if report and report["predicted_total"] is not None:
+            text += " Part of the difference may not come from this pull request."
+        warnings.append(text)
+    lines += [f"> **Warning:** {text}\n" for text in warnings]
     lines += [f"Newly spent by this command: {_money(spent)}", ""]
-    lines += _details(checked, report, mode, seed, seed_by_hand)
+    lines += _details(checked, report, mode, seed, seed_by_hand, recorded)
     return "\n".join(lines) + "\n"
+
+
+def _no_prediction(checked: dict, recorded: dict, found: str) -> str:
+    """The headline of a pull request that the recorded costs cannot be used for."""
+    why, then = _why_no_prediction(recorded)
+    lead = f"**{_first_finding(checked, found)}. The cost was not predicted, because {why}.**"
+    return f"{lead} {then}" if then else lead
+
+
+def _why_no_prediction(recorded: dict) -> tuple[str, str]:
+    refusal = recorded["refusal"]
+    if refusal == recording.NEW_MODEL:
+        setting = quoted(recorded["setting"], 100)
+        if recorded["model"]:
+            return (f"no price is listed for the model {quoted(recorded['model'], 100)}, which "
+                    f"this pull request sets in {setting}"), ""  # fmt: skip
+        return (f"this pull request sets {setting} to something other than a model with a "
+                "listed price"), ""  # fmt: skip
+    if refusal == recording.NO_RECORD:
+        return "no costs have been recorded yet", "A person must start the recording workflow."
+    commit, day = recorded["commit"], recorded["recorded_on"]
+    cost = (f"The last one cost {_money(recorded['spent'])} for "
+            f"{_count(recorded['jobs_recorded'], 'job')}.")  # fmt: skip
+    again = f"A person must start a new recording. {cost}"
+    # True, False, or None if not known.
+    before = recorded.get("recorded_before_merge_base")
+    by_pull_request = recorded.get("by_pull_request")
+    update = "Bringing this branch up to date with the default branch may help."
+    unknown = "It could not be checked whether this pull request changed them."
+
+    if refusal == recording.SETTINGS:
+        differ = "the settings differ from those of the recording"
+        if by_pull_request:
+            why = "this pull request changes the settings that the recording was made with"
+            if recorded.get("also_changed_elsewhere"):
+                why = f"{differ}, and this pull request also changes them"
+            return why, "A new recording on the default branch does not help before this is merged."
+        if by_pull_request is None:
+            return differ, unknown
+        if before:
+            return "the settings have changed since the recording", again
+        return differ, update if before is False else ""
+
+    if refusal == recording.INCOMPLETE:
+        usable = recorded["usable"]
+        why = (f"the recording is incomplete: {usable} of {recorded['jobs']} jobs "
+               f"{'has' if usable == 1 else 'have'} a usable cost")  # fmt: skip
+        if recorded["resumable"]:
+            return why, (f"Start it again for commit `{commit}`. Only the missing jobs are paid "
+                         "for.")  # fmt: skip
+        return why, f"Starting it again for commit `{commit}` cannot complete it. {again}"
+
+    if refusal == recording.LIST_CHANGED:
+        added = recorded["added_or_changed"]
+        jobs = f"{added} of {recorded['jobs']} jobs {'was' if added == 1 else 'were'}"
+        changed = f"{jobs} added or changed since the recording on {day}"
+        if by_pull_request:
+            return changed, "A new recording helps only after this is merged."
+        differ = f"{jobs} not in the recording of {day} as they are now"
+        if by_pull_request is None:
+            return differ, unknown
+        if before:
+            return changed, again
+        return differ, update if before is False else ""
+
+    if refusal == recording.UNPRICED:
+        return (f"no price is listed for the model {quoted(recorded['model'], 100)} of the "
+                "recording"), ""  # fmt: skip
+
+    if refusal == recording.OUTDATED:
+        count = f"{len(recorded['changed'])} of {_count(len(recorded['tested']), 'tested job')}"
+        if before:
+            return (
+                "the recorded costs are out of date",
+                f"Since they were recorded on {day} at {_short(commit)}, other merged changes "
+                f"altered what is sent to the model in {count}. This pull request did not cause "
+                f"that. {again}",
+            )
+        costs = f"the recorded costs, from {day} at {_short(commit)},"
+        if before is False:
+            return (f"{costs} do not come from a commit before the one where this pull request "
+                    f"starts, and {count} send something else to the model there"), update  # fmt: skip
+        return (f"{costs} were made with other requests to the model than where this pull "
+                f"request starts, in {count}"), ""  # fmt: skip
+
+    why = "it could not be confirmed that the recorded costs still apply"
+    limit = "A new recording would help only until the next merge."
+    if "undecided" not in recorded:
+        return (f"{why}: the test could not be completed",
+                f"Problem: {quoted(recorded.get('problem', 'unknown'))}")  # fmt: skip
+    return (f"{why}: {len(recorded['undecided'])} of "
+            f"{_count(len(recorded['tested']), 'tested job')} could not be compared"), limit  # fmt: skip
+
+
+def _against_record(checked: dict, report: dict, recorded: dict) -> list[str]:
+    """Say what a prediction was compared with, and how far that was tested."""
+    commit = _short(recorded["commit"])
+    merge_base = checked["original"]["commit"]
+    text = (f"Compared with costs recorded on {recorded['recorded_on']} "
+            f"({_count(recorded['days_ago'], 'day')} ago) at commit {commit}")  # fmt: skip
+    if recorded["commit"] == merge_base:
+        text += ", where this pull request starts."
+    else:
+        tested, undecided = recorded["tested"], recorded["undecided"]
+        same = f"{commit} sends the same to the model as {_short(merge_base)}, where this pull request starts."
+        ran = set(report["jobs_run"])
+        every = ", including every job we ran" if ran <= set(tested) - set(undecided) else ""
+        if not undecided:
+            every_one = "the 1 job" if len(tested) == 1 else f"all {len(tested)} jobs"
+            text += f". In {every_one} tested for free{every}, {same}"
+        else:
+            text += (f". In {len(tested) - len(undecided)} of {_count(len(tested), 'job')} tested "
+                     f"for free{every}, {same} Whether it does in {_names(undecided)} could not "
+                     "be told.")  # fmt: skip
+        if varying := len(recorded["self_varying"]):
+            sends, them = ("sends", "it") if varying == 1 else ("send", "them")
+            text += (f" {varying} of these jobs {sends} different requests from run to run. For "
+                     f"{them}, one run of each commit was the same.")  # fmt: skip
+        # Jobs of the table, not of the list: others have no recorded cost.
+        if untested := report["jobs_in_list"] - len(tested):
+            verb = "job was" if untested == 1 else "jobs were"
+            text += (f" The other {untested} {verb} not tested, so the current cost in the table "
+                     "may be out of date.")  # fmt: skip
+    return [f"{text} All costs use the prices checked on {PRICES_CHECKED_ON}.", "",
+            "The same recording is used for every pull request. If it came out low by chance, "
+            "all of them look too expensive, and the reverse. If the provider has changed how "
+            "the model behaves since then, that difference is counted here as if this pull "
+            "request had caused it.", ""]  # fmt: skip
+
+
+def _count(number: int, noun: str) -> str:
+    return f"{number} {noun}{'' if number == 1 else 's'}"
 
 
 def unfinished(config_name: str, original: str, changed: str, problem: str, spent: int) -> str:
@@ -173,20 +333,26 @@ def _compared(checked: dict, pull_request: dict | None) -> str:
     return text
 
 
-def _not_compared(checked: dict, pull_request: dict | None) -> list[str]:
+def _not_compared(checked: dict, pull_request: dict | None, predicted: bool) -> list[str]:
     """Warn about what a comparison of the original with the head cannot show."""
     if pull_request is None:
         return []
     merge_base, changed = pull_request["merge_base"], pull_request["changed_files"]
     original = checked["original"]["commit"]
     warnings = []
+    recorded = "changed_jobs" in pull_request  # Only a comparison with recorded costs.
     if changed:
+        measured = ("These changes are not measured: both versions use the settings and jobs "
+                    "of the pull request.")  # fmt: skip
+        if recorded and predicted:
+            measured = ("The recorded costs were measured before these changes, so part of the "
+                        "difference may come from them. Jobs that it adds or changes are not in "
+                        "the figures.")  # fmt: skip
+        elif recorded:
+            measured = "The effect of these changes was not measured."
         more = f" and {len(changed) - SHOWN_JOBS} more" if len(changed) > SHOWN_JOBS else ""
         names = ", ".join(quoted(name, 100) for name in changed[:SHOWN_JOBS])
-        warnings.append(
-            f"This pull request changes {names}{more}. These changes are not measured: both "
-            "versions use the settings and jobs of the pull request."
-        )
+        warnings.append(f"This pull request changes {names}{more}. {measured}")
     if merge_base is None:
         warnings.append(
             "The merge base of this pull request is not known. It could not be checked whether "
@@ -195,9 +361,12 @@ def _not_compared(checked: dict, pull_request: dict | None) -> list[str]:
         )
     else:
         if changed is None:
+            effect = "Such changes are not measured."
+            if recorded and predicted:
+                effect = "If it does, part of the difference may come from that."
             warnings.append(
                 "It could not be checked whether this pull request changes the configuration or "
-                "the jobs. Such changes are not measured."
+                f"the jobs. {effect}"
             )
         if pull_request.get("unchecked"):
             warnings.append(
@@ -401,7 +570,8 @@ def _warnings(checked: dict, report: dict | None) -> list[str]:
 
 
 def _details(
-    checked: dict, report: dict | None, mode: str, seed: int | None, seed_by_hand: bool
+    checked: dict, report: dict | None, mode: str, seed: int | None, seed_by_hand: bool,
+    recorded: dict | None = None,
 ) -> list[str]:
     method = checked
     if checked.get("recorded_version"):
@@ -414,6 +584,15 @@ def _details(
     ]
     if ai := checked.get("ai"):
         lines.append(f"- Newly spent on the AI step: {_money(ai['cost'])}")
+    if recorded and "tested" in recorded:
+        lines.append(
+            f"- Test of the recorded costs: {len(recorded['tested'])} of {recorded['jobs']} jobs, "
+            "replayed on the recorded commit and the merge base"
+        )
+        for key, title in (("changed", "Jobs that send something else at the merge base"),
+                           ("undecided", "Jobs that could not be compared there")):  # fmt: skip
+            if recorded[key]:
+                lines.append(f"- {title}: {_names(recorded[key])}")
     if report is None:
         return lines + ["", "</details>"]
 
@@ -462,8 +641,9 @@ def _details(
     lines.append(f"- Cost of the recorded original runs: {recorded}")
     if recorded != _money(report["original_total"]):
         lines.append(
-            "- The table prices each job as if it ran alone, without a cache shared with other "
-            "jobs, so it can differ from the cost of the recorded runs."
+            f"- The table uses the prices checked on {PRICES_CHECKED_ON} and prices each job "
+            "as if it ran alone, without a cache shared with other jobs, so it can differ from "
+            "the cost of the recorded runs."
         )
     return lines + ["", "</details>"]
 
