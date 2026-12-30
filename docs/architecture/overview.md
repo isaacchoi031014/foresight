@@ -59,6 +59,7 @@ The predictor works on job identifiers, estimates and measured costs. It contain
 | [`predictor.py`](../../src/foresight/predictor.py) | Version 1, kept unchanged for comparison |
 | [`app_predict.py`](../../src/foresight/app_predict.py) | Connects these parts and writes the report |
 | [`verdict.py`](../../src/foresight/verdict.py), [`pr_report.py`](../../src/foresight/pr_report.py) | The result of a prediction under the [quick-mode rule](../predictor/v2/quick-mode.md), and the [pull request comment](external-apps.md#one-report-for-a-pull-request) |
+| [`github_comment.py`](../../src/foresight/github_comment.py), [`action.yml`](../../action.yml) | The [GitHub Action](github-action.md): keeps the report as one comment on the pull request |
 | [`redact.py`](../../src/foresight/redact.py) | Takes logins and the home folder out of error text |
 | [`evaluate.py`](../../src/foresight/evaluate.py), [`grader.py`](../../src/foresight/grader.py) | Compare predictions with actual costs over repeated random samples |
 
@@ -79,7 +80,7 @@ Amounts are stored as whole billionths of a dollar, which avoids rounding errors
 
 ## Planned product
 
-*This section describes a design. So far, only the [free check](external-apps.md#checking-a-change-for-free) has been built.*
+*This section describes a design. The [free check](external-apps.md#checking-a-change-for-free), the [report](external-apps.md#one-report-for-a-pull-request) and a first part of the [GitHub Action](github-action.md) have been built. The action has not run on GitHub, and it predicts no cost until recorded runs are kept between workflow runs.*
 
 ```mermaid
 flowchart TB

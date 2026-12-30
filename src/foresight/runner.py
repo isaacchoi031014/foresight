@@ -193,7 +193,7 @@ class Runner:
                 reused.append(job)
         waiting = [job for job in job_ids if job not in runs]
         if waiting and self._config.sandbox_profile and not confine.available():
-            raise ValueError("sandbox-exec is missing, so the jobs cannot be confined.")
+            raise ValueError(confine.UNAVAILABLE)
         if waiting and not self._stopped():
             source = versions.prepare(self._config, version_name, self.apps_root)
             with ThreadPoolExecutor(max_workers=workers) as pool:

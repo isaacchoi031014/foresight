@@ -48,12 +48,32 @@ def prepare(config: AppConfig, version_name: str, root: Path | str = DEFAULT_ROO
     return source
 
 
+def compared_files(folder: Path, base: str, head: str) -> tuple[Path, set, set] | None:
+    """Return the top of folder's repository, the files that differ between two commits
+    and the files of head. None if git cannot tell."""
+    def names(*arguments: str) -> set:
+        return {top / name for name in _git(top, *arguments).split("\0") if name}
+
+    try:
+        top = Path(_git(folder, "rev-parse", "--show-toplevel").strip()).resolve()
+        return (top, names("diff", "--name-only", "--no-renames", "-z", base, head),
+                names("ls-tree", "-r", "--name-only", "-z", head))  # fmt: skip
+    except (VersionError, ValueError):
+        return None
+
+
 def _check_out(repository: str, commit: str, app_folder: Path, source: Path) -> None:
     mirror = app_folder / "source.git"
     if not mirror.exists():
         _git(app_folder, "clone", "--quiet", "--bare", "--", repository, str(mirror))
     if not _has_commit(mirror, commit):
-        _git(mirror, "fetch", "--quiet", "--", repository, "+refs/heads/*:refs/heads/*", commit)
+        try:
+            _git(mirror, "fetch", "--quiet", "--", repository, "+refs/heads/*:refs/heads/*", commit)
+        except VersionError as error:
+            raise VersionError(
+                f"The commit {commit} could not be fetched. After actions/checkout, set "
+                f"fetch-depth: 0. {without_secrets(str(error))}"
+            ) from None
     # Renamed only when complete, so that an interruption leaves no half version.
     partial = Path(tempfile.mkdtemp(prefix=f"{commit}.partial-", dir=app_folder))
     _git(app_folder, "clone", "--quiet", "--no-checkout", str(mirror), str(partial))

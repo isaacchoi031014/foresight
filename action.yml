@@ -1,0 +1,157 @@
+name: Foresight
+description: Predicts how a pull request changes the API cost of an LLM application, as one comment.
+
+# Use it only from a workflow on "pull_request" (docs/examples/foresight-workflow.yml),
+# after a checkout of the pull request's head commit with its whole history
+# (fetch-depth: 0).
+# The workflow needs: contents: read, pull-requests: write.
+
+inputs:
+  config:
+    description: The application's TOML file, relative to the repository.
+    required: true
+  original:
+    description: The version of the configuration to compare the pull request with.
+    default: original
+  mode:
+    description: quick (30 jobs) or precise.
+    default: quick
+  max-dollars:
+    description: The most one attempt of a workflow run may pay, in dollars. Without it, nothing is paid.
+    default: ""
+  explain:
+    description: "true: also ask the AI for a reason. Only in a paid run."
+    default: "false"
+  anthropic-api-key:
+    description: Without it, only saved runs are used and nothing is paid.
+    default: ""
+  fail-on-no-result:
+    description: "true: fail the job if there is no result. By default this does not block."
+    default: "false"
+
+runs:
+  using: composite
+  steps:
+    - name: Check the event
+      shell: bash
+      run: |
+        if [[ "$GITHUB_EVENT_NAME" != "pull_request" ]]; then
+          echo "::error::Foresight runs on the pull_request event only, not on $GITHUB_EVENT_NAME."
+          exit 1
+        fi
+
+    - name: Skip a pull request from a fork
+      if: github.event.pull_request.head.repo.full_name != github.repository
+      shell: bash
+      run: |
+        echo "::notice::Foresight was skipped: this pull request comes from a fork. Its code was not installed or run, and no API key or comment was used."
+
+    - name: Install Foresight
+      if: github.event.pull_request.head.repo.full_name == github.repository
+      shell: bash
+      env:
+        ACTION_PATH: ${{ github.action_path }}
+      run: |
+        command -v uv > /dev/null || pipx install "uv==0.14.0"
+        uv sync --project "$ACTION_PATH" --frozen --no-dev
+
+    # Not decided yet: how recorded runs are kept between workflow runs, and how
+    # the original's runs are made or refreshed. A step that puts them into
+    # data/ of this action belongs here, and one that saves them after the report.
+    # Until then there is no database on a new runner, so nothing is paid and
+    # only the free check gives an answer.
+
+    - name: Check and predict
+      id: report
+      if: github.event.pull_request.head.repo.full_name == github.repository
+      shell: bash
+      env:
+        ACTION_PATH: ${{ github.action_path }}
+        CONFIG: ${{ inputs.config }}
+        ORIGINAL: ${{ inputs.original }}
+        MODE: ${{ inputs.mode }}
+        MAX_DOLLARS: ${{ inputs.max-dollars }}
+        EXPLAIN: ${{ inputs.explain }}
+        ANTHROPIC_API_KEY: ${{ inputs.anthropic-api-key }}
+        BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        PR_NUMBER: ${{ github.event.pull_request.number }}
+      run: |
+        # -I: nothing in the pull request's folder is imported as part of Foresight.
+        foresight=("$ACTION_PATH/.venv/bin/python" -I -m foresight)
+        out=$(mktemp -d "$RUNNER_TEMP/foresight.XXXXXX")
+        seed=$("${foresight[@]}" seed --repository="$GITHUB_REPOSITORY" --pull-request="$PR_NUMBER")
+        options=(--config="$CONFIG" --original="$ORIGINAL" --head="$HEAD_SHA" --mode="$MODE"
+          --seed="$seed" --json="$out/report.json" --markdown="$out/report.md"
+          --allow-missing-database)
+        if [[ -n "$MAX_DOLLARS" ]]; then options+=(--approved-dollars="$MAX_DOLLARS"); fi
+        # Without it, the comment says that this could not be checked.
+        if merge_base=$(git -C "$(dirname -- "$CONFIG")" merge-base "$BASE_SHA" "$HEAD_SHA" 2> /dev/null); then
+          options+=(--merge-base="$merge_base")
+        fi
+
+        unpaid=""
+        if [[ -z "$ANTHROPIC_API_KEY" ]]; then
+          unpaid="no API key was given"
+        elif [[ -z "$MAX_DOLLARS" ]]; then
+          unpaid="max-dollars was not given"
+          echo "::warning::An API key was given without max-dollars, so nothing is paid."
+        elif [[ ! -f "$ACTION_PATH/data/foresight.db" ]]; then
+          unpaid="there is no database of recorded runs"
+        fi
+        if [[ -z "$unpaid" ]]; then
+          options+=(--paid --experiment="pr-$PR_NUMBER-run-$GITHUB_RUN_NUMBER-$GITHUB_RUN_ATTEMPT")
+          if [[ "$EXPLAIN" == "true" ]]; then options+=(--explain); fi
+        else
+          unset ANTHROPIC_API_KEY
+          echo "::notice::Nothing is paid, because $unpaid."
+          if [[ "$EXPLAIN" == "true" ]]; then echo "::notice::The AI's reason needs a paid run."; fi
+        fi
+
+        # 0: a result. 1: no result. 2 and above: wrong use or configuration, or interrupted.
+        # The output can hold text from the pull request, which must not command the runner.
+        stop="foresight-$(od -An -N16 -tx1 /dev/urandom | tr -d ' \n')"
+        echo "::stop-commands::$stop"
+        code=0
+        "${foresight[@]}" report "${options[@]}" || code=$?
+        echo "::$stop::"
+        if (( code > 1 )); then
+          echo "::error::foresight report failed with exit code $code. See the messages above."
+          exit "$code"
+        fi
+        if [[ ! -s "$out/report.md" ]]; then
+          echo "::error::foresight report wrote no comment. See the messages above."
+          exit 1
+        fi
+        echo "markdown=$out/report.md" >> "$GITHUB_OUTPUT"
+        echo "code=$code" >> "$GITHUB_OUTPUT"
+
+    - name: Write the comment
+      if: github.event.pull_request.head.repo.full_name == github.repository
+      shell: bash
+      env:
+        ACTION_PATH: ${{ github.action_path }}
+        CONFIG: ${{ inputs.config }}
+        BODY: ${{ steps.report.outputs.markdown }}
+        HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        PR_NUMBER: ${{ github.event.pull_request.number }}
+        GITHUB_TOKEN: ${{ github.token }}
+      run: |
+        stop="foresight-$(od -An -N16 -tx1 /dev/urandom | tr -d ' \n')"
+        echo "::stop-commands::$stop"
+        code=0
+        "$ACTION_PATH/.venv/bin/python" -I -m foresight comment --config="$CONFIG" \
+          --pull-request="$PR_NUMBER" --commit="$HEAD_SHA" --body="$BODY" || code=$?
+        echo "::$stop::"
+        if (( code == 1 )); then
+          echo "::warning::GitHub could not be reached, so the comment was not written."
+        elif (( code != 0 )); then
+          exit "$code"
+        fi
+
+    - name: Fail if there is no result
+      if: inputs.fail-on-no-result == 'true' && steps.report.outputs.code == '1'
+      shell: bash
+      run: |
+        echo "::error::Foresight has no result for this pull request (fail-on-no-result is set)."
+        exit 1

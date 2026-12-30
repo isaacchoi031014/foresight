@@ -7,19 +7,27 @@
     uv run python -m foresight check --config FILE --original NAME --changed NAME
     uv run python -m foresight check --config FILE --base COMMIT --head COMMIT
     uv run python -m foresight report --config FILE --original NAME --changed NAME
+    uv run python -m foresight report --config FILE --original NAME --head COMMIT
+
+For the GitHub Action (action.yml):
+
+    python -m foresight seed --repository OWNER/NAME --pull-request N
+    python -m foresight comment --config FILE --pull-request N --commit COMMIT --body FILE
 """
 
 import argparse
 import contextlib
 import hashlib
 import json
+import os
 import signal
 import sqlite3
 import sys
 import tempfile
+from fnmatch import fnmatchcase
 from pathlib import Path
 
-from foresight import app_config, check_report, pr_report, verdict, versions
+from foresight import app_config, check_report, github_comment, pr_report, verdict, versions
 from foresight import ledger as ledger_module
 from foresight.app_predict import predict, report_text
 from foresight.check import (
@@ -124,6 +132,7 @@ def _parser() -> argparse.ArgumentParser:
     practice.set_defaults(simulated=False)
     _check_parser(commands)
     _report_parser(commands, shared)
+    _github_parsers(commands)
     return parser
 
 
@@ -149,7 +158,12 @@ def _check_parser(commands) -> None:
 def _report_parser(commands, shared) -> None:
     report = commands.add_parser("report", parents=[shared], help="check and predict, as a comment")
     report.add_argument("--original", required=True, help="a version of the configuration")
-    report.add_argument("--changed", required=True, help="a version of the configuration")
+    changed = report.add_mutually_exclusive_group(required=True)
+    changed.add_argument("--changed", help="a version of the configuration")
+    changed.add_argument("--head", help="a full commit hash, with the original's settings")
+    report.add_argument("--merge-base", help="with --head: the pull request's merge base")
+    report.add_argument("--allow-missing-database", action="store_true",
+                        help="without --paid: go on although there is no database of runs")  # fmt: skip
     report.add_argument("--mode", choices=[pr_report.QUICK, pr_report.PRECISE],
                         default=pr_report.QUICK)  # fmt: skip
     report.add_argument("--jobs", type=int, default=DEFAULT_JOBS, help="how many to check")
@@ -159,6 +173,45 @@ def _report_parser(commands, shared) -> None:
     report.add_argument("--rehearsal-db", help="default: data/rehearsal.db")
     report.add_argument("--json", help="default: data/results/report.json")
     report.add_argument("--markdown", help="default: data/results/report.md")
+
+
+def _github_parsers(commands) -> None:
+    seed = commands.add_parser("seed", help="print the seed of a pull request")
+    comment = commands.add_parser("comment", help="put the report on a pull request")
+    for one in (seed, comment):
+        one.add_argument("--repository", default=os.environ.get("GITHUB_REPOSITORY"),
+                         help="owner/name; default: GITHUB_REPOSITORY")  # fmt: skip
+        one.add_argument("--pull-request", type=int, required=True)
+        one.set_defaults(simulated=False)
+    comment.add_argument("--config", required=True, help="the application's TOML file")
+    comment.add_argument("--commit", required=True, help="the commit that was measured")
+    comment.add_argument("--body", required=True, help="the Markdown file that report wrote")
+    comment.add_argument("--run-id", type=int, default=os.environ.get("GITHUB_RUN_ID"),
+                         help="default: GITHUB_RUN_ID")  # fmt: skip
+
+
+def _comment(args) -> int:
+    """Create or update the comment. The token is read from GITHUB_TOKEN only."""
+    if not args.repository or args.run_id is None:
+        raise ValueError("Give --repository and --run-id.")
+    config = app_config.load(args.config, versions_required=False)
+    try:
+        report = Path(args.body).read_text(encoding="utf-8")
+    except OSError as error:
+        raise ValueError(f"Cannot read the report: {without_secrets(str(error))}") from None
+    try:
+        done = github_comment.publish(
+            report, name=config.name, repository=args.repository, number=args.pull_request,
+            commit=args.commit, run_id=args.run_id,
+            token=os.environ.get("GITHUB_TOKEN", ""),
+            api=os.environ.get("GITHUB_API_URL") or github_comment.DEFAULT_API,
+        )  # fmt: skip
+    except github_comment.GitHubUnavailable as error:
+        print(f"The comment was not written: {error}")
+        return 1
+    skipped = "left as it is, because a later run reported a newer commit"
+    print(f"Comment {skipped if done == 'skipped' else done}.")
+    return 0
 
 
 def _recorder(args, config) -> tuple[Recorder, Ledger]:
@@ -193,15 +246,19 @@ def _recorder(args, config) -> tuple[Recorder, Ledger]:
         raise ValueError("--db is only for --simulated.")
     if args.paid and not (args.approved_dollars and args.experiment):
         raise ValueError("--paid needs --approved-dollars and --experiment.")
-    if not ledger_module.DEFAULT_PATH.exists():
+    database = ledger_module.DEFAULT_PATH
+    if not database.exists():
         # A new, empty ledger would forget all earlier spending.
-        raise ValueError(f"The main database is missing: {ledger_module.DEFAULT_PATH}")
+        if args.paid or not getattr(args, "allow_missing_database", False):
+            raise ValueError(f"The main database is missing: {database}")
+        print("There is no database of recorded runs. Nothing can be paid or predicted.")
+        database = Path(tempfile.mkdtemp(prefix="foresight-none-")) / "empty.db"
     if args.paid and not _has_requests(ledger_module.DEFAULT_PATH):
         raise ValueError(
             f"{ledger_module.DEFAULT_PATH} has no recorded request, so it does not hold the "
             "earlier spending. Restore the real ledger before paying for anything."
         )
-    ledger = Ledger(ledger_module.DEFAULT_PATH)
+    ledger = Ledger(database)
     recorder = Recorder(
         ledger,
         experiment=args.experiment or "saved-only",
@@ -287,6 +344,17 @@ def _report(args, apps_root) -> int:
     if args.seed is not None and args.seed < 0:
         raise ValueError("--seed cannot be negative.")
     config = app_config.load(args.config)
+    if args.merge_base is not None:
+        if not args.head:
+            raise ValueError("--merge-base is only for --head.")
+        if not app_config.is_commit(args.merge_base):
+            raise ValueError("--merge-base must be a full 40-character commit hash.")
+    if args.head:
+        if args.original == "head":
+            raise ValueError("The original version cannot be named head here.")
+        settings = config.version(args.original).env
+        config = config.with_commits({"head": args.head}, env=settings)
+        args.changed = "head"
     folder = ledger_module.DEFAULT_PATH.parent / "results"
     json_file = Path(args.json or folder / "report.json")
     markdown_file = Path(args.markdown or folder / "report.md")
@@ -298,6 +366,9 @@ def _report(args, apps_root) -> int:
     if seed is None:
         seed = int(hashlib.sha256(config.label(args.changed).encode()).hexdigest()[:8], 16)
 
+    pull_request = _pull_request(args, config) if args.head else None
+    no_records = (args.allow_missing_database and not args.paid
+                  and not ledger_module.DEFAULT_PATH.exists())  # fmt: skip
     # Set up first, so that wrong payment options are reported before any work.
     recorder, ledger = _recorder(args, config)
     checked = report = problem = failure = None
@@ -320,7 +391,9 @@ def _report(args, apps_root) -> int:
             checked["ai"] = explain(recorder, config, checked, repository)
         expected = (checked.get("ai") or {}).get("expects_change") is True
         sample = not broken and (checked["verdict"] != NO_CHANGE or expected)
-        if sample:
+        if sample and no_records:
+            problem = "there are no recorded runs"
+        elif sample:
             try:
                 with database_lock(ledger.path), Gateway(recorder) as gateway:
                     report = predict(
@@ -357,11 +430,40 @@ def _report(args, apps_root) -> int:
                 comment = pr_report.markdown(
                     checked, report, problem, args.mode,
                     spent=spent, seed=seed, seed_by_hand=args.seed is not None,
+                    pull_request=pull_request, no_records=no_records,
+                    settings=sorted(config.version(args.changed).env),
                 )  # fmt: skip
             record = {"result": result, "mode": args.mode, "seed": seed, "problem": problem,
-                      "newly_spent": spent, "check": checked, "cost": report}  # fmt: skip
+                      "newly_spent": spent, "check": checked, "cost": report,
+                      "pull_request": pull_request}  # fmt: skip
             written = _write(comment, pr_report.cleaned(record), json_file, markdown_file)
     return 1 if result == verdict.NO_RESULT or not written else 0
+
+
+def _pull_request(args, config) -> dict:
+    """Say what the comparison of a pull request's head with the original leaves out."""
+    found = {"merge_base": args.merge_base, "changed_files": None, "unchecked": False}
+    compared = args.merge_base and versions.compared_files(config.folder, args.merge_base, args.head)
+    if not compared:
+        return found
+    top, differ, tracked = compared
+    given = Path(args.config).absolute()
+    given = given.parent.resolve() / given.name
+    if given.resolve() not in tracked:
+        return found
+    # Each file as named and, if that is or passes a link, the file that it leads to.
+    named = [given, *config.named_files]
+    folders = {config.named_jobs_folder, config.jobs_folder}
+    jobs = list(config.jobs_folder.glob(config.jobs_pattern))
+    watched = {*named, *jobs, *(file.resolve() for file in [*named, *jobs]), *folders}
+    watched |= {file for file in differ
+                if file.parent in folders and fnmatchcase(file.name, config.jobs_pattern)}  # fmt: skip
+    found["changed_files"] = sorted(str(file.relative_to(top)) for file in differ & watched)
+    # Outside the repository or not committed: no commit can show a change.
+    found["unchecked"] = not config.jobs_folder.is_relative_to(top) or any(
+        file.resolve() not in tracked for file in [*named, *jobs]
+    )
+    return found
 
 
 def _write(comment: str, record: dict, json_file: Path, markdown_file: Path) -> bool:
@@ -422,6 +524,13 @@ def _command(args, apps_root) -> int:
         return _check(args, apps_root)
     if args.command == "report":
         return _report(args, apps_root)
+    if args.command == "seed":
+        if not args.repository:
+            raise ValueError("Give --repository.")
+        print(github_comment.pull_request_seed(args.repository, args.pull_request))
+        return 0
+    if args.command == "comment":
+        return _comment(args)
     config = app_config.load(args.config)
     files = config.job_files()
     if args.command == "rehearse":

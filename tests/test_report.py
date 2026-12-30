@@ -173,7 +173,7 @@ def test_the_seed_and_the_recorded_version_are_shown():
     text = pr_report.markdown(
         result, report(), None, pr_report.QUICK, spent=0, seed=7, seed_by_hand=True
     )
-    assert "Seed of the sample: 7, set by hand" in text
+    assert "Seed of the sample: 7\n" in text
     assert "replay of answers recorded from `original`" in text
     text = pr_report.markdown(result, report(), None, pr_report.QUICK, spent=0, seed=7)
     assert "7, derived from the changed version" in text

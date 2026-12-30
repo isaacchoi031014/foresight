@@ -4,7 +4,7 @@
 |---|---|
 | **Status** | Approved. The prediction engine, the integration with external applications and eight evaluations are complete |
 | **Last updated** | 2026-12-30 |
-| **Next step** | Step 3 of the [first product](#first-product): the GitHub Action. The free check and the report are built. Research on the prediction method is paused until there is feedback from users |
+| **Next step** | Step 3 of the [first product](#first-product): the GitHub Action. Its first part, the comment with the free check, is built. The next part, the cost prediction in the comment, needs a decision on how the original's costs are kept and refreshed. Research on the prediction method is paused until there is feedback from users |
 
 ## Objective
 
@@ -46,7 +46,7 @@ flowchart LR
 |---|---|---|
 | **1. Check** (built) | [One command](../architecture/external-apps.md#checking-a-change-for-free) compares two versions with the free methods and gives the AI's reason. The AI's part has been tested with simulated answers only | $0 so far, a few cents for a trial of the AI's part |
 | **2. Report** (built) | [One command](../architecture/external-apps.md#one-report-for-a-pull-request) writes the check and version 2's prediction as one Markdown comment. It was run from start to end on the six changes of experiment 5 | $0, with saved runs |
-| **3. GitHub Action** | The report appears as a comment and is updated with each new commit | $0 |
+| **3. GitHub Action** (first part built) | The report appears as [one comment](../architecture/github-action.md) and is updated with each new commit. It shows only the free check so far, and has not run on GitHub | $0 |
 | **4. Demonstration** | A real pull request of PR-Agent or PaperQA in a private copy | At most $0.10 |
 | **5. Release** | License, installation guide and an example. Then feedback from three to five teams | $0 |
 

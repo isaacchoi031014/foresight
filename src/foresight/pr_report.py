@@ -74,18 +74,26 @@ def markdown(
     spent: int,
     seed: int | None = None,
     seed_by_hand: bool = False,
+    pull_request: dict | None = None,
+    no_records: bool = False,
+    settings: list[str] = (),
 ) -> str:
     """Write the comment. report is None if no sample ran, problem says why if it should have.
 
-    spent is what this command newly paid, in nanodollars.
+    spent is what this command newly paid, in nanodollars. pull_request holds the
+    merge base and the changed configuration files, each None if not known, and whether
+    some files could not be compared. settings are the names of the changed version's.
+    no_records says that no sample could run, because nothing was ever recorded.
     """
     checked, report, problem = cleaned(checked), cleaned(report), cleaned(problem)
-    lines = [_headline(checked, report, problem, mode, spent), ""]
+    found = _compared(checked, pull_request)
+    lines = [_headline(checked, report, problem, mode, spent, found, no_records), ""]
+    lines += _not_compared(checked, cleaned(pull_request))
     if report:
         lines += _stopped_early(report)
     lines += [
-        f"{quoted(checked['app'])}: {quoted(checked['original']['name'])} -> "
-        f"{quoted(checked['changed']['name'])}",
+        f"{quoted(checked['app'])}: {quoted(checked['original']['name'])} "
+        f"({_short(checked['original']['commit'])}) -> {quoted(checked['changed']['name'])}",
         "",
     ]
     if report and report["predicted_total"] is not None:
@@ -98,6 +106,11 @@ def markdown(
             lines += [" ".join(caveats), ""]
 
     lines += [f"**What is sent to the model:** {_sent(checked)}", ""]
+    if settings:
+        more = f" and {len(settings) - SHOWN_JOBS} more" if len(settings) > SHOWN_JOBS else ""
+        names = ", ".join(quoted(name, 100) for name in settings[:SHOWN_JOBS])
+        lines += [f"These settings are fixed by the configuration and replace the application's "
+                  f"own: {names}{more}. A change to their defaults is not seen.", ""]  # fmt: skip
     if checked["counts"][check.CHANGED]:
         lines += [f"Input of the changed jobs: {check_report.size_text(checked)}", ""]
     lines += _findings(checked)
@@ -146,19 +159,80 @@ def _findings(checked: dict) -> list[str]:
     return check_report.findings(shorter) + [f"The AI gave {more} more groups of jobs.", ""]
 
 
+def _compared(checked: dict, pull_request: dict | None) -> str:
+    """The check's headline. "No change" never stands alone if something may be left out."""
+    text = check_report.headline(checked)
+    if pull_request is None or checked["verdict"] not in (check.NO_CHANGE, check.PARTLY):
+        return text
+    if pull_request["changed_files"]:
+        text += (", but the pull request also changes the configuration or the jobs, and those "
+                 "changes were not compared")  # fmt: skip
+    elif pull_request["changed_files"] is None or pull_request.get("unchecked"):
+        text += (", but it could not be checked whether the pull request changes the "
+                 "configuration or the jobs")  # fmt: skip
+    return text
+
+
+def _not_compared(checked: dict, pull_request: dict | None) -> list[str]:
+    """Warn about what a comparison of the original with the head cannot show."""
+    if pull_request is None:
+        return []
+    merge_base, changed = pull_request["merge_base"], pull_request["changed_files"]
+    original = checked["original"]["commit"]
+    warnings = []
+    if changed:
+        more = f" and {len(changed) - SHOWN_JOBS} more" if len(changed) > SHOWN_JOBS else ""
+        names = ", ".join(quoted(name, 100) for name in changed[:SHOWN_JOBS])
+        warnings.append(
+            f"This pull request changes {names}{more}. These changes are not measured: both "
+            "versions use the settings and jobs of the pull request."
+        )
+    if merge_base is None:
+        warnings.append(
+            "The merge base of this pull request is not known. It could not be checked whether "
+            "the pull request changes the configuration or the jobs, or whether the comparison "
+            "includes changes that are not part of it or misses changes that are."
+        )
+    else:
+        if changed is None:
+            warnings.append(
+                "It could not be checked whether this pull request changes the configuration or "
+                "the jobs. Such changes are not measured."
+            )
+        if pull_request.get("unchecked"):
+            warnings.append(
+                "It could not be checked whether some jobs or other files that the configuration "
+                "names have changed: they are outside the repository or not committed in it."
+            )
+        if merge_base != original:
+            warnings.append(
+                f"The comparison starts at {_short(original)}, not at the merge base "
+                f"{_short(merge_base)} of this pull request. The result can include changes that "
+                "are not part of this pull request, and can miss changes that are."
+            )
+    return [line for text in warnings for line in (f"> **Warning:** {text}", "")]
+
+
+def _short(commit: str) -> str:
+    return f"`{commit[:8]}`"
+
+
 def _headline(
-    checked: dict, report: dict | None, problem: str | None, mode: str, spent: int
+    checked: dict, report: dict | None, problem: str | None, mode: str, spent: int,
+    found_by_check: str, no_records: bool,
 ) -> str:
     paid = f"This command newly spent {_money(spent)}."
     if report is None:
+        if problem and no_records:
+            return (f"**{_first_finding(checked, found_by_check)}. The cost was not predicted, "
+                    "because there are no recorded runs.**")  # fmt: skip
         if problem:
             return (f"**No result: the cost could not be predicted.** {quoted(problem)} "
-                    f"The check found: {check_report.headline(checked)}. {paid}")  # fmt: skip
+                    f"The check found: {found_by_check}. {paid}")  # fmt: skip
         if changed_always_fails(checked):
             return (f"**No result: the changed version failed in all {len(checked['jobs'])} "
                     f"tested jobs.** No sample was run. {paid}")  # fmt: skip
-        return (f"**{_capital(check_report.headline(checked))}.** "
-                "No jobs were run to measure the cost.")  # fmt: skip
+        return f"**{_capital(found_by_check)}.** No jobs were run to measure the cost."
     errors = ""
     if failed := len(crashed(report)):
         errors = (f"{failed} of {len(report['jobs_measured'])} measured jobs ended with an error "
@@ -172,6 +246,13 @@ def _headline(
         return f"**No result: {_reason(report)}.** {errors + ' ' if errors else ''}{paid}"
     text = _result(report, found, mode)
     return f"{text} {errors}" if errors else text
+
+
+def _first_finding(checked: dict, found_by_check: str) -> str:
+    if checked["verdict"] == check.CHANGED:
+        return (f"What is sent to the model changes in {checked['counts'][check.CHANGED]} of "
+                f"{len(checked['jobs_tested'])} tested jobs")  # fmt: skip
+    return _capital(found_by_check)
 
 
 def _result(report: dict, found: verdict.Verdict, mode: str) -> str:
@@ -344,8 +425,8 @@ def _details(
         f"{report['jobs_used']} used, out of {out_of}"
     )
     if seed is not None:
-        how = "set by hand" if seed_by_hand else "derived from the changed version"
-        lines.append(f"- Seed of the sample: {seed}, {how}")
+        how = "" if seed_by_hand else ", derived from the changed version"
+        lines.append(f"- Seed of the sample: {seed}{how}")
     if mode == PRECISE and report["predicted_total"] is not None and not _complete(report):
         outcome = "was reached" if report["target_reached"] else (
             f"was not reached ({report['stop_reason']})")  # fmt: skip

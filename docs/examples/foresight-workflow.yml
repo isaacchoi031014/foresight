@@ -1,0 +1,39 @@
+# Copy to .github/workflows/foresight.yml in the application's repository.
+# Replace every <...> first: each action must be named by a full commit hash
+# that you have checked yourself.
+name: Foresight
+
+# Never pull_request_target: it would give a fork's code the secrets.
+on:
+  pull_request:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+# One run at a time for each pull request. A running one is not cancelled,
+# so that what it has paid for is not thrown away.
+concurrency:
+  group: foresight-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+
+jobs:
+  cost:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@<FULL-COMMIT-HASH-OF-ACTIONS-CHECKOUT>
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: <OWNER>/foresight@<FULL-COMMIT-HASH-OF-FORESIGHT>
+        with:
+          config: foresight.toml
+          original: original
+          mode: quick
+          # Add both only to allow paid runs, which need recorded runs of the original
+          # (not kept between workflow runs yet). The limit is for each attempt of a run.
+          # max-dollars: "1.00"
+          # anthropic-api-key: ${{ secrets.ANTHROPIC_API_KEY }}

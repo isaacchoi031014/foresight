@@ -15,6 +15,10 @@ from pathlib import Path
 from foresight.redact import without_secrets
 
 SANDBOX_EXEC = Path("/usr/bin/sandbox-exec")
+UNAVAILABLE = (
+    "sandbox-exec is missing, so the jobs cannot be confined. Confinement works only on macOS: "
+    "an application with a sandbox_profile cannot run on Linux, and is never run without it."
+)
 
 
 class ConfinementError(RuntimeError):
@@ -44,7 +48,7 @@ def prepare(profile: Path, places: dict, folder: Path) -> list[str]:
     folder is a new folder that the job cannot write to.
     """
     if not available():
-        raise ConfinementError("sandbox-exec is missing, so the job cannot be confined.")
+        raise ConfinementError(UNAVAILABLE)
     text = profile.read_text(encoding="utf-8")
     for name, value in places.items():
         if re.search(r'["\\\n]', str(value)):

@@ -46,7 +46,7 @@ Set `simulated_tools = true` only for an application whose tools are safe to cal
 uv run python -m foresight report --config apps/pr-agent.toml --original original --changed prompt-change
 ```
 
-`report` joins the check and the prediction into one Markdown comment (`--json`, `--markdown`). It does not post the comment, and it takes only versions named in the configuration.
+`report` joins the check and the prediction into one Markdown comment (`--json`, `--markdown`). The original is a version named in the configuration. The changed one is another (`--changed NAME`), or a commit with the original's settings (`--head COMMIT`, a full hash). With `--head`, `--merge-base COMMIT` names the pull request's merge base; the comment then warns about [what the comparison leaves out](github-action.md#what-is-compared). The command does not post the comment; the [GitHub Action](github-action.md) does.
 
 1. It runs the check. If every tested job sends the same, no sample runs, unless the AI (`--explain`) expects a change. Neither runs if every tested job fails on the changed version only and the answer cannot be the cause: it sent no request at all, or real recorded answers were replayed and it sent no request that the original had not sent.
 2. Otherwise it predicts the cost. The default [quick mode](../predictor/v2/quick-mode.md) runs 30 jobs; `--mode precise` follows the normal rules of version 2.
@@ -54,7 +54,7 @@ uv run python -m foresight report --config apps/pr-agent.toml --original origina
 
 The exit code is 0 if there is a result, including "no change found", 1 if there is none, and 2 if the command was used wrongly. Without `--paid`, only saved answers are used, so a missing run ends as "no result". `--paid`, `--approved-dollars` and `--experiment` work as in `predict` and also cover `--explain`. The comment and the JSON always state what the command newly spent, also when it ends early. With `--paid`, it is refused before anything runs if no job has a recorded original run.
 
-The sampled jobs depend on the changed version unless `--seed` is given. The GitHub Action will pass a seed fixed for the pull request, so that new commits are measured on the same jobs.
+The sampled jobs depend on the changed version unless `--seed` is given. The GitHub Action passes a seed fixed for the pull request, so that new commits are measured on the same jobs. With `--allow-missing-database`, and without `--paid`, a missing main database is not an error: the check runs, and no cost is predicted.
 
 ## Design choices
 
@@ -73,7 +73,7 @@ The sampled jobs depend on the changed version unless `--seed` is given. The Git
 ## Safety
 
 - Each version is fixed to a commit, and runs with a temporary home folder and without the user's credentials. This limits accidents, but is not a full security barrier.
-- An application that runs commands written by a model is confined by macOS to the folder of its job, without internet access.
+- An application that runs commands written by a model is confined by macOS to the folder of its job, without internet access. It cannot run on Linux.
 - Only applications that read input and return output are supported, not those that send messages or change databases.
 - Failed and incomplete jobs keep their actual cost and are reported.
 

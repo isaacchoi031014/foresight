@@ -6,6 +6,7 @@ are relative to the folder that holds it.
 
 import hashlib
 import json
+import os
 import re
 import tomllib
 from dataclasses import dataclass, field, replace
@@ -54,6 +55,9 @@ class AppConfig:
     # Only for tools that are safe to call so.
     simulated_tools: bool = False
     shared_env: dict[str, str] = field(default_factory=dict)  # The [env] table.
+    # As written, links not followed: what the file names beside its own settings.
+    named_files: tuple[Path, ...] = ()  # Fingerprint files, profile, {config_dir}/... files.
+    named_jobs_folder: Path | None = None
 
     def version(self, name: str) -> Version:
         if name not in self.versions:
@@ -75,13 +79,15 @@ class AppConfig:
         content = json.dumps(parts, sort_keys=True)
         return f"{name}@{hashlib.sha256(content.encode()).hexdigest()[:12]}"
 
-    def with_commits(self, commits: dict[str, str]) -> "AppConfig":
-        """Add versions that are only commits, each with the shared settings."""
+    def with_commits(
+        self, commits: dict[str, str], *, env: dict[str, str] | None = None
+    ) -> "AppConfig":
+        """Add versions that are only commits, each with env or else the shared settings."""
         added = {}
         for name, commit in commits.items():
             if not _COMMIT.fullmatch(commit):
                 raise ConfigError(f"{name} must be a full 40-character commit hash.")
-            added[name] = Version(name, commit, dict(self.shared_env))
+            added[name] = Version(name, commit, dict(self.shared_env if env is None else env))
         return replace(self, versions=self.versions | added)
 
     def job_files(self) -> dict[str, Path]:
@@ -95,6 +101,11 @@ class AppConfig:
         if len(jobs) != len(files):
             raise ConfigError("Two job files have the same name.")
         return jobs
+
+
+def is_commit(text: str) -> bool:
+    """Say whether a text is a full commit hash."""
+    return bool(_COMMIT.fullmatch(text))
 
 
 def load(path: Path | str, *, versions_required: bool = True) -> AppConfig:
@@ -195,7 +206,22 @@ def load(path: Path | str, *, versions_required: bool = True) -> AppConfig:
         fingerprint=tuple(sorted(fingerprint)),
         simulated_tools=simulated_tools,
         shared_env=shared,
+        named_files=_named_files(path.parent, data, [*install, *run]),
+        named_jobs_folder=_as_written(path.parent, jobs["folder"]),
     )
+
+
+def _named_files(folder: Path, data: dict, command: list[str]) -> tuple[Path, ...]:
+    names = list(data.get("fingerprint_files", []))
+    names += [data["sandbox_profile"]] if "sandbox_profile" in data else []
+    for part in command:
+        found = re.findall(r"\{config_dir\}([^\s:=,;'\"]*)", part)
+        names += [rest.lstrip("/") or "." for rest in found]
+    return tuple(sorted({_as_written(folder, name) for name in names}))
+
+
+def _as_written(folder: Path, name: str) -> Path:
+    return Path(os.path.normpath(folder / name))
 
 
 def fill(text: str, **values: object) -> str:
