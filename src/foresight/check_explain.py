@@ -21,6 +21,7 @@ from foresight.code_impact import (
 from foresight.impact_analysis import analyse, build_request
 from foresight.ledger import Ledger
 from foresight.recorder import Recorder
+from foresight.redact import WITH_LOGIN, without_secrets
 from foresight.runner import database_lock
 
 ANSWERED, NOT_NEEDED, FAILED = "answered", "not needed", "failed"
@@ -28,7 +29,6 @@ ANSWERED, NOT_NEEDED, FAILED = "answered", "not needed", "failed"
 NO_COSTS = "\n\nGive no figures of cost, price or money in the summary or the reasons."
 _SECRET = re.compile(r"KEY|TOKEN|SECRET|PASSW|AUTH|CREDENTIAL|WEBHOOK|PRIVATE|DSN")  # In a name.
 _NOT_SECRET = re.compile(r"MAX_(\w+_)?TOKENS$")  # A limit on the length of an answer.
-_WITH_LOGIN = re.compile(r"://[^/\s]*@")  # An address that holds a name or password.
 
 
 def explain(
@@ -41,7 +41,7 @@ def explain(
     try:
         _explain(recorder, config, result, repository, found)
     except Exception as error:  # Budget, refusal, connection: the free result remains.
-        found["problem"] = f"{type(error).__name__}: {str(error)[:300]}"
+        found["problem"] = f"{type(error).__name__}: {without_secrets(str(error))[:300]}"
     return found
 
 
@@ -84,11 +84,11 @@ def _explain(recorder, config, result, repository, found) -> None:
     name = f"check-{old[:12]}-{new[:12]}"
     with database_lock(recorder.ledger_path):
         ledger = Ledger(recorder.ledger_path)
-        used = ledger.amount_used()
+        used = ledger.amount_used(recorder.experiment)
         try:
             impact = analyse(recorder, config.name, name, request, len(groups))
         finally:  # What this step added to the spending, also if it failed.
-            found["cost"] = ledger.amount_used() - used
+            found["cost"] = ledger.amount_used(recorder.experiment) - used
             ledger.close()
     if impact.groups is None:
         found["problem"] = f"the answer could not be used: {impact.problem}"
@@ -113,7 +113,7 @@ def _changed_settings(config: AppConfig, original: str, changed: str) -> str:
         if old.get(name) != new.get(name):
             secret = _SECRET.search(name.upper()) and not _NOT_SECRET.search(name.upper())
             hidden = secret or any(
-                _WITH_LOGIN.search(value or "") for value in (old.get(name), new.get(name))
+                WITH_LOGIN.search(value or "") for value in (old.get(name), new.get(name))
             )
             values = "(value not shown)" if hidden else f"{old.get(name)!r} -> {new.get(name)!r}"
             lines.append(f"{name}: {values}")

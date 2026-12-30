@@ -10,7 +10,12 @@ from pathlib import Path
 import numpy as np
 
 from foresight.app_config import AppConfig
-from foresight.predictor_v2 import StepRun, hidden_risk_text, run_adaptively
+from foresight.predictor_v2 import (
+    DEFAULT_MAX_JOBS,
+    StepRun,
+    hidden_risk_text,
+    run_adaptively,
+)
 from foresight.prices import PRICES, format_dollars
 from foresight.rehearsal import REHEARSED, rehearse, simple_estimates
 from foresight.runner import (
@@ -34,8 +39,12 @@ def predict(
     seed: int = 0,
     use_rehearsal: bool = True,
     rehearsal_database: Path | str | None = None,
+    max_jobs: int | None = None,
 ) -> dict:
-    """Run a sample of jobs on the changed version and return the prediction."""
+    """Run a sample of jobs on the changed version and return the prediction.
+
+    max_jobs limits the sample.
+    """
     old_label, label = config.label(original), config.label(changed)
     files = config.job_files()
     originals: dict[str, SavedRun] = {}
@@ -76,6 +85,7 @@ def predict(
 
     changed_runs: dict[str, SavedRun] = {}
     not_started: list[str] = []
+    measured: dict = {}  # The jobs that the predictor uses.
     stopped = None
 
     def run_changed(keys):
@@ -95,9 +105,14 @@ def predict(
                 unfinished_cost += saved.spent - saved.billed_cost
             else:
                 unfinished_cost += saved.spent
+        if len(costs) == len(keys):  # The predictor does not use an incomplete step.
+            measured.update(costs)
         return StepRun(costs, unfinished_cost)
 
-    result = run_adaptively(estimates, run_changed, np.random.default_rng(seed))
+    result = run_adaptively(
+        estimates, run_changed, np.random.default_rng(seed),
+        max_jobs=DEFAULT_MAX_JOBS if max_jobs is None else max_jobs,
+    )
 
     # A job not started this time may have cost money in an earlier attempt.
     earlier_cost = 0
@@ -134,6 +149,11 @@ def predict(
         "stopped": stopped,
         "jobs_run": sorted(changed_runs),
         "jobs_used": result.jobs_run,
+        "jobs_measured": sorted(job for _, job in measured),
+        # (Recorded cost, new cost) of each job used in the prediction.
+        "pairs": [
+            (job.original_cost, measured[job.key]) for job in estimates if job.key in measured
+        ],
         "not_started": not_started,
         "analysis_cost": sum(s.spent for s in changed_runs.values()) + earlier_cost,
         "original_runs_cost": sum(s.spent for s in originals.values())

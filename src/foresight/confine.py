@@ -12,6 +12,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+from foresight.redact import without_secrets
+
 SANDBOX_EXEC = Path("/usr/bin/sandbox-exec")
 
 
@@ -64,7 +66,7 @@ def _check(command: list[str], folder: Path) -> None:
 
     started = run("/usr/bin/true")
     if started.returncode:
-        error = started.stderr.decode(errors="replace").strip()[-300:]
+        error = without_secrets(started.stderr.decode(errors="replace").strip())[-300:]
         raise ConfinementError(f"sandbox-exec could not start: {error}")
     for path in (secret, *_other_paths(secret)):
         if run("/bin/cat", str(path)).returncode == 0:

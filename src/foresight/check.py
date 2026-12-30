@@ -50,18 +50,18 @@ def default_database() -> Path:
 
 
 def recorded_runs(
-    config: AppConfig, version: str, database: Path
+    config: AppConfig, version: str, database: Path, run_number: int = 1
 ) -> dict[str, SavedRun]:
-    """Return the first run of each job that can be replayed. The database is only read.
+    """Return each job's recorded run that can be replayed, by default the first one.
 
-    Such a run counts, and its input file has not changed since.
+    Such a run counts, and its input file has not changed since. The database is only read.
     """
     if not database.exists():
         return {}
     label, found = config.label(version), {}
     try:
         for job, file in config.job_files().items():
-            run = find_run(database, config.name, label, job, 1, read_only=True)
+            run = find_run(database, config.name, label, job, run_number, read_only=True)
             if run and run.input_hash == file_hash(file):
                 saved = saved_run(database, run, read_only=True)
                 if saved.counts:
@@ -135,6 +135,8 @@ def check(
         "database": str(database),
         "jobs": {},
         "problem": None,
+        "sent_new": [],  # Jobs where the changed version sent what the original never did.
+        "sent_any": [],  # Jobs where the changed version sent a request at all.
     }
     try:  # Also so that the code can be read, if every run is an earlier one.
         for name in (original, changed):
@@ -159,6 +161,8 @@ def check(
 
     for job in chosen:
         result["jobs"][job] = _combine([judge(*_of(runs, job), job) for runs in found])
+    for key, seen in (("sent_new", "new_requests"), ("sent_any", "any_request")):
+        result[key] = [job for job in chosen if result["jobs"][job].pop(seen)]
     cap = config.max_output_tokens
     result["capped_output"] = cap is not None and any(
         json.loads(text).get("max_tokens") == cap
@@ -251,12 +255,17 @@ def judge(before: list[Outcome], after: list[Outcome], job: str) -> dict:
         side: sorted({one.problems[job] for one in runs if job in one.problems})
         for side, runs in sides
     }
+    old_texts, new_texts = (
+        {text for one in runs for text in one.requests[job]} for runs in (before, after)
+    )
     found = {
         "verdict": FAILED,
         "reason": None,
         "errors": [f"{side}: {text}" for side, texts in errors.items() for text in texts],
         "runs": len(before),
         "unrecorded": any(job in one.unrecorded for one in (*before, *after)),
+        "new_requests": bool(new_texts - old_texts),
+        "any_request": bool(new_texts),
     }
     unstable = found | {"verdict": UNDECIDABLE, "reason": "runs of one version differ"}
 
@@ -371,7 +380,11 @@ def _combine(found: list[dict]) -> dict:
         for one in found
         if one["verdict"] == verdict
     )
-    return worst | {"errors": list(dict.fromkeys(e for one in found for e in one["errors"]))}
+    return worst | {
+        "errors": list(dict.fromkeys(e for one in found for e in one["errors"])),
+        "new_requests": any(one["new_requests"] for one in found),
+        "any_request": any(one["any_request"] for one in found),
+    }
 
 
 def _totals(result: dict) -> dict:

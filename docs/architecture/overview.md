@@ -58,6 +58,8 @@ The predictor works on job identifiers, estimates and measured costs. It contain
 | [`predictor_v6.py`](../../src/foresight/predictor_v6.py) | Prediction with this analysis, tested and [not adopted](../experiments/07-code-impact/results.md) |
 | [`predictor.py`](../../src/foresight/predictor.py) | Version 1, kept unchanged for comparison |
 | [`app_predict.py`](../../src/foresight/app_predict.py) | Connects these parts and writes the report |
+| [`verdict.py`](../../src/foresight/verdict.py), [`pr_report.py`](../../src/foresight/pr_report.py) | The result of a prediction under the [quick-mode rule](../predictor/v2/quick-mode.md), and the [pull request comment](external-apps.md#one-report-for-a-pull-request) |
+| [`redact.py`](../../src/foresight/redact.py) | Takes logins and the home folder out of error text |
 | [`evaluate.py`](../../src/foresight/evaluate.py), [`grader.py`](../../src/foresight/grader.py) | Compare predictions with actual costs over repeated random samples |
 
 ### Other code

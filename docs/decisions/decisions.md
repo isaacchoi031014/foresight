@@ -249,7 +249,7 @@ This document records the main design decisions of Foresight, the alternatives c
 
 - **Decision:** For each pull request, the report runs 30 jobs. It reports a large change, and calls a small one "no clear change". The precise mode, with at least 100 jobs, is used only on request.
 - **Context:** The first product should find pull requests that raise the cost a lot. In a [simulation with saved costs](../predictor/v2/quick-mode.md#evidence), 30 jobs pointed to an increase of 50% as clear or possible in 97% of samples, and to one of 20% in 78%. Without any change, a "clear increase" was reported in at most 5%.
-- **Alternative:** Always run at least 100 jobs. This is more precise, but costs about three times as much: about $2.50 to $9 instead of $0.75 to $2.60 for a code change in the applications of experiment 5.
+- **Alternative:** Always run at least 100 jobs. This is more precise, but costs about three times as much: about $2.50 to $9 instead of $0.75 to $2.60 for a code change in the applications of experiment 5. A change to a more expensive model costs more to check: $1.40 to $6.10 for 30 jobs.
 - **Consequence:** Small changes are not measured, and an increase of 20% can be missed in applications with uneven costs. The report must say so.
 
 ---

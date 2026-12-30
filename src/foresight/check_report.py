@@ -184,6 +184,16 @@ def markdown(result: dict) -> str:
         f"| {counts['undecidable']} | {counts['failed']} | {size_text(result)} |",
         "",
     ]
+    lines += findings(result)
+    if result["warnings"]:
+        lines += [f"> **Warning:** {text}\n" for text in result["warnings"]]
+    lines.append(f"*{limits(result)}*")
+    return "\n".join(lines) + "\n"
+
+
+def findings(result: dict) -> list[str]:
+    """Return the lines on problems, the jobs that differ and the AI's reason."""
+    lines = []
     if result["problem"]:
         lines += [f"Problem: {quoted(result['problem'])}", ""]
     listing = []
@@ -212,10 +222,7 @@ def markdown(result: dict) -> str:
     if ai and ai.get("other_files"):
         listed = ", ".join(quoted(name, 100) for name in ai["other_files"][:SHOWN_JOBS])
         lines += [f"Changed files that are not code: {listed}", ""]
-    if result["warnings"]:
-        lines += [f"> **Warning:** {text}\n" for text in result["warnings"]]
-    lines.append(f"*{limits(result)}*")
-    return "\n".join(lines) + "\n"
+    return lines
 
 
 def quoted(text: object, limit: int = 600) -> str:

@@ -13,6 +13,7 @@ import tempfile
 from pathlib import Path
 
 from foresight.app_config import AppConfig, fill
+from foresight.redact import without_secrets
 
 DEFAULT_ROOT = Path(__file__).resolve().parents[2] / "data" / "apps"
 INSTALL_TIME_LIMIT = 1_800  # Seconds.
@@ -124,4 +125,4 @@ def _install(config: AppConfig, source: Path, cache: Path) -> None:
         except subprocess.TimeoutExpired as error:
             raise VersionError("The install command took too long.") from error
     if done.returncode:
-        raise VersionError(f"The install command failed:\n{done.stderr[-2000:]}")
+        raise VersionError(f"The install command failed:\n{without_secrets(done.stderr)[-2000:]}")

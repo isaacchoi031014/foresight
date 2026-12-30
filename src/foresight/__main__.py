@@ -6,9 +6,12 @@
     uv run python -m foresight predict --config FILE --original NAME --changed NAME
     uv run python -m foresight check --config FILE --original NAME --changed NAME
     uv run python -m foresight check --config FILE --base COMMIT --head COMMIT
+    uv run python -m foresight report --config FILE --original NAME --changed NAME
 """
 
 import argparse
+import contextlib
+import hashlib
 import json
 import signal
 import sqlite3
@@ -16,15 +19,24 @@ import sys
 import tempfile
 from pathlib import Path
 
-from foresight import app_config, check_report, ledger as ledger_module, versions
+from foresight import app_config, check_report, pr_report, verdict, versions
+from foresight import ledger as ledger_module
 from foresight.app_predict import predict, report_text
-from foresight.check import CHANGED, DEFAULT_JOBS, NO_CHANGE, check, default_database as check_database
+from foresight.check import (
+    CHANGED,
+    DEFAULT_JOBS,
+    NO_CHANGE,
+    check,
+    recorded_runs,
+    default_database as check_database,
+)
 from foresight.check_explain import explain
 from foresight.gateway import Gateway
 from foresight.importers.ledger import ReadOnlyLedger
 from foresight.ledger import HARD_LIMIT, Ledger
 from foresight.prices import NANODOLLARS_PER_DOLLAR, format_dollars
 from foresight.recorder import Recorder
+from foresight.redact import without_secrets
 from foresight.rehearsal import default_database, rehearse
 from foresight.runner import (
     MAX_WORKERS,
@@ -111,6 +123,7 @@ def _parser() -> argparse.ArgumentParser:
     practice.add_argument("--rehearsal-db", help="default: data/rehearsal.db")
     practice.set_defaults(simulated=False)
     _check_parser(commands)
+    _report_parser(commands, shared)
     return parser
 
 
@@ -131,6 +144,21 @@ def _check_parser(commands) -> None:
     checking.add_argument("--approved-dollars", help="the amount approved for this experiment")
     checking.add_argument("--experiment", help="the name the spending is recorded under")
     checking.set_defaults(simulated=False, db=None)
+
+
+def _report_parser(commands, shared) -> None:
+    report = commands.add_parser("report", parents=[shared], help="check and predict, as a comment")
+    report.add_argument("--original", required=True, help="a version of the configuration")
+    report.add_argument("--changed", required=True, help="a version of the configuration")
+    report.add_argument("--mode", choices=[pr_report.QUICK, pr_report.PRECISE],
+                        default=pr_report.QUICK)  # fmt: skip
+    report.add_argument("--jobs", type=int, default=DEFAULT_JOBS, help="how many to check")
+    report.add_argument("--seed", type=int, help="decides which jobs are sampled")
+    report.add_argument("--explain", action="store_true", help="also ask the AI for a reason")
+    report.add_argument("--check-db", help="default: data/check.db")
+    report.add_argument("--rehearsal-db", help="default: data/rehearsal.db")
+    report.add_argument("--json", help="default: data/results/report.json")
+    report.add_argument("--markdown", help="default: data/results/report.md")
 
 
 def _recorder(args, config) -> tuple[Recorder, Ledger]:
@@ -240,6 +268,7 @@ def _check(args, apps_root) -> int:
             ledger.close()
     result["warnings"] = check_report.warnings(result)
     result["paths"] = {job: sorted(found) for job, found in result["paths"].items()}
+    del result["sent_new"], result["sent_any"]  # Only the report uses them.
     for file, text in ((json_file, json.dumps(result, indent=1)),
                        (markdown_file, check_report.markdown(result))):  # fmt: skip
         file.parent.mkdir(parents=True, exist_ok=True)
@@ -249,10 +278,138 @@ def _check(args, apps_root) -> int:
     return 0 if result["verdict"] in (CHANGED, NO_CHANGE) else 1
 
 
-def _check_outputs(json_file: Path, markdown_file: Path, checking: Path) -> None:
+def _report(args, apps_root) -> int:
+    """Check the change, predict its cost if something may differ, and write one comment."""
+    if args.simulated or args.db:
+        raise ValueError("report has no simulated mode. Without --paid it pays nothing.")
+    if not 1 <= args.workers <= MAX_WORKERS:
+        raise ValueError(f"--workers must be from 1 to {MAX_WORKERS}.")
+    if args.seed is not None and args.seed < 0:
+        raise ValueError("--seed cannot be negative.")
+    config = app_config.load(args.config)
+    folder = ledger_module.DEFAULT_PATH.parent / "results"
+    json_file = Path(args.json or folder / "report.json")
+    markdown_file = Path(args.markdown or folder / "report.md")
+    _check_outputs(json_file, markdown_file, Path(args.check_db or check_database()),
+                   Path(args.rehearsal_db or default_database()))  # fmt: skip
+    _check_writable(json_file, markdown_file)
+    # The same jobs for every run of one version, and others for the next one.
+    seed = args.seed
+    if seed is None:
+        seed = int(hashlib.sha256(config.label(args.changed).encode()).hexdigest()[:8], 16)
+
+    # Set up first, so that wrong payment options are reported before any work.
+    recorder, ledger = _recorder(args, config)
+    checked = report = problem = failure = None
+    # Taken before anything can be paid. Other commands record under other names.
+    used = ledger.amount_used(recorder.experiment)
+    try:
+        if args.paid and not recorded_runs(config, args.original, ledger.path, args.run):
+            raise ValueError(
+                f"No job has a saved run of {args.original!r} that counts (run {args.run}). "
+                "Run the original version first. Nothing was run."
+            )
+        checked = check(
+            config, args.original, args.changed, jobs=args.jobs, database=args.check_db,
+            apps_root=apps_root, workers=args.workers, say=print,
+        )  # fmt: skip
+        # A version that fails in every job would only look cheap, at a price.
+        broken = pr_report.changed_always_fails(checked)
+        if args.explain and not checked["problem"] and not broken:
+            repository = Path(apps_root) / config.name / "source.git"
+            checked["ai"] = explain(recorder, config, checked, repository)
+        expected = (checked.get("ai") or {}).get("expects_change") is True
+        sample = not broken and (checked["verdict"] != NO_CHANGE or expected)
+        if sample:
+            try:
+                with database_lock(ledger.path), Gateway(recorder) as gateway:
+                    report = predict(
+                        config, Runner(config, gateway, ledger.path, apps_root=apps_root),
+                        original=args.original, changed=args.changed, run_number=args.run,
+                        workers=args.workers, seed=seed, rehearsal_database=args.rehearsal_db,
+                        max_jobs=pr_report.QUICK_JOBS if args.mode == pr_report.QUICK else None,
+                    )  # fmt: skip
+            except (ValueError, RuntimeError, OSError, sqlite3.Error) as error:
+                problem = f"{type(error).__name__}: {without_secrets(str(error))[:500]}"
+    except BaseException as error:  # Also Ctrl-C: what was spent must still be written.
+        failure = error
+        problem = f"{type(error).__name__}: {without_secrets(str(error))[:500]}"
+        raise
+    finally:
+        spent = ledger.amount_used(recorder.experiment) - used
+        ledger.close()
+        # A ValueError before the check has a result is wrong use: there is nothing to write.
+        if checked is not None or not isinstance(failure, ValueError):
+            if checked is None:
+                result = verdict.NO_RESULT
+                comment = pr_report.unfinished(
+                    config.name, args.original, args.changed, problem, spent
+                )
+            else:
+                checked["warnings"] = check_report.warnings(checked)
+                checked["paths"] = {job: sorted(f) for job, f in checked["paths"].items()}
+                if report is not None:
+                    result = pr_report.judged(report).result
+                elif problem or pr_report.changed_always_fails(checked):
+                    result = verdict.NO_RESULT
+                else:
+                    result = NO_CHANGE
+                comment = pr_report.markdown(
+                    checked, report, problem, args.mode,
+                    spent=spent, seed=seed, seed_by_hand=args.seed is not None,
+                )  # fmt: skip
+            record = {"result": result, "mode": args.mode, "seed": seed, "problem": problem,
+                      "newly_spent": spent, "check": checked, "cost": report}  # fmt: skip
+            written = _write(comment, pr_report.cleaned(record), json_file, markdown_file)
+    return 1 if result == verdict.NO_RESULT or not written else 0
+
+
+def _write(comment: str, record: dict, json_file: Path, markdown_file: Path) -> bool:
+    """Print the comment and write both files. Say whether both files were written.
+
+    One output that fails does not stop the others. Nothing is raised: a write error
+    must not look like wrong use, and UnicodeEncodeError is a ValueError.
+    """
+    _show(comment)  # First, so that it is seen if no file can be written.
+    written, failed = [], []
+    for file, content in ((json_file, lambda: json.dumps(record, indent=1)),
+                          (markdown_file, lambda: comment)):  # fmt: skip
+        try:
+            file.write_text(content(), encoding="utf-8")
+            written.append(str(file))
+        except Exception as error:
+            failed.append(f"{file} ({type(error).__name__}: {without_secrets(str(error))})")
+    if written:
+        _show(f"Written: {' and '.join(written)}")
+    if failed:
+        _show(f"Not written: {' and '.join(failed)}", sys.stderr)
+    return not failed
+
+
+def _show(text: str, stream=None) -> None:
+    """Print. A screen that fails changes neither the files nor the exit code."""
+    with contextlib.suppress(Exception):
+        print(text, file=stream)
+
+
+def _check_writable(*files: Path) -> None:
+    """Refuse outputs that could not be written, before anything is paid."""
+    for file in files:
+        try:
+            file.parent.mkdir(parents=True, exist_ok=True)
+            with tempfile.TemporaryFile(dir=file.parent):
+                pass
+            if file.exists():
+                with open(file, "a"):
+                    pass
+        except OSError as error:
+            raise ValueError(f"The report cannot be written: {file} ({error})") from None
+
+
+def _check_outputs(json_file: Path, markdown_file: Path, *databases: Path) -> None:
     """Refuse a report that would overwrite a database, or the other report."""
     for file in (json_file, markdown_file):
-        if is_main_database(file) or same_file(file, checking):
+        if is_main_database(file) or any(same_file(file, database) for database in databases):
             raise ValueError(f"The report cannot be written over a database: {file}")
         if file.exists() and (not file.is_file() or is_database(file)):
             raise ValueError(f"The report cannot be written over a database or folder: {file}")
@@ -263,6 +420,8 @@ def _check_outputs(json_file: Path, markdown_file: Path, checking: Path) -> None
 def _command(args, apps_root) -> int:
     if args.command == "check":
         return _check(args, apps_root)
+    if args.command == "report":
+        return _report(args, apps_root)
     config = app_config.load(args.config)
     files = config.job_files()
     if args.command == "rehearse":

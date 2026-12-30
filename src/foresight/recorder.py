@@ -86,6 +86,11 @@ class Recorder:
             self._client = (client or anthropic.Anthropic()).with_options(max_retries=0)
 
     @property
+    def experiment(self) -> str:
+        """The name that this recorder's spending is recorded under."""
+        return self._experiment
+
+    @property
     def allows_paid_calls(self) -> bool:
         return self._client is not None
 

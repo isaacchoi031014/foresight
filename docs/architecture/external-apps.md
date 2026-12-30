@@ -40,6 +40,22 @@ Exit code 2 means that the command was used wrongly, and nothing was checked.
 
 Set `simulated_tools = true` only for an application whose tools are safe to call with meaningless arguments. The rehearsal then calls its tools in three orders. Never set it for tools that run commands or change data.
 
+## One report for a pull request
+
+```bash
+uv run python -m foresight report --config apps/pr-agent.toml --original original --changed prompt-change
+```
+
+`report` joins the check and the prediction into one Markdown comment (`--json`, `--markdown`). It does not post the comment, and it takes only versions named in the configuration.
+
+1. It runs the check. If every tested job sends the same, no sample runs, unless the AI (`--explain`) expects a change. Neither runs if every tested job fails on the changed version only and the answer cannot be the cause: it sent no request at all, or real recorded answers were replayed and it sent no request that the original had not sent.
+2. Otherwise it predicts the cost. The default [quick mode](../predictor/v2/quick-mode.md) runs 30 jobs; `--mode precise` follows the normal rules of version 2.
+3. The comment states one result: a clear or possible increase or decrease, no clear change, or no result. The wording is fixed in the [design](../predictor/v2/quick-mode.md#wording-of-the-result).
+
+The exit code is 0 if there is a result, including "no change found", 1 if there is none, and 2 if the command was used wrongly. Without `--paid`, only saved answers are used, so a missing run ends as "no result". `--paid`, `--approved-dollars` and `--experiment` work as in `predict` and also cover `--explain`. The comment and the JSON always state what the command newly spent, also when it ends early. With `--paid`, it is refused before anything runs if no job has a recorded original run.
+
+The sampled jobs depend on the changed version unless `--seed` is given. The GitHub Action will pass a seed fixed for the pull request, so that new commits are measured on the same jobs.
+
 ## Design choices
 
 **Connection through a gateway.** The application is connected by changing one setting, the address of the API (`ANTHROPIC_BASE_URL`).
