@@ -521,7 +521,7 @@ def run_payment_script(project, *, key=KEY, limit="1.00", database=True, **extra
         "GITHUB_OUTPUT": str(folder / "output"), "GITHUB_REPOSITORY": "owner/repo",
         "GITHUB_RUN_NUMBER": "3", "GITHUB_RUN_ATTEMPT": "2",
         "ACTION_PATH": str(folder / "action"), "CONFIG": "app.toml", "RECORD_PROBLEM": "", "RECORD_OLDER": "",
-        "MODE": "quick", "MAX_DOLLARS": limit, "EXPLAIN": "true", "ANTHROPIC_API_KEY": key,
+        "MODE": "quick", "MAX_DOLLARS": limit, "TOTAL_DOLLARS": "75", "EXPLAIN": "true", "ANTHROPIC_API_KEY": key,
         "BASE_SHA": old, "HEAD_SHA": new, "PR_NUMBER": "7",
     } | extra  # fmt: skip
     done = subprocess.run(
@@ -550,6 +550,7 @@ def test_without_everything_nothing_is_paid(project, changes, because):
     done, arguments, env, outputs = run_payment_script(project, **changes)
     assert done.returncode == 0 and f"Nothing is paid, because {because}." in done.stdout
     assert not arguments.paid and not arguments.explain and arguments.experiment is None
+    assert arguments.total_limit is None
     assert "ANTHROPIC_API_KEY" not in env
     assert outputs["code"] == "0"
 
@@ -560,9 +561,17 @@ def test_with_everything_the_run_is_paid(project):
     assert done.returncode == 0
     assert arguments.paid and arguments.explain and env["ANTHROPIC_API_KEY"] == KEY
     assert arguments.approved_dollars == "1.00" and arguments.experiment == "pr-7-run-3-2"
+    assert arguments.total_limit == "75"
     assert (arguments.head, arguments.merge_base, arguments.seed) == (new, old, 42)
     assert arguments.recorded and arguments.original is None and arguments.record_problem is None
     assert KEY not in done.stdout + done.stderr
+
+
+def test_a_given_total_is_passed_on(project):
+    assert run_payment_script(project, TOTAL_DOLLARS="150")[1].total_limit == "150"
+    for text in (ACTION, (ROOT / "record" / "action.yml").read_text()):
+        assert re.search(r'\n  total-dollars:\n(    .*\n)+?    default: "75"\n', text)
+        assert "TOTAL_DOLLARS: ${{ inputs.total-dollars }}" in text
 
 
 def test_without_a_merge_base_nothing_runs_and_the_comment_says_why(project):

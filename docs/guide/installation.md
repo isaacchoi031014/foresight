@@ -93,6 +93,8 @@ The cost of a pull request is compared with a recording of the current applicati
 
 For example, 100 jobs of about $0.01 with `max_tokens = 4000` on Sonnet 5.6 ($10 per million output tokens): $1.00 + 4 × $0.04 = $1.16. If the limit is too low, the finished jobs are kept. Start the workflow again with the same commit and a higher limit.
 
+**The total limit.** All recordings together can spend at most $75. To allow more, add `total-dollars` to the recording workflow, and the same or a higher value to the pull request workflow ([details](../architecture/github-action.md#the-total-limit)).
+
 In a **public repository**, anyone signed in to GitHub can download the recorded requests and answers. Recording is therefore refused there unless `allow-public-repository` is set.
 
 ## 6. Allow predictions

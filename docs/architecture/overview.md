@@ -80,6 +80,8 @@ The predictor works on job identifiers, estimates and measured costs. It contain
 
 Amounts are stored as whole billionths of a dollar, which avoids rounding errors. The limit is based on the history in `data/foresight.db`, so this file must never be deleted.
 
+The total limit of Foresight's own project is **$75**. No configuration file and no normal command raises it. This is a guard against mistakes, with exceptions: setting `GITHUB_ACTIONS` by hand allows `--total-limit`, and any step of a GitHub workflow can call the command. The project's own runs on GitHub use a separate database, so there the $75 holds by procedure, not by the code. A customer of the [GitHub Action](github-action.md#the-total-limit) sets the limit of their own database with `total-dollars`, which is also $75 if not given.
+
 ## Planned product
 
 *This section describes a design. The [free check](external-apps.md#checking-a-change-for-free), the [report](external-apps.md#one-report-for-a-pull-request) and the [GitHub Action](github-action.md), with the recording of current costs, have been built and tried on GitHub with a very small application.*

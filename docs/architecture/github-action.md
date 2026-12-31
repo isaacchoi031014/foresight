@@ -36,6 +36,7 @@ The [installation guide](../guide/installation.md) explains each step. In short:
 | `record-workflow` | `foresight-record.yml` | The file name of the recording workflow |
 | `mode` | `quick` | `quick` or `precise` |
 | `max-dollars` | none | The most one attempt of a workflow run may pay. Without it, nothing is paid. See [the dollar limit](#the-dollar-limit) |
+| `total-dollars` | `75` | The limit of everything in the database, in a paid run. See [the total limit](#the-total-limit) |
 | `explain` | `false` | Also ask the AI for a reason, in a paid run only |
 | `anthropic-api-key` | none | Without it, nothing is paid |
 | `fail-on-no-result` | `false` | Fail the job if there is no result |
@@ -48,6 +49,7 @@ The example workflow asks the person who starts it for `max-dollars` and `commit
 |---|---|---|
 | `config` | required | The configuration file |
 | `max-dollars` | required | The most that recording this commit may cost, earlier starts included. See [the dollar limit](#the-dollar-limit) |
+| `total-dollars` | `75` | The limit of everything in the database, all recordings included. See [the total limit](#the-total-limit) |
 | `commit` | newest commit of the default branch | The full hash of the commit to record |
 | `anthropic-api-key` | required | The key that pays |
 | `allow-public-repository` | `false` | Record also in a public repository |
@@ -126,7 +128,7 @@ python -m foresight export --output FILE
 
 `restore` and `export` are used by the two actions. `restore` fetches the database from GitHub, never replaces one that is there, and ends with 0 (there), 1 (could not be fetched), 3 (GitHub has none), 4 (expired) or 5 (there, but a newer one has expired). `export` writes a complete copy of the database, or ends with 3 if it holds no request.
 
-`--new-database` starts the main database on a new machine. Only `record` has it, and it is refused if the database exists, so it cannot replace a record of spending. A database that it starts knows of no earlier spending: the $75 limit counts from there.
+`--new-database` starts the main database on a new machine. Only `record` has it, and it is refused if the database exists, so it cannot replace a record of spending. A database that it starts knows of no earlier spending: the total limit counts from there.
 
 ### Recording
 
@@ -148,7 +150,18 @@ The recording workflow is started by hand on the default branch with a dollar li
 
 The spending guard reserves the **highest possible** price of each request before it is sent, and jobs run up to 4 at once. A small limit can therefore stop a run long before it is spent. The limit is not exceeded by this; less gets done.
 
-If the limit stops a recording, the log and the summary say so, and show how much of the limit is used (spending and open reservations). They also say whether starting again with the same limit can go on, because the refused request now fits, or how high the limit must be at least. If that cannot be told, they say so. If the $75 limit of the whole database stopped it, a higher `max-dollars` does not help. In a pull request, the comment says that the limit stopped the run; its payments are not saved, so a new run starts from nothing.
+If the limit stops a recording, the log and the summary say so, and show how much of the limit is used (spending and open reservations). They also say whether starting again with the same limit can go on, because the refused request now fits, or how high the limit must be at least. If that cannot be told, they say so. If the total limit of the whole database stopped it, a higher `max-dollars` does not help, and the log and the summary name `total-dollars` instead. In a pull request, the comment says that the limit stopped the run; its payments are not saved, so a new run starts from nothing.
+
+### The total limit
+
+`total-dollars` limits everything in one database: all recordings, and in a pull request run also what that run pays. It is $75 if not given.
+
+- **It is not saved.** Each paid run takes it from its workflow. A pull request starts from the recorded database. Its `total-dollars` must be at least that of the recording workflow, and above what is already used plus its `max-dollars`. Otherwise the total limit may stop it, although the recording was allowed.
+- **If the recorded database already used the total,** a pull request run pays nothing, and its comment says so.
+- **A value below what is already used** is allowed and blocks every new request.
+- **It must be a number of dollars above zero.** No value switches the limit off.
+- **It is meant for the two actions only.** The command line option behind it, `--total-limit`, is refused outside GitHub Actions. This is a guard against mistakes only: setting `GITHUB_ACTIONS` by hand passes it, and any step of a workflow can call the command.
+- **The free rehearsals are not limited by it.** They count simulated dollars in their own database, with a simulated provider, and cost nothing.
 
 ### Fetching the database
 
@@ -216,7 +229,7 @@ The database holds the requests and answers of all jobs, and everything that was
 ### Limits
 
 - `max-dollars` of a pull request applies to one attempt of one workflow run. A new commit or a rerun gets the full amount again, so many commits on one pull request add up.
-- **The $75 limit counts per database.** All recordings continue one database, so together they can spend at most $75, until the record expires and a new database starts. A pull request run counts the recorded spending too, but its own payments are not saved, so the limit does not add up over pull requests.
+- **The total limit counts per database.** All recordings continue one database, so together they can spend at most `total-dollars`, until the record expires and a new database starts. A pull request run counts the recorded spending too, but its own payments are not saved, so the limit does not add up over pull requests.
 - **Spending can be forgotten.** If the upload of a database fails, a job is stopped by GitHub before the upload, or the artifact is deleted or expires, the next recording does not know what was spent, and pays again for the lost jobs.
 - **A tag with the default branch's name** may look like the default branch to the check of the artifact. Creating one needs push access, and those people must be trusted anyway.
 - **The recording job stops after 330 minutes,** so that time is left to save the database.

@@ -23,6 +23,11 @@ inputs:
       A small limit can stop a run long before it is spent, because every running request
       first reserves its highest possible price, and up to 4 jobs run at once.
     default: ""
+  total-dollars:
+    description: >-
+      The most that everything in the recorded database may cost together, in dollars. Give it
+      the same or a higher value than the recording workflow, because it is not saved.
+    default: "75"
   explain:
     description: "true: also ask the AI for a reason. Only in a paid run."
     default: "false"
@@ -105,6 +110,7 @@ runs:
         RECORD_OLDER: ${{ steps.record.outputs.older }}
         MODE: ${{ inputs.mode }}
         MAX_DOLLARS: ${{ inputs.max-dollars }}
+        TOTAL_DOLLARS: ${{ inputs.total-dollars }}
         EXPLAIN: ${{ inputs.explain }}
         ANTHROPIC_API_KEY: ${{ inputs.anthropic-api-key }}
         BASE_SHA: ${{ github.event.pull_request.base.sha }}
@@ -145,7 +151,8 @@ runs:
         fi
         # What a pull request pays is not saved: the recorded database stays as it is.
         if [[ -z "$unpaid" ]]; then
-          options+=(--paid --experiment="pr-$PR_NUMBER-run-$GITHUB_RUN_NUMBER-$GITHUB_RUN_ATTEMPT")
+          options+=(--paid --total-limit="$TOTAL_DOLLARS"
+            --experiment="pr-$PR_NUMBER-run-$GITHUB_RUN_NUMBER-$GITHUB_RUN_ATTEMPT")
           if [[ "$EXPLAIN" == "true" ]]; then options+=(--explain); fi
         else
           unset ANTHROPIC_API_KEY

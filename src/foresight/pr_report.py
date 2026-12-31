@@ -79,6 +79,8 @@ def markdown(
     no_records: bool = False,
     settings: list[str] = (),
     recorded: dict | None = None,
+    total_limit: int | None = None,
+    total_advice: str = "",
 ) -> str:
     """Write the comment. report is None if no sample ran, problem says why if it should have.
 
@@ -87,6 +89,7 @@ def markdown(
     some files could not be compared. settings are the names of the changed version's.
     no_records says that no sample could run, because nothing was ever recorded.
     recorded is what recording.py found out, if the costs compared with were recorded.
+    total_limit is that of the whole database, and total_advice says how to raise it.
     """
     checked, report, problem = cleaned(checked), cleaned(report), cleaned(problem)
     recorded = cleaned(recorded)
@@ -141,8 +144,7 @@ def markdown(
         warnings.append(
             "The money limit stopped the run, possibly long before all of it was spent: every "
             "request first reserves its highest possible price, and up to 4 jobs run at once. "
-            + ("It was the limit of the whole database, so a higher dollar limit does not help."
-               if blocked[0] else
+            + (_at_total_limit(total_limit, total_advice) if blocked[0] else
                "The payments of a pull request are not saved, so a new run starts from nothing.")
         )
     if recorded and (other := len(recorded.get("sends_other_than_recorded", ()))):
@@ -158,6 +160,20 @@ def markdown(
     lines += [f"Newly spent by this command: {_money(spent)}", ""]
     lines += _details(checked, report, mode, seed, seed_by_hand, recorded)
     return "\n".join(lines) + "\n"
+
+
+def total_advice(used: int, max_dollars: int) -> str:
+    """How high total-dollars must be, so that the total limit does not stop a pull request."""
+    return (f"To go on, raise total-dollars in the pull request workflow: it must be above "
+            f"{format_dollars(used)}, already used, plus max-dollars "
+            f"({format_dollars(max_dollars)}), and at least the value of the recording "
+            "workflow.")  # fmt: skip
+
+
+def _at_total_limit(total_limit: int | None, advice: str) -> str:
+    amount = "" if total_limit is None else f"{format_dollars(total_limit)} "
+    text = f"It was the {amount}limit of the whole database, so a higher dollar limit alone does not help."
+    return f"{text} {advice}" if advice else text
 
 
 def _no_prediction(checked: dict, recorded: dict, found: str) -> str:

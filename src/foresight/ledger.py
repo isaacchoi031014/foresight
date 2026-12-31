@@ -69,7 +69,14 @@ class BudgetExceeded(Exception):
 
 
 class Ledger:
-    def __init__(self, path: Path | str = DEFAULT_PATH):
+    _total_limit = None  # Not given: HARD_LIMIT.
+
+    def __init__(self, path: Path | str = DEFAULT_PATH, *, total_limit: int | None = None):
+        """total_limit, in nanodollars, replaces HARD_LIMIT for a customer of the GitHub
+        Actions. This project's own commands never give it."""
+        if total_limit is not None and (type(total_limit) is not int or total_limit <= 0):
+            raise ValueError("The total limit must be a whole number of nanodollars above zero.")
+        self._total_limit = total_limit
         self.path = Path(path).resolve()
         self.path.parent.mkdir(parents=True, exist_ok=True)
         # isolation_level=None lets reserve() control its own transaction.
@@ -94,6 +101,15 @@ class Ledger:
         except BaseException:
             self._db.execute("ROLLBACK")
             raise
+
+    @property
+    def total_limit(self) -> int:
+        """The most that all requests of this ledger may cost together."""
+        return HARD_LIMIT if self._total_limit is None else self._total_limit
+
+    def reopen(self) -> "Ledger":
+        """Another connection to the same file, with the same total limit."""
+        return Ledger(self.path, total_limit=self._total_limit)
 
     def close(self) -> None:
         self._db.close()
@@ -157,7 +173,7 @@ class Ledger:
         # balance and then spend the same remaining money.
         self._db.execute("BEGIN IMMEDIATE")
         try:
-            self._check_limit("total", self.amount_used(), amount, HARD_LIMIT)
+            self._check_limit("total", self.amount_used(), amount, self.total_limit)
             self._check_limit(
                 f"{experiment!r}", self.amount_used(experiment), amount, experiment_limit
             )

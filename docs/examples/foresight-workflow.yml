@@ -38,3 +38,5 @@ jobs:
           # of a run.
           # max-dollars: "1.00"
           # anthropic-api-key: ${{ secrets.ANTHROPIC_API_KEY }}
+          # Needed if the recording workflow raises it: the same value or a higher one.
+          # total-dollars: "150"

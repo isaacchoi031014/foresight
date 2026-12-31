@@ -98,6 +98,10 @@ class Recorder:
     def ledger_path(self) -> Path:
         return self._ledger.path
 
+    def open_ledger(self) -> Ledger:
+        """A new connection for another thread, with the same limits."""
+        return self._ledger.reopen()
+
     def using(self, ledger: Ledger, *, saved_only: bool = False) -> "Recorder":
         """Return a copy that writes through another connection to the same ledger.
 
@@ -105,6 +109,8 @@ class Recorder:
         """
         if ledger.path != self._ledger.path:
             raise ValueError("The copy must use the same ledger file.")
+        if ledger.total_limit != self._ledger.total_limit:
+            raise ValueError("The copy must have the same total limit.")
         other = copy.copy(self)
         other._ledger = ledger
         if saved_only:

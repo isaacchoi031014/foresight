@@ -481,7 +481,7 @@ def run_step(runner, name, **extra):
 START = {
     "GITHUB_EVENT_NAME": "workflow_dispatch", "GITHUB_REF": "refs/heads/main",
     "DEFAULT_BRANCH": "main", "FORK": "false", "VISIBILITY": "private", "ALLOW_PUBLIC": "false",
-    "HAS_KEY": "true", "MAX_DOLLARS": "2.50", "COMMIT": "",
+    "HAS_KEY": "true", "MAX_DOLLARS": "2.50", "TOTAL_DOLLARS": "75", "COMMIT": "",
 }  # fmt: skip
 
 
@@ -507,6 +507,10 @@ def test_a_recording_that_may_start(runner, changes):
     ({"MAX_DOLLARS": "0.00"}, "max-dollars"),
     ({"MAX_DOLLARS": "-1"}, "max-dollars"),
     ({"MAX_DOLLARS": "1e3"}, "max-dollars"),
+    ({"TOTAL_DOLLARS": ""}, "total-dollars"),
+    ({"TOTAL_DOLLARS": "0"}, "total-dollars"),
+    ({"TOTAL_DOLLARS": "inf"}, "total-dollars"),
+    ({"TOTAL_DOLLARS": "-100"}, "total-dollars"),
     ({"COMMIT": "main"}, "40-character"),
 ])  # fmt: skip
 def test_a_recording_that_is_refused_before_anything(runner, changes, because):
@@ -559,7 +563,8 @@ def test_a_new_database_only_if_github_said_that_there_is_none(runner, restore_c
 def record_step(runner, config="app.toml", commit="a" * 40, **extra):
     done, [call], _ = run_step(
         runner, "Record the costs", CONFIG=config, COMMIT=commit, MAX_DOLLARS="3",
-        ANTHROPIC_API_KEY="sk-ant-x", **({"NEW_DATABASE": "false"} | extra),
+        ANTHROPIC_API_KEY="sk-ant-x", TOTAL_DOLLARS="150",
+        **({"NEW_DATABASE": "false"} | extra),
     )
     assert "GITHUB_TOKEN" not in call["env"]
     return done, command_line._parser().parse_args(call["argv"][call["argv"].index("foresight") + 1:])
@@ -568,6 +573,7 @@ def record_step(runner, config="app.toml", commit="a" * 40, **extra):
 def test_the_record_command_of_the_action(runner):
     done, first = record_step(runner, NEW_DATABASE="true")
     assert done.returncode == 0 and first.paid and first.new_database
+    assert first.total_limit == "150"
     assert first.approved_dollars == "3" and first.summary.endswith("summary")
     # The same name for the same commit and file, so that the limit covers every start.
     again = record_step(runner, config="./app.toml")[1]
@@ -586,7 +592,7 @@ def test_the_record_command_of_the_action(runner):
 def test_a_cancelled_run_stops_the_recording(runner):
     folder, env = runner
     state = folder / "state"
-    env = env | {"CONFIG": "app.toml", "COMMIT": "a" * 40, "MAX_DOLLARS": "3",
+    env = env | {"CONFIG": "app.toml", "COMMIT": "a" * 40, "MAX_DOLLARS": "3", "TOTAL_DOLLARS": "75",
                  "NEW_DATABASE": "false", "WAIT": str(state)}  # fmt: skip
     # Tests that run in the background ignore SIGINT, and a shell that inherits this
     # could not catch it.

@@ -1,3 +1,5 @@
+import threading
+
 import pytest
 
 from foresight.ledger import HARD_LIMIT, BudgetExceeded, Ledger
@@ -105,3 +107,41 @@ def test_saved_request_returns_its_response_cost_and_tokens(ledger):
         "usage_output_tokens": 1,
         "unresolved_attempts": 0,
     }
+
+
+@pytest.mark.parametrize("dollars", [1, 200])
+def test_a_given_total_limit_is_enforced_also_for_requests_at_once(tmp_path, dollars):
+    limit, path = from_dollars(dollars), tmp_path / "test.db"
+    first = Ledger(path, total_limit=limit)
+    share = limit // 4
+    blocked = []
+
+    def ask():
+        ledger = first.reopen()
+        try:
+            reserve(ledger, share, experiment_limit=10 * limit)
+        except BudgetExceeded as error:
+            blocked.append(str(error))
+        finally:
+            ledger.close()
+
+    threads = [threading.Thread(target=ask) for _ in range(12)]
+    for thread in threads:
+        thread.start()
+    for thread in threads:
+        thread.join()
+    assert first.amount_used() == 4 * share and len(blocked) == 8
+    assert all(f"by the total limit of ${dollars}.0000" in text for text in blocked)
+    # A limit below what is used is allowed, and blocks.
+    lower = Ledger(path, total_limit=1)
+    with pytest.raises(BudgetExceeded, match="total"):
+        reserve(lower, 1, experiment="other")
+    lower.close()
+    first.close()
+
+
+@pytest.mark.parametrize("limit", [0, -1, float("nan"), float("inf"), "100", 1.5, True])
+def test_no_total_limit_switches_the_check_off(tmp_path, limit):
+    with pytest.raises(ValueError, match="total limit"):
+        Ledger(tmp_path / "test.db", total_limit=limit)
+    assert not (tmp_path / "test.db").exists()

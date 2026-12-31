@@ -17,7 +17,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 import anthropic
 
-from foresight.ledger import BudgetExceeded, Ledger
+from foresight.ledger import BudgetExceeded
 from foresight.prices import from_dollars
 from foresight.recorder import (
     CostAboveReservation,
@@ -233,7 +233,7 @@ class Gateway:
 
         answered = sent = False
         try:
-            ledger = Ledger(self._recorder.ledger_path)
+            ledger = self._recorder.open_ledger()
             try:
                 # A saved answer needs no provider, so it is never held and says
                 # nothing about whether the provider works again.

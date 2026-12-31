@@ -16,6 +16,11 @@ inputs:
       A small limit can stop it long before it is spent, because every running request
       first reserves its highest possible price, and up to 4 jobs run at once.
     required: true
+  total-dollars:
+    description: >-
+      The most that everything in the recorded database may cost together, all recordings
+      included, in dollars. It is not saved, so give it in every workflow that pays.
+    default: "75"
   commit:
     description: The full hash of the commit to record. Empty means the newest of the default branch.
     default: ""
@@ -39,6 +44,7 @@ runs:
         ALLOW_PUBLIC: ${{ inputs.allow-public-repository }}
         HAS_KEY: ${{ inputs.anthropic-api-key != '' }}
         MAX_DOLLARS: ${{ inputs.max-dollars }}
+        TOTAL_DOLLARS: ${{ inputs.total-dollars }}
         COMMIT: ${{ inputs.commit }}
       run: |
         refuse() {
@@ -64,6 +70,9 @@ runs:
         number='^([0-9]+([.][0-9]*)?|[.][0-9]+)$'
         if [[ ! "$MAX_DOLLARS" =~ $number || ! "$MAX_DOLLARS" =~ [1-9] ]]; then
           refuse "max-dollars must be a number of dollars above zero, such as 2.50."
+        fi
+        if [[ ! "$TOTAL_DOLLARS" =~ $number || ! "$TOTAL_DOLLARS" =~ [1-9] ]]; then
+          refuse "total-dollars must be a number of dollars above zero, such as 100."
         fi
         hash='^[0-9a-f]{40}$'
         if [[ -n "$COMMIT" && ! "$COMMIT" =~ $hash ]]; then
@@ -152,12 +161,13 @@ runs:
         COMMIT: ${{ steps.commit.outputs.commit }}
         NEW_DATABASE: ${{ steps.restore.outputs.new }}
         MAX_DOLLARS: ${{ inputs.max-dollars }}
+        TOTAL_DOLLARS: ${{ inputs.total-dollars }}
         ANTHROPIC_API_KEY: ${{ inputs.anthropic-api-key }}
       run: |
         # The limit is for everything under one experiment name: one configuration
         # file and one commit, however often the recording is started.
         options=(--config="$CONFIG" --commit="$COMMIT" --paid --approved-dollars="$MAX_DOLLARS"
-          --experiment="record-${CONFIG#./}-$COMMIT" --summary="$GITHUB_STEP_SUMMARY")
+          --total-limit="$TOTAL_DOLLARS" --experiment="record-${CONFIG#./}-$COMMIT" --summary="$GITHUB_STEP_SUMMARY")
         if [[ "$NEW_DATABASE" == "true" ]]; then options+=(--new-database); fi
         # The output can hold text from the application, which must not command the runner.
         stop="foresight-$(od -An -N16 -tx1 /dev/urandom | tr -d ' \n')"

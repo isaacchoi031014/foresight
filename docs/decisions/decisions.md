@@ -33,6 +33,7 @@ This document records the main design decisions of Foresight, the alternatives c
 | [28](#28-record-costs-with-a-second-action-and-keep-one-database-on-github) | Record costs with a second action, and keep one database on GitHub | Product |
 | [29](#29-publish-the-source-code) | Publish the source code | Product |
 | [30](#30-license-the-code-under-apache-20) | License the code under Apache 2.0 | Product |
+| [31](#31-let-a-customer-set-the-total-spending-limit) | Let a customer set the total spending limit | Product |
 
 ---
 
@@ -287,6 +288,14 @@ This document records the main design decisions of Foresight, the alternatives c
 - **Context:** Early use and feedback matter more now than preventing copies.
 - **Alternatives:** MIT is similar and shorter, but says nothing about patents. AGPL would make it harder to sell a modified copy as a service, but many companies do not allow it.
 - **Consequence:** Companies can use the code without a special agreement. A competitor may also use and sell it. Later versions could have another license, but published ones keep this one.
+
+### 31. Let a customer set the total spending limit
+**2026-12-31**
+
+- **Decision:** Both actions have an input `total-dollars`, the limit of everything in the customer's database. It is $75 if not given. The limit of Foresight's own project stays $75.
+- **Context:** The $75 limit was approved for this project. A [customer](#29-publish-the-source-code) pays with their own key, and one recording of a large job list can need more.
+- **Alternatives:** No total limit, so that repeated recordings could add up without a bound. Keeping $75 for everyone, which would stop larger applications.
+- **Consequence:** A customer who raises it must do so in both workflows, because it is not saved in the database. The command line accepts it only in GitHub Actions, and no value switches the check off.
 
 ---
 

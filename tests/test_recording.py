@@ -19,7 +19,7 @@ from foresight import check, confine, gateway, pr_report, recording
 from foresight import runner as runner_module
 from foresight import ledger as ledger_module
 from foresight.app_config import load
-from foresight.prices import PRICES_CHECKED_ON
+from foresight.prices import PRICES_CHECKED_ON, from_dollars
 from foresight.simulated import SimulatedClaude
 from test_app_integration import APP, git, http_error
 from test_app_integration import nothing_outside_the_test_folder  # noqa: F401
@@ -859,14 +859,14 @@ def test_a_small_limit_stops_jobs_that_run_at_once(repo, monkeypatch, tmp_path, 
     ("experiment", 100, "can go on"),
     ("experiment", 9_000_000, "must be at least $0.0141."),
     ("experiment", 4_999_990, "is not known"),
-    ("total", 100, "A higher dollar limit does not help."),
+    ("total", 100, "A higher dollar limit alone does not help."),
 ])  # fmt: skip
 def test_what_a_stop_by_the_limit_means(stopped, counted, expected):
     name = "total" if stopped == "total" else "'record-x'"
     reason = (f"{gateway.BLOCKED}: Request blocked by the {name} limit of $0.0100: $0.0090 is used "
               "or reserved, and this request could cost up to $0.0050.")  # fmt: skip
-    assert expected in command_line._money_limit(reason, counted, 10_000_000)[-1]
-    assert command_line._money_limit("interrupted", counted, 10_000_000) == []
+    assert expected in command_line._money_limit(reason, counted, 10_000_000, 10_000_000)[-1]
+    assert command_line._money_limit("interrupted", counted, 10_000_000, 10_000_000) == []
 
 
 def test_a_setting_that_only_looks_like_a_model_is_no_refusal(repo, monkeypatch):
@@ -894,3 +894,127 @@ def test_starting_again_is_not_advised_at_the_total_limit():
     assert command_line._again(3, 10, 0, "blocked by the spending limit")[0].startswith("To continue")
     # Jobs that sent nothing are not finished either, and would fail in the same way again.
     assert command_line._again(3, 10, 0, None)[0].startswith("If the log names a problem")
+
+
+def spent_elsewhere(dollars):
+    """Add a row of an earlier, costly experiment to the database."""
+    ledger = ledger_module.Ledger(ledger_module.DEFAULT_PATH, total_limit=from_dollars(1000))
+    ledger.reserve(
+        amount=from_dollars(dollars), experiment="earlier", experiment_limit=from_dollars(1000),
+        app_type="single_turn", job_id="job", app_version="original", run_number=1, step=1,
+        request_key="earlier", request_model="claude-sonnet-5-5", request_json="{}",
+    )  # fmt: skip
+    ledger.close()
+
+
+@pytest.mark.parametrize("options", [
+    ["--total-limit", "100"],
+    ["--total-limit", "0"], ["--total-limit=-1"], ["--total-limit", "nan"],
+    ["--total-limit", "inf"], ["--total-limit", "1e3"], ["--total-limit", "0.0000000001"],
+    ["--total-limit", "a lot"], ["--total-limit", ""],
+])  # fmt: skip
+def test_a_total_limit_that_is_refused(repo, monkeypatch, capsys, options):
+    if options == ["--total-limit", "100"]:  # A good value, outside GitHub Actions.
+        because = "only for GitHub Actions"
+    else:
+        monkeypatch.setenv("GITHUB_ACTIONS", "true")
+        because = "above zero"
+    commit = repo.commit()
+    assert repo.record(monkeypatch, commit, "1", *options) == 2
+    assert because in capsys.readouterr().out
+    assert repo.report(monkeypatch, commit, commit, *options) == 2
+    assert because in capsys.readouterr().out
+    assert not ledger_rows() and not (repo.folder / "apps").exists()  # Nothing ran.
+
+
+def test_the_total_limit_needs_a_paid_run_with_recorded_costs(repo, monkeypatch, capsys):
+    monkeypatch.setenv("GITHUB_ACTIONS", "true")
+    commit = repo.commit()
+    assert repo.report(monkeypatch, commit, commit, "--total-limit", "100", paid=False) == 2
+    assert "needs --paid" in capsys.readouterr().out
+    assert command_line.main(
+        ["report", "--config", str(repo.root / "foresight.toml"), "--original", "a",
+         "--changed", "b", "--total-limit", "100"]) == 2  # fmt: skip
+    assert "only for --recorded" in capsys.readouterr().out
+    for command in (["run", "--version", "a"], ["predict", "--original", "a", "--changed", "b"],
+                    ["check"]):  # fmt: skip
+        with pytest.raises(SystemExit):
+            command_line._parser().parse_args(
+                [*command, "--config", "x", "--total-limit", "100"])  # fmt: skip
+        assert "unrecognized arguments: --total-limit" in capsys.readouterr().err
+
+
+def test_beyond_seventy_five_dollars_only_with_the_option(repo, monkeypatch, capsys, tmp_path):
+    monkeypatch.setenv("GITHUB_ACTIONS", "true")
+    first = repo.commit()
+    assert repo.record(monkeypatch, first) == 0
+    spent_elsewhere(80)
+    second = repo.commit(LONG)
+    rows, sent = len(ledger_rows()), len(repo.client.requests)
+    capsys.readouterr()
+
+    summary = tmp_path / "summary.md"
+    assert repo.record(monkeypatch, second, "90", "--summary", str(summary)) == 1
+    assert (len(ledger_rows()), len(repo.client.requests)) == (rows, sent)
+    for text in (capsys.readouterr().out, summary.read_text()):
+        assert "It was the $75.0000 limit of the whole database." in text
+        assert "raise total-dollars in the recording workflow" in text
+
+    # A pull request: the database already used the total, so nothing is paid.
+    assert repo.report(monkeypatch, second, first) == 1
+    assert (len(ledger_rows()), len(repo.client.requests)) == (rows, sent)
+    said = repo.comment().splitlines()[0]
+    assert "The $75.0000 limit of the whole database was already used before this run." in said
+    assert "raise total-dollars in the pull request workflow" in said
+    assert "already used, plus max-dollars ($1.0000)" in said
+    assert repo.found()["newly_spent"] == 0
+
+    # Also with the AI step: the guard blocks it, and nothing is paid.
+    assert repo.report(monkeypatch, second, first, "--explain") == 1
+    assert (len(ledger_rows()), len(repo.client.requests)) == (rows, sent)
+    assert "was already used before this run." in repo.comment().splitlines()[0]
+    assert repo.found()["newly_spent"] == 0
+
+    assert repo.report(monkeypatch, second, first, "--total-limit", "100") == 0
+    assert repo.found()["newly_spent"] > 0
+
+    third = repo.commit(LONG + LONG)
+    sent = len(repo.client.requests)
+    assert repo.record(monkeypatch, third, "90", "--total-limit", "100") == 0
+    assert len(repo.client.requests) == sent + 4
+
+    # Room for less than one request: the run is stopped, and the comment names the limit.
+    spent = ledger_module.Ledger(ledger_module.DEFAULT_PATH)
+    total = f"{(spent.amount_used() + 1000) / 1e9:.9f}"
+    spent.close()
+    fourth = repo.commit(LONG + SHORT)
+    sent = len(repo.client.requests)
+    assert repo.report(monkeypatch, fourth, third, "--total-limit", total) == 1
+    assert len(repo.client.requests) == sent
+    text = repo.comment()
+    assert f"limit of the whole database" in text and "$75" not in text
+    assert "raise total-dollars in the pull request workflow" in text
+
+
+@pytest.mark.parametrize(("actions", "stopped", "completable", "expected", "absent"), [
+    (True, "total", True, "max-dollars must be raised too, to at least $0.0141.", "new recording"),
+    (True, "total", False, "A new recording needs a higher total-dollars", "same commit"),
+    (False, "total", False, "A higher dollar limit alone does not help.", "total-dollars"),
+    (True, "record-x", False, "A new recording may need a higher max-dollars.", "same"),
+])  # fmt: skip
+def test_the_advice_does_not_contradict_itself(
+    monkeypatch, actions, stopped, completable, expected, absent
+):
+    if actions:
+        monkeypatch.setenv("GITHUB_ACTIONS", "true")
+    name = stopped if stopped == "total" else f"'{stopped}'"
+    reason = (f"{gateway.BLOCKED}: Request blocked by the {name} limit of $0.0100: $0.0090 is used "
+              "or reserved, and this request could cost up to $0.0050.")  # fmt: skip
+    lines = command_line._money_limit(
+        reason, 9_000_000, 10_000_000, 10_000_000, completable=completable
+    )  # fmt: skip
+    text = " ".join(lines[1:])
+    assert expected in text and absent not in text
+    # With room under max-dollars, only total-dollars needs to be raised.
+    roomy = command_line._money_limit(reason, 100, 10_000_000, 10_000_000)
+    assert "max-dollars must be raised too" not in " ".join(roomy)

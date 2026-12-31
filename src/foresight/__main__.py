@@ -24,6 +24,7 @@ import contextlib
 import hashlib
 import json
 import os
+import re
 import signal
 import sqlite3
 import sys
@@ -177,6 +178,9 @@ def _report_parser(commands, shared) -> None:
     changed.add_argument("--changed", help="a version of the configuration")
     changed.add_argument("--head", help="a full commit hash, with the original's settings")
     report.add_argument("--merge-base", help="with --head: the pull request's merge base")
+    report.add_argument("--total-limit", metavar="DOLLARS",
+                        help="with --recorded, in GitHub Actions only: the limit of the whole "
+                             "database")  # fmt: skip
     report.add_argument("--record-problem",
                         help="with --recorded: why the record could not be restored")  # fmt: skip
     report.add_argument("--newer-record-expired", action="store_true",
@@ -201,6 +205,8 @@ def _record_parser(commands) -> None:
     record.add_argument("--workers", type=int, default=MAX_WORKERS)
     record.add_argument("--paid", action="store_true", help="allow real, paid requests")
     record.add_argument("--approved-dollars", help="the amount approved for this experiment")
+    record.add_argument("--total-limit", metavar="DOLLARS",
+                        help="in GitHub Actions only: the limit of the whole database")  # fmt: skip
     record.add_argument("--experiment", help="the name the spending is recorded under")
     record.add_argument("--new-database", action="store_true",
                         help="start the main database; refused if there is one")  # fmt: skip
@@ -294,7 +300,30 @@ def _comment(args) -> int:
     return 0
 
 
-def _recorder(args, config) -> tuple[Recorder, Ledger]:
+def _in_actions() -> bool:
+    return os.environ.get("GITHUB_ACTIONS") == "true"
+
+
+def _total_limit(args) -> int | None:
+    """Check --total-limit, which only a customer's GitHub Actions workflow may use."""
+    given = args.total_limit
+    if given is None:
+        return None
+    if not _in_actions():
+        raise ValueError("--total-limit is only for GitHub Actions. The limit here is "
+                         f"{format_dollars(HARD_LIMIT)}.")  # fmt: skip
+    if not args.paid:
+        raise ValueError("--total-limit needs --paid.")
+    # The same rule as for max-dollars in record/action.yml.
+    number = r"[0-9]+([.][0-9]*)?|[.][0-9]+"
+    limit = from_dollars(given) if re.fullmatch(number, given) else 0
+    if limit <= 0:
+        raise ValueError("--total-limit (total-dollars) must be a number of dollars above zero, "
+                         "such as 100.")  # fmt: skip
+    return limit
+
+
+def _recorder(args, config, total_limit: int | None = None) -> tuple[Recorder, Ledger]:
     """Set up the spending guard for the chosen mode."""
     if args.approved_dollars:
         try:
@@ -340,7 +369,7 @@ def _recorder(args, config) -> tuple[Recorder, Ledger]:
             f"{ledger_module.DEFAULT_PATH} has no recorded request, so it does not hold the "
             "earlier spending. Restore the real ledger before paying for anything."
         )
-    ledger = Ledger(database)
+    ledger = Ledger(database, total_limit=total_limit)
     recorder = Recorder(
         ledger,
         experiment=args.experiment or "saved-only",
@@ -422,6 +451,7 @@ def _record(args, apps_root) -> int:
     if not (args.paid and args.approved_dollars and args.experiment):
         raise ValueError("record measures real costs. Give --paid, --approved-dollars and "
                          "--experiment.")  # fmt: skip
+    total_limit = _total_limit(args)
     if not 1 <= args.workers <= MAX_WORKERS:
         raise ValueError(f"--workers must be from 1 to {MAX_WORKERS}.")
     database = ledger_module.DEFAULT_PATH
@@ -434,7 +464,7 @@ def _record(args, apps_root) -> int:
         raise ValueError(confine.UNAVAILABLE)
     # Before a database is started: a commit that cannot be installed leaves none behind.
     versions.prepare(config, recording.RECORDED, apps_root)
-    recorder, ledger = _recorder(args, config)
+    recorder, ledger = _recorder(args, config, total_limit)
     try:
         used = ledger.amount_used(args.experiment)
         with database_lock(ledger.path), Gateway(recorder, **LIVE) as gateway:
@@ -465,11 +495,12 @@ def _record(args, apps_root) -> int:
         print(f"THE RECORDING STOPPED EARLY: {stopped}. "
               f"{len(batch.not_started)} jobs were not started.")  # fmt: skip
     limit = from_dollars(args.approved_dollars)
-    advice = _money_limit(stopped, counted, limit)
     missing = [job for job in config.job_files() if job not in usable]
     lost = len(recording.never_run_again(
         config, config.label(recording.RECORDED), ledger.path, missing
     ))  # fmt: skip
+    completable = recording.covers(total - lost, total)
+    advice = _money_limit(stopped, counted, limit, ledger.total_limit, completable=completable)
     advice += _again(len(usable), total, lost, stopped)
     for line in advice:
         print(line)
@@ -490,8 +521,13 @@ def _record(args, apps_root) -> int:
     return 1 if early else 0
 
 
-def _money_limit(stopped: str | None, counted: int, limit: int) -> list[str]:
-    """Say what a stop by the spending limit means. counted is what the limit counts."""
+def _money_limit(
+    stopped: str | None, counted: int, limit: int, total_limit: int, *, completable: bool = True
+) -> list[str]:
+    """Say what a stop by the spending limit means. counted is what the limit counts.
+
+    If the recording cannot be completed, starting it again is not advised here.
+    """
     blocked = blocked_request(stopped)
     if not blocked:
         return []
@@ -500,8 +536,20 @@ def _money_limit(stopped: str | None, counted: int, limit: int) -> list[str]:
              "request first reserves its highest possible price, and up to 4 jobs run at once."]  # fmt: skip
     rounding = from_dollars("0.0001")  # The message that was read rounds to this.
     if total:
-        lines.append(f"It was the {format_dollars(HARD_LIMIT)} limit of the whole database. A "
-                     "higher dollar limit does not help.")  # fmt: skip
+        lines.append(f"It was the {format_dollars(total_limit)} limit of the whole database. A "
+                     "higher dollar limit alone does not help.")  # fmt: skip
+        if _in_actions() and completable:
+            lines.append("To go on, raise total-dollars in the recording workflow, then start "
+                         "again with the same commit. The pull request workflow needs the same "
+                         "or a higher total-dollars.")  # fmt: skip
+            if request is not None and counted + request + rounding > limit:
+                lines.append("max-dollars must be raised too, to at least "
+                             f"{format_dollars(counted + request + rounding)}.")  # fmt: skip
+        elif _in_actions():
+            lines.append("A new recording needs a higher total-dollars in the recording "
+                         "workflow, and the pull request workflow the same or a higher one.")  # fmt: skip
+    elif not completable:
+        lines.append("A new recording may need a higher max-dollars.")
     elif request is not None and counted + request + rounding <= limit:
         lines.append("Starting again with the same limit can go on, because the refused request, "
                      f"of up to {format_dollars(request)}, fits now. It may stop again.")  # fmt: skip
@@ -556,6 +604,9 @@ def _report(args, apps_root) -> int:
             raise ValueError("--recorded compares with run 1 only.")
     elif not args.original:
         raise ValueError("Give --original or --recorded.")
+    if args.total_limit is not None and not args.recorded:
+        raise ValueError("--total-limit is only for --recorded.")
+    total_limit = _total_limit(args)
     if (args.record_problem is not None or args.newer_record_expired) and not args.recorded:
         raise ValueError("--record-problem and --newer-record-expired are only for --recorded.")
     config = app_config.load(args.config, versions_required=not args.recorded)
@@ -612,10 +663,14 @@ def _report(args, apps_root) -> int:
     no_records = (not args.recorded and args.allow_missing_database and not args.paid
                   and not ledger_module.DEFAULT_PATH.exists())  # fmt: skip
     # Set up first, so that wrong payment options are reported before any work.
-    recorder, ledger = _recorder(args, config)
+    recorder, ledger = _recorder(args, config, total_limit)
     checked = report = problem = failure = None
     # Taken before anything can be paid. Other commands record under other names.
     used = ledger.amount_used(recorder.experiment)
+    used_in_total = ledger.amount_used()  # What the restored database holds.
+    advice = ""
+    if args.paid and _in_actions():
+        advice = pr_report.total_advice(used_in_total, from_dollars(args.approved_dollars))
     try:
         if args.paid and not args.recorded and not recorded_runs(
             config, args.original, ledger.path, args.run
@@ -663,6 +718,10 @@ def _report(args, apps_root) -> int:
             problem = f"no prediction: {refused}"
         elif sample and no_records:
             problem = "there are no recorded runs"
+        elif sample and args.paid and used_in_total >= ledger.total_limit:
+            problem = (f"The {format_dollars(ledger.total_limit)} limit of the whole database "
+                       "was already used before this run.")  # fmt: skip
+            problem += f" {advice}" if advice else ""
         elif sample:
             try:
                 with database_lock(ledger.path), Gateway(recorder, **LIVE) as gateway:
@@ -707,6 +766,7 @@ def _report(args, apps_root) -> int:
                     pull_request=pull_request, no_records=no_records,
                     settings=sorted(config.version(args.changed).env),
                     recorded=info if problem or report else None,
+                    total_limit=ledger.total_limit, total_advice=advice,
                 )  # fmt: skip
             record = {"result": result, "mode": args.mode, "seed": seed, "problem": problem,
                       "newly_spent": spent, "check": checked, "cost": report,

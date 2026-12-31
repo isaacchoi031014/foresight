@@ -13,16 +13,15 @@ from dataclasses import replace
 from fractions import Fraction
 from pathlib import Path
 
-import anthropic
-
 from foresight import ledger as ledger_module
 from foresight import versions
 from foresight.app_config import AppConfig
 from foresight.baseline import job_estimates
 from foresight.gateway import Gateway
-from foresight.ledger import HARD_LIMIT, Ledger
+from foresight.ledger import Ledger
 from foresight.predictor import JobEstimate
-from foresight.prices import NANODOLLARS_PER_DOLLAR, cached_input_cost
+from foresight.prices import NANODOLLARS_PER_DOLLAR, cached_input_cost, from_dollars
+from foresight.recorded import RecordedClaude
 from foresight.recorder import Recorder
 from foresight.runner import (
     INTERRUPTED,
@@ -38,6 +37,10 @@ from foresight.trace import Call, Prices, all_input, price_of
 
 REHEARSED = "rehearsal"  # The two rules for a job's simple estimate.
 BASELINE = "original tokens"
+# A rehearsal counts simulated dollars only, in its own database, so this is no
+# spending limit. It is set so high that a long list of large jobs never reaches
+# it. It never applies to paid requests.
+SIMULATED_LIMIT = from_dollars(1_000_000)
 
 
 def default_database() -> Path:
@@ -65,18 +68,20 @@ def rehearse(
     database. With trace, each run's result holds the functions it executed.
     Returns, for each version, the saved rehearsal of each job.
     """
-    if isinstance(client, anthropic.Anthropic):
+    # Only the two stand-ins are accepted, so that a rehearsal can never pay. With
+    # SIMULATED_LIMIT, a real client would be all but unlimited.
+    if client is not None and not isinstance(client, (SimulatedClaude, RecordedClaude)):
         raise ValueError("A rehearsal cannot use a real client: it would pay.")
     database = Path(database or default_database()).resolve()
     if is_main_database(database):
         raise ValueError("Rehearsals cannot use the main database.")
-    ledger = Ledger(database)
+    ledger = Ledger(database, total_limit=SIMULATED_LIMIT)
     try:
         recorder = Recorder(
             ledger,
             experiment="rehearsal",
             allow_paid_calls=True,  # "Paid" to the simulated provider only.
-            approved_dollars=HARD_LIMIT / NANODOLLARS_PER_DOLLAR,
+            approved_dollars=SIMULATED_LIMIT / NANODOLLARS_PER_DOLLAR,
             client=client or SimulatedClaude(reply=config.simulated_reply),
         )
         found = {}

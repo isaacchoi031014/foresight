@@ -45,6 +45,9 @@ jobs:
           max-dollars: ${{ inputs.max-dollars }}
           commit: ${{ inputs.commit }}
           anthropic-api-key: ${{ secrets.ANTHROPIC_API_KEY }}
+          # The limit of all recordings together, $75 if not given. The pull request
+          # workflow then needs the same or a higher value.
+          # total-dollars: "150"
           # Only for a public repository, where anyone signed in to GitHub can then
           # download every recorded request and answer:
           # allow-public-repository: "true"

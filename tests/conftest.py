@@ -72,6 +72,12 @@ def run_command(ledger, claude, *extra, version="original", paid=True, dollars="
     return command_line.main(argv, ledger=ledger, client=claude)
 
 
+@pytest.fixture(autouse=True)
+def outside_github_actions(monkeypatch):
+    """The suite also runs in GitHub Actions. A test that needs the variable sets it."""
+    monkeypatch.delenv("GITHUB_ACTIONS", raising=False)
+
+
 @pytest.fixture
 def claude():
     return FakeClaude()

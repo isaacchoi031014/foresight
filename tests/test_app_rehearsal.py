@@ -9,10 +9,12 @@ import anthropic
 import httpx2
 import pytest
 
+from conftest import paid_recorder
 from foresight import __main__ as command_line
 from foresight import ledger as ledger_module, versions
 from foresight.app_predict import predict, report_text
 from foresight.gateway import Gateway
+from foresight.ledger import BudgetExceeded
 from foresight.prices import PRICES, cost_of
 from foresight.rehearsal import (
     BASELINE,
@@ -457,3 +459,20 @@ def test_rehearse_command(project, capsys):
     out = capsys.readouterr().out
     assert out.count("SIMULATED") == 2 and "1 of them with one request" in out
     assert (ledger_module.DEFAULT_PATH.parent / "rehearsal.db").exists()
+
+
+def test_simulated_dollars_are_not_limited_but_paid_requests_are(
+    project, monkeypatch, ledger, claude
+):
+    monkeypatch.setattr(ledger_module, "HARD_LIMIT", 1)
+    config = project.config()
+    database = project.folder / "rehearsal.db"
+    rehearse(config, ["original"], ["a.txt"], database=database, apps_root=project.apps)
+    with pytest.raises(BudgetExceeded, match="total"):
+        paid_recorder(ledger, claude).start_job(
+            app_type="t", app_version="v", job_id="j"
+        ).send({"model": "claude-sonnet-5-5", "max_tokens": 10, "messages": []})
+    assert not claude.requests_sent
+    # Only the stand-ins may answer a rehearsal, so none can pay.
+    with pytest.raises(ValueError, match="real client"):
+        rehearse(config, ["original"], ["a.txt"], database=database, client=claude)
