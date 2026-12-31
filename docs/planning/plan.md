@@ -4,7 +4,7 @@
 |---|---|
 | **Status** | Approved. The prediction engine, the integration with external applications and eight evaluations are complete |
 | **Last updated** | 2026-12-31 |
-| **Next step** | Step 4 of the [first product](#first-product): the demonstration. The [GitHub Action](../architecture/github-action.md), with the recording of current costs and the prediction in the comment, is built but has not run on GitHub. Research on the prediction method is paused until there is feedback from users |
+| **Next step** | Step 5 of the [first product](#first-product): the release. The [GitHub Action](../architecture/github-action.md) [works on GitHub](../architecture/github-action.md#tested-on-github) with a very small application. Research on the prediction method is paused until there is feedback from users |
 
 ## Objective
 
@@ -46,8 +46,8 @@ flowchart LR
 |---|---|---|
 | **1. Check** (built) | [One command](../architecture/external-apps.md#checking-a-change-for-free) compares two versions with the free methods and gives the AI's reason. The AI's part has been tested with simulated answers only | $0 so far, a few cents for a trial of the AI's part |
 | **2. Report** (built) | [One command](../architecture/external-apps.md#one-report-for-a-pull-request) writes the check and version 2's prediction as one Markdown comment. It was run from start to end on the six changes of experiment 5 | $0, with saved runs |
-| **3. GitHub Action** (built) | The report appears as [one comment](../architecture/github-action.md) and is updated with each new commit. A second workflow, started by hand, [records the current costs](../architecture/github-action.md#recorded-costs), from which the comment predicts. Tested with simulated replies and a stand-in for GitHub; nothing has run on GitHub | $0 |
-| **4. Demonstration** (in progress) | First, a very small application in a private repository: recording, an early stop, and pull requests. It shows whether everything works on GitHub, not how accurate the prediction is. A pull request of PR-Agent or PaperQA in a private copy can follow | At most $0.60, approved on 2026-12-31: $0.15 for recording and up to three pull request runs of $0.15 |
+| **3. GitHub Action** (built) | The report appears as [one comment](../architecture/github-action.md) and is updated with each new commit. A second workflow, started by hand, [records the current costs](../architecture/github-action.md#recorded-costs), from which the comment predicts. Tested with simulated replies and a stand-in for GitHub | $0 |
+| **4. Demonstration** (done with a small application) | A very small application in a private repository: recording, an early stop, and three pull requests. [Everything worked](../architecture/github-action.md#tested-on-github). It does not show how accurate the prediction is. A pull request of PR-Agent or PaperQA in a private copy can follow | $0.11 of the $0.60 approved |
 | **5. Release** | License, installation guide and an example. Then feedback from three to five teams | $0 |
 
 
@@ -83,8 +83,8 @@ flowchart LR
 | | Amount |
 |---|---|
 | **Hard limit** | **$75.00** |
-| Spent | $73.08 |
-| Remaining | $1.92 |
+| Spent | $73.19 |
+| Remaining | $1.81 |
 
 Every paid step needs the project owner's approval, and every paid request passes through the [spending guard](../architecture/overview.md#spending-control).
 

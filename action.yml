@@ -112,7 +112,8 @@ runs:
         PR_NUMBER: ${{ github.event.pull_request.number }}
       run: |
         # -I: nothing in the pull request's folder is imported as part of Foresight.
-        foresight=("$ACTION_PATH/.venv/bin/python" -I -m foresight)
+        # -u: the log shows the progress at once.
+        foresight=("$ACTION_PATH/.venv/bin/python" -I -u -m foresight)
         out=$(mktemp -d "$RUNNER_TEMP/foresight.XXXXXX")
         if [[ ! -f "$CONFIG" ]]; then
           echo "::error::The configuration file given as config does not exist."

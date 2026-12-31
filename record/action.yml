@@ -165,7 +165,7 @@ runs:
         # A cancelled run signals this shell only. The signal is passed on, so that
         # Foresight stops its jobs. Answers that are still on their way then can be
         # lost: they are paid for again, and their full reserved price stays counted.
-        "$ACTION_PATH/../.venv/bin/python" -I -m foresight record "${options[@]}" &
+        "$ACTION_PATH/../.venv/bin/python" -I -u -m foresight record "${options[@]}" &
         child=$!
         trap 'kill -TERM "$child" 2> /dev/null || true' INT TERM
         code=0

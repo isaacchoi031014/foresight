@@ -82,4 +82,5 @@ Experiments 2 to 4 used recorded data and cost nothing. Experiment 6 used record
 | 2026-12-26 | Experiment 7: AI analysis of 20 pull requests | Sonnet 5.6 | 20 requests | $0.4535 | Completed; all usable. Criteria 1 and 2 met |
 | 2026-12-26 | Experiment 7: PR-Agent with three commands | Sonnet 5.5 | 30 diffs, 180 runs, 204 requests | $4.6925 | Completed; 180 of 180 count. Overall result: [NOT PASSED](07-code-impact/results.md) |
 | 2026-12-26 | Experiment 8: AI analysis of 18 pull requests | Sonnet 5.6 | 18 requests | $0.2452 | Completed; all usable. Overall result: [criteria met](08-agent-code-impact/results.md) |
-| | **Total** | | | **$73.0786** | |
+| 2026-12-31 | [Demonstration on GitHub](../architecture/github-action.md#tested-on-github) | Sonnet 5.6, Opus 5.6 | 10 jobs recorded; 2 pull requests of 10 jobs | $0.1083 | Completed; all jobs count. Paid on GitHub's computers and entered in the local ledger by hand, as one amount, rounded up |
+| | **Total** | | | **$73.1869** | |

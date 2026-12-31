@@ -552,7 +552,7 @@ def test_a_new_database_only_if_github_said_that_there_is_none(runner, restore_c
         DEFAULT_BRANCH="main", GITHUB_TOKEN=TOKEN,
     )
     assert (done.returncode != 0) == (new is None) and outputs.get("new") == new
-    arguments = command_line._parser().parse_args(call["argv"][3:])
+    arguments = command_line._parser().parse_args(call["argv"][call["argv"].index("foresight") + 1:])
     assert arguments.workflow == "foresight-record.yml" and arguments.recording
 
 
@@ -562,7 +562,7 @@ def record_step(runner, config="app.toml", commit="a" * 40, **extra):
         ANTHROPIC_API_KEY="sk-ant-x", **({"NEW_DATABASE": "false"} | extra),
     )
     assert "GITHUB_TOKEN" not in call["env"]
-    return done, command_line._parser().parse_args(call["argv"][3:])
+    return done, command_line._parser().parse_args(call["argv"][call["argv"].index("foresight") + 1:])
 
 
 def test_the_record_command_of_the_action(runner):
@@ -588,7 +588,10 @@ def test_a_cancelled_run_stops_the_recording(runner):
     state = folder / "state"
     env = env | {"CONFIG": "app.toml", "COMMIT": "a" * 40, "MAX_DOLLARS": "3",
                  "NEW_DATABASE": "false", "WAIT": str(state)}  # fmt: skip
-    step = subprocess.Popen(script("Record the costs"), env=env, stdout=subprocess.PIPE)
+    # Tests that run in the background ignore SIGINT, and a shell that inherits this
+    # could not catch it.
+    step = subprocess.Popen(script("Record the costs"), env=env, stdout=subprocess.PIPE,
+                            preexec_fn=lambda: signal.signal(signal.SIGINT, signal.SIG_DFL))  # fmt: skip
     for _ in range(500):
         if state.exists() and state.read_text() == "waiting":
             break

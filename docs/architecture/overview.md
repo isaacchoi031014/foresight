@@ -82,7 +82,7 @@ Amounts are stored as whole billionths of a dollar, which avoids rounding errors
 
 ## Planned product
 
-*This section describes a design. The [free check](external-apps.md#checking-a-change-for-free), the [report](external-apps.md#one-report-for-a-pull-request) and the [GitHub Action](github-action.md), with the recording of current costs, have been built. Nothing has run on GitHub.*
+*This section describes a design. The [free check](external-apps.md#checking-a-change-for-free), the [report](external-apps.md#one-report-for-a-pull-request) and the [GitHub Action](github-action.md), with the recording of current costs, have been built and tried on GitHub with a very small application.*
 
 ```mermaid
 flowchart TB

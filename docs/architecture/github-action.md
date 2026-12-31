@@ -9,7 +9,7 @@ The action runs [`foresight report`](external-apps.md#one-report-for-a-pull-requ
 
 The recording is a second action, not a mode of the first one. Its inputs, its permissions and its refusals are different, and no setting of the pull request action can turn it into a recording.
 
-**Status.** Built and tested with a local stand-in for GitHub and simulated AI replies. Nothing has run on GitHub.
+**Status.** Built, and tried on GitHub with a very small application ([results](#tested-on-github)).
 
 ## Setup
 
@@ -225,15 +225,26 @@ The database holds the requests and answers of all jobs, and everything that was
 - **Driver files that are not in `fingerprint_files`** are not part of the record's settings.
 - Age alone does not make a record invalid. The comment shows it, and GitHub's 90 days set a limit.
 
+## Tested on GitHub
+
+On 2026-12-31, both actions ran in a private repository with a very small application: 10 customer questions, each answered with one request to Sonnet 5.6.
+
+| Case | Result | Paid |
+|---|---|---|
+| Recording without an API key | Refused before anything was installed | $0 |
+| Pull request before any recording | Free check only; the comment says that no costs have been recorded | $0 |
+| Recording with a limit of $0.025 | Stopped after 2 of 10 jobs, and the database was saved | $0.0022 |
+| The same commit again, limit $0.15 | Restored the database and ran the 8 missing jobs only | $0.0090 |
+| Pull request 1: detailed instead of short answers | Existing comment updated: +557%, while the input grew by 10.7% | $0.0740 |
+| Pull request 2: documentation only | "No change found" | $0 |
+| Pull request 3: Opus 5.6 instead of Sonnet 5.6 in `[env]` | +103%; the price per token is twice as high | $0.0229 |
+
+A pull request run took 1.5 to 3.5 minutes. **This shows that the parts work together, not how accurate the prediction is:** with 10 jobs, all of them were run and nothing was estimated.
+
 ## Not tested
 
-A real run on GitHub, the real GitHub API, the test suite on Linux, GitHub Enterprise, and a paid run. The pull request action uses no third-party action. The recording action uses GitHub's `actions/upload-artifact`, fixed to one commit. Both install uv with `pipx`, which GitHub's Ubuntu images provide.
+- On GitHub: a list that is longer than the sample, a record that is out of date after a merge, a cancelled recording, a failed upload with its second attempt, a pull request from a fork, and a public repository.
+- An application that others wrote, on GitHub.
+- The test suite on Linux, and GitHub Enterprise.
 
-The design relies on these points, which only a real run can confirm:
-
-- The workflow run that GitHub describes names the workflow file, the event, the branch and both repositories as expected.
-- The uploaded artifact holds the file `foresight.db` directly, without a folder.
-- GitHub tells the visibility of the repository to a workflow that is started by hand.
-- After a cancellation, the steps of the recording action that save the database still run, and GitHub's five minutes are enough.
-- A composite action may continue after its failed upload step (`continue-on-error`) and try again.
-- The workflow token with `actions: read` may list and download artifacts.
+The pull request action uses no third-party action. The recording action uses GitHub's `actions/upload-artifact`, fixed to one commit. Both install uv with `pipx`, which GitHub's Ubuntu images provide.

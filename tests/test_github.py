@@ -536,8 +536,8 @@ def run_payment_script(project, *, key=KEY, limit="1.00", database=True, **extra
     if not reports:
         return done, None, None, outputs
     [report] = reports
-    assert report["argv"][:3] == ["-I", "-m", "foresight"]
-    arguments = command_line._parser().parse_args(report["argv"][3:])
+    assert report["argv"][:4] == ["-I", "-u", "-m", "foresight"]
+    arguments = command_line._parser().parse_args(report["argv"][4:])
     return done, arguments, report["env"], outputs
 
 
@@ -615,7 +615,7 @@ def test_the_restore_step(project, restore_code, problem, fails):
     )  # fmt: skip
     assert (done.returncode != 0) == fails
     [call] = map(json.loads, (folder / "calls").read_text().splitlines())
-    arguments = command_line._parser().parse_args(call["argv"][3:])
+    arguments = command_line._parser().parse_args(call["argv"][call["argv"].index("foresight") + 1:])
     assert (arguments.workflow, arguments.default_branch) == ("costs.yml", "main")
     # What GitHub said cannot command the runner.
     lines = done.stdout.splitlines()
