@@ -329,7 +329,7 @@ def test_paying_needs_a_ledger_with_earlier_requests(project, capsys):
 def test_the_price_table_records_when_it_was_checked():
     from foresight import prices
 
-    assert prices.PRICES_CHECKED_ON == "2026-12-25"
+    assert prices.PRICES_CHECKED_ON == "2026-12-31"
 
 
 # The rehearsal

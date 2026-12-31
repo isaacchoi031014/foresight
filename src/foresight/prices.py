@@ -10,7 +10,7 @@ NANODOLLARS_PER_DOLLAR = 1_000_000_000
 
 # Confirm these before any paid run:
 # https://platform.claude.com/docs/en/about-claude/pricing
-PRICES_CHECKED_ON = "2026-12-25"
+PRICES_CHECKED_ON = "2026-12-31"
 
 # Nanodollars per token: (input, output). $2 per million tokens = 2,000 each.
 PRICES = {
