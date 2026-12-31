@@ -27,6 +27,9 @@ CACHE_WRITE_5M = (5, 4)  # 1.25 times.
 CACHE_WRITE_1H = (2, 1)
 
 
+NO_PRICE = "No price is listed for model"  # recording.py looks for it.
+
+
 def cost_of(
     model: str,
     input_tokens: int,
@@ -40,7 +43,7 @@ def cost_of(
     input_tokens are those neither read from nor written to the prompt cache.
     """
     if model not in PRICES:
-        raise ValueError(f"No price is listed for model {model!r}.")
+        raise ValueError(f"{NO_PRICE} {model!r}.")
     if min(input_tokens, output_tokens, cache_read, cache_write_5m, cache_write_1h) < 0:
         raise ValueError("Token counts cannot be negative.")
     input_price, output_price = PRICES[model]

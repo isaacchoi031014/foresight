@@ -61,6 +61,7 @@ The predictor works on job identifiers, estimates and measured costs. It contain
 | [`verdict.py`](../../src/foresight/verdict.py), [`pr_report.py`](../../src/foresight/pr_report.py) | The result of a prediction under the [quick-mode rule](../predictor/v2/quick-mode.md), and the [pull request comment](external-apps.md#one-report-for-a-pull-request) |
 | [`recording.py`](../../src/foresight/recording.py) | [Recorded costs](github-action.md#recorded-costs): records the cost of every job on one commit, and tests at no cost whether the record applies to a pull request |
 | [`github_comment.py`](../../src/foresight/github_comment.py), [`action.yml`](../../action.yml) | The [GitHub Action](github-action.md): keeps the report as one comment on the pull request |
+| [`github_artifact.py`](../../src/foresight/github_artifact.py), [`record/action.yml`](../../record/action.yml) | Records current costs on GitHub, saves the database there and fetches it safely |
 | [`redact.py`](../../src/foresight/redact.py) | Takes logins and the home folder out of error text |
 | [`evaluate.py`](../../src/foresight/evaluate.py), [`grader.py`](../../src/foresight/grader.py) | Compare predictions with actual costs over repeated random samples |
 
@@ -81,7 +82,7 @@ Amounts are stored as whole billionths of a dollar, which avoids rounding errors
 
 ## Planned product
 
-*This section describes a design. The [free check](external-apps.md#checking-a-change-for-free), the [report](external-apps.md#one-report-for-a-pull-request) and a first part of the [GitHub Action](github-action.md) have been built. The action has not run on GitHub, and it predicts no cost until recorded runs are kept between workflow runs. The commands that record them and use them are built.*
+*This section describes a design. The [free check](external-apps.md#checking-a-change-for-free), the [report](external-apps.md#one-report-for-a-pull-request) and the [GitHub Action](github-action.md), with the recording of current costs, have been built. Nothing has run on GitHub.*
 
 ```mermaid
 flowchart TB

@@ -1,0 +1,50 @@
+# Copy to .github/workflows/foresight-record.yml in the application's repository.
+# Replace every <...> first: each action must be named by a full commit hash
+# that you have checked yourself.
+#
+# Starting this workflow by hand (the Actions tab) is the approval to pay: it runs
+# every job once with real requests.
+name: Foresight recording
+
+on:
+  workflow_dispatch:
+    inputs:
+      max-dollars:
+        description: Dollar limit for recording this commit, earlier starts included
+        required: true
+        type: string
+      commit:
+        description: Full commit hash (empty = newest commit of the default branch)
+        required: false
+        type: string
+
+permissions:
+  contents: read
+  actions: read
+
+# One recording at a time, and a running one is never cancelled.
+concurrency:
+  group: foresight-record
+  cancel-in-progress: false
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    # Below GitHub's limit of 6 hours, so that time is left to save the database.
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@<FULL-COMMIT-HASH-OF-ACTIONS-CHECKOUT>  # v7: 3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ inputs.commit || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: <OWNER>/foresight/record@<FULL-COMMIT-HASH-OF-FORESIGHT>
+        with:
+          config: foresight.toml
+          max-dollars: ${{ inputs.max-dollars }}
+          commit: ${{ inputs.commit }}
+          anthropic-api-key: ${{ secrets.ANTHROPIC_API_KEY }}
+          # Only for a public repository, where anyone signed in to GitHub can then
+          # download every recorded request and answer:
+          # allow-public-repository: "true"

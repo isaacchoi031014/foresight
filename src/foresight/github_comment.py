@@ -1,5 +1,7 @@
 """Keeps one comment with the report on a pull request, through GitHub's REST API.
 
+github_artifact.py sends its requests through this module too.
+
 The comment is found by a hidden marker with the configuration's name, and only
 if github-actions[bot] wrote it, which is the author of a workflow's own token. The token is sent to the configured API address
 alone, so redirects are refused, and no message holds it.
@@ -64,12 +66,9 @@ def publish(
         raise ValueError("The pull request number and the run id must be above zero.")
     if not _COMMIT.fullmatch(commit):
         raise ValueError("The commit must be a full 40-character hash.")
-    api = _api_address(api)
-    token = token.strip()
-    # Checked here, because the library's own error would show the token.
-    if not token or not token.isascii() or not token.isprintable() or " " in token:
-        raise ValueError("GITHUB_TOKEN is missing or is not a token.")
-    send = _sender(api, token, sleep)
+    api = api_address(api)
+    token = clean_token(token)
+    send = sender(api, token, sleep, permission="pull-requests: write")
     repository_url = f"{api}/repos/{repository}"
     mark = marker(name)
 
@@ -141,7 +140,15 @@ def _reported(comment: dict) -> tuple[str, int]:
     return (found[1], int(found[2])) if found else ("", -1)
 
 
-def _api_address(api: str) -> str:
+def clean_token(token: str) -> str:
+    """Refuse an unusable token here, because the library's own error would show it."""
+    token = token.strip()
+    if not token or not token.isascii() or not token.isprintable() or " " in token:
+        raise ValueError("GITHUB_TOKEN is missing or is not a token.")
+    return token
+
+
+def api_address(api: str) -> str:
     parts = urllib.parse.urlsplit(api)
     local = parts.scheme == "http" and parts.hostname in ("127.0.0.1", "localhost")
     if not (parts.scheme == "https" or local) or not parts.hostname or "@" in parts.netloc:
@@ -154,14 +161,26 @@ class _NoRedirect(urllib.request.HTTPRedirectHandler):
         return None  # The library then raises the 3xx answer as an error.
 
 
-def _sender(api: str, token: str, sleep):
+def opener_for(address: str) -> urllib.request.OpenerDirector:
+    """An opener that follows no redirect."""
     handlers = [_NoRedirect()]
-    if api.startswith("http:"):  # This computer only: a proxy would see the token.
+    if address.startswith("http:"):  # This computer only: a proxy would see the request.
         handlers.append(urllib.request.ProxyHandler({}))
-    opener = urllib.request.build_opener(*handlers)
+    return urllib.request.build_opener(*handlers)
 
-    def send(method: str, url: str, content: dict | None = None) -> tuple[object, bool]:
-        """Return the answer, and whether there is a further page."""
+
+def sender(api: str, token: str, sleep, *, permission: str):
+    """Return a function that sends requests with the token to the API address."""
+    opener = opener_for(api)
+
+    def send(
+        method: str, url: str, content: dict | None = None, *, redirect: bool = False
+    ) -> tuple[object, bool]:
+        """Return the answer, and whether there is a further page.
+
+        With redirect, the answer must be a redirect, and its address is returned
+        instead. It is not followed here, so the token does not go there.
+        """
         data = None if content is None else json.dumps(content).encode()
         # A repeated POST could create a second comment. The others change nothing twice.
         attempts = 1 if method == "POST" else ATTEMPTS
@@ -176,16 +195,20 @@ def _sender(api: str, token: str, sleep):
             wait = 2 ** (attempt - 1)
             try:
                 with opener.open(request, timeout=TIME_LIMIT) as answer:
+                    if redirect:
+                        raise GitHubUnavailable(f"GitHub did not answer {method} with a redirect.")
                     found = json.loads(answer.read(MAX_ANSWER_BYTES))
                     return found, 'rel="next"' in (answer.headers.get("Link") or "")
             except urllib.error.HTTPError as error:
                 with error:
+                    if redirect and error.code in (301, 302, 303, 307, 308):
+                        return error.headers.get("Location") or "", False
                     limited = error.code == 429 or error.code == 403 and (
                         error.headers.get("Retry-After") is not None
                         or error.headers.get("X-RateLimit-Remaining") == "0"
                     )
                     if not limited and error.code < 500:
-                        raise ValueError(_refusal(method, error, token)) from None
+                        raise ValueError(_refusal(method, error, token, permission)) from None
                     asked = error.headers.get("Retry-After") or ""
                     if asked.isdigit():
                         wait = min(int(asked), MAX_WAIT)
@@ -199,7 +222,7 @@ def _sender(api: str, token: str, sleep):
     return send
 
 
-def _refusal(method: str, error: urllib.error.HTTPError, token: str) -> str:
+def _refusal(method: str, error: urllib.error.HTTPError, token: str, permission: str) -> str:
     if 300 <= error.code < 400:
         return (f"GitHub answered {method} with a redirect ({error.code}), which is not followed, "
                 "so that the token goes nowhere else. Check GITHUB_API_URL and the repository.")  # fmt: skip
@@ -210,5 +233,5 @@ def _refusal(method: str, error: urllib.error.HTTPError, token: str) -> str:
     said = " ".join(said.replace(token, "[token]").split())[:200]
     hint = ""
     if error.code in (401, 403, 404):
-        hint = " Check the token and that the workflow has the permission pull-requests: write."
+        hint = f" Check the token and that the workflow has the permission {permission}."
     return f"GitHub refused {method} ({error.code}: {said}).{hint}"

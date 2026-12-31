@@ -8,6 +8,7 @@ of a month. Untrusted text appears only as code (check_report.quoted).
 import re
 
 from foresight import check, check_report, recording, verdict
+from foresight.gateway import blocked_request
 from foresight.check_report import SHOWN_JOBS, quoted
 from foresight.prices import PRICES_CHECKED_ON, format_dollars
 from foresight.redact import without_secrets
@@ -134,6 +135,16 @@ def markdown(
     lines += _findings(checked)
 
     warnings = _warnings(checked, report)
+    if recorded and recorded.get("newer_expired"):
+        warnings.append("A newer recording has expired on GitHub, so an older one was used.")
+    if report and (blocked := blocked_request(report["stopped"])):
+        warnings.append(
+            "The money limit stopped the run, possibly long before all of it was spent: every "
+            "request first reserves its highest possible price, and up to 4 jobs run at once. "
+            + ("It was the limit of the whole database, so a higher dollar limit does not help."
+               if blocked[0] else
+               "The payments of a pull request are not saved, so a new run starts from nothing.")
+        )
     if recorded and (other := len(recorded.get("sends_other_than_recorded", ()))):
         text = (
             f"{_short(recorded['commit'])} no longer sends what it sent when it was recorded, "
@@ -167,6 +178,9 @@ def _why_no_prediction(recorded: dict) -> tuple[str, str]:
                 "listed price"), ""  # fmt: skip
     if refusal == recording.NO_RECORD:
         return "no costs have been recorded yet", "A person must start the recording workflow."
+    if refusal == recording.NOT_RESTORED:
+        return ("the recorded costs could not be restored",
+                f"Problem: {quoted(recorded['problem'], 500)}")  # fmt: skip
     commit, day = recorded["commit"], recorded["recorded_on"]
     cost = (f"The last one cost {_money(recorded['spent'])} for "
             f"{_count(recorded['jobs_recorded'], 'job')}.")  # fmt: skip

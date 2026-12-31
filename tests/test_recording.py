@@ -7,17 +7,22 @@ GitHub Action. All replies are simulated.
 import json
 import sqlite3
 import sys
+import threading
+import time
 from pathlib import Path
 
+import anthropic
 import pytest
 
 from foresight import __main__ as command_line
-from foresight import check, confine, pr_report, recording
+from foresight import check, confine, gateway, pr_report, recording
+from foresight import runner as runner_module
 from foresight import ledger as ledger_module
 from foresight.app_config import load
 from foresight.prices import PRICES_CHECKED_ON
 from foresight.simulated import SimulatedClaude
-from test_app_integration import APP, git, nothing_outside_the_test_folder  # noqa: F401
+from test_app_integration import APP, git, http_error
+from test_app_integration import nothing_outside_the_test_folder  # noqa: F401
 from test_report import no_real_provider, pay  # noqa: F401
 
 # What a version of the application may add to its system text, for one job or all.
@@ -774,3 +779,118 @@ def test_a_new_database_is_not_left_without_a_word(repo, monkeypatch, capsys):
     with pytest.raises(RuntimeError):
         repo.record(monkeypatch, recorded)
     assert "No request was sent." in capsys.readouterr().out
+
+
+def busy(monkeypatch, client, error, *, after):
+    """Let the provider answer after requests, and then refuse every one with error."""
+    create, left, lock = client.create, [after], threading.Lock()
+
+    def refusing(**request):
+        with lock:
+            left[0] -= 1
+            answered = left[0] >= 0
+        if answered:
+            return create(**request)
+        raise error
+
+    monkeypatch.setattr(client, "create", refusing)
+
+
+@pytest.mark.parametrize(("error", "status"), [
+    (anthropic.RateLimitError, 429), (anthropic.InternalServerError, 529),
+])  # fmt: skip
+def test_a_busy_provider_stops_a_recording_that_can_be_completed(
+    repo, monkeypatch, tmp_path, capsys, error, status
+):
+    monkeypatch.setitem(gateway.LIVE, "pauses", (0, 0, 0))
+    monkeypatch.setitem(gateway.LIVE, "hold", 0)
+    # The jobs that failed once are still waiting for their repeat when paying stops.
+    monkeypatch.setattr(runner_module, "RETRY_WAIT", 1)
+    recorded = repo.commit()
+    with monkeypatch.context() as outage:
+        busy(outage, repo.client, http_error(error, status), after=1)
+        assert repo.record(monkeypatch, recorded) == 1
+    out = capsys.readouterr().out
+    assert "THE RECORDING STOPPED EARLY" in out and str(status) in out
+    assert "To continue, start again with the same commit." in out and "Starting again cannot" not in out
+    assert len(repo.client.requests) == 1
+    assert repo.record(monkeypatch, recorded) == 0
+    # Only the three jobs without an answer were paid for.
+    sent = [request["messages"][0]["content"] for request in repo.client.requests]
+    assert len(sent) == len(set(sent)) == 4
+
+
+def test_the_summary_says_when_starting_again_cannot_help(repo, monkeypatch, tmp_path, capsys):
+    monkeypatch.setitem(gateway.LIVE, "pauses", (0, 0, 0))
+    recorded = repo.commit()
+    summary = tmp_path / "summary.md"
+    # One job at a time: two of them fail twice each before the third stops the paying.
+    busy(monkeypatch, repo.client, http_error(anthropic.RateLimitError, 429), after=1)
+    assert repo.record(monkeypatch, recorded, "1", "--workers", "1",
+                       "--summary", str(summary)) == 1  # fmt: skip
+    text = summary.read_text()
+    assert "- 2 of 4 jobs ended without a usable cost" in text
+    assert "- Starting again cannot make this recording usable." in text
+    assert "record a newer commit of the default branch" in text and "To continue" not in text
+
+
+def test_a_small_limit_stops_jobs_that_run_at_once(repo, monkeypatch, tmp_path, capsys):
+    create = repo.client.create
+
+    def slow(**request):  # So that the reservations of all jobs are held together.
+        time.sleep(0.5)
+        return create(**request)
+
+    monkeypatch.setattr(repo.client, "create", slow)
+    recorded = repo.commit()
+    summary = tmp_path / "summary.md"
+    assert repo.record(monkeypatch, recorded, "0.012", "--summary", str(summary)) == 1
+    first = len(repo.client.requests)
+    text = summary.read_text()
+    assert 0 < first < 4 and "of $0.0120\n" in text and "- Used of the dollar limit: $0.00" in text
+    assert "every request first reserves its highest possible price" in text
+    assert "Starting again with the same limit can go on" in text
+    # The same limit goes further, as the summary says. It may stop again.
+    repo.record(monkeypatch, recorded, "0.012")
+    assert len(repo.client.requests) > first
+
+
+@pytest.mark.parametrize(("stopped", "counted", "expected"), [
+    ("experiment", 100, "can go on"),
+    ("experiment", 9_000_000, "must be at least $0.0141."),
+    ("experiment", 4_999_990, "is not known"),
+    ("total", 100, "A higher dollar limit does not help."),
+])  # fmt: skip
+def test_what_a_stop_by_the_limit_means(stopped, counted, expected):
+    name = "total" if stopped == "total" else "'record-x'"
+    reason = (f"{gateway.BLOCKED}: Request blocked by the {name} limit of $0.0100: $0.0090 is used "
+              "or reserved, and this request could cost up to $0.0050.")  # fmt: skip
+    assert expected in command_line._money_limit(reason, counted, 10_000_000)[-1]
+    assert command_line._money_limit("interrupted", counted, 10_000_000) == []
+
+
+def test_a_setting_that_only_looks_like_a_model_is_no_refusal(repo, monkeypatch):
+    recorded = repo.commit()
+    repo.record(monkeypatch, recorded)
+    path = repo.root / "foresight.toml"
+    path.write_text(path.read_text() + 'PROMPT_FILE = "claude-review-v2.md"\n')  # In [env].
+    head = repo.commit(LONG)
+    assert repo.report(monkeypatch, head, recorded) == 0
+    assert repo.found()["recorded"]["refusal"] is None and repo.found()["cost"] is not None
+    assert "no price is listed" not in repo.comment()
+
+
+def test_a_newer_expired_record_is_noted_and_refuses_nothing(repo, monkeypatch):
+    recorded = repo.commit()
+    repo.record(monkeypatch, recorded)
+    head = repo.commit(LONG)
+    assert repo.report(monkeypatch, head, recorded, "--newer-record-expired") == 0
+    assert "> **Warning:** A newer recording has expired on GitHub" in repo.comment()
+
+
+def test_starting_again_is_not_advised_at_the_total_limit():
+    total = "blocked by the spending limit: the request is not sent by the total limit of $75.00"
+    assert command_line._again(3, 10, 0, total) == []
+    assert command_line._again(3, 10, 0, "blocked by the spending limit")[0].startswith("To continue")
+    # Jobs that sent nothing are not finished either, and would fail in the same way again.
+    assert command_line._again(3, 10, 0, None)[0].startswith("If the log names a problem")

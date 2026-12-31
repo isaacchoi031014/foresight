@@ -11,10 +11,12 @@
     uv run python -m foresight record --config FILE --commit COMMIT --paid ...
     uv run python -m foresight report --config FILE --recorded --head COMMIT --merge-base COMMIT
 
-For the GitHub Action (action.yml):
+For the GitHub Action (action.yml and record/action.yml):
 
     python -m foresight seed --repository OWNER/NAME --pull-request N
     python -m foresight comment --config FILE --pull-request N --commit COMMIT --body FILE
+    python -m foresight restore --workflow FILE-NAME --default-branch NAME
+    python -m foresight export --output FILE
 """
 
 import argparse
@@ -29,7 +31,8 @@ import tempfile
 from fnmatch import fnmatchcase
 from pathlib import Path
 
-from foresight import app_config, check_report, github_comment, pr_report, verdict, versions
+from foresight import app_config, check_report, github_artifact, github_comment, pr_report
+from foresight import verdict, versions
 from foresight import confine, recording
 from foresight import ledger as ledger_module
 from foresight.app_predict import predict, report_text
@@ -43,10 +46,10 @@ from foresight.check import (
     default_database as check_database,
 )
 from foresight.check_explain import explain
-from foresight.gateway import Gateway
+from foresight.gateway import LIVE, Gateway, blocked_request
 from foresight.importers.ledger import ReadOnlyLedger
 from foresight.ledger import HARD_LIMIT, Ledger
-from foresight.prices import NANODOLLARS_PER_DOLLAR, format_dollars
+from foresight.prices import NANODOLLARS_PER_DOLLAR, format_dollars, from_dollars
 from foresight.recorder import Recorder
 from foresight.redact import without_secrets
 from foresight.rehearsal import default_database, rehearse
@@ -62,6 +65,8 @@ from foresight.runner import (
 from foresight.simulated import SimulatedClaude
 
 SIMULATED = "SIMULATED: these costs are not real"
+# Exit codes of restore and export. The action files read them.
+NOT_RESTORED, NO_DATABASE, EXPIRED, OLDER = 1, 3, 4, 5
 
 
 def main(argv: list[str] | None = None, *, apps_root: Path | str = versions.DEFAULT_ROOT) -> int:
@@ -172,6 +177,10 @@ def _report_parser(commands, shared) -> None:
     changed.add_argument("--changed", help="a version of the configuration")
     changed.add_argument("--head", help="a full commit hash, with the original's settings")
     report.add_argument("--merge-base", help="with --head: the pull request's merge base")
+    report.add_argument("--record-problem",
+                        help="with --recorded: why the record could not be restored")  # fmt: skip
+    report.add_argument("--newer-record-expired", action="store_true",
+                        help="with --recorded: say that the restored record is not the newest")  # fmt: skip
     report.add_argument("--allow-missing-database", action="store_true",
                         help="without --paid: go on although there is no database of runs")  # fmt: skip
     report.add_argument("--mode", choices=[pr_report.QUICK, pr_report.PRECISE],
@@ -195,6 +204,7 @@ def _record_parser(commands) -> None:
     record.add_argument("--experiment", help="the name the spending is recorded under")
     record.add_argument("--new-database", action="store_true",
                         help="start the main database; refused if there is one")  # fmt: skip
+    record.add_argument("--summary", help="a Markdown file to add a short summary to")
     record.set_defaults(simulated=False, db=None)
 
 
@@ -211,6 +221,53 @@ def _github_parsers(commands) -> None:
     comment.add_argument("--body", required=True, help="the Markdown file that report wrote")
     comment.add_argument("--run-id", type=int, default=os.environ.get("GITHUB_RUN_ID"),
                          help="default: GITHUB_RUN_ID")  # fmt: skip
+
+    restoring = commands.add_parser("restore", help="fetch the database of recorded costs")
+    restoring.add_argument("--workflow", default=github_artifact.WORKFLOW,
+                           help="the file name of the recording workflow")  # fmt: skip
+    restoring.add_argument("--default-branch", required=True)
+    restoring.add_argument("--recording", action="store_true",
+                           help="for a new recording, which changes what is advised")  # fmt: skip
+    restoring.set_defaults(simulated=False)
+    export = commands.add_parser("export", help="copy the database, to be uploaded")
+    export.add_argument("--output", required=True)
+    export.set_defaults(simulated=False)
+
+
+def _restore(args) -> int:
+    """Put the recorded database in its place, and print one line about it.
+
+    The token is read from GITHUB_TOKEN only.
+    """
+    try:
+        found, said = github_artifact.restore(
+            ledger_module.DEFAULT_PATH,
+            repository=os.environ.get("GITHUB_REPOSITORY", ""),
+            repository_id=int(os.environ.get("GITHUB_REPOSITORY_ID", "")),
+            workflow=args.workflow, default_branch=args.default_branch,
+            recording=args.recording,
+            token=os.environ.get("GITHUB_TOKEN", ""),
+            api=os.environ.get("GITHUB_API_URL") or github_comment.DEFAULT_API,
+        )  # fmt: skip
+        code = {"restored": 0, "older": OLDER, "none": NO_DATABASE, "expired": EXPIRED}[found]
+    except (ValueError, KeyError, TypeError, OSError, RuntimeError) as error:
+        said, code = str(error), NOT_RESTORED
+    print(" ".join(without_secrets(said).split())[:500])
+    return code
+
+
+def _export(args) -> int:
+    output = Path(args.output)
+    if output.exists():
+        raise ValueError(f"The copy cannot be written over a file: {output}")
+    if not github_artifact.save_copy(ledger_module.DEFAULT_PATH, output):
+        print("There is no database with a request in it, so nothing is saved.")
+        return NO_DATABASE
+    if output.stat().st_size > github_artifact.MAX_BYTES:
+        print(f"::warning::The database is larger than {github_artifact.MAX_BYTES} bytes and "
+              "cannot be restored again.")  # fmt: skip
+    print(f"Written: {output}")
+    return 0
 
 
 def _comment(args) -> int:
@@ -380,11 +437,14 @@ def _record(args, apps_root) -> int:
     recorder, ledger = _recorder(args, config)
     try:
         used = ledger.amount_used(args.experiment)
-        with database_lock(ledger.path), Gateway(recorder) as gateway:
+        with database_lock(ledger.path), Gateway(recorder, **LIVE) as gateway:
             runner = Runner(config, gateway, ledger.path, apps_root=apps_root,
                             env_defaults=ENV_DEFAULTS)  # fmt: skip
             batch = recording.record(config, runner, workers=args.workers)
-        spent = ledger.amount_used(args.experiment) - used
+            # The batch names no reason if paying stopped after every job had started.
+            stopped = batch.stopped or gateway.halted
+        counted = ledger.amount_used(args.experiment)
+        spent = counted - used
     finally:
         ledger.close()
         if not _has_requests(ledger.path):
@@ -400,14 +460,85 @@ def _record(args, apps_root) -> int:
     print(f"Recorded at {args.commit}: {len(usable)} of {total} jobs have a usable cost.")
     print(f"Newly spent: {format_dollars(spent)}. All runs of this recording: "
           f"{format_dollars(found.spent if found else 0)}.")  # fmt: skip
-    if batch.stopped or batch.not_started:
-        print(f"THE RECORDING STOPPED EARLY: {batch.stopped}. "
-              f"{len(batch.not_started)} jobs were not started. Start it again for the same "
-              "commit; only the missing jobs are run.")  # fmt: skip
-    if 5 * len(usable) <= 4 * total:
+    early = bool(stopped or batch.not_started)
+    if early:
+        print(f"THE RECORDING STOPPED EARLY: {stopped}. "
+              f"{len(batch.not_started)} jobs were not started.")  # fmt: skip
+    limit = from_dollars(args.approved_dollars)
+    advice = _money_limit(stopped, counted, limit)
+    missing = [job for job in config.job_files() if job not in usable]
+    lost = len(recording.never_run_again(
+        config, config.label(recording.RECORDED), ledger.path, missing
+    ))  # fmt: skip
+    advice += _again(len(usable), total, lost, stopped)
+    for line in advice:
+        print(line)
+    if args.summary:
+        _summarize(Path(args.summary), [
+            f"Commit: `{args.commit}`",
+            f"Jobs with a usable cost: {len(usable)} of {total}",
+            f"Newly spent: {format_dollars(spent)}",
+            f"All runs of this recording: {format_dollars(found.spent if found else 0)}",
+            f"Used of the dollar limit: {format_dollars(counted)} of {format_dollars(limit)}",
+            f"Stopped early: {'yes' if early else 'no'}",
+            *([f"Reason: {check_report.quoted(stopped, 300)}"] if stopped else []),
+            *advice,
+        ])  # fmt: skip
+    if not recording.covers(len(usable), total):
         print("It cannot be used yet: more than 80% of the jobs need a usable cost.")
         return 1
-    return 1 if batch.stopped or batch.not_started else 0
+    return 1 if early else 0
+
+
+def _money_limit(stopped: str | None, counted: int, limit: int) -> list[str]:
+    """Say what a stop by the spending limit means. counted is what the limit counts."""
+    blocked = blocked_request(stopped)
+    if not blocked:
+        return []
+    total, request = blocked
+    lines = ["The money limit stopped it, possibly long before all of it was spent: every "
+             "request first reserves its highest possible price, and up to 4 jobs run at once."]  # fmt: skip
+    rounding = from_dollars("0.0001")  # The message that was read rounds to this.
+    if total:
+        lines.append(f"It was the {format_dollars(HARD_LIMIT)} limit of the whole database. A "
+                     "higher dollar limit does not help.")  # fmt: skip
+    elif request is not None and counted + request + rounding <= limit:
+        lines.append("Starting again with the same limit can go on, because the refused request, "
+                     f"of up to {format_dollars(request)}, fits now. It may stop again.")  # fmt: skip
+    elif request is not None and counted + request > limit + rounding:
+        lines.append(f"A higher limit is needed: the refused request can cost up to "
+                     f"{format_dollars(request)}, so the limit must be at least "
+                     f"{format_dollars(counted + request + rounding)}.")  # fmt: skip
+    else:
+        lines.append("Whether the same limit is enough to go on is not known.")
+    return lines
+
+
+def _again(usable: int, total: int, lost: int, stopped: str | None) -> list[str]:
+    """Say what starting a recording again can do. lost jobs are never run again."""
+    lines = []
+    blocked = blocked_request(stopped)
+    if lost:
+        lines.append(f"{lost} of {total} jobs ended without a usable cost, and starting again for "
+                     "this commit does not run them.")  # fmt: skip
+    if not recording.covers(total - lost, total):
+        lines.append("Starting again cannot make this recording usable. Fix what the log says "
+                     "about these jobs, or wait for the provider to recover, then record a newer "
+                     "commit of the default branch. That runs and pays for every job again.")  # fmt: skip
+    elif total - usable > lost and not (blocked and blocked[0]):  # Not at the total limit.
+        if not blocked:
+            lines.append("If the log names a problem with the application or its configuration, "
+                         "fix that first and record the new commit instead.")  # fmt: skip
+        lines.append("To continue, start again with the same commit. Only jobs that are not "
+                     "finished are run. The dollar limit counts for all starts together.")  # fmt: skip
+    return lines
+
+
+def _summarize(file: Path, facts: list[str]) -> None:
+    """Add what a recording did to a Markdown file, the summary of a workflow run."""
+    with contextlib.suppress(OSError):  # The same facts are in the log.
+        with open(file, "a", encoding="utf-8") as out:
+            out.write("\n".join(["### Foresight recording", "", *(f"- {f}" for f in facts)]) + "\n")
 
 
 def _report(args, apps_root) -> int:
@@ -425,6 +556,8 @@ def _report(args, apps_root) -> int:
             raise ValueError("--recorded compares with run 1 only.")
     elif not args.original:
         raise ValueError("Give --original or --recorded.")
+    if (args.record_problem is not None or args.newer_record_expired) and not args.recorded:
+        raise ValueError("--record-problem and --newer-record-expired are only for --recorded.")
     config = app_config.load(args.config, versions_required=not args.recorded)
     if args.merge_base is not None:
         if not args.head:
@@ -470,6 +603,9 @@ def _report(args, apps_root) -> int:
             changed_jobs=None if changed_jobs is None else {Path(f).name for f in changed_jobs},
             all_jobs_checked=not pull_request["unchecked"],
         )  # fmt: skip
+        if args.record_problem is not None and info["refusal"] == recording.NO_RECORD:
+            info = info | {"refusal": recording.NOT_RESTORED, "problem": args.record_problem}
+        info = info | {"newer_expired": args.newer_record_expired}
         # The check replays the record's answers if it was made with these settings.
         fits = info.get("settings_fit") and info["refusal"] != recording.UNPRICED
         replayed = recording.RECORDED if fits else None
@@ -496,7 +632,9 @@ def _report(args, apps_root) -> int:
         broken = pr_report.changed_always_fails(checked)
         inputs, refused = None, None
         may_sample = checked["verdict"] != NO_CHANGE or args.explain
-        unpriced = recording.new_model(config) if args.recorded and may_sample else None
+        errors = [error for job in checked["jobs"].values() for error in job["errors"]]
+        unpriced = (recording.new_model(config, errors)
+                    if args.recorded and may_sample else None)  # fmt: skip
         if unpriced:
             refused = recording.NEW_MODEL
             info = info | unpriced | {"refusal": refused}
@@ -527,7 +665,7 @@ def _report(args, apps_root) -> int:
             problem = "there are no recorded runs"
         elif sample:
             try:
-                with database_lock(ledger.path), Gateway(recorder) as gateway:
+                with database_lock(ledger.path), Gateway(recorder, **LIVE) as gateway:
                     runner = Runner(
                         config, gateway, ledger.path, apps_root=apps_root,
                         env_defaults=ENV_DEFAULTS if args.recorded else None,
@@ -685,6 +823,10 @@ def _command(args, apps_root) -> int:
         return 0
     if args.command == "comment":
         return _comment(args)
+    if args.command == "restore":
+        return _restore(args)
+    if args.command == "export":
+        return _export(args)
     config = app_config.load(args.config)
     files = config.job_files()
     if args.command == "rehearse":

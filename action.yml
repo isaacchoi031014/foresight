@@ -4,26 +4,30 @@ description: Predicts how a pull request changes the API cost of an LLM applicat
 # Use it only from a workflow on "pull_request" (docs/examples/foresight-workflow.yml),
 # after a checkout of the pull request's head commit with its whole history
 # (fetch-depth: 0).
-# The workflow needs: contents: read, pull-requests: write.
+# The workflow needs: contents: read, pull-requests: write, actions: read.
+# The costs it compares with are recorded by record/action.yml.
 
 inputs:
   config:
     description: The application's TOML file, relative to the repository.
     required: true
-  original:
-    description: The version of the configuration to compare the pull request with.
-    default: original
+  record-workflow:
+    description: The file name of the workflow that records the costs.
+    default: foresight-record.yml
   mode:
     description: quick (30 jobs) or precise.
     default: quick
   max-dollars:
-    description: The most one attempt of a workflow run may pay, in dollars. Without it, nothing is paid.
+    description: >-
+      The most one attempt of a workflow run may pay, in dollars. Without it, nothing is paid.
+      A small limit can stop a run long before it is spent, because every running request
+      first reserves its highest possible price, and up to 4 jobs run at once.
     default: ""
   explain:
     description: "true: also ask the AI for a reason. Only in a paid run."
     default: "false"
   anthropic-api-key:
-    description: Without it, only saved runs are used and nothing is paid.
+    description: Without it, only the free check runs and nothing is paid.
     default: ""
   fail-on-no-result:
     description: "true: fail the job if there is no result. By default this does not block."
@@ -52,14 +56,43 @@ runs:
       env:
         ACTION_PATH: ${{ github.action_path }}
       run: |
+        cd "$ACTION_PATH"  # Nothing is read from the pull request's folder.
         command -v uv > /dev/null || pipx install "uv==0.14.0"
         uv sync --project "$ACTION_PATH" --frozen --no-dev
 
-    # Not decided yet: how recorded runs are kept between workflow runs, and how
-    # the original's runs are made or refreshed. A step that puts them into
-    # data/ of this action belongs here, and one that saves them after the report.
-    # Until then there is no database on a new runner, so nothing is paid and
-    # only the free check gives an answer.
+    # Before any code of the pull request runs, because this step has the token.
+    - name: Restore the record
+      id: record
+      if: github.event.pull_request.head.repo.full_name == github.repository
+      shell: bash
+      env:
+        ACTION_PATH: ${{ github.action_path }}
+        RECORD_WORKFLOW: ${{ inputs.record-workflow }}
+        DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        GITHUB_TOKEN: ${{ github.token }}
+      run: |
+        code=0
+        said=$("$ACTION_PATH/.venv/bin/python" -I -m foresight restore \
+          --workflow="$RECORD_WORKFLOW" --default-branch="$DEFAULT_BRANCH") || code=$?
+        stop="foresight-$(od -An -N16 -tx1 /dev/urandom | tr -d ' \n')"
+        echo "::stop-commands::$stop"
+        echo "$said"
+        echo "::$stop::"
+        # 0: restored. 5: restored, but a newer one has expired. 3: there is none.
+        # 1: it could not be fetched. 4: it has expired.
+        problem=""
+        older=""
+        if (( code == 5 )); then older=true; fi
+        if (( code == 1 || code == 4 )); then
+          problem="${said:-The restore command failed. See the log.}"
+          if (( code == 4 )); then problem="$problem A person must start a new recording."; fi
+          echo "::warning::The recorded costs could not be restored, so nothing is paid."
+        elif (( code != 0 && code != 3 && code != 5 )); then
+          echo "::error::foresight restore failed with exit code $code."
+          exit "$code"
+        fi
+        echo "problem=${problem//$'\n'/ }" >> "$GITHUB_OUTPUT"
+        echo "older=$older" >> "$GITHUB_OUTPUT"
 
     - name: Check and predict
       id: report
@@ -68,7 +101,8 @@ runs:
       env:
         ACTION_PATH: ${{ github.action_path }}
         CONFIG: ${{ inputs.config }}
-        ORIGINAL: ${{ inputs.original }}
+        RECORD_PROBLEM: ${{ steps.record.outputs.problem }}
+        RECORD_OLDER: ${{ steps.record.outputs.older }}
         MODE: ${{ inputs.mode }}
         MAX_DOLLARS: ${{ inputs.max-dollars }}
         EXPLAIN: ${{ inputs.explain }}
@@ -80,15 +114,24 @@ runs:
         # -I: nothing in the pull request's folder is imported as part of Foresight.
         foresight=("$ACTION_PATH/.venv/bin/python" -I -m foresight)
         out=$(mktemp -d "$RUNNER_TEMP/foresight.XXXXXX")
-        seed=$("${foresight[@]}" seed --repository="$GITHUB_REPOSITORY" --pull-request="$PR_NUMBER")
-        options=(--config="$CONFIG" --original="$ORIGINAL" --head="$HEAD_SHA" --mode="$MODE"
-          --seed="$seed" --json="$out/report.json" --markdown="$out/report.md"
-          --allow-missing-database)
-        if [[ -n "$MAX_DOLLARS" ]]; then options+=(--approved-dollars="$MAX_DOLLARS"); fi
-        # Without it, the comment says that this could not be checked.
-        if merge_base=$(git -C "$(dirname -- "$CONFIG")" merge-base "$BASE_SHA" "$HEAD_SHA" 2> /dev/null); then
-          options+=(--merge-base="$merge_base")
+        if [[ ! -f "$CONFIG" ]]; then
+          echo "::error::The configuration file given as config does not exist."
+          exit 2
         fi
+        # The pull request is compared with the commit where it starts.
+        if ! merge_base=$(git -C "$(dirname -- "$CONFIG")" merge-base "$BASE_SHA" "$HEAD_SHA" 2> /dev/null); then
+          echo "::warning::The merge base could not be computed. Check out with fetch-depth: 0."
+          printf '%s\n' '**Not checked: the merge base of this pull request could not be computed, so there is nothing to compare it with.** No cost was predicted and nothing was paid. Set `fetch-depth: 0` in the checkout step of the workflow.' > "$out/report.md"
+          echo "markdown=$out/report.md" >> "$GITHUB_OUTPUT"
+          echo "code=1" >> "$GITHUB_OUTPUT"
+          exit 0
+        fi
+        seed=$("${foresight[@]}" seed --repository="$GITHUB_REPOSITORY" --pull-request="$PR_NUMBER")
+        options=(--config="$CONFIG" --recorded --head="$HEAD_SHA" --merge-base="$merge_base"
+          --mode="$MODE" --seed="$seed" --json="$out/report.json" --markdown="$out/report.md")
+        if [[ -n "$MAX_DOLLARS" ]]; then options+=(--approved-dollars="$MAX_DOLLARS"); fi
+        if [[ -n "$RECORD_PROBLEM" ]]; then options+=(--record-problem="$RECORD_PROBLEM"); fi
+        if [[ "$RECORD_OLDER" == "true" ]]; then options+=(--newer-record-expired); fi
 
         unpaid=""
         if [[ -z "$ANTHROPIC_API_KEY" ]]; then
@@ -97,8 +140,9 @@ runs:
           unpaid="max-dollars was not given"
           echo "::warning::An API key was given without max-dollars, so nothing is paid."
         elif [[ ! -f "$ACTION_PATH/data/foresight.db" ]]; then
-          unpaid="there is no database of recorded runs"
+          unpaid="there is no database of recorded costs"
         fi
+        # What a pull request pays is not saved: the recorded database stays as it is.
         if [[ -z "$unpaid" ]]; then
           options+=(--paid --experiment="pr-$PR_NUMBER-run-$GITHUB_RUN_NUMBER-$GITHUB_RUN_ATTEMPT")
           if [[ "$EXPLAIN" == "true" ]]; then options+=(--explain); fi

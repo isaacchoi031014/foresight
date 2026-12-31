@@ -56,7 +56,7 @@ uv run python -m foresight report --config apps/pr-agent.toml --original origina
 
 The exit code is 0 if there is a result, including "no change found", 1 if there is none, and 2 if the command was used wrongly. Without `--paid`, only saved answers are used, so a missing run ends as "no result". `--paid`, `--approved-dollars` and `--experiment` work as in `predict` and also cover `--explain`. The comment and the JSON always state what the command newly spent, also when it ends early. With `--paid`, it is refused before anything runs if no job has a recorded original run.
 
-The sampled jobs depend on the changed version unless `--seed` is given. The GitHub Action passes a seed fixed for the pull request, so that new commits are measured on the same jobs. With `--allow-missing-database`, and without `--paid`, a missing main database is not an error: the check runs, and no cost is predicted.
+The sampled jobs depend on the changed version unless `--seed` is given. The [GitHub Action](github-action.md) uses `--recorded` and passes a seed fixed for the pull request, so that new commits are measured on the same jobs. With `--allow-missing-database`, and without `--paid`, a missing main database is not an error: the check runs, and no cost is predicted.
 
 ## Design choices
 

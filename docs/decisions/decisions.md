@@ -30,6 +30,7 @@ This document records the main design decisions of Foresight, the alternatives c
 | [25](#25-deliver-the-first-product-as-a-github-action) | Deliver the first product as a GitHub Action | Product |
 | [26](#26-use-a-quick-check-of-30-jobs-by-default) | Use a quick check of 30 jobs by default | Product |
 | [27](#27-record-the-originals-costs-once-and-again-only-when-they-are-out-of-date) | Record the original's costs once, and again only when they are out of date | Product |
+| [28](#28-record-costs-with-a-second-action-and-keep-one-database-on-github) | Record costs with a second action, and keep one database on GitHub | Product |
 
 ---
 
@@ -260,6 +261,14 @@ This document records the main design decisions of Foresight, the alternatives c
 - **Context:** A pull request must be compared with the code it starts from. An old record would blame it for changes that others have merged since.
 - **Alternatives:** Measure both versions for every pull request, which is always current but doubles the cost and needs another, untested estimator. Or never refresh the record, which is the cheapest but becomes wrong over time.
 - **Consequence:** A pull request normally costs one sample. Before anything is paid, the free check tests every job of the paid sample and the most expensive other jobs. It can miss a change in the remaining ones, which then makes the current cost out of date, but not the measured difference. The design is in [GitHub Action](../architecture/github-action.md#recorded-costs).
+
+### 28. Record costs with a second action, and keep one database on GitHub
+**2026-12-31**
+
+- **Decision:** A separate action, started by hand, records the costs. Its dollar limit counts for one configuration file and one commit, earlier starts included. It saves the database on GitHub, and each recording continues the one before it. The pull request action always compares with this record; its `original` input is removed.
+- **Context:** [Decision 27](#27-record-the-originals-costs-once-and-again-only-when-they-are-out-of-date) needs a place to keep the record between workflow runs, and a clear approval to pay.
+- **Alternatives:** A mode of the pull request action, in which one wrong setting could start paid recordings. A limit for each start, which would let repeated starts add up without a bound. Keeping `original` as a second way to compare, which is more to explain and test.
+- **Consequence:** A repository has one recording workflow file. All recordings together count against the $75 limit of one database, until the record expires after 90 days. The command line can still compare with a fixed version. The design is in [GitHub Action](../architecture/github-action.md#recorded-costs).
 
 ---
 

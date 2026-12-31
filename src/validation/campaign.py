@@ -29,7 +29,7 @@ from pathlib import Path
 from foresight import app_config, evaluate, versions
 from foresight import ledger as ledger_module
 from foresight.__main__ import _has_requests, _interrupt
-from foresight.gateway import BLOCKED, Gateway
+from foresight.gateway import BLOCKED, HOLD, PAUSES, STOP_AFTER, Gateway
 from foresight.ledger import Ledger
 from foresight.prices import PRICES, format_dollars, from_dollars
 from foresight.recorder import Recorder
@@ -61,9 +61,6 @@ EXTENSION_FACTOR = 1.1  # The left-out estimate, times this, must fit what remai
 CHECK_LIMIT = 3  # Dollars, for the whole cost check.
 FACTOR, LOW_FACTOR = 1.5, 1.25  # The estimate, times this, must fit to start.
 LIMIT_FACTOR = 2  # The main run may cost this many times the estimate.
-STOP_AFTER = 3  # Jobs in a row failed by the provider or the account.
-PAUSES = (10, 30, 60)  # Seconds before a rate limit (429) is tried again.
-HOLD = 60  # Seconds every request is held after a 5xx or an overload (529).
 
 
 class Stopped(RuntimeError):

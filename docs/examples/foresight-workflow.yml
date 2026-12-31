@@ -10,6 +10,7 @@ on:
 permissions:
   contents: read
   pull-requests: write
+  actions: read  # To fetch the recorded costs.
 
 # One run at a time for each pull request. A running one is not cancelled,
 # so that what it has paid for is not thrown away.
@@ -31,9 +32,9 @@ jobs:
       - uses: <OWNER>/foresight@<FULL-COMMIT-HASH-OF-FORESIGHT>
         with:
           config: foresight.toml
-          original: original
           mode: quick
-          # Add both only to allow paid runs, which need recorded runs of the original
-          # (not kept between workflow runs yet). The limit is for each attempt of a run.
+          # Add both only to allow paid runs. They also need recorded costs (the
+          # workflow of foresight-record-workflow.yml). The limit is for each attempt
+          # of a run.
           # max-dollars: "1.00"
           # anthropic-api-key: ${{ secrets.ANTHROPIC_API_KEY }}

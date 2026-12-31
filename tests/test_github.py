@@ -438,7 +438,7 @@ def run_scripts(text):
 
 def test_no_value_of_the_event_enters_a_script():
     scripts = run_scripts(ACTION)
-    assert len(scripts) == 6
+    assert len(scripts) == 7
     assert not any("${{" in script for script in scripts + run_scripts(WORKFLOW))
 
 
@@ -448,7 +448,8 @@ def test_the_trigger_and_permissions():
     assert re.search(r"(?m)^on:\n  pull_request:\n", WORKFLOW)
     assert re.findall(r"(?m)^on:\n((?:  .*\n)+)", WORKFLOW) == ["  pull_request:\n"]
     permissions = re.findall(r"(?m)^ *permissions:\n((?:  .*\n)+)", WORKFLOW)
-    assert permissions == ["  contents: read\n  pull-requests: write\n"]
+    assert permissions == ["  contents: read\n  pull-requests: write\n"
+                           "  actions: read  # To fetch the recorded costs.\n"]
     assert "cancel-in-progress: false" in WORKFLOW and "persist-credentials: false" in WORKFLOW
     assert '"$GITHUB_EVENT_NAME" != "pull_request"' in ACTION
 
@@ -465,10 +466,14 @@ def test_a_fork_gets_no_key_no_token_and_no_code_run():
     for step in steps:
         if any(word in step for word in ("api-key", "github.token", "uv sync", "-m foresight")):
             assert same in step, step
-    # Each secret is given to one step only, and the token is always the workflow's own.
-    assert ACTION.count("inputs.anthropic-api-key") == ACTION.count("${{ github.token }}") == 1
+    # The key is given to one step only. The token is always the workflow's own, and
+    # the step that runs the pull request's code does not have it.
+    assert ACTION.count("inputs.anthropic-api-key") == 1
     assert "github-token" not in ACTION
-    assert "GITHUB_TOKEN" not in next(s for s in steps if s.startswith("Check and predict"))
+    with_token = [step.split("\n")[0] for step in steps if "${{ github.token }}" in step]
+    assert with_token == ["Restore the record", "Write the comment"]
+    names = [step.split("\n")[0] for step in steps]
+    assert names.index("Restore the record") < names.index("Check and predict")
 
 
 def test_the_example_workflow_gives_no_key_and_no_limit():
@@ -483,6 +488,9 @@ with open(os.environ["CALLS"], "a") as calls:
     calls.write(json.dumps({"argv": sys.argv[1:], "env": dict(os.environ)}) + "\\n")
 if "seed" in sys.argv:
     print(42)
+if "restore" in sys.argv:
+    print("::error::from GitHub")
+    sys.exit(int(os.environ.get("CODE", "0")))
 if "report" in sys.argv:
     print("::error::from the pull request")
     target = next(a for a in sys.argv if a.startswith("--markdown=")).split("=", 1)[1]
@@ -507,11 +515,12 @@ def run_payment_script(project, *, key=KEY, limit="1.00", database=True, **extra
         (folder / "action" / "data").mkdir(exist_ok=True)
         (folder / "action" / "data" / "foresight.db").write_text("")
     old, new = project.commits
+    (folder / "repository" / "app.toml").write_text("")
     env = {
         "PATH": os.environ["PATH"], "RUNNER_TEMP": str(folder), "CALLS": str(folder / "calls"),
         "GITHUB_OUTPUT": str(folder / "output"), "GITHUB_REPOSITORY": "owner/repo",
         "GITHUB_RUN_NUMBER": "3", "GITHUB_RUN_ATTEMPT": "2",
-        "ACTION_PATH": str(folder / "action"), "CONFIG": "app.toml", "ORIGINAL": "original",
+        "ACTION_PATH": str(folder / "action"), "CONFIG": "app.toml", "RECORD_PROBLEM": "", "RECORD_OLDER": "",
         "MODE": "quick", "MAX_DOLLARS": limit, "EXPLAIN": "true", "ANTHROPIC_API_KEY": key,
         "BASE_SHA": old, "HEAD_SHA": new, "PR_NUMBER": "7",
     } | extra  # fmt: skip
@@ -520,19 +529,22 @@ def run_payment_script(project, *, key=KEY, limit="1.00", database=True, **extra
          action_script("Check and predict")],
         cwd=folder / "repository", env=env, capture_output=True, text=True,
     )  # fmt: skip
-    calls = [json.loads(line) for line in (folder / "calls").read_text().splitlines()]
-    [report] = [call for call in calls if "report" in call["argv"]]
-    assert report["argv"][:3] == ["-I", "-m", "foresight"]
-    arguments = command_line._parser().parse_args(report["argv"][3:])
+    said = (folder / "calls").read_text().splitlines() if (folder / "calls").exists() else []
+    reports = [call for call in map(json.loads, said) if "report" in call["argv"]]
     output = folder / "output"
     outputs = dict(line.split("=", 1) for line in output.read_text().split()) if output.exists() else {}
+    if not reports:
+        return done, None, None, outputs
+    [report] = reports
+    assert report["argv"][:3] == ["-I", "-m", "foresight"]
+    arguments = command_line._parser().parse_args(report["argv"][3:])
     return done, arguments, report["env"], outputs
 
 
 @pytest.mark.parametrize(("changes", "because"), [
     ({"key": ""}, "no API key was given"),
     ({"limit": ""}, "max-dollars was not given"),
-    ({"database": False}, "there is no database of recorded runs"),
+    ({"database": False}, "there is no database of recorded costs"),
 ])  # fmt: skip
 def test_without_everything_nothing_is_paid(project, changes, because):
     done, arguments, env, outputs = run_payment_script(project, **changes)
@@ -549,12 +561,72 @@ def test_with_everything_the_run_is_paid(project):
     assert arguments.paid and arguments.explain and env["ANTHROPIC_API_KEY"] == KEY
     assert arguments.approved_dollars == "1.00" and arguments.experiment == "pr-7-run-3-2"
     assert (arguments.head, arguments.merge_base, arguments.seed) == (new, old, 42)
-    assert arguments.allow_missing_database and KEY not in done.stdout + done.stderr
+    assert arguments.recorded and arguments.original is None and arguments.record_problem is None
+    assert KEY not in done.stdout + done.stderr
 
 
-def test_an_unknown_base_gives_no_merge_base(project):
-    done, arguments, _, _ = run_payment_script(project, BASE_SHA="c" * 40)
-    assert done.returncode == 0 and arguments.merge_base is None
+def test_without_a_merge_base_nothing_runs_and_the_comment_says_why(project):
+    done, arguments, _, outputs = run_payment_script(project, BASE_SHA="c" * 40)
+    assert done.returncode == 0 and arguments is None and outputs["code"] == "1"
+    text = Path(outputs["markdown"]).read_text()
+    assert text.startswith("**Not checked: the merge base") and "`fetch-depth: 0`" in text
+
+
+def test_a_record_that_could_not_be_restored_is_passed_on(project):
+    problem = 'GitHub refused GET (403: "no"). $(exit 9)'
+    done, arguments, _, _ = run_payment_script(project, database=False, RECORD_PROBLEM=problem)
+    assert done.returncode == 0 and arguments.record_problem == problem and not arguments.paid
+
+
+def test_an_older_record_is_passed_on(project):
+    assert run_payment_script(project, RECORD_OLDER="true")[1].newer_record_expired
+
+
+def test_both_installations_start_in_the_actions_folder():
+    for text in (ACTION, (ROOT / "record" / "action.yml").read_text()):
+        script = next(s for s in run_scripts(text) if "uv sync" in s)
+        assert script.strip().startswith('cd "$ACTION_PATH')
+
+
+def test_a_missing_configuration_fails(project):
+    done, arguments, _, _ = run_payment_script(project, CONFIG="other.toml")
+    assert done.returncode == 2 and arguments is None
+
+
+@pytest.mark.parametrize(("restore_code", "problem", "fails"), [
+    (0, False, False), (3, False, False), (5, False, False), (1, True, False), (4, True, False),
+    (2, False, True),
+])  # fmt: skip
+def test_the_restore_step(project, restore_code, problem, fails):
+    folder = project.folder
+    python = folder / "action" / ".venv" / "bin" / "python"
+    python.parent.mkdir(parents=True)
+    python.write_text(f"#!{sys.executable}{STAND_IN}")
+    python.chmod(0o755)
+    env = {
+        "PATH": os.environ["PATH"], "CALLS": str(folder / "calls"), "CODE": str(restore_code),
+        "GITHUB_OUTPUT": str(folder / "output"), "ACTION_PATH": str(folder / "action"),
+        "RECORD_WORKFLOW": "costs.yml", "DEFAULT_BRANCH": "main", "GITHUB_TOKEN": TOKEN,
+    }  # fmt: skip
+    done = subprocess.run(
+        ["bash", "--noprofile", "--norc", "-eo", "pipefail", "-c",
+         action_script("Restore the record")],
+        env=env, capture_output=True, text=True,
+    )  # fmt: skip
+    assert (done.returncode != 0) == fails
+    [call] = map(json.loads, (folder / "calls").read_text().splitlines())
+    arguments = command_line._parser().parse_args(call["argv"][3:])
+    assert (arguments.workflow, arguments.default_branch) == ("costs.yml", "main")
+    # What GitHub said cannot command the runner.
+    lines = done.stdout.splitlines()
+    stop = next(line for line in lines if line.startswith("::stop-commands::"))
+    resume = f"::{stop.removeprefix('::stop-commands::')}::"
+    assert lines.index(stop) < lines.index("::error::from GitHub") < lines.index(resume)
+    if not fails:
+        said = dict(line.split("=", 1) for line in (folder / "output").read_text().splitlines())
+        added = " A person must start a new recording." if restore_code == 4 else ""
+        assert said == {"problem": f"::error::from GitHub{added}" if problem else "",
+                        "older": "true" if restore_code == 5 else ""}  # fmt: skip
 
 
 @pytest.mark.parametrize(("report_code", "code", "missing"), [

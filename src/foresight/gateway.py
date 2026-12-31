@@ -8,6 +8,7 @@ sends every request, so this file never contacts the provider itself.
 
 import hashlib
 import json
+import re
 import secrets
 import threading
 import time
@@ -17,6 +18,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import anthropic
 
 from foresight.ledger import BudgetExceeded, Ledger
+from foresight.prices import from_dollars
 from foresight.recorder import (
     CostAboveReservation,
     PaidCallsDisabled,
@@ -31,6 +33,11 @@ FURTHER_ATTEMPTS = 2  # Of one request after a 5xx or an overload (529).
 # applications stop waiting after 300.
 MAX_HELD = 240
 BLOCKED = "blocked by the spending limit"
+# How live runs meet a busy or failing provider. The experiments used the same.
+PAUSES = (10, 30, 60)  # Seconds before a rate limit (429) is tried again.
+HOLD = 60  # Seconds every request is held after a 5xx or an overload (529).
+STOP_AFTER = 3  # Jobs in a row failed by the provider or the account.
+LIVE = {"pauses": PAUSES, "hold": HOLD, "stop_after": STOP_AFTER}
 
 # Why a request was left without a complete answer from the provider.
 SPENDING = "blocked"  # By the spending guard.
@@ -433,6 +440,18 @@ class Gateway:
             self.halted = self.halted or reason
             self._stop_paying = self._stop_paying or stop_paying
             self._lock.notify_all()
+
+
+def blocked_request(stopped: str | None) -> tuple[bool, int | None] | None:
+    """Read from why a run stopped whether the spending limit stopped it.
+
+    Returns None if it did not. Otherwise whether it was the limit of the whole
+    database, and the most that the refused request could cost, if that is said.
+    """
+    if not (stopped or "").startswith(BLOCKED):
+        return None
+    amount = re.search(r"could cost up to \$([0-9]+\.[0-9]+)\.", stopped)
+    return "by the total limit of " in stopped, from_dollars(amount[1]) if amount else None
 
 
 def _kind_of(error: anthropic.APIStatusError) -> str:

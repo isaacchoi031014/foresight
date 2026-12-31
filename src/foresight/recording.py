@@ -25,7 +25,7 @@ from foresight.app_config import AppConfig, ConfigError, _settings
 from foresight.app_predict import Inputs, prepare
 from foresight.compare import Outcome, rules, unusable
 from foresight.predictor_v2 import sample_at, sampling_order
-from foresight.prices import PRICES
+from foresight.prices import NO_PRICE, PRICES
 from foresight.redact import without_secrets
 from foresight.runner import MAX_WORKERS, Batch, Runner, file_hash, find_run
 
@@ -36,6 +36,7 @@ EXTRA_JOBS = 10  # The most expensive jobs outside the sample that are tested to
 NO_RECORD, SETTINGS, INCOMPLETE, LIST_CHANGED = "none", "settings", "incomplete", "list"
 OUTDATED, UNCONFIRMED, UNPRICED = "outdated", "unconfirmed", "unpriced"
 NEW_MODEL = "new model"  # The pull request sets a model without a listed price.
+NOT_RESTORED = "not restored"  # There may be a record, but it could not be fetched.
 _MODEL_NAME = re.compile(r"(anthropic/)?claude-[A-Za-z0-9._-]+")
 
 # The jobs that a recording set out to run, so that an added job can be told from a
@@ -111,20 +112,23 @@ def at_commit(config: AppConfig, file: Path, commit: str) -> AtCommit:
                     then.get("jobs") != now.get("jobs"))  # fmt: skip
 
 
-def new_model(config: AppConfig) -> dict | None:
+def new_model(config: AppConfig, errors: list[str]) -> dict | None:
     """Find a setting that the pull request sets to a model without a listed price.
 
+    errors are those of the free check's jobs. A setting is named only if a job of
+    the head version was refused because no price is listed for its value: a value
+    that only looks like a model's name may be, for example, a file's name.
     Returns the setting's name, and the model if the value is a model's name. Other
     values of settings are never shown.
     """
+    refusals = [e for e in errors if e.startswith("changed: ") and NO_PRICE in e]
     old, new = config.version(MERGE_BASE).env, config.version(HEAD).env
     for name, value in new.items():
-        before = old.get(name, "").removeprefix("anthropic/")
-        if value == old.get(name) or value.removeprefix("anthropic/") in PRICES:
+        if value == old.get(name):
             continue
-        named = bool(_MODEL_NAME.fullmatch(value))
-        if named or before in PRICES:
-            return {"setting": name, "model": value if named else None}
+        quotes = {f"{NO_PRICE} {model!r}" for model in (value, value.removeprefix("anthropic/"))}
+        if any(quote in refusal for quote in quotes for refusal in refusals):
+            return {"setting": name, "model": value if _MODEL_NAME.fullmatch(value) else None}
     return None
 
 
@@ -272,12 +276,9 @@ def _describe(
     added = [job for job, path in files.items()
              if job not in usable and one.listed.get(job) != file_hash(path)]  # fmt: skip
     missing = [job for job in files if job not in usable and job not in added]
-    finished = 0  # Missing jobs that a second start would not run again.
-    for job in missing:
-        run = find_run(database, config.name, one.label, job, 1, read_only=True)
-        finished += bool(run and run.finished and run.input_hash == file_hash(files[job]))
+    finished = len(never_run_again(config, one.label, database, missing))
     refusal = None
-    if not _covers(len(usable), len(files)):
+    if not covers(len(usable), len(files)):
         refusal = LIST_CHANGED if added and len(added) >= len(missing) else INCOMPLETE
     # Whether a new recording on the default branch could not help the pull request:
     # it cannot cover the jobs that the pull request adds or changes. Or the record
@@ -285,8 +286,8 @@ def _describe(
     cause = None
     if changed_jobs is not None:
         rest = set(files) - changed_jobs
-        cannot = not _covers(len(rest), len(files))
-        cause = cannot or _covers(len(rest & set(usable)), len(rest))
+        cannot = not covers(len(rest), len(files))
+        cause = cannot or covers(len(rest & set(usable)), len(rest))
         if refusal and cannot:  # Starting the recording again would not help either.
             refusal = LIST_CHANGED
         if not cause and not all_jobs_checked:
@@ -296,12 +297,23 @@ def _describe(
         "jobs": len(files),
         "usable": len(usable),
         "added_or_changed": len(added),
-        "resumable": _covers(len(files) - finished, len(files)),
+        "resumable": covers(len(files) - finished, len(files)),
         "by_pull_request": cause if refusal == LIST_CHANGED else None,
     }
 
 
-def _covers(usable: int, jobs: int) -> bool:
+def never_run_again(config: AppConfig, label: str, database: Path, jobs: list[str]) -> list[str]:
+    """Return those of the jobs that are finished, so that no second start runs them."""
+    files = config.job_files()
+    found = []
+    for job in jobs:
+        run = find_run(database, config.name, label, job, 1, read_only=True)
+        if run and run.finished and run.input_hash == file_hash(files[job]):
+            found.append(job)
+    return found
+
+
+def covers(usable: int, jobs: int) -> bool:
     """Say whether more than 80% of the jobs have a usable cost."""
     return 5 * usable > 4 * jobs
 

@@ -1,0 +1,232 @@
+name: Foresight recording
+description: Measures once what every job of an LLM application costs, for later pull requests.
+
+# Use it only from a workflow that is started by hand
+# (docs/examples/foresight-record-workflow.yml), after a checkout of the commit to
+# record with its whole history (fetch-depth: 0). Starting it is the approval to pay.
+# The workflow needs: contents: read, actions: read.
+
+inputs:
+  config:
+    description: The application's TOML file, relative to the repository.
+    required: true
+  max-dollars:
+    description: >-
+      The most the recording of this commit may cost in dollars, earlier starts included.
+      A small limit can stop it long before it is spent, because every running request
+      first reserves its highest possible price, and up to 4 jobs run at once.
+    required: true
+  commit:
+    description: The full hash of the commit to record. Empty means the newest of the default branch.
+    default: ""
+  anthropic-api-key:
+    description: The key that the recording is paid with.
+    required: true
+  allow-public-repository:
+    description: "true: record although anyone signed in to GitHub can then download every request and answer."
+    default: "false"
+
+runs:
+  using: composite
+  steps:
+    # Everything that can be refused is refused here, before anything is installed.
+    - name: Check the start
+      shell: bash
+      env:
+        DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        FORK: ${{ github.event.repository.fork }}
+        VISIBILITY: ${{ github.event.repository.visibility }}
+        ALLOW_PUBLIC: ${{ inputs.allow-public-repository }}
+        HAS_KEY: ${{ inputs.anthropic-api-key != '' }}
+        MAX_DOLLARS: ${{ inputs.max-dollars }}
+        COMMIT: ${{ inputs.commit }}
+      run: |
+        refuse() {
+          echo "::error::$1 Nothing was paid."
+          exit 1
+        }
+        if [[ "$GITHUB_EVENT_NAME" != "workflow_dispatch" ]]; then
+          refuse "Costs are recorded only by a workflow that is started by hand (workflow_dispatch)."
+        fi
+        if [[ -z "$DEFAULT_BRANCH" || "$GITHUB_REF" != "refs/heads/$DEFAULT_BRANCH" ]]; then
+          refuse "Costs are recorded on the default branch only. Start the workflow there."
+        fi
+        if [[ "$FORK" != "false" ]]; then
+          refuse "Costs are not recorded in a fork of a repository."
+        fi
+        # Anything but these two counts as public.
+        if [[ "$VISIBILITY" != "private" && "$VISIBILITY" != "internal" && "$ALLOW_PUBLIC" != "true" ]]; then
+          refuse "In a public repository, anyone signed in to GitHub can download the recorded requests and answers. To record all the same, set allow-public-repository to true."
+        fi
+        if [[ "$HAS_KEY" != "true" ]]; then
+          refuse "No API key was given. Add the secret that the workflow passes as anthropic-api-key."
+        fi
+        number='^([0-9]+([.][0-9]*)?|[.][0-9]+)$'
+        if [[ ! "$MAX_DOLLARS" =~ $number || ! "$MAX_DOLLARS" =~ [1-9] ]]; then
+          refuse "max-dollars must be a number of dollars above zero, such as 2.50."
+        fi
+        hash='^[0-9a-f]{40}$'
+        if [[ -n "$COMMIT" && ! "$COMMIT" =~ $hash ]]; then
+          refuse "commit must be a full 40-character commit hash, in lower case, or empty."
+        fi
+
+    - name: Install Foresight
+      shell: bash
+      env:
+        ACTION_PATH: ${{ github.action_path }}
+      run: |
+        cd "$ACTION_PATH/.."  # Nothing is read from the application's folder.
+        command -v uv > /dev/null || pipx install "uv==0.14.0"
+        uv sync --project "$ACTION_PATH/.." --frozen --no-dev
+
+    - name: Check the commit
+      id: commit
+      shell: bash
+      env:
+        CONFIG: ${{ inputs.config }}
+        INPUT_COMMIT: ${{ inputs.commit }}
+      run: |
+        commit="${INPUT_COMMIT:-$GITHUB_SHA}"
+        if [[ ! -f "$CONFIG" ]]; then
+          echo "::error::The configuration file given as config does not exist. Nothing was paid."
+          exit 1
+        fi
+        folder=$(dirname -- "$CONFIG")
+        # The jobs and the configuration are read from the checkout.
+        if [[ "$(git -C "$folder" rev-parse HEAD)" != "$commit" ]]; then
+          echo "::error::Check out the commit that is recorded (ref: inputs.commit || github.sha). Nothing was paid."
+          exit 1
+        fi
+        # GITHUB_SHA is the newest commit of the default branch when the run was started.
+        if ! git -C "$folder" merge-base --is-ancestor "$commit" "$GITHUB_SHA"; then
+          echo "::error::The commit is not on the default branch, or the checkout lacks fetch-depth: 0. Nothing was paid."
+          exit 1
+        fi
+        echo "commit=$commit" >> "$GITHUB_OUTPUT"
+
+    # The new recording continues the newest earlier one, with its record of spending.
+    - name: Restore the earlier record
+      id: restore
+      shell: bash
+      env:
+        ACTION_PATH: ${{ github.action_path }}
+        DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        WORKFLOW_REF: ${{ github.workflow_ref }}
+        GITHUB_TOKEN: ${{ github.token }}
+      run: |
+        # owner/name/.github/workflows/FILE@refs/heads/BRANCH
+        workflow="${WORKFLOW_REF%%@*}"
+        workflow="${workflow##*/}"
+        code=0
+        said=$("$ACTION_PATH/../.venv/bin/python" -I -m foresight restore \
+          --workflow="$workflow" --default-branch="$DEFAULT_BRANCH" --recording) || code=$?
+        stop="foresight-$(od -An -N16 -tx1 /dev/urandom | tr -d ' \n')"
+        echo "::stop-commands::$stop"
+        echo "$said"
+        echo "::$stop::"
+        # 3: GitHub answered that there is none. 4: it has expired. Only then is a
+        # new database started. Otherwise earlier spending could be forgotten.
+        new=false
+        if (( code == 3 )); then
+          new=true
+          echo "::notice::There is no earlier record, so a new database is started."
+        elif (( code == 4 )); then
+          new=true
+          echo "::warning::The earlier record has expired, so the record of spending starts again."
+        elif (( code == 5 )); then
+          echo "::warning::A newer record has expired. What it spent is not known, and its jobs may be paid for again."
+        elif (( code != 0 )); then
+          echo "::error::The earlier record could not be restored, so nothing was paid."
+          exit 1
+        fi
+        if [[ "$workflow" != "foresight-record.yml" ]]; then
+          echo "::notice::Give the pull request action record-workflow: with the file name of this workflow."
+        fi
+        echo "new=$new" >> "$GITHUB_OUTPUT"
+
+    - name: Record the costs
+      shell: bash
+      env:
+        ACTION_PATH: ${{ github.action_path }}
+        CONFIG: ${{ inputs.config }}
+        COMMIT: ${{ steps.commit.outputs.commit }}
+        NEW_DATABASE: ${{ steps.restore.outputs.new }}
+        MAX_DOLLARS: ${{ inputs.max-dollars }}
+        ANTHROPIC_API_KEY: ${{ inputs.anthropic-api-key }}
+      run: |
+        # The limit is for everything under one experiment name: one configuration
+        # file and one commit, however often the recording is started.
+        options=(--config="$CONFIG" --commit="$COMMIT" --paid --approved-dollars="$MAX_DOLLARS"
+          --experiment="record-${CONFIG#./}-$COMMIT" --summary="$GITHUB_STEP_SUMMARY")
+        if [[ "$NEW_DATABASE" == "true" ]]; then options+=(--new-database); fi
+        # The output can hold text from the application, which must not command the runner.
+        stop="foresight-$(od -An -N16 -tx1 /dev/urandom | tr -d ' \n')"
+        echo "::stop-commands::$stop"
+        # A cancelled run signals this shell only. The signal is passed on, so that
+        # Foresight stops its jobs. Answers that are still on their way then can be
+        # lost: they are paid for again, and their full reserved price stays counted.
+        "$ACTION_PATH/../.venv/bin/python" -I -m foresight record "${options[@]}" &
+        child=$!
+        trap 'kill -TERM "$child" 2> /dev/null || true' INT TERM
+        code=0
+        wait "$child" || code=$?
+        while kill -0 "$child" 2> /dev/null; do
+          code=0
+          wait "$child" || code=$?
+        done
+        trap - INT TERM
+        echo "::$stop::"
+        if [[ ! -s "$GITHUB_STEP_SUMMARY" ]]; then
+          echo "The recording did not finish. See the log." >> "$GITHUB_STEP_SUMMARY"
+        fi
+        if (( code != 0 )); then
+          echo "::error::The recording is not complete (exit code $code). See the messages above."
+          exit "$code"
+        fi
+
+    # Also after a failed or cancelled step, so that what was paid for is not lost.
+    - name: Copy the database
+      id: export
+      if: always()
+      shell: bash
+      env:
+        ACTION_PATH: ${{ github.action_path }}
+      run: |
+        root="$ACTION_PATH/.."
+        if [[ ! -x "$root/.venv/bin/python" || ! -f "$root/data/foresight.db" ]]; then
+          echo "There is no database to save."
+          exit 0
+        fi
+        folder=$(mktemp -d "$RUNNER_TEMP/foresight-database.XXXXXX")
+        code=0
+        "$root/.venv/bin/python" -I -m foresight export --output="$folder/foresight.db" || code=$?
+        if (( code == 0 )); then
+          echo "file=$folder/foresight.db" >> "$GITHUB_OUTPUT"
+        elif (( code != 3 )); then  # 3: no request is in it.
+          echo "::error::The database could not be copied, so it is not saved."
+          exit "$code"
+        fi
+
+    # An upload that fails would lose what was paid for, so it is tried twice. The
+    # job fails if both fail.
+    - name: Save the database
+      id: save
+      if: always() && steps.export.outputs.file != ''
+      continue-on-error: true
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      with:
+        name: foresight-database
+        path: ${{ steps.export.outputs.file }}
+        retention-days: 90
+        if-no-files-found: error
+        overwrite: true  # A repeated run replaces what its first attempt saved.
+
+    - name: Save the database once more
+      if: always() && steps.save.outcome == 'failure'
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      with:
+        name: foresight-database
+        path: ${{ steps.export.outputs.file }}
+        retention-days: 90
+        if-no-files-found: error
+        overwrite: true  # A repeated run replaces what its first attempt saved.
