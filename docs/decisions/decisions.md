@@ -32,6 +32,7 @@ This document records the main design decisions of Foresight, the alternatives c
 | [27](#27-record-the-originals-costs-once-and-again-only-when-they-are-out-of-date) | Record the original's costs once, and again only when they are out of date | Product |
 | [28](#28-record-costs-with-a-second-action-and-keep-one-database-on-github) | Record costs with a second action, and keep one database on GitHub | Product |
 | [29](#29-publish-the-source-code) | Publish the source code | Product |
+| [30](#30-license-the-code-under-apache-20) | License the code under Apache 2.0 | Product |
 
 ---
 
@@ -278,6 +279,14 @@ This document records the main design decisions of Foresight, the alternatives c
 - **Context:** GitHub does not let other teams use an action from a private repository. The action also receives the customer's API key.
 - **Alternative:** Show the results to three to five teams first and keep the code private. They could then not try it on their own application.
 - **Consequence:** Anyone can read and reuse the code, within the license. Publishing cannot be fully undone. Paid features can still be offered separately later.
+
+### 30. License the code under Apache 2.0
+**2026-12-31**
+
+- **Decision:** The code is published under the Apache License 2.0.
+- **Context:** Early use and feedback matter more now than preventing copies.
+- **Alternatives:** MIT is similar and shorter, but says nothing about patents. AGPL would make it harder to sell a modified copy as a service, but many companies do not allow it.
+- **Consequence:** Companies can use the code without a special agreement. A competitor may also use and sell it. Later versions could have another license, but published ones keep this one.
 
 ---
 

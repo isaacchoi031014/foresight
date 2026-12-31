@@ -156,3 +156,7 @@ docs/
 | Connecting an application | [External applications](docs/architecture/external-apps.md) |
 | The reasons behind the design | [Design decisions](docs/decisions/decisions.md) |
 | What comes next | [Project plan](docs/planning/plan.md) |
+
+## License
+
+[Apache License 2.0](LICENSE). The federal documents in `src/test_app/documents/` are from the U.S. Federal Register and are in the public domain.

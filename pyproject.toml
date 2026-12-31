@@ -3,6 +3,8 @@ name = "foresight"
 version = "0.1.0"
 description = "Predicts how a code change will affect the cost of an LLM application."
 readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
 requires-python = ">=3.12"
 dependencies = [
     "anthropic>=2.25.0",
