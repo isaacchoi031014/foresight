@@ -4,7 +4,25 @@
 
 Foresight runs the changed application on a small, balanced sample of real jobs, measures what they cost, and predicts the cost of the full workload with a 90% range. It does not need to know what was changed, and contains no rules for a specific application.
 
-> **Status: research prototype.** The prediction engine and its evaluation are complete. A first version that comments on pull requests is [being built](docs/planning/plan.md#first-product). Foresight has been tested on three external open-source applications, but not on a live production system.
+> **Status: first version.** The [GitHub Action](docs/guide/installation.md) works and has been [tried on GitHub](docs/architecture/github-action.md#tested-on-github) with a very small application. The prediction engine was evaluated on three external open-source applications, but not on a live production system.
+
+## What you get
+
+One comment on each pull request. This is the result of a real one, shortened. It only changed "answer in one or two short sentences" to "answer in detail" in a prompt:
+
+> **Clear increase: about +557%.** The measured jobs clearly point to a higher cost. How much higher is uncertain.
+>
+> | Current cost | New cost | Change |
+> |---|---|---|
+> | $0.0113 | $0.0740 | +$0.0627 (+557%) |
+
+The text sent to the model grew by only 10.7%. The answers became much longer, which only running the application can show.
+
+- **A free check first.** If a pull request does not change what is sent to the model, the comment says so and nothing is paid.
+- **A small paid sample otherwise.** Up to 30 jobs are run, within a dollar limit that you set.
+- **Few or no code changes.** The application must accept another address for Anthropic's API and run one job from a file.
+
+**To set it up, follow the [installation guide](docs/guide/installation.md).** It takes about 30 minutes.
 
 ## Highlights
 
@@ -70,6 +88,7 @@ See [Experiments](docs/experiments/README.md) for the full summary, with links t
 
 ## Limitations
 
+- **Supported so far:** Python applications that call Claude Sonnet or Opus 5.5 and 5.6 without streaming.
 - **Rare, expensive jobs can be missed.** If 1% of jobs become 30 times more expensive, a sample may contain none of them. Foresight reports this risk but cannot remove it.
 - **Predictions cost money.** The sample must be run on the changed application.
 - **Evidence is limited.** The tests on public data cover agents. Real code changes were tested on three applications, with one such change each.
@@ -77,9 +96,9 @@ See [Experiments](docs/experiments/README.md) for the full summary, with links t
 - **Agents that act on real systems** need a safe way to replay jobs, which has not been solved.
 - **Outside the scope:** growth in the number of users, and new features without recorded jobs.
 
-## Getting started
+## Development
 
-Foresight requires [uv](https://docs.astral.sh/uv/), which installs Python 3.12 and the libraries.
+To use Foresight on pull requests, see the [installation guide](docs/guide/installation.md). To work on Foresight itself, you need [uv](https://docs.astral.sh/uv/), which installs Python 3.12 and the libraries.
 
 ```bash
 uv sync                      # Install
@@ -110,6 +129,7 @@ Spending and paid answers are stored in `data/foresight.db`. The spending limit 
 src/foresight/     Prediction engine, spending guard, graders and record importers
 src/test_app/      Four sample applications used in the first experiment
 src/validation/    Commands for experiments 2 to 8
+action.yml         The GitHub Action for pull requests; record/ holds the one for recordings
 apps/              Configuration and job lists of the external applications
 tests/             Automated tests
 docs/              Design, method and evaluation
@@ -119,6 +139,7 @@ docs/              Design, method and evaluation
 
 ```
 docs/
+├── guide/           Installation guide for the GitHub Action
 ├── architecture/    How the system is built, and how external applications are connected
 ├── predictor/       The prediction method: v1, v2 (current), v3 to v6 (not adopted)
 ├── experiments/     Protocol and results of each of the eight experiments
@@ -128,6 +149,7 @@ docs/
 
 | To learn about | Read |
 |---|---|
+| Setting it up | [Installation guide](docs/guide/installation.md) |
 | The results | [Experiments](docs/experiments/README.md) |
 | How a prediction is made | [Prediction method, version 2](docs/predictor/v2/method.md) |
 | The components | [Architecture](docs/architecture/overview.md) |

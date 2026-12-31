@@ -31,6 +31,7 @@ This document records the main design decisions of Foresight, the alternatives c
 | [26](#26-use-a-quick-check-of-30-jobs-by-default) | Use a quick check of 30 jobs by default | Product |
 | [27](#27-record-the-originals-costs-once-and-again-only-when-they-are-out-of-date) | Record the original's costs once, and again only when they are out of date | Product |
 | [28](#28-record-costs-with-a-second-action-and-keep-one-database-on-github) | Record costs with a second action, and keep one database on GitHub | Product |
+| [29](#29-publish-the-source-code) | Publish the source code | Product |
 
 ---
 
@@ -269,6 +270,14 @@ This document records the main design decisions of Foresight, the alternatives c
 - **Context:** [Decision 27](#27-record-the-originals-costs-once-and-again-only-when-they-are-out-of-date) needs a place to keep the record between workflow runs, and a clear approval to pay.
 - **Alternatives:** A mode of the pull request action, in which one wrong setting could start paid recordings. A limit for each start, which would let repeated starts add up without a bound. Keeping `original` as a second way to compare, which is more to explain and test.
 - **Consequence:** A repository has one recording workflow file. All recordings together count against the $75 limit of one database, until the record expires after 90 days. The command line can still compare with a fixed version. The design is in [GitHub Action](../architecture/github-action.md#recorded-costs).
+
+### 29. Publish the source code
+**2026-12-31**
+
+- **Decision:** The repository will be made public, so that other teams can install the GitHub Action. It becomes public only after a check for private data, with an installation guide and a license, and after a final approval by the owner.
+- **Context:** GitHub does not let other teams use an action from a private repository. The action also receives the customer's API key.
+- **Alternative:** Show the results to three to five teams first and keep the code private. They could then not try it on their own application.
+- **Consequence:** Anyone can read and reuse the code, within the license. Publishing cannot be fully undone. Paid features can still be offered separately later.
 
 ---
 
