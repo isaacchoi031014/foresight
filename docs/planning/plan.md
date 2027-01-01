@@ -3,8 +3,8 @@
 | | |
 |---|---|
 | **Status** | Approved. The prediction engine, the integration with external applications and eight evaluations are complete |
-| **Last updated** | 2026-12-31 |
-| **Next step** | Step 5 of the [first product](#first-product): the release. The [GitHub Action](../architecture/github-action.md) [works on GitHub](../architecture/github-action.md#tested-on-github) with a very small application. Research on the prediction method is paused until there is feedback from users |
+| **Last updated** | 2027-01-01 |
+| **Next step** | Step 5 of the [first product](#first-product): feedback from teams that try version 0.1.0. The [GitHub Action](../architecture/github-action.md) [works on GitHub](../architecture/github-action.md#tested-on-github) with a very small application. Research on the prediction method is paused until there is feedback from users |
 
 ## Objective
 
@@ -48,7 +48,7 @@ flowchart LR
 | **2. Report** (built) | [One command](../architecture/external-apps.md#one-report-for-a-pull-request) writes the check and version 2's prediction as one Markdown comment. It was run from start to end on the six changes of experiment 5 | $0, with saved runs |
 | **3. GitHub Action** (built) | The report appears as [one comment](../architecture/github-action.md) and is updated with each new commit. A second workflow, started by hand, [records the current costs](../architecture/github-action.md#recorded-costs), from which the comment predicts. Tested with simulated replies and a stand-in for GitHub | $0 |
 | **4. Demonstration** (done with a small application) | A very small application in a private repository: recording, an early stop, and three pull requests. [Everything worked](../architecture/github-action.md#tested-on-github). It does not show how accurate the prediction is. A pull request of PR-Agent or PaperQA in a private copy can follow | $0.11 of the $0.60 approved |
-| **5. Release** (in progress) | The code [will be made public](../decisions/decisions.md#29-publish-the-source-code). The [installation guide](../guide/installation.md) is written, and the files and their history hold no keys or private data. The license is Apache 2.0. A customer can [set the total spending limit](../decisions/decisions.md#31-let-a-customer-set-the-total-spending-limit). Still open: the final approval. Then feedback from three to five teams | $0 |
+| **5. Release** (in progress) | The code [is public](../decisions/decisions.md#29-publish-the-source-code) since 2027-01-01, as version 0.1.0. The [installation guide](../guide/installation.md) is written, and the files and their history hold no keys or private data. The license is Apache 2.0. A customer can [set the total spending limit](../decisions/decisions.md#31-let-a-customer-set-the-total-spending-limit). Next: feedback from three to five teams | $0 |
 
 
 ## Open questions
