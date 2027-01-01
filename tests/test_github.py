@@ -457,7 +457,7 @@ def test_the_trigger_and_permissions():
 def test_no_action_is_named_by_an_invented_or_movable_version():
     assert "uses:" not in ACTION
     for used in re.findall(r"uses:\s*(\S+)", code(WORKFLOW)):
-        assert re.fullmatch(r"[^@]+@<FULL-COMMIT-HASH-[A-Z-]+>", used)
+        assert re.fullmatch(r"(actions/checkout|isaacchoi031014/foresight)@[0-9a-f]{40}", used)
 
 
 def test_a_fork_gets_no_key_no_token_and_no_code_run():

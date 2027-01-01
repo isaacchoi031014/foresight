@@ -1,6 +1,6 @@
 # Copy to .github/workflows/foresight.yml in the application's repository.
-# Replace every <...> first: each action must be named by a full commit hash
-# that you have checked yourself.
+# Each action is named by a full commit hash, so that it cannot change unnoticed.
+# Before changing a hash, compare it with the releases of that action.
 name: Foresight
 
 # Never pull_request_target: it would give a fork's code the secrets.
@@ -23,13 +23,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@<FULL-COMMIT-HASH-OF-ACTIONS-CHECKOUT>  # v7: 3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           ref: ${{ github.event.pull_request.head.sha }}
           fetch-depth: 0
           persist-credentials: false
 
-      - uses: <OWNER>/foresight@<FULL-COMMIT-HASH-OF-FORESIGHT>
+      - uses: isaacchoi031014/foresight@799ea7dc318240150ab3614aa5b5dd8bb2d754b6  # v0.1.0
         with:
           config: foresight.toml
           mode: quick

@@ -276,7 +276,7 @@ This document records the main design decisions of Foresight, the alternatives c
 ### 29. Publish the source code
 **2026-12-31**
 
-- **Decision:** The repository will be made public, so that other teams can install the GitHub Action. It becomes public only after a check for private data, with an installation guide and a license, and after a final approval by the owner.
+- **Decision:** The repository is public, so that other teams can install the GitHub Action. It was published on 2027-01-01, after a check for private data, with an installation guide and a license, and after a final approval by the owner.
 - **Context:** GitHub does not let other teams use an action from a private repository. The action also receives the customer's API key.
 - **Alternative:** Show the results to three to five teams first and keep the code private. They could then not try it on their own application.
 - **Consequence:** Anyone can read and reuse the code, within the license. Publishing cannot be fully undone. Paid features can still be offered separately later.

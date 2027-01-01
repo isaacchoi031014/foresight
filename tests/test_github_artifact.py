@@ -642,7 +642,10 @@ def test_the_recording_action_and_its_example():
     ] * 2
     assert RECORD.count("${{ inputs.anthropic-api-key }}") == 1
     for used in re.findall(r"uses:\s*(\S+)", code(EXAMPLE)):
-        assert re.fullmatch(r"[^@]+@<FULL-COMMIT-HASH-[A-Z-]+>", used)
+        assert re.fullmatch(r"(actions/checkout|isaacchoi031014/foresight/record)@[0-9a-f]{40}", used)
+    version = lambda text: re.findall(r"foresight(?:/record)?@(\w+)", code(text))  # noqa: E731
+    pull_request = (ROOT / "docs" / "examples" / "foresight-workflow.yml").read_text()
+    assert len(version(EXAMPLE)) == 1 and version(EXAMPLE) == version(pull_request)
     assert re.findall(r"(?m)^on:\n((?:  .*\n)+)", EXAMPLE)[0].startswith("  workflow_dispatch:\n")
     assert "pull_request" not in code(EXAMPLE)
     assert "permissions:\n  contents: read\n  actions: read\n\n" in EXAMPLE

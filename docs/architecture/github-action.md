@@ -16,7 +16,7 @@ The recording is a second action, not a mode of the first one. Its inputs, its p
 The [installation guide](../guide/installation.md) explains each step. In short:
 
 1. Add a configuration file for the application ([External applications](external-apps.md)). No `[versions]` table is needed. `repository = "."` means the checked-out repository, if the file is in its root. A private repository works only this way, because Foresight's `git` has no credentials. The configuration's `name` must be unique in the repository, or two applications share one comment.
-2. Copy both example workflows to `.github/workflows/`, as `foresight.yml` and `foresight-record.yml`, and replace every placeholder with a full commit hash that you have checked. Keep `fetch-depth: 0`: the merge base and the recorded commit are older commits.
+2. Copy both example workflows to `.github/workflows/`, as `foresight.yml` and `foresight-record.yml`, and check the full commit hashes that they name. Both must use the same version of Foresight. Keep `fetch-depth: 0`: the merge base and the recorded commit are older commits.
 3. Add the API key as a repository secret named `ANTHROPIC_API_KEY`.
 4. Merge these files into the default branch. Then record the costs: on the Actions tab, start "Foresight recording" with a dollar limit.
 5. To allow paid pull request runs, add `max-dollars` and `anthropic-api-key` to the pull request workflow.

@@ -73,7 +73,7 @@ All settings are described in [External applications](../architecture/external-a
 
 1. Copy [`foresight-workflow.yml`](../examples/foresight-workflow.yml) to `.github/workflows/foresight.yml`.
 2. Copy [`foresight-record-workflow.yml`](../examples/foresight-record-workflow.yml) to `.github/workflows/foresight-record.yml`.
-3. Replace every `<...>`: `actions/checkout` with the commit hash that the file names, and Foresight with its owner and the commit hash of its newest release.
+3. Check the version. Both files name Foresight by the full commit hash of version 0.1.0. For a newer [release](https://github.com/isaacchoi031014/foresight/releases), use its commit hash in both files.
 4. On GitHub, open **Settings → Secrets and variables → Actions**, and add the API key as a secret named `ANTHROPIC_API_KEY`.
 5. Merge these files into the default branch.
 
