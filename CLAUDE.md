@@ -6,7 +6,7 @@
 - Do not install tools or write code until the plan shows the plan as approved.
 
 ## Working with the project owner
-- The owner is new to Python and statistics. Use plain language and everyday examples, and define technical terms on first use.
+- Use plain language and everyday examples, and define technical terms on first use.
 - Present one decision at a time, with options, trade-offs and a recommendation. The owner makes the important decisions.
 - Challenge assumptions, and state limitations openly.
 
